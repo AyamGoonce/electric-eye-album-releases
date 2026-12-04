@@ -446,7 +446,7 @@
       "url": "https://subpop.com/",
       "genre": "rock",
       "kind": "label",
-      "status": "adapter_tested",
+      "status": "shadow_validated",
       "enabled": false,
       "endpoint_review": {
         "status": "candidate_unverified",
@@ -461,7 +461,13 @@
         "references": [
           "https://www.subpop.com/news/page/247.php"
         ],
-        "role": "explicit label RSS subscription; read-only shadow"
+        "role": "explicit label RSS subscription; read-only shadow",
+        "shadow": {
+          "run_id": 47385239397,
+          "announcements": 10,
+          "candidates": 0,
+          "errors": 0
+        }
       },
       "feeds": [
         {

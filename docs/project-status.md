@@ -23,7 +23,7 @@ Current registry state:
 - Additional importer implemented, awaiting resource-bounded live validation: 1
 - Successfully shadow-validated: 6
 - Adapter-tested: 53
-- Latest unified-shadow result: 58 complete, 0 partial, 0 failed
+- Latest unified-shadow result: 59 complete, 0 partial, 0 failed
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
 - Permitted but awaiting live validation: 1 (`MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
@@ -223,6 +223,17 @@ contributed 283 deduplicated primary-album candidates, while Wikidata completed
 with 15 candidates. This validates bounded transport and parsing only; the new
 records remain unverified candidates and no source was promoted to production
 readiness.
+
+Commit `e0b62e8` qualified The Bluegrass Situation feed and recorded Uncut and
+NME as manual-only under their published restrictions. Validation run
+`47446311868` passed all 89 tests. Strict unified shadow run `47446366849`
+completed in 3 minutes 2 seconds and passed the artifact health gate. Its
+downloaded artifact contained 59 complete sources, zero partial or failed
+sources, 79 gated sources, 386 candidates and 38 research items. The Bluegrass
+Situation parsed 20 announcements with zero errors and produced no candidate
+or research rows. ListenBrainz contributed 304 candidates and Wikidata
+completed with 15. No restricted feed was requested by the unified runner and
+no source was promoted to production readiness.
 
 ## Blockers and deferred work
 

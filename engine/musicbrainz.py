@@ -26,6 +26,7 @@ def parse_page(payload):
         except ValueError:
             raise ValueError("Invalid full release date")
         rows.append({"source": "MusicBrainz", "source_id": gid,
+                     "release_group_id": gid,
                      "artist": artist, "title": title, "date": raw,
                      "artist_ids": [str(UUID(c["artist"]["id"])) for c in credits if c.get("artist", {}).get("id")],
                      "release_type": "album", "verification": "candidate",

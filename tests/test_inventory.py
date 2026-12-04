@@ -1,0 +1,121 @@
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from engine.inventory import empty_state, load_state, reconcile_all, save_state
+
+
+class InventoryTests(unittest.TestCase):
+    observed = "2026-12-05T10:00:00+01:00"
+
+    def candidate(self, provider="Source A", source_id="one", **updates):
+        row = {
+            "provider": provider,
+            "source": provider,
+            "source_id": source_id,
+            "artist": "Artist",
+            "title": "Album",
+            "release_type": "album",
+            "date": "2027-01-15",
+            "date_precision": "day",
+            "territory": "worldwide",
+            "source_url": "https://example.org/" + source_id,
+            "observed_at": self.observed,
+            "evidence_type": "open_metadata",
+            "verification": "candidate",
+        }
+        row.update(updates)
+        return row
+
+    def reconcile(self, previous, results, observed=None):
+        return reconcile_all(previous, results, observed or self.observed)["state"]
+
+    def test_failed_run_retains_records_and_last_success(self):
+        first = self.reconcile(empty_state(), {
+            "Source A": {"status": "complete", "rows": [self.candidate()]},
+        })
+        later = "2026-12-06T10:00:00+01:00"
+        second = self.reconcile(first, {
+            "Source A": {"status": "failed", "rows": [], "error": "timeout"},
+        }, later)
+        self.assertEqual(first["records"], second["records"])
+        self.assertEqual(second["source_runs"]["Source A"]["last_success_at"],
+                         self.observed)
+        self.assertEqual(second["source_runs"]["Source A"]["status"], "failed")
+
+    def test_authoritative_release_group_merges_sources(self):
+        group = "11111111-1111-4111-8111-111111111111"
+        state = self.reconcile(empty_state(), {
+            "Source A": {"status": "complete", "rows": [
+                self.candidate(release_group_id=group)
+            ]},
+            "Source B": {"status": "complete", "rows": [
+                self.candidate("Source B", "two", release_group_id=group,
+                               source_url="https://example.net/two")
+            ]},
+        })
+        self.assertEqual(len(state["records"]), 1)
+        record = next(iter(state["records"].values()))
+        self.assertEqual(len(record["observations"]), 2)
+
+    def test_text_similarity_never_silently_merges(self):
+        state = self.reconcile(empty_state(), {
+            "Source A": {"status": "complete", "rows": [self.candidate()]},
+            "Source B": {"status": "complete", "rows": [
+                self.candidate("Source B", "two", source_url="https://example.net/two")
+            ]},
+        })
+        self.assertEqual(len(state["records"]), 2)
+        item = next(iter(state["research_queue"].values()))
+        self.assertEqual(item["reason"], "possible_duplicate")
+        self.assertEqual(len(item["details"]["record_ids"]), 2)
+
+    def test_date_changes_are_historical_not_new_identity(self):
+        first = self.reconcile(empty_state(), {
+            "Source A": {"status": "complete", "rows": [self.candidate()]},
+        })
+        changed = self.candidate(date="2027-02-01")
+        second = self.reconcile(first, {
+            "Source A": {"status": "complete", "rows": [changed]},
+        }, "2026-12-06T10:00:00+01:00")
+        self.assertEqual(set(first["records"]), set(second["records"]))
+        history = next(iter(second["records"].values()))["date_history"]
+        self.assertEqual([entry["date"] for entry in history],
+                         ["2027-01-15", "2027-02-01"])
+        self.assertEqual(history[-1]["previous_date"], "2027-01-15")
+
+    def test_research_queue_is_durable_and_counted(self):
+        item = {
+            "headline": "Artist announces a new album",
+            "source_url": "https://example.org/research",
+            "reason": "album_identity_or_date_incomplete",
+        }
+        first = self.reconcile(empty_state(), {
+            "Source A": {"status": "complete", "rows": [], "research": [item]},
+        })
+        second = self.reconcile(first, {
+            "Source A": {"status": "complete", "rows": [], "research": [item]},
+        }, "2026-12-06T10:00:00+01:00")
+        queued = next(iter(second["research_queue"].values()))
+        self.assertEqual(queued["occurrences"], 2)
+        self.assertEqual(queued["first_seen"], self.observed)
+        self.assertEqual(queued["sources"], ["Source A"])
+
+    def test_atomic_state_round_trip_and_validation_before_replace(self):
+        state = self.reconcile(empty_state(), {
+            "Source A": {"status": "complete", "rows": [self.candidate()]},
+        })
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "inventory.json"
+            save_state(path, state)
+            self.assertEqual(load_state(path), state)
+            invalid = json.loads(json.dumps(state))
+            invalid["schema_version"] = 999
+            with self.assertRaises(ValueError):
+                save_state(path, invalid)
+            self.assertEqual(load_state(path), state)
+
+
+if __name__ == "__main__":
+    unittest.main()

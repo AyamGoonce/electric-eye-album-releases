@@ -6,6 +6,8 @@ on:
       - 'engine/**'
       - 'tests/**'
       - 'data/source_registry.json'
+      - 'data/editorial_policy.json'
+      - 'data/enrichment_evidence.json'
       - '.github/workflows/**'
 permissions:
   contents: read

@@ -32,6 +32,7 @@ def parse_fresh_releases(payload):
         seen.add(group_id)
         rows.append({
             "source_id": group_id,
+            "release_group_id": group_id,
             "artist": artist,
             "title": title,
             "date": raw_date,

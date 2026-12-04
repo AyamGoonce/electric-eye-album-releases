@@ -1,7 +1,8 @@
+from copy import deepcopy
 import unittest
 from engine.identity import match_release
 from engine.verification import verify_date
-from engine.editorial import assess, GENRES
+from engine.editorial import assess, DEFAULT_POLICY, GENRES, validate_policy
 
 class SelectionTests(unittest.TestCase):
     def test_identity(self):
@@ -25,7 +26,7 @@ class SelectionTests(unittest.TestCase):
     def test_equal_genre_paths(self):
         evidence=[{"category":c,"strength":1,"audited":True,"source_url":"https://example.org"} for c in ["career","critical","scope"]]
         for genre in GENRES:
-            self.assertEqual(assess({"genres":[genre],"release_type":"album","verification":"verified"},evidence)["status"],"selected")
+            self.assertEqual(assess({"genres":[genre],"release_type":"album","verification":"verified"},evidence)["status"],"high")
 
     def test_unverified_override(self):
         self.assertEqual(assess({"override":"include","genres":["jazz"],"release_type":"album"},[])["status"],"research")
@@ -33,5 +34,23 @@ class SelectionTests(unittest.TestCase):
     def test_no_popularity_requirement(self):
         evidence=[{"category":c,"strength":1,"audited":True,"source_url":"https://example.org"} for c in ["career","critical","scope"]]
         result=assess({"genres":["blues"],"release_type":"album","verification":"verified"},evidence)
-        self.assertEqual(result["status"],"selected")
+        self.assertEqual(result["status"],"high")
         self.assertEqual(result["breakdown"]["audience"],0)
+
+    def test_policy_thresholds_are_configurable(self):
+        policy = deepcopy(DEFAULT_POLICY)
+        policy["version"] = "strict-test"
+        policy["thresholds"]["album_assess"] = 80
+        evidence = [{"category": c, "strength": 1, "audited": True,
+                     "source_url": "https://example.org"}
+                    for c in ["career", "critical", "scope"]]
+        result = assess({"genres": ["rock"], "release_type": "album",
+                         "verification": "verified"}, evidence, policy=policy)
+        self.assertEqual(result["status"], "review")
+        self.assertEqual(result["policy_version"], "strict-test")
+
+    def test_invalid_policy_is_rejected(self):
+        policy = deepcopy(DEFAULT_POLICY)
+        policy["thresholds"]["review"] = 101
+        with self.assertRaises(ValueError):
+            validate_policy(policy)

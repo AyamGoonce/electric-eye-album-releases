@@ -1,9 +1,298 @@
-"""Non-destructive discovery inventory, distinct from verified public releases."""
+"""Persistent, non-destructive discovery inventory.
+
+The inventory is deliberately separate from any public feed.  It retains source
+observations across failed runs, merges records only on authoritative release-
+group identifiers, and sends weaker cross-source similarities to research.
+"""
 from copy import deepcopy
-from datetime import date
+from datetime import date, datetime
+import json
+import os
+from pathlib import Path
+import tempfile
 from uuid import NAMESPACE_URL, uuid5
 
+from engine.adapters import validate_candidate, validate_research_item
+from engine.identity import normalize
+
+
+SCHEMA_VERSION = 1
+RUN_STATUSES = frozenset({"complete", "partial", "failed", "deferred",
+                          "not_qualified"})
+
+
+def empty_state():
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "records": {},
+        "observation_index": {},
+        "source_runs": {},
+        "research_queue": {},
+    }
+
+
+def _timestamp(value):
+    try:
+        parsed = datetime.fromisoformat(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("Invalid inventory timestamp") from exc
+    if parsed.tzinfo is None:
+        raise ValueError("Inventory timestamp must be timezone-aware")
+    return value
+
+
+def _observation_id(row):
+    return str(uuid5(NAMESPACE_URL, "observation:" + row["provider"] + ":" +
+                     row["source_id"]))
+
+
+def _record_id(observation_id, group_id=None):
+    basis = "release-group:" + group_id if group_id else "record:" + observation_id
+    return str(uuid5(NAMESPACE_URL, basis))
+
+
+def _group_id(row):
+    value = row.get("release_group_id")
+    return value.strip() if isinstance(value, str) and value.strip() else None
+
+
+def _identity(row):
+    return {
+        "artist": row["artist"],
+        "title": row["title"],
+        "release_type": row["release_type"],
+        "edition": row.get("edition", "original"),
+        "release_group_id": _group_id(row),
+        "artist_ids": deepcopy(row.get("artist_ids") or []),
+    }
+
+
+def _similarity_key(identity):
+    return (
+        normalize(identity["artist"]),
+        normalize(identity["title"]),
+        identity["release_type"],
+        identity.get("edition", "original"),
+    )
+
+
+def _queue_item(queue, key, *, reason, observed_at, details):
+    old = queue.get(key, {})
+    sources = set(old.get("sources") or [])
+    if details.get("source"):
+        sources.add(details["source"])
+    item = {
+        "id": key,
+        "reason": reason,
+        "status": old.get("status", "open"),
+        "first_seen": old.get("first_seen", observed_at),
+        "last_seen": observed_at,
+        "occurrences": old.get("occurrences", 0) + 1,
+        "details": deepcopy(details),
+        "sources": sorted(sources),
+    }
+    if old.get("resolution"):
+        item["resolution"] = deepcopy(old["resolution"])
+    queue[key] = item
+
+
+def _group_index(records):
+    index = {}
+    for record_id, record in records.items():
+        group_id = record.get("identity", {}).get("release_group_id")
+        if group_id:
+            if group_id in index and index[group_id] != record_id:
+                raise ValueError("Duplicate authoritative release-group identity")
+            index[group_id] = record_id
+    return index
+
+
+def reconcile_all(previous, source_results, observed_at):
+    """Reconcile a complete multi-source run into durable inventory state.
+
+    Missing rows never imply deletion, cancellation, or postponement.  Failed or
+    partial source runs update health metadata while retaining prior records.
+    """
+    _timestamp(observed_at)
+    state = deepcopy(previous) if previous else empty_state()
+    validate_state(state)
+    records = state["records"]
+    observation_index = state["observation_index"]
+    queue = state["research_queue"]
+    groups = _group_index(records)
+    changes = {"new_records": 0, "updated_records": 0, "new_observations": 0,
+               "research_touches": 0}
+
+    for source_name in sorted(source_results):
+        result = source_results[source_name]
+        status = result.get("status")
+        if status not in RUN_STATUSES:
+            raise ValueError("Unknown discovery status")
+        rows = result.get("rows") or []
+        research = result.get("research") or []
+        prior_run = state["source_runs"].get(source_name, {})
+        run = {
+            "status": status,
+            "observed_at": observed_at,
+            "candidate_count": len(rows),
+            "research_count": len(research),
+        }
+        if result.get("error"):
+            run["error"] = str(result["error"])
+        if status == "complete":
+            run["last_success_at"] = observed_at
+        elif prior_run.get("last_success_at"):
+            run["last_success_at"] = prior_run["last_success_at"]
+        state["source_runs"][source_name] = run
+
+        for row in rows:
+            validate_candidate(row)
+            if row["provider"] != source_name:
+                raise ValueError("Result source/provider mismatch")
+            observation_id = _observation_id(row)
+            group_id = _group_id(row)
+            record_id = observation_index.get(observation_id)
+            if record_id is None and group_id:
+                record_id = groups.get(group_id)
+            is_new_record = record_id is None
+            if is_new_record:
+                record_id = _record_id(observation_id, group_id)
+                record = {
+                    "id": record_id,
+                    "identity": _identity(row),
+                    "observations": {},
+                    "date_history": [],
+                    "first_seen": observed_at,
+                    "last_seen": observed_at,
+                    "status": "candidate",
+                }
+                records[record_id] = record
+                if group_id:
+                    groups[group_id] = record_id
+                changes["new_records"] += 1
+            else:
+                if record_id not in records:
+                    raise ValueError("Observation index references missing record")
+                record = records[record_id]
+                changes["updated_records"] += 1
+                current_group = record["identity"].get("release_group_id")
+                if group_id and current_group not in {None, group_id}:
+                    raise ValueError("Conflicting authoritative release-group identity")
+                if group_id and not current_group:
+                    record["identity"]["release_group_id"] = group_id
+                    groups[group_id] = record_id
+                if not record["identity"].get("artist_ids") and row.get("artist_ids"):
+                    record["identity"]["artist_ids"] = deepcopy(row["artist_ids"])
+
+            prior_observation = record["observations"].get(observation_id)
+            if prior_observation is None:
+                changes["new_observations"] += 1
+            prior_date = (prior_observation or {}).get("date")
+            new_date = row.get("date")
+            if prior_observation is None or prior_date != new_date:
+                record["date_history"].append({
+                    "observation_id": observation_id,
+                    "observed_at": observed_at,
+                    "date": new_date,
+                    "previous_date": prior_date,
+                })
+            observation = deepcopy(row)
+            observation["first_seen"] = (prior_observation or {}).get(
+                "first_seen", observed_at)
+            observation["last_seen"] = observed_at
+            record["observations"][observation_id] = observation
+            record["last_seen"] = observed_at
+            observation_index[observation_id] = record_id
+
+            # Exact text similarity is diagnostic only.  Without a shared
+            # authoritative identifier, it must never silently merge records.
+            if is_new_record and not group_id:
+                key = _similarity_key(record["identity"])
+                possible = sorted(
+                    candidate_id for candidate_id, candidate in records.items()
+                    if candidate_id != record_id and
+                    _similarity_key(candidate["identity"]) == key and
+                    not candidate["identity"].get("release_group_id")
+                )
+                if possible:
+                    ids = sorted(possible + [record_id])
+                    queue_id = str(uuid5(NAMESPACE_URL, "possible-duplicate:" +
+                                         ":".join(ids)))
+                    _queue_item(queue, queue_id,
+                                reason="possible_duplicate",
+                                observed_at=observed_at,
+                                details={"record_ids": ids})
+                    changes["research_touches"] += 1
+
+        for item in research:
+            validate_research_item(item)
+            queue_id = str(uuid5(NAMESPACE_URL, "research-url:" + item["source_url"]))
+            _queue_item(queue, queue_id,
+                        reason=item["reason"],
+                        observed_at=observed_at,
+                        details={"source": source_name, **deepcopy(item)})
+            changes["research_touches"] += 1
+
+    state["updated_at"] = observed_at
+    validate_state(state)
+    return {"state": state, "changes": changes}
+
+
+def validate_state(state):
+    required = {"schema_version", "records", "observation_index",
+                "source_runs", "research_queue"}
+    if not isinstance(state, dict) or not required.issubset(state):
+        raise ValueError("Invalid inventory state")
+    if state["schema_version"] != SCHEMA_VERSION:
+        raise ValueError("Unsupported inventory schema")
+    if any(not isinstance(state[name], dict) for name in required - {"schema_version"}):
+        raise ValueError("Invalid inventory collection")
+    for record_id, record in state["records"].items():
+        if record.get("id") != record_id or not isinstance(record.get("observations"), dict):
+            raise ValueError("Invalid inventory record")
+        if not record.get("identity", {}).get("artist") or not record["identity"].get("title"):
+            raise ValueError("Invalid inventory identity")
+        for observation_id, observation in record["observations"].items():
+            validate_candidate(observation)
+            if state["observation_index"].get(observation_id) != record_id:
+                raise ValueError("Invalid observation index")
+    if set(state["observation_index"].values()) - set(state["records"]):
+        raise ValueError("Observation index references missing record")
+    _group_index(state["records"])
+    return state
+
+
+def load_state(path):
+    path = Path(path)
+    if not path.exists():
+        return empty_state()
+    with path.open(encoding="utf-8") as handle:
+        return validate_state(json.load(handle))
+
+
+def save_state(path, state):
+    """Atomically replace a validated state file in its destination directory."""
+    validate_state(state)
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, temporary = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp",
+                                             dir=path.parent)
+    try:
+        with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+            json.dump(state, handle, ensure_ascii=False, indent=2, sort_keys=True)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+        raise
+
 def reconcile(previous, result, observed_on):
+    """Backward-compatible per-source retention helper."""
     date.fromisoformat(observed_on)
     if result["status"] not in {"complete","partial","failed"}:
         raise ValueError("Unknown discovery status")

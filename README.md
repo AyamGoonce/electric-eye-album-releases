@@ -10,8 +10,13 @@ Independent editorial release calendar for https://www.electriceyerock.com/p/alb
 - Respect source terms, robots instructions, rate limits and data reuse permissions. Do not circumvent access controls. AllMusic is manual-only absent authorization.
 
 ## Pipeline
-Discover -> normalize -> resolve identity -> verify dates -> classify genre -> assess editorial relevance -> reconcile persistent records -> validate -> publish a separate JSON feed.
+Discover -> normalize -> reconcile persistent observations -> resolve identity -> verify dates -> classify genre -> assess editorial relevance -> validate -> checkpoint -> export JSON/JSONL.
 Preserve existing verified future records on source failure; expire by date independently; require affirmative evidence for cancellation or changed dates. Stable release IDs must survive postponements. Unknown identities and conflicting evidence go to a persistent research queue.
+
+The backend export is inventory-first and includes every record. Assessment
+bands are configurable metadata, not final publication choices. Blogger design,
+final editorial calibration and production activation are separate work and are
+not performed by this repository's backend build.
  
 ## Editorial scope
 Rock, punk, metal and pop coverage must not be reduced to expand jazz, blues, folk, country, soul, funk and roots. No global selection quota. Multi-genre classification; genre-specific evidence; no mandatory popularity threshold. Build the inventory independently from documented source evidence. Existing Electric Eye coverage is optional positive evidence, never a prerequisite.

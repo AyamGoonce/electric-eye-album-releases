@@ -121,6 +121,23 @@ API/data-partnership access is recorded without treating it as permission.
 
 ## Implementation state
 
+- Persistent schema-versioned inventory now retains source observations,
+  stable identities, first/last-seen state, date history and source health
+  without treating disappearance or failure as cancellation.
+- Cross-source consolidation requires an authoritative release-group ID;
+  weaker exact similarities enter a durable possible-duplicate research queue.
+- Incomplete announcements use durable URL identities with occurrence counts,
+  and manual research resolutions survive re-observation.
+- Reviewed date, style and editorial evidence can enrich stable records;
+  discovery dates remain unverified and registry genres remain hints only.
+- Editorial scoring is policy-file driven and emits non-final assessment bands.
+- Atomic content-addressed checkpoints retain a hash-verified last-known-good
+  generation and export complete JSON plus JSONL without publication filtering.
+- A local build from strict shadow run `47446366849` produced 386 retained
+  release records and 53 open research items (38 incomplete announcements and
+  15 conservative duplicate reviews). All 386 correctly remain unverified and
+  in the research assessment band.
+
 - RSS/Atom, iCalendar, JSON-LD, MusicRow HTML and Wikidata discovery now use a
   registry-selected adapter layer and one normalized candidate contract.
 - ListenBrainz fresh releases uses the same contract with one request per run,

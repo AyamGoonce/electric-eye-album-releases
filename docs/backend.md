@@ -1,0 +1,145 @@
+# Backend state, assessment and export
+
+This backend is independent from Blogger and from final editorial selection.
+It discovers and retains candidates, reconciles source observations, applies
+reviewed evidence, assigns configurable assessment bands and emits a complete
+integration export. It does not publish or filter the inventory.
+
+## Build command
+
+Given a healthy unified-shadow artifact:
+
+```sh
+python -m engine.backend \
+  --shadow shadow-all.json \
+  --checkpoint-root backend-checkpoints
+```
+
+Optional arguments select the registry, assessment policy and reviewed
+enrichment evidence files. The command refuses to advance state if any active
+source is partial, failed, deferred, missing an adapter or otherwise unhealthy.
+`not_qualified` registry entries are retained in source-health output but are
+not collected.
+
+## Persistent inventory
+
+Inventory schema version 1 stores:
+
+- stable canonical record IDs;
+- authoritative release-group identity where available;
+- stable per-provider observation IDs;
+- complete current source evidence and first/last-seen timestamps;
+- append-only date-change history;
+- latest run health and last successful run for every source;
+- a durable research queue with occurrence counts and resolution state.
+
+Records merge automatically only when observations share an explicit
+authoritative release-group identifier. Exact normalized artist/title/type
+similarity without that identifier creates a `possible_duplicate` research
+item and never silently merges records. Missing rows, failed sources and source
+disappearance never imply deletion, cancellation or postponement.
+
+Incomplete album announcements use stable source-URL research identities.
+Repeated observations increment their occurrence count while preserving the
+original `first_seen`. A manually resolved research entry retains its
+resolution if the issue reappears.
+
+## Enrichment evidence
+
+`data/enrichment_evidence.json` is keyed by stable inventory record ID. Each
+entry may contain:
+
+```json
+{
+  "record-id": {
+    "dates": [
+      {
+        "kind": "official_release",
+        "date": "2027-01-15",
+        "origin_id": "label.example",
+        "source_url": "https://label.example/release",
+        "territory": "worldwide",
+        "authority": "primary"
+      }
+    ],
+    "styles": [
+      {
+        "label": "jazz-funk",
+        "scope": "album",
+        "audited": true,
+        "source_url": "https://label.example/release"
+      }
+    ],
+    "editorial": [
+      {
+        "category": "career",
+        "strength": 1,
+        "audited": true,
+        "source_url": "https://evidence.example/artist"
+      }
+    ],
+    "override": "include"
+  }
+}
+```
+
+Discovery dates are not verification evidence. A date becomes verified only
+under the explicit independent-origin rules in `engine.verification`. Registry
+genre families are nonbinding hints; they never become confirmed album or
+artist genres. Unknown style labels remain visible for taxonomy review.
+
+## Configurable assessment
+
+`data/editorial_policy.json` defines:
+
+- policy version;
+- in-scope genre families and release types;
+- weights for audited evidence categories;
+- thresholds for album, non-album and review bands.
+
+Assessment bands are `high`, `review`, `low`, `research` and `excluded`.
+They are backend metadata, not publication decisions. Unverified dates or
+unresolved genres remain `research` regardless of score. Final calibration and
+selection are intentionally deferred.
+
+## Checkpoints and recovery
+
+Each successful build creates an immutable, content-addressed generation:
+
+```text
+backend-checkpoints/
+  CURRENT
+  <timestamp>-<digest>/
+    manifest.json
+    inventory.json
+    export.json
+    releases.jsonl
+```
+
+The manifest records SHA-256 and byte length for every payload. Files are
+written and synchronized in a temporary generation before an atomic directory
+rename. `CURRENT` advances only after the generation verifies. A failed or
+unhealthy build therefore leaves the previous generation addressable. Loading
+`CURRENT` rechecks hashes and schemas and fails closed on tampering or partial
+writes.
+
+## Export format
+
+`export.json` schema version 1 contains:
+
+- `generated_at` and `inventory_updated_at`;
+- record, research and source counts;
+- the complete `releases` array;
+- the complete persistent `research_queue`;
+- latest `source_health` for all registry entries.
+
+Every release includes stable identity, release type and edition,
+authoritative IDs, candidate dates, verification state, confirmed genres,
+genre hints, unknown styles, assessment details, first/last-seen timestamps,
+source evidence and date history. Unassessed and low-assessment records are not
+filtered out.
+
+`releases.jsonl` contains the same complete release objects, one per line, for
+batch consumers. Downstream website integration should consume this documented
+schema or a separately versioned projection; it must not read internal state
+files directly.

@@ -208,6 +208,13 @@ cython_debug/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
 
+# Generated discovery/backend state and exports
+shadow-all.json
+source-preflight.json
+backend-checkpoints/
+backend-export.json
+backend-releases.jsonl
+
 # Ruff stuff:
 .ruff_cache/
 

@@ -1,0 +1,38 @@
+{
+  "version": "backend-provisional-1",
+  "genres": [
+    "rock",
+    "metal",
+    "punk",
+    "pop",
+    "jazz",
+    "blues",
+    "folk",
+    "country",
+    "soul",
+    "funk",
+    "roots"
+  ],
+  "release_types": [
+    "album",
+    "live",
+    "ep",
+    "archival",
+    "reissue",
+    "box_set",
+    "compilation"
+  ],
+  "weights": {
+    "career": 25,
+    "critical": 20,
+    "scope": 20,
+    "associations": 15,
+    "label": 10,
+    "audience": 10
+  },
+  "thresholds": {
+    "album_assess": 60,
+    "other_assess": 75,
+    "review": 40
+  }
+}

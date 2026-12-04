@@ -1,0 +1,75 @@
+from pathlib import Path
+import tempfile
+import unittest
+
+from engine.export import build_export, write_json, write_jsonl
+from engine.inventory import empty_state, reconcile_all
+
+
+class ExportTests(unittest.TestCase):
+    observed = "2026-12-05T10:00:00+01:00"
+
+    def state(self):
+        row = {
+            "provider": "Source",
+            "source": "Source",
+            "source_id": "one",
+            "artist": "Artist",
+            "title": "Album",
+            "release_type": "album",
+            "date": "2027-01-15",
+            "date_precision": "day",
+            "territory": "worldwide",
+            "source_url": "https://example.org/one",
+            "observed_at": self.observed,
+            "evidence_type": "open_metadata",
+            "verification": "candidate",
+        }
+        state = reconcile_all(empty_state(), {
+            "Source": {"status": "complete", "rows": [row]},
+        }, self.observed)["state"]
+        record = next(iter(state["records"].values()))
+        record["enrichment"] = {
+            "verified_date": "2027-01-15",
+            "verification": "verified",
+            "genres": ["jazz", "funk", "jazz"],
+            "genre_hints": ["soul"],
+            "unknown_styles": [],
+        }
+        record["editorial_assessment"] = {
+            "status": "high", "score": 65, "breakdown": {"career": 25},
+            "policy_version": "test-1",
+        }
+        return state
+
+    def test_export_contains_every_record_and_evidence(self):
+        payload = build_export(self.state(), generated_at=self.observed)
+        self.assertEqual(payload["counts"]["releases"], 1)
+        release = payload["releases"][0]
+        self.assertEqual(release["candidate_dates"], ["2027-01-15"])
+        self.assertEqual(release["genres"], ["funk", "jazz"])
+        self.assertEqual(release["assessment"]["status"], "high")
+        self.assertEqual(release["evidence"][0]["provider"], "Source")
+
+    def test_export_does_not_filter_unassessed_records(self):
+        state = self.state()
+        record = next(iter(state["records"].values()))
+        record.pop("editorial_assessment")
+        payload = build_export(state, generated_at=self.observed)
+        self.assertEqual(payload["counts"]["releases"], 1)
+        self.assertEqual(payload["releases"][0]["assessment"]["status"],
+                         "unassessed")
+
+    def test_atomic_json_and_jsonl_outputs(self):
+        payload = build_export(self.state(), generated_at=self.observed)
+        with tempfile.TemporaryDirectory() as directory:
+            json_path = Path(directory) / "inventory.json"
+            jsonl_path = Path(directory) / "inventory.jsonl"
+            write_json(json_path, payload)
+            write_jsonl(jsonl_path, payload)
+            self.assertIn('"schema_version": 1', json_path.read_text())
+            self.assertEqual(len(jsonl_path.read_text().splitlines()), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

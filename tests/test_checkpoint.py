@@ -1,0 +1,88 @@
+from copy import deepcopy
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from engine.backend import build
+from engine.checkpoint import create_checkpoint, load_current, verify_checkpoint
+from engine.editorial import DEFAULT_POLICY
+from engine.export import build_export
+from engine.inventory import empty_state, reconcile_all
+
+
+class CheckpointTests(unittest.TestCase):
+    observed = "2026-12-05T10:00:00+01:00"
+
+    def candidate(self, date="2027-01-15"):
+        return {
+            "provider": "Source", "source": "Source", "source_id": "one",
+            "artist": "Artist", "title": "Album", "release_type": "album",
+            "date": date, "date_precision": "day", "territory": "worldwide",
+            "source_url": "https://example.org/one", "observed_at": self.observed,
+            "evidence_type": "open_metadata", "verification": "candidate",
+        }
+
+    def state_and_export(self):
+        state = reconcile_all(empty_state(), {
+            "Source": {"status": "complete", "rows": [self.candidate()]},
+        }, self.observed)["state"]
+        return state, build_export(state, generated_at=self.observed)
+
+    def test_checkpoint_round_trip_and_tamper_detection(self):
+        state, export = self.state_and_export()
+        with tempfile.TemporaryDirectory() as directory:
+            manifest = create_checkpoint(directory, state, export)
+            current = load_current(directory)
+            self.assertEqual(current["generation"], manifest["generation"])
+            self.assertEqual(current["state"], state)
+            (current["path"] / "export.json").write_text("{}\n")
+            with self.assertRaises(ValueError):
+                verify_checkpoint(current["path"])
+            with self.assertRaises(ValueError):
+                load_current(directory)
+
+    def test_unhealthy_build_cannot_advance_current(self):
+        healthy = {"Source": {"status": "complete", "rows": [self.candidate()]},
+                   "Pending": {"status": "not_qualified", "rows": []}}
+        registry = [{"name": "Source", "genre": "jazz"},
+                    {"name": "Pending", "genre": "general"}]
+        with tempfile.TemporaryDirectory() as directory:
+            first = build(shadow=healthy, registry=registry,
+                          policy=deepcopy(DEFAULT_POLICY), evidence={},
+                          checkpoint_root=directory, generated_at=self.observed)
+            pointer = Path(directory, "CURRENT").read_text()
+            unhealthy = deepcopy(healthy)
+            unhealthy["Source"] = {"status": "failed", "rows": [],
+                                   "error": "timeout"}
+            with self.assertRaises(ValueError):
+                build(shadow=unhealthy, registry=registry,
+                      policy=deepcopy(DEFAULT_POLICY), evidence={},
+                      checkpoint_root=directory,
+                      generated_at="2026-12-06T10:00:00+01:00")
+            self.assertEqual(Path(directory, "CURRENT").read_text(), pointer)
+            self.assertEqual(load_current(directory)["generation"],
+                             first["generation"])
+
+    def test_later_build_preserves_identity_and_date_history(self):
+        registry = [{"name": "Source", "genre": "rock"}]
+        first_shadow = {"Source": {"status": "complete",
+                                   "rows": [self.candidate()]}}
+        with tempfile.TemporaryDirectory() as directory:
+            build(shadow=first_shadow, registry=registry,
+                  policy=deepcopy(DEFAULT_POLICY), evidence={},
+                  checkpoint_root=directory, generated_at=self.observed)
+            changed = self.candidate("2027-02-01")
+            changed["observed_at"] = "2026-12-06T10:00:00+01:00"
+            build(shadow={"Source": {"status": "complete", "rows": [changed]}},
+                  registry=registry, policy=deepcopy(DEFAULT_POLICY), evidence={},
+                  checkpoint_root=directory,
+                  generated_at="2026-12-06T10:00:00+01:00")
+            state = load_current(directory)["state"]
+            self.assertEqual(len(state["records"]), 1)
+            history = next(iter(state["records"].values()))["date_history"]
+            self.assertEqual(len(history), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

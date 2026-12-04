@@ -1925,12 +1925,49 @@
       "url": "https://tru-thoughts.co.uk/",
       "genre": "soul_funk",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-05",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://tru-thoughts.co.uk/feed/",
+        "references": [
+          "https://tru-thoughts.co.uk/",
+          "https://tru-thoughts.co.uk/feed/",
+          "https://tru-thoughts.co.uk/robots.txt",
+          "https://tru-thoughts.co.uk/terms-conditions/"
+        ],
+        "role": "publisher-hosted RSS subscription; announcement discovery shadow only",
+        "shadow": {
+          "status": "complete",
+          "announcements": 16,
+          "errors": 0,
+          "candidates": 0,
+          "research": 0,
+          "validation": "local bounded live parse 2026-12-05"
+        }
+      },
+      "feeds": [
+        {
+          "group": "soul_funk",
+          "url": "https://tru-thoughts.co.uk/feed/"
+        }
+      ],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-05",
+        "status": "feed_validated",
+        "url": "https://tru-thoughts.co.uk/feed/",
+        "references": [
+          "https://tru-thoughts.co.uk/",
+          "https://tru-thoughts.co.uk/feed/",
+          "https://tru-thoughts.co.uk/robots.txt",
+          "https://tru-thoughts.co.uk/terms-conditions/"
+        ],
+        "notes": "The official publisher-hosted WordPress feed is allowed by the site's robots policy and completed a bounded live parse. The homepage does not explicitly advertise RSS, so no advertised-feed claim is made."
+      },
+      "notes": "RSS transport and announcement extraction validated, but the current headline window yielded no candidates; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Acid Jazz",

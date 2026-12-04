@@ -24,7 +24,7 @@ Current registry state:
 - Additional importer implemented, awaiting resource-bounded live validation: 1
 - Successfully shadow-validated: 6
 - Adapter-tested: 51
-- Latest unified-shadow result: 52 complete, 0 partial, 0 failed
+- Latest unified-shadow result: 57 complete, 0 partial, 0 failed
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
 - Permitted but awaiting live validation: 1 (`MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
@@ -178,6 +178,17 @@ items, and Clash, All About Jazz and Holler produced no current candidates.
 The transient green-with-failed-artifact result prompted the strict post-upload
 health gate described above; local validation now passes all 84 tests.
 
+Commit `9719555` added the sixth feed batch. Validation run `47401242611`
+passed all 84 tests. Strict unified shadow run `47401251815` completed in 3
+minutes 2 seconds, including the post-upload health gate. Its downloaded
+artifact contained 57 complete sources, zero partial or failed sources, 81
+gated sources, 82 candidates and 42 research items. The five new feeds all
+completed with zero errors: Blabbermouth contributed one candidate and three
+research items, Loudwire contributed one research item, and No Ripcord,
+JazzWeek and MusicRow contributed no current candidates. Transport health does
+not expand any source's recorded permission scope or establish production
+readiness.
+
 ## Blockers and deferred work
 
 - 78 providers still need official endpoint, terms/feed, date-semantics and
@@ -202,13 +213,11 @@ health gate described above; local validation now passes all 84 tests.
 
 ## Next actions
 
-1. Run and inspect the unified shadow for all 57 active adapters under the
-   strict health gate, retaining exact complete/partial/failed evidence.
-2. Qualify the next publisher-advertised feed batch using official evidence,
+1. Qualify the next publisher-advertised feed batch using official evidence,
    then reuse the RSS adapter without provider-specific orchestration.
-3. Give calendar/catalogue sources dedicated adapters where generic headline
+2. Give calendar/catalogue sources dedicated adapters where generic headline
    triage yields zero candidates, starting with MusicAvis.
-4. Validate the MusicBrainz core importer with a documented, bounded sample or
+3. Validate the MusicBrainz core importer with a documented, bounded sample or
    table subset before permitting any full dump on GitHub runners.
-5. Connect normalized candidates to persistent inventory and the research queue,
+4. Connect normalized candidates to persistent inventory and the research queue,
    then add source-health and unexpected-empty regression reporting.

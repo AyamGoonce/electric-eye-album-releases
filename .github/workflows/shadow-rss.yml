@@ -20,22 +20,27 @@ jobs:
           import json,time
           from urllib.request import Request,urlopen
           from engine.feeds import parse_feed
+          from engine.announcements import summarize_announcements
           from engine.source_gate import can_collect
           source=next(s for s in json.load(open("data/source_registry.json"))["sources"] if s["name"]=="Press Noise")
           assert can_collect(source)
           results=[]
+          all_rows=[]
           for feed in source["feeds"]:
               try:
                   req=Request(feed["url"],headers={"User-Agent":"ElectricEyeAlbumReleases/0.1 (https://github.com/AyamGoonce/electric-eye-album-releases)"})
                   with urlopen(req,timeout=20) as response:
                       payload=response.read(5_000_001).decode("utf-8")
                   parsed=parse_feed(payload,feed["url"])
-                  results.append({"group":feed["group"],"status":parsed["status"],"announcements":len(parsed["rows"]),"errors":len(parsed["errors"])})
+                  all_rows.extend(parsed["rows"])
+                  summary=summarize_announcements(parsed["rows"])
+                  results.append({"group":feed["group"],"status":parsed["status"],"announcements":len(parsed["rows"]),"errors":len(parsed["errors"]),"triage":summary["counts"]})
               except Exception as exc:
                   results.append({"group":feed["group"],"status":"failed","error":type(exc).__name__+": "+str(exc)})
               time.sleep(2)
-          print(json.dumps(results))
-          with open("shadow-rss.json","w") as f: json.dump(results,f,indent=2)
+          summary=summarize_announcements(all_rows)
+          print(json.dumps({"feeds":results,"unique_announcements":summary["unique_announcements"],"triage":summary["counts"],"dated_candidates":sum(bool(r["date"]) for r in summary["candidates"])}))
+          with open("shadow-rss.json","w") as f: json.dump({"feeds":results,"summary":summary},f,indent=2)
           if all(r["status"]=="failed" for r in results): raise SystemExit(1)
           PY
       - uses: actions/upload-artifact@v4

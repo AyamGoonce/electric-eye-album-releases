@@ -1,0 +1,21 @@
+# Source qualification
+
+All registry entries start disabled. Discovery, verification, and editorial evidence are distinct roles.
+
+## Qualification gate
+Record canonical endpoint, access terms and robots review (dated, with evidence URLs), permitted extraction method, attribution requirements, role, genres, pagination, rate limit, date semantics, expected record fields, and fixture-based adapter tests. A reachable page or robots allowance alone is not authorization. Unknown or prohibited access stays disabled. AllMusic remains manual-only without permission.
+
+Prefer documented APIs and explicit feeds. Do not circumvent authentication, bot controls, or rate limits. Never store copied articles or full source HTML in the public repository. Use synthetic/minimal permissible fixtures.
+
+## Adapter contract
+Return candidate artist, title, release type, date and precision, territory, source URL, observed timestamp, source identifier, genre hints and evidence type. Do not invent missing fields. Distinguish radio adds, shipping dates, preorder dates and official release dates. Return explicit complete/partial/failed status. Pagination failure is partial, not empty success.
+
+## Audit metrics
+Track candidates, valid release records, verified records, duplicates, unique contributions, selected releases, errors, latency and stale inventory per source and genre. Measure discovery independently from editorial acceptance. Zero results from a normally productive source require investigation. No cross-genre quotas or truncation by popularity.
+
+## Resource limits
+One runner, sequential source requests, bounded timeouts and retry counts, cached metadata, explicit per-host request limits. No paid services. No scheduled execution until manual shadow validation. No writes to other Electric Eye systems.
+
+## Source state
+audit_pending -> permitted -> adapter_tested -> shadow_validated -> enabled
+manual_only and blocked cannot be enabled. Document evidence and reviewer decision for each transition.

@@ -1454,12 +1454,27 @@
       "url": "https://intlanthem.com/",
       "genre": "jazz",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "manual_only",
       "enabled": false,
+      "audit": {
+        "date": "2026-12-05",
+        "references": [
+          "https://intlanthem.com/policies/terms-of-service",
+          "https://intlanthem.com/robots.txt"
+        ]
+      },
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-05",
+        "status": "reuse_restricted",
+        "url": "https://intlanthem.com/blogs/news.atom",
+        "references": [
+          "https://intlanthem.com/policies/terms-of-service",
+          "https://intlanthem.com/robots.txt",
+          "https://intlanthem.com/blogs/news.atom"
+        ],
+        "notes": "The official terms limit Store content to personal, non-commercial use and prohibit reproduction or use without permission. A crawlable publisher-hosted Atom endpoint does not supply that permission."
+      },
+      "notes": "Manual reference only. Do not automate without express authorization."
     },
     {
       "name": "Mack Avenue",
@@ -1580,12 +1595,47 @@
       "url": "https://stonyplainrecords.com/",
       "genre": "blues",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-05",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://stonyplainrecords.com/feed/",
+        "references": [
+          "https://stonyplainrecords.com/",
+          "https://stonyplainrecords.com/feed/",
+          "https://stonyplainrecords.com/robots.txt"
+        ],
+        "role": "publisher-hosted RSS subscription; announcement discovery shadow only",
+        "shadow": {
+          "status": "complete",
+          "announcements": 10,
+          "errors": 0,
+          "candidates": 0,
+          "research": 1,
+          "validation": "local bounded live parse 2026-12-05"
+        }
+      },
+      "feeds": [
+        {
+          "group": "blues",
+          "url": "https://stonyplainrecords.com/feed/"
+        }
+      ],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-05",
+        "status": "feed_validated",
+        "url": "https://stonyplainrecords.com/feed/",
+        "references": [
+          "https://stonyplainrecords.com/",
+          "https://stonyplainrecords.com/feed/",
+          "https://stonyplainrecords.com/robots.txt"
+        ],
+        "notes": "The official publisher-hosted WordPress feed is allowed by the site's robots policy and completed a bounded live parse. The homepage does not explicitly advertise RSS, so no advertised-feed claim is made."
+      },
+      "notes": "RSS transport and announcement extraction validated; one incomplete forthcoming-album announcement was retained for research. Release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Provogue",
@@ -1672,12 +1722,27 @@
       "url": "https://newwestrecords.com/",
       "genre": "roots",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "manual_only",
       "enabled": false,
+      "audit": {
+        "date": "2026-12-05",
+        "references": [
+          "https://newwestrecords.com/pages/terms-of-service",
+          "https://newwestrecords.com/robots.txt"
+        ]
+      },
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-05",
+        "status": "automation_restricted",
+        "url": "https://newwestrecords.com/blogs/news.atom",
+        "references": [
+          "https://newwestrecords.com/pages/terms-of-service",
+          "https://newwestrecords.com/robots.txt",
+          "https://newwestrecords.com/blogs/news.atom"
+        ],
+        "notes": "The official terms prohibit robots, spiders, retrieval applications, scraping and data mining without express prior written consent. The reachable Atom endpoint is therefore not collected."
+      },
+      "notes": "Manual reference only. Do not automate without express prior written authorization."
     },
     {
       "name": "Rounder",

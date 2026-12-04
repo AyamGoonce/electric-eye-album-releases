@@ -18,18 +18,19 @@ not production-ready or editorially verified.
 Current registry state:
 
 - Total registered: 138
-- Access-qualified: 60 (59 feed/API/calendar sources plus the MusicBrainz core dataset)
-- Adapter assigned and tested against live transport: 59
+- Access-qualified: 61 (60 feed/API/calendar sources plus the MusicBrainz core dataset)
+- Adapter assigned and tested against live transport: 60
 - Additional importer implemented, awaiting resource-bounded live validation: 1
 - Successfully shadow-validated: 6
-- Adapter-tested: 53
-- Latest unified-shadow result: 59 complete, 0 partial, 0 failed
+- Adapter-tested: 54
+- Latest unified-shadow result: 59 complete, 0 partial, 0 failed (before the Stony Plain addition)
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
 - Permitted but awaiting live validation: 1 (`MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
-- Manual-only: 6 (`Bandcamp Daily`, `AllMusic`, `Uncut`, `NME`, `Sputnikmusic`, `Album of the Year`)
-- Audit/qualification pending: 72
-- Remaining before every registry entry is integrated or justified: 73
+- Manual-only: 8 (`Bandcamp Daily`, `AllMusic`, `Uncut`, `NME`, `Sputnikmusic`, `Album of the Year`, `International Anthem`, `New West`)
+- Audit/qualification pending: 69
+- Registry entries with a final automated or manual disposition: 68
+- Remaining before every registry entry is integrated or justified: 70
 
 The eleven sources added in this batch are Stereogum, Heavy Music HQ, Decibel,
 Dying Scene, Prog Report, Jazzfuel, Blues Blast, KLOF Mag, Saving Country
@@ -118,6 +119,16 @@ Year's official terms prohibit automated access, systematic retrieval, bots,
 scrapers and data-gathering tools without written permission. Neither source
 has an adapter or automated endpoint; Album of the Year's invitation to request
 API/data-partnership access is recorded without treating it as permission.
+
+The next label review resolved Stony Plain, International Anthem and New West.
+Stony Plain's publisher-hosted WordPress feed parsed ten announcements without
+error and retained one incomplete forthcoming-album announcement for research;
+its robots policy permits the endpoint, though the homepage does not explicitly
+advertise RSS. International Anthem is `manual_only` because its terms limit
+Store content to personal, non-commercial use and prohibit reproduction or use
+without permission. New West is `manual_only` because its terms expressly ban
+robots, retrieval applications, scraping and data mining without prior written
+consent. Reachable Shopify Atom endpoints do not override those restrictions.
 
 ## Implementation state
 

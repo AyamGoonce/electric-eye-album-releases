@@ -1048,9 +1048,9 @@
       "url": "https://www.wikidata.org/wiki/Wikidata:WikiProject_Music",
       "genre": "general",
       "kind": "metadata_api",
-      "status": "permitted",
+      "status": "shadow_validated",
       "enabled": false,
-      "notes": "CC0 structured data; identified user agent, bounded query, no recurring execution; fixture validation pending.",
+      "notes": "Successful bounded 30-day probe: 14 candidates, no error, run 47374949662. Coverage and record accuracy not yet audited; supplemental source only.",
       "audit": {
         "date": "2026-12-04",
         "permission_confirmed": true,
@@ -1061,7 +1061,13 @@
           "https://www.wikidata.org/wiki/Wikidata:Data_access",
           "https://www.mediawiki.org/wiki/Wikidata_Query_Service/User_Manual"
         ],
-        "role": "candidate discovery and identity metadata"
+        "role": "candidate discovery and identity metadata",
+        "shadow": {
+          "run_id": 47374949662,
+          "window_days": 30,
+          "candidates": 14,
+          "status": "complete"
+        }
       }
     },
     {

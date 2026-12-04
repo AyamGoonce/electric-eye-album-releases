@@ -1,6 +1,9 @@
 name: Wikidata discovery shadow
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['data/shadow-wikidata-request.json']
 permissions:
   contents: read
 concurrency:

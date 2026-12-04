@@ -1552,7 +1552,7 @@
       "url": "https://heavyguide.no/feeds",
       "genre": "metal",
       "kind": "calendar_feed",
-      "status": "adapter_tested",
+      "status": "shadow_validated",
       "enabled": false,
       "adapter": "ical",
       "audit": {
@@ -1563,7 +1563,13 @@
         "references": [
           "https://heavyguide.no/feeds"
         ],
-        "role": "explicit calendar subscription; shadow reading only"
+        "role": "explicit calendar subscription; shadow reading only",
+        "shadow": {
+          "run_id": 47380949051,
+          "candidates": 59,
+          "errors": 0,
+          "status": "complete"
+        }
       },
       "notes": "Provider explicitly invites calendar subscriptions. Public redistribution not cleared; no production activation."
     }

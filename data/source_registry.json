@@ -1075,9 +1075,9 @@
       "url": "https://www.pressnoise.com/rss-feeds/",
       "genre": "general",
       "kind": "press_release_feed",
-      "status": "adapter_tested",
+      "status": "shadow_validated",
       "enabled": false,
-      "notes": "Publisher explicitly invites feed reader access. Shadow read only; do not republish headlines, text or artwork; factual release extraction and reuse subject to separate review.",
+      "notes": "Publisher explicitly invites feed reader access. Shadow read only; do not republish headlines, text or artwork; factual release extraction and reuse subject to separate review. Five feeds parsed successfully; announcement relevance and factual extraction not yet validated.",
       "audit": {
         "date": "2026-12-04",
         "permission_confirmed": true,
@@ -1087,7 +1087,19 @@
           "https://www.pressnoise.com/rss-feeds/",
           "https://www.pressnoise.com/terms/"
         ],
-        "role": "RSS reading for announcement discovery only"
+        "role": "RSS reading for announcement discovery only",
+        "shadow": {
+          "run_id": 47377077640,
+          "announcements": 115,
+          "groups": {
+            "rock": 30,
+            "metal": 11,
+            "pop": 30,
+            "soul": 14,
+            "folk": 30
+          },
+          "errors": 0
+        }
       },
       "feeds": [
         {

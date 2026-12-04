@@ -12,7 +12,7 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -22,11 +22,11 @@ jobs:
           from engine.feeds import parse_feed
           from engine.announcements import summarize_announcements
           from engine.source_gate import can_collect
-          source=next(s for s in json.load(open("data/source_registry.json"))["sources"] if s["name"]=="Press Noise")
-          assert can_collect(source)
+          sources=[s for s in json.load(open("data/source_registry.json"))["sources"] if s["name"] in {"Press Noise","SmoothJazz"} and can_collect(s)]
+          feeds=[dict(f,provider=s["name"]) for s in sources for f in s["feeds"]]
           results=[]
           all_rows=[]
-          for feed in source["feeds"]:
+          for feed in feeds:
               try:
                   req=Request(feed["url"],headers={"User-Agent":"ElectricEyeAlbumReleases/0.1 (https://github.com/AyamGoonce/electric-eye-album-releases)"})
                   with urlopen(req,timeout=20) as response:
@@ -34,9 +34,9 @@ jobs:
                   parsed=parse_feed(payload,feed["url"])
                   all_rows.extend(parsed["rows"])
                   summary=summarize_announcements(parsed["rows"])
-                  results.append({"group":feed["group"],"status":parsed["status"],"announcements":len(parsed["rows"]),"errors":len(parsed["errors"]),"triage":summary["counts"]})
+                  results.append({"provider":feed["provider"],"group":feed["group"],"status":parsed["status"],"announcements":len(parsed["rows"]),"errors":len(parsed["errors"]),"triage":summary["counts"]})
               except Exception as exc:
-                  results.append({"group":feed["group"],"status":"failed","error":type(exc).__name__+": "+str(exc)})
+                  results.append({"provider":feed["provider"],"group":feed["group"],"status":"failed","error":type(exc).__name__+": "+str(exc)})
               time.sleep(2)
           summary=summarize_announcements(all_rows)
           print(json.dumps({"feeds":results,"unique_announcements":summary["unique_announcements"],"triage":summary["counts"],"dated_candidates":sum(bool(r["date"]) for r in summary["candidates"])}))

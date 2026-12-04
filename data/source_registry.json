@@ -132,7 +132,7 @@
       "url": "https://www.metalunderground.com/",
       "genre": "metal",
       "kind": "publication",
-      "status": "adapter_tested",
+      "status": "shadow_validated",
       "enabled": false,
       "adapter": "rss",
       "audit": {
@@ -143,7 +143,12 @@
         "references": [
           "https://www.metalunderground.com/tools/newsfeeds/"
         ],
-        "role": "publisher offered RSS subscription, read-only shadow"
+        "role": "publisher offered RSS subscription, read-only shadow",
+        "shadow": {
+          "run_id": 47381296229,
+          "announcements": 25,
+          "errors": 0
+        }
       },
       "feeds": [
         {
@@ -1600,6 +1605,32 @@
         }
       },
       "notes": "Provider explicitly invites calendar subscriptions. Public redistribution not cleared; no production activation."
+    },
+    {
+      "name": "MusicAvis Heavy Metal Releases",
+      "url": "https://metal.musicavis.ca/",
+      "genre": "metal",
+      "kind": "calendar_feed",
+      "status": "adapter_tested",
+      "adapter": "rss",
+      "enabled": false,
+      "audit": {
+        "date": "2026-12-04",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://metal.musicavis.ca/calendar/feed.xml",
+        "references": [
+          "https://metal.musicavis.ca/"
+        ],
+        "role": "explicit public RSS subscription; shadow only"
+      },
+      "feeds": [
+        {
+          "group": "metal_calendar",
+          "url": "https://metal.musicavis.ca/calendar/feed.xml"
+        }
+      ],
+      "notes": "Derived from Wikipedia; not independent corroboration. Public reuse requires attribution/license review."
     }
   ]
 }

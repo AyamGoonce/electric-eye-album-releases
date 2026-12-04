@@ -1,0 +1,46 @@
+name: Specialist RSS shadow
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['data/shadow-rss-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: album-release-shadow
+  cancel-in-progress: false
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import json,time
+          from urllib.request import Request,urlopen
+          from engine.feeds import parse_feed
+          from engine.source_gate import can_collect
+          source=next(s for s in json.load(open("data/source_registry.json"))["sources"] if s["name"]=="Press Noise")
+          assert can_collect(source)
+          results=[]
+          for feed in source["feeds"]:
+              try:
+                  req=Request(feed["url"],headers={"User-Agent":"ElectricEyeAlbumReleases/0.1 (https://github.com/AyamGoonce/electric-eye-album-releases)"})
+                  with urlopen(req,timeout=20) as response:
+                      payload=response.read(5_000_001).decode("utf-8")
+                  parsed=parse_feed(payload,feed["url"])
+                  results.append({"group":feed["group"],"status":parsed["status"],"announcements":len(parsed["rows"]),"errors":len(parsed["errors"])})
+              except Exception as exc:
+                  results.append({"group":feed["group"],"status":"failed","error":type(exc).__name__+": "+str(exc)})
+              time.sleep(2)
+          print(json.dumps(results))
+          with open("shadow-rss.json","w") as f: json.dump(results,f,indent=2)
+          if all(r["status"]=="failed" for r in results): raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rss-shadow
+          path: shadow-rss.json
+          retention-days: 3

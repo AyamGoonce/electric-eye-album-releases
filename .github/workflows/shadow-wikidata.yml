@@ -1,0 +1,36 @@
+name: Wikidata discovery shadow
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: album-release-shadow
+  cancel-in-progress: false
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python - <<'PY'
+          from datetime import date,timedelta
+          from engine.wikidata import discover
+          import json
+          today=date.today()
+          result=discover(today.isoformat(),(today+timedelta(days=180)).isoformat(),user_agent="ElectricEyeAlbumReleases/0.1 (https://github.com/AyamGoonce/electric-eye-album-releases)")
+          print(json.dumps({"status":result["status"],"count":len(result["rows"]),"error":result.get("error")}))
+          with open("shadow-wikidata.json","w") as f:
+              json.dump(result,f,indent=2)
+          if result["status"]=="failed":
+              raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wikidata-shadow
+          path: shadow-wikidata.json
+          retention-days: 3

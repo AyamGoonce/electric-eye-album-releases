@@ -1,0 +1,51 @@
+"""Evidence-based, multi-label genre classification.
+
+Match complete normalized style labels, never arbitrary substrings or artist names.
+Unknown labels remain visible for taxonomy research.
+"""
+import re
+import unicodedata
+
+def normalize(value):
+    value=unicodedata.normalize("NFKC",value).casefold()
+    return " ".join(re.sub(r"[-‐‑–—_/]+"," ",value).split())
+
+FAMILIES = {
+"rock":"rock|classic rock|hard rock|alternative rock|indie rock|progressive rock|psychedelic rock|garage rock|stoner rock|art rock|noise rock|post rock|southern rock|blues rock|folk rock|country rock|pop rock|gothic rock|grunge|rockabilly",
+"metal":"metal|heavy metal|thrash metal|death metal|black metal|doom metal|power metal|progressive metal|sludge metal|symphonic metal|folk metal|industrial metal|alternative metal|nu metal|metalcore|deathcore|grindcore",
+"punk":"punk|punk rock|hardcore punk|post punk|pop punk|anarcho punk|garage punk|ska punk|crust punk|street punk|emo punk",
+"pop":"pop|indie pop|art pop|power pop|synth pop|dream pop|electropop|chamber pop|pop rock|pop punk|sophisti pop|dance pop|k pop|j pop",
+"jazz":"jazz|bebop|hard bop|post bop|cool jazz|free jazz|avant garde jazz|modal jazz|contemporary jazz|smooth jazz|vocal jazz|jazz fusion|jazz rock|jazz funk|spiritual jazz|latin jazz|nu jazz|gypsy jazz",
+"blues":"blues|electric blues|acoustic blues|delta blues|chicago blues|country blues|contemporary blues|blues rock|soul blues|piedmont blues|texas blues|jump blues",
+"folk":"folk|traditional folk|contemporary folk|folk rock|indie folk|folk pop|folk metal|freak folk|psychedelic folk|celtic folk|acoustic folk",
+"country":"country|country music|traditional country|outlaw country|alternative country|alt country|country rock|country pop|honky tonk|western swing|bluegrass",
+"soul":"soul|neo soul|deep soul|southern soul|northern soul|psychedelic soul|modern soul|soul blues|rhythm and blues|r&b|contemporary r&b|gospel soul",
+"funk":"funk|jazz funk|funk rock|psychedelic funk|deep funk|p funk|boogie funk",
+"roots":"roots|roots music|roots rock|americana|bluegrass|cajun|zydeco|old time|appalachian folk|alt country|alternative country|rockabilly"}
+STYLE_MAP={}
+for family, styles in FAMILIES.items():
+    for style in styles.split("|"):
+        STYLE_MAP.setdefault(normalize(style),set()).add(family)
+
+def classify(evidence):
+    """Prefer explicit album/artist style evidence; source genre alone is a hint."""
+    confirmed=set()
+    hints=set()
+    unknown=set()
+    for item in evidence:
+        if not item.get("source_url"):
+            continue
+        label=item.get("label")
+        if not isinstance(label,str) or not label.strip():
+            continue
+        key=normalize(label)
+        families=STYLE_MAP.get(key)
+        if not families:
+            unknown.add(label)
+            continue
+        if item.get("scope") in {"album","artist"} and item.get("audited") is True:
+            confirmed.update(families)
+        else:
+            hints.update(families)
+    return {"genres":sorted(confirmed),"hints":sorted(hints-confirmed),
+            "unknown_styles":sorted(unknown),"status":"classified" if confirmed else "research"}

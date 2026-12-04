@@ -1,0 +1,31 @@
+"""Bounded sequential shadow runner for explicitly qualified adapters."""
+from engine.source_gate import can_collect
+
+def run_batch(sources, adapters, *, max_sources=12):
+    if not isinstance(max_sources,int) or not 1<=max_sources<=20:
+        raise ValueError("Invalid source budget")
+    results={}
+    attempted=0
+    for source in sources:
+        name=source["name"]
+        if name in results:
+            raise ValueError("Duplicate source: "+name)
+        if not can_collect(source):
+            results[name]={"status":"not_qualified","rows":[]}
+            continue
+        adapter=adapters.get(source.get("adapter"))
+        if adapter is None:
+            results[name]={"status":"adapter_missing","rows":[]}
+            continue
+        if attempted>=max_sources:
+            results[name]={"status":"deferred","rows":[]}
+            continue
+        attempted+=1
+        try:
+            result=adapter(source)
+            if result.get("status") not in {"complete","partial","failed"} or not isinstance(result.get("rows"),list):
+                raise ValueError("Invalid adapter response")
+            results[name]=result
+        except Exception as exc:
+            results[name]={"status":"failed","rows":[],"error":type(exc).__name__+": "+str(exc)}
+    return {"attempted":attempted,"sources":results}

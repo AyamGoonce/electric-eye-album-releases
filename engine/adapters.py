@@ -4,12 +4,14 @@ Adapters only discover candidates.  They do not promote source dates to verified
 release dates or perform editorial filtering.
 """
 from datetime import date, datetime, timedelta, timezone
-from urllib.parse import urlsplit
+import json
+from urllib.parse import urlencode, urlsplit
 from uuid import NAMESPACE_URL, uuid5
 
 from engine.announcements import summarize_announcements
 from engine.calendar_feed import parse_calendar
 from engine.feeds import parse_feed
+from engine.listenbrainz import parse_fresh_releases
 from engine.musicrow import parse_monthly
 from engine.structured import parse_albums
 from engine.wikidata import discover as discover_wikidata
@@ -215,6 +217,16 @@ def build_adapters(*, read, pause, expired=lambda: False,
         return {**parsed, "rows": normalized(parsed["rows"], source,
                                               "editorial_release_calendar")}
 
+    def listenbrainz(source):
+        endpoint = source["audit"]["endpoint"]
+        query = urlencode({"release_date": today.isoformat(), "days": 30,
+                           "past": "false", "future": "true",
+                           "sort": "release_date"})
+        payload = json.loads(read(endpoint + "?" + query))
+        rows = parse_fresh_releases(payload)
+        return {"status": "complete", "rows": normalized(
+            rows, source, "open_metadata")}
+
     def wikidata(source):
         end = today + timedelta(days=30)
         result = wikidata_discover(today.isoformat(), end.isoformat(),
@@ -269,4 +281,5 @@ def build_adapters(*, read, pause, expired=lambda: False,
                 **({"error":"; ".join(failures)} if failures else {})}
 
     return {"rss": rss, "ical": ical, "jsonld": jsonld,
-            "musicrow": musicrow, "wikidata": wikidata}
+            "musicrow": musicrow, "listenbrainz": listenbrainz,
+            "wikidata": wikidata}

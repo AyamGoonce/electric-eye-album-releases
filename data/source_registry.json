@@ -2193,9 +2193,45 @@
       "url": "https://listenbrainz.readthedocs.io/en/latest/users/api/misc.html",
       "genre": "general",
       "kind": "metadata_api",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
-      "notes": "Direct upcoming release endpoint; verify commercial service conditions and coverage."
+      "adapter": "listenbrainz",
+      "audit": {
+        "date": "2026-12-04",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://api.listenbrainz.org/1/explore/fresh-releases/",
+        "references": [
+          "https://listenbrainz.readthedocs.io/en/latest/users/api/misc.html",
+          "https://listenbrainz.readthedocs.io/en/latest/users/api/index.html",
+          "https://metabrainz.org/datasets/postgres-dumps"
+        ],
+        "role": "documented public upcoming-release API; open-metadata discovery shadow only",
+        "request_budget": {
+          "calls_per_run": 1,
+          "window_days": 30,
+          "response_byte_limit": 5000000
+        },
+        "shadow": {
+          "status": "complete",
+          "response_releases": 746,
+          "album_candidates": 282,
+          "errors": 0,
+          "validation": "local bounded live request 2026-12-04"
+        }
+      },
+      "endpoint_review": {
+        "date": "2026-12-04",
+        "status": "api_validated",
+        "url": "https://api.listenbrainz.org/1/explore/fresh-releases/",
+        "references": [
+          "https://listenbrainz.readthedocs.io/en/latest/users/api/misc.html",
+          "https://listenbrainz.readthedocs.io/en/latest/users/api/index.html",
+          "https://metabrainz.org/datasets/postgres-dumps"
+        ],
+        "notes": "Official documentation exposes the unauthenticated fresh-releases endpoint with a maximum 90-day window and a one-call-per-second limit. The adapter makes one identified request for 30 days and retains album candidates only."
+      },
+      "notes": "Structured transport and album/date extraction validated. Results remain unverified candidates; no cover art, audio, user history or personal data is collected, and no source is production-enabled."
     },
     {
       "name": "CDCat",

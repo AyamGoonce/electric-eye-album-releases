@@ -65,6 +65,22 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(len({row["source_id"] for row in first}),2)
         self.assertEqual(first[0]["source_id"],later[0]["source_id"])
 
+    def test_listenbrainz_adapter_uses_one_bounded_future_window(self):
+        source=self.source("ListenBrainz","listenbrainz",
+                           "https://api.listenbrainz.org/1/explore/fresh-releases/")
+        urls=[]
+        payload='{"payload":{"releases":[{"artist_credit_name":"Artist","artist_mbids":[],"release_date":"2027-01-15","release_group_mbid":"11111111-1111-4111-8111-111111111111","release_group_primary_type":"Album","release_group_secondary_type":null,"release_name":"Example"}]}}'
+        def read(url):
+            urls.append(url)
+            return payload
+        result=build_adapters(read=read,pause=lambda _:None,today=date(2027,1,1),
+                              observed_at="2027-01-01T00:00:00+00:00")["listenbrainz"](source)
+        self.assertEqual(len(urls),1)
+        self.assertIn("release_date=2027-01-01",urls[0])
+        self.assertIn("days=30",urls[0])
+        self.assertEqual(result["rows"][0]["provider"],"ListenBrainz")
+        self.assertEqual(result["rows"][0]["evidence_type"],"open_metadata")
+
     def test_wikidata_failed_window_uses_slices(self):
         calls=[]
         def discover(start,end,**kwargs):

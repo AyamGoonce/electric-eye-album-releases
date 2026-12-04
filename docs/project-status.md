@@ -19,18 +19,18 @@ endpoint was parsed with bounded requests. They are recorded as
 Current registry state:
 
 - Total registered: 138
-- Access-qualified: 58 (57 feed/API/calendar sources plus the MusicBrainz core dataset)
-- Adapter assigned and tested against live transport: 57
+- Access-qualified: 59 (58 feed/API/calendar sources plus the MusicBrainz core dataset)
+- Adapter assigned and tested against live transport: 58
 - Additional importer implemented, awaiting resource-bounded live validation: 1
 - Successfully shadow-validated: 6
-- Adapter-tested: 51
+- Adapter-tested: 52
 - Latest unified-shadow result: 57 complete, 0 partial, 0 failed
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
 - Permitted but awaiting live validation: 1 (`MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
 - Manual-only: 2 (`Bandcamp Daily`, `AllMusic`)
-- Audit/qualification pending: 78
-- Remaining before every registry entry is integrated or justified: 79
+- Audit/qualification pending: 77
+- Remaining before every registry entry is integrated or justified: 78
 
 The eleven sources added in this batch are Stereogum, Heavy Music HQ, Decibel,
 Dying Scene, Prog Report, Jazzfuel, Blues Blast, KLOF Mag, Saving Country
@@ -93,10 +93,20 @@ No Ripcord's supporter-only release calendar was not accessed, and MusicRow's
 richer monthly calendar page remains uncollected. No source was enabled or
 cleared for public content reuse.
 
+ListenBrainz fresh releases is now a structured metadata adapter. It makes one
+identified request per run against the documented public endpoint, uses a
+30-day window within the published 90-day maximum, and retains only primary
+albums with full dates and valid release-group identities. The bounded live
+probe returned 746 releases and 282 deduplicated album candidates. They remain
+unverified open-metadata candidates; the adapter collects no artwork, audio,
+user history or personal data and is not production-enabled.
+
 ## Implementation state
 
 - RSS/Atom, iCalendar, JSON-LD, MusicRow HTML and Wikidata discovery now use a
   registry-selected adapter layer and one normalized candidate contract.
+- ListenBrainz fresh releases uses the same contract with one request per run,
+  a fixed 30-day future window and exact release-group deduplication.
 - Source failures remain isolated, collection is source-budgeted and
   deadline-bounded, and malformed candidate rows fail only their source.
 - The unified workflow uploads its diagnostic artifact and then fails the job
@@ -191,7 +201,7 @@ readiness.
 
 ## Blockers and deferred work
 
-- 78 providers still need official endpoint, terms/feed, date-semantics and
+- 77 providers still need official endpoint, terms/feed, date-semantics and
   access qualification. Reachability and robots permission are not sufficient.
 - `SmoothJazz` has a parseable new-music feed but no established dated yield;
   its structurally unusable press feed remains documented under

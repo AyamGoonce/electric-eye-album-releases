@@ -24,7 +24,7 @@ Current registry state:
 - Additional importer implemented, awaiting resource-bounded live validation: 1
 - Successfully shadow-validated: 6
 - Adapter-tested: 41
-- Latest unified-shadow result: 46 complete, 1 partial (`Ace`)
+- Latest unified-shadow result: 47 complete, 0 partial, 0 failed
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
 - Permitted but awaiting live validation: 1 (`MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
@@ -131,6 +131,15 @@ failed sources. The broad Wikidata request timed out, but bounded subdivision
 recovered 14 deduplicated rows with no residual errors; Ace was the sole
 partial source. No source was promoted to production readiness.
 
+Commit `2188b30` added the exact reviewed Ace exclusion. Validation run
+`47396859192` passed all 81 tests. Unified shadow run `47396889882` completed in
+2 minutes 33 seconds; its downloaded artifact contained 47 complete sources,
+zero partial or failed sources, 91 gated sources, 80 candidates and 36 research
+items. Ace parsed 153 announcements with zero errors and reported its one
+reviewed exclusion explicitly. Wikidata completed with 15 rows. Transport
+completion still does not establish editorial accuracy, unique yield, public
+reuse clearance or production readiness.
+
 ## Blockers and deferred work
 
 - 88 providers still need official endpoint, terms/feed, date-semantics and
@@ -140,8 +149,8 @@ partial source. No source was promoted to production readiness.
   `deferred_feeds` and must not be reactivated without an identity-safe parser.
 - Stax, Rise Above, ACT and Smoke Sessions are valid but unexpectedly empty;
   none is production-ready.
-- Ace's reviewed historical empty-title item now has an exact URL exclusion;
-  the change still requires post-push unified-shadow evidence.
+- Ace's reviewed historical empty-title item has an exact URL exclusion; the
+  live shadow reports it explicitly and does not suppress other malformed rows.
 - MusicAvis transports successfully but the generic headline adapter has not
   produced release candidates; it needs a dedicated semantics review.
 - Announcement feeds often contain no explicit release date in their headline.
@@ -155,13 +164,11 @@ partial source. No source was promoted to production readiness.
 
 ## Next actions
 
-1. Rerun the unified shadow after the exact Ace exclusion; advance only sources
-   with accurate, useful release discovery.
-2. Qualify the next publisher-advertised feed batch using official evidence,
+1. Qualify the next publisher-advertised feed batch using official evidence,
    then reuse the RSS adapter without provider-specific orchestration.
-3. Give calendar/catalogue sources dedicated adapters where generic headline
+2. Give calendar/catalogue sources dedicated adapters where generic headline
    triage yields zero candidates, starting with MusicAvis.
-4. Validate the MusicBrainz core importer with a documented, bounded sample or
+3. Validate the MusicBrainz core importer with a documented, bounded sample or
    table subset before permitting any full dump on GitHub runners.
-5. Connect normalized candidates to persistent inventory and the research queue,
+4. Connect normalized candidates to persistent inventory and the research queue,
    then add source-health and unexpected-empty regression reporting.

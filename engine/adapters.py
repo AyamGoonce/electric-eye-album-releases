@@ -169,7 +169,8 @@ def build_adapters(*, read, pause, expired=lambda: False,
                 feeds.append({"group": group, "status": "deferred"})
                 continue
             try:
-                parsed = parse_feed(read(feed["url"]), feed["url"])
+                parsed = parse_feed(read(feed["url"]), feed["url"],
+                                    ignored_entry_urls=feed.get("ignored_entry_urls", ()))
                 summary = summarize_announcements(parsed["rows"])
                 candidates.extend(normalized(summary["candidates"], source,
                                              "publisher_announcement"))
@@ -177,6 +178,7 @@ def build_adapters(*, read, pause, expired=lambda: False,
                 feeds.append({"group": group, "status": parsed["status"],
                               "announcements": len(parsed["rows"]),
                               "errors": len(parsed["errors"]),
+                              "ignored": len(parsed["ignored"]),
                               "triage": summary["counts"]})
             except Exception as exc:
                 feeds.append({"group": group, "status": "failed",

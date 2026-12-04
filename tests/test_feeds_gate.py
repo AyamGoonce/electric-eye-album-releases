@@ -14,6 +14,16 @@ class FeedTests(unittest.TestCase):
     def test_wrong_document(self):
         with self.assertRaises(ValueError):
             parse_feed("<html/>","https://example.org")
+    def test_exact_reviewed_entry_can_be_ignored_without_hiding_other_errors(self):
+        payload=("<rss><channel>"
+                 "<item><title></title><link>https://example.org/reviewed</link></item>"
+                 "<item><title></title><link>https://example.org/unreviewed</link></item>"
+                 "</channel></rss>")
+        result=parse_feed(payload,"https://example.org/feed",
+                          ignored_entry_urls=("https://example.org/reviewed",))
+        self.assertEqual(result["ignored"],["https://example.org/reviewed"])
+        self.assertEqual(result["errors"],["missing_announcement_identity"])
+        self.assertEqual(result["status"],"partial")
     def test_entities(self):
         with self.assertRaises(ValueError):
             parse_feed('<!DOCTYPE rss><rss/>',"https://example.org")

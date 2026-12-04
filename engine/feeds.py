@@ -6,7 +6,7 @@ No network access or article-body retention.
 from xml.etree import ElementTree as ET
 from urllib.parse import urljoin,urlsplit
 
-def parse_feed(payload, source_url):
+def parse_feed(payload, source_url, *, ignored_entry_urls=()):
     if len(payload)>5_000_000:
         raise ValueError("Feed size limit exceeded")
     if "<!DOCTYPE" in payload.upper() or "<!ENTITY" in payload.upper():
@@ -18,7 +18,9 @@ def parse_feed(payload, source_url):
         raise ValueError("Not a recognized feed")
     records=[]
     errors=[]
+    ignored=[]
     seen=set()
+    ignored_entry_urls=set(ignored_entry_urls)
     for entry in root.iter():
         if tag(entry) not in {"item","entry"}:
             continue
@@ -41,6 +43,9 @@ def parse_feed(payload, source_url):
                     if urlsplit(candidate).scheme in {"http","https"} and urlsplit(candidate).netloc:
                         url=candidate
                         break
+        if url in ignored_entry_urls:
+            ignored.append(url)
+            continue
         if not title or not url or urlsplit(url).scheme not in {"http","https"}:
             errors.append("missing_announcement_identity")
             continue
@@ -51,4 +56,5 @@ def parse_feed(payload, source_url):
         records.append({"announcement_id":identity,"headline":title,"source_url":url,
                         "announcement_date":fields.get("pubDate") or fields.get("published") or None,
                         "release_date":None,"verification":"research"})
-    return {"status":"partial" if errors else "parsed","rows":records,"errors":errors}
+    return {"status":"partial" if errors else "parsed","rows":records,
+            "errors":errors,"ignored":ignored}

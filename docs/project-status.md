@@ -24,7 +24,7 @@ Current registry state:
 - Additional importer implemented, awaiting resource-bounded live validation: 1
 - Successfully shadow-validated: 6
 - Adapter-tested: 41
-- Latest unified-shadow result: 45 complete, 2 partial (`Ace` and `Wikidata`)
+- Latest unified-shadow result: 46 complete, 1 partial (`Ace`)
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
 - Permitted but awaiting live validation: 1 (`MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
@@ -64,7 +64,8 @@ current candidates. Blind Pig retained two incomplete announcements for
 research. Yep Roc produced two undated, apparently historical candidates and
 therefore has not established forthcoming-calendar usefulness. Stax returned
 a valid but empty feed and is marked `unexpected_empty`. Ace exposed 153 rows
-but one malformed item, so it remains explicitly partial pending review.
+plus one historical 2022 item with an exact URL but an empty title. That URL is
+now a reviewed exact exclusion; all other malformed entries still fail visibly.
 
 The malformed SmoothJazz press feed is now formally deferred: all 31 observed
 items had empty title elements, and article-body inference is not permitted for
@@ -80,7 +81,7 @@ limitation explicit instead of leaving an irreparable feed in the active set.
   deadline-bounded, and malformed candidate rows fail only their source.
 - A failed Wikidata fallback slice is subdivided once under a ten-request cap;
   unrecovered coverage remains explicitly partial instead of being reported as
-  complete. This refinement awaits post-push live evidence.
+  complete. The post-push live shadow recovered all fallback slices.
 - iCalendar rows retain provider attribution and deduplicate repeated UIDs.
 - Candidate IDs are date-independent so a postponement does not create a new
   source identity.
@@ -122,6 +123,14 @@ Ace remained partial because of one malformed item. Wikidata timed out after
 retaining 15 rows, so it was partial rather than failed. This evidence does not
 promote any source to production readiness.
 
+Commit `6ae99a6` hardened the Wikidata fallback and validation run
+`47395593344` passed all 80 tests. Unified shadow run `47395618240` completed in
+4 minutes 3 seconds. Its downloaded artifact contained 46 complete sources,
+one partial source, 91 gated sources, 79 candidates, 36 research items and zero
+failed sources. The broad Wikidata request timed out, but bounded subdivision
+recovered 14 deduplicated rows with no residual errors; Ace was the sole
+partial source. No source was promoted to production readiness.
+
 ## Blockers and deferred work
 
 - 88 providers still need official endpoint, terms/feed, date-semantics and
@@ -130,10 +139,9 @@ promote any source to production readiness.
   its structurally unusable press feed remains documented under
   `deferred_feeds` and must not be reactivated without an identity-safe parser.
 - Stax, Rise Above, ACT and Smoke Sessions are valid but unexpectedly empty;
-  Ace is partial because of one malformed item. None is production-ready.
-- Wikidata retained 15 rows in the latest unified shadow but ended partial with
-  a `TimeoutError`; its bounded fallback and health reporting still require
-  reliability review before production use.
+  none is production-ready.
+- Ace's reviewed historical empty-title item now has an exact URL exclusion;
+  the change still requires post-push unified-shadow evidence.
 - MusicAvis transports successfully but the generic headline adapter has not
   produced release candidates; it needs a dedicated semantics review.
 - Announcement feeds often contain no explicit release date in their headline.
@@ -147,8 +155,8 @@ promote any source to production readiness.
 
 ## Next actions
 
-1. Investigate the Ace malformed item and Wikidata timeout, then rerun the
-   unified shadow; advance only sources with accurate, useful release discovery.
+1. Rerun the unified shadow after the exact Ace exclusion; advance only sources
+   with accurate, useful release discovery.
 2. Qualify the next publisher-advertised feed batch using official evidence,
    then reuse the RSS adapter without provider-specific orchestration.
 3. Give calendar/catalogue sources dedicated adapters where generic headline

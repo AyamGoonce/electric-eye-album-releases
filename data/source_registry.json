@@ -1699,15 +1699,15 @@
         "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://acerecords.co.uk/news.rss",
         "references": ["https://acerecords.co.uk/", "https://acerecords.co.uk/news.rss", "https://acerecords.co.uk/robots.txt"],
         "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
-        "shadow": {"status": "partial", "announcements": 153, "errors": 1, "candidates": 0, "research": 0, "validation": "local bounded live parse 2026-12-04"}
+        "shadow": {"status": "complete", "announcements": 153, "errors": 0, "ignored": 1, "candidates": 0, "research": 0, "validation": "local bounded live parse and exact malformed-entry review 2026-12-04"}
       },
-      "feeds": [{"group": "archival", "url": "https://acerecords.co.uk/news.rss"}],
+      "feeds": [{"group": "archival", "url": "https://acerecords.co.uk/news.rss", "ignored_entry_urls": ["http://www.acerecords.co.uk/news/2022/al-jardine"]}],
       "endpoint_review": {
-        "date": "2026-12-04", "status": "feed_partial_review", "url": "https://acerecords.co.uk/news.rss",
+        "date": "2026-12-04", "status": "feed_validated_with_reviewed_exclusion", "url": "https://acerecords.co.uk/news.rss",
         "references": ["https://acerecords.co.uk/", "https://acerecords.co.uk/news.rss", "https://acerecords.co.uk/robots.txt"],
-        "notes": "Official homepage metadata advertises this feed and robots review explicitly allowed it; bounded parsing was partial because one announcement identity was malformed."
+        "notes": "Official homepage metadata advertises this feed and robots review explicitly allowed it. One historical 2022 item has an exact URL but an empty title; that reviewed URL is explicitly ignored without suppressing any other malformed item."
       },
-      "notes": "RSS transport parsed 153 announcements with one malformed announcement identity; extraction and usefulness remain unresolved, and release-date usefulness and public reuse are not cleared."
+      "notes": "RSS transport parsed 153 announcements after explicitly ignoring one reviewed historical 2022 item whose title element is empty. Other malformed items still make the feed partial. Release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Cherry Red",

@@ -37,6 +37,26 @@ def _validate_evidence(document):
     return document
 
 
+def _reviewed_for(record_id, state, evidence):
+    keys = [record_id] + sorted(
+        alias for alias, target in state.get("record_redirects", {}).items()
+        if target == record_id
+    )
+    merged = {"dates": [], "styles": [], "editorial": []}
+    overrides = set()
+    for key in keys:
+        entry = evidence.get(key) or {}
+        for field in ("dates", "styles", "editorial"):
+            merged[field].extend(deepcopy(entry.get(field) or []))
+        if entry.get("override"):
+            overrides.add(entry["override"])
+    if len(overrides) > 1:
+        raise ValueError("Conflicting editorial overrides across record redirects")
+    if overrides:
+        merged["override"] = next(iter(overrides))
+    return merged
+
+
 def enrich_state(state, registry, *, evidence=None, policy):
     """Return a copy enriched from explicit evidence plus nonbinding source hints."""
     validate_state(state)
@@ -45,7 +65,7 @@ def enrich_state(state, registry, *, evidence=None, policy):
     by_name = {source["name"]: source for source in registry}
     result = deepcopy(state)
     for record_id, record in result["records"].items():
-        reviewed = evidence.get(record_id, {})
+        reviewed = _reviewed_for(record_id, result, evidence)
         styles = deepcopy(reviewed.get("styles") or [])
         for observation in record["observations"].values():
             source = by_name.get(observation["provider"], {})

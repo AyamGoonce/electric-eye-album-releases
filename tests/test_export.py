@@ -67,7 +67,7 @@ class ExportTests(unittest.TestCase):
             jsonl_path = Path(directory) / "inventory.jsonl"
             write_json(json_path, payload)
             write_jsonl(jsonl_path, payload)
-            self.assertIn('"schema_version": 1', json_path.read_text())
+            self.assertIn('"schema_version": 2', json_path.read_text())
             self.assertEqual(len(jsonl_path.read_text().splitlines()), 1)
 
 

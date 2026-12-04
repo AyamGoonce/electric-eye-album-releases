@@ -1,4 +1,5 @@
 """Content-addressed backend checkpoints with a verifiable current pointer."""
+from datetime import datetime
 from hashlib import sha256
 import json
 import os
@@ -137,3 +138,37 @@ def load_current(root):
         export = json.load(handle)
     return {"generation": generation, "path": path, "state": state,
             "export": export}
+
+
+def recover_latest(root, *, repair_pointer=False):
+    """Find the newest valid generation, optionally repairing CURRENT.
+
+    Recovery never deletes or rewrites a generation. Invalid and partial
+    generations are skipped; callers must opt in before CURRENT changes.
+    """
+    root = Path(root)
+    if not root.exists():
+        return None
+    valid = []
+    for path in root.iterdir():
+        if not path.is_dir() or path.name.startswith(".checkpoint-"):
+            continue
+        try:
+            manifest = verify_checkpoint(path)
+            created = datetime.fromisoformat(manifest["created_at"])
+            if created.tzinfo is None:
+                raise ValueError("Checkpoint created_at must be timezone-aware")
+            valid.append((created, path.name, path, manifest))
+        except (OSError, ValueError, json.JSONDecodeError, KeyError, TypeError):
+            continue
+    if not valid:
+        return None
+    _, generation, path, manifest = max(valid, key=lambda item: (item[0], item[1]))
+    if repair_pointer:
+        _atomic_pointer(root, generation)
+    with (path / "inventory.json").open(encoding="utf-8") as handle:
+        state = json.load(handle)
+    with (path / "export.json").open(encoding="utf-8") as handle:
+        export = json.load(handle)
+    return {"generation": generation, "path": path, "manifest": manifest,
+            "state": state, "export": export}

@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.request import Request,urlopen
 from engine.adapters import build_adapters
 from engine.source_batch import MAX_SOURCES, run_batch
+from engine.registry import validate_registry
 
 AGENT="ElectricEyeAlbumReleases/0.1 (https://github.com/AyamGoonce/electric-eye-album-releases)"
 
@@ -15,6 +16,7 @@ def fetch(url):
     return payload.decode("utf-8")
 
 def run(sources, *, read=fetch, pause=time.sleep, deadline=600):
+    validate_registry(sources)
     started=time.monotonic()
     expired=lambda: time.monotonic()-started>=deadline
     # Compatibility for older registry fixtures that declared feeds before the

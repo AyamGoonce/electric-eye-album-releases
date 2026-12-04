@@ -17,6 +17,11 @@ The backend export is inventory-first and includes every record. Assessment
 bands are configurable metadata, not final publication choices. Blogger design,
 final editorial calibration and production activation are separate work and are
 not performed by this repository's backend build.
+
+Run `python -m engine.backend --shadow shadow-all.json --checkpoint-root
+backend-checkpoints` to reconcile a healthy full-registry shadow into an
+immutable checkpoint. The documented schema-version-2 integration contract and
+explicit recovery procedure are in `docs/backend.md`.
  
 ## Editorial scope
 Rock, punk, metal and pop coverage must not be reduced to expand jazz, blues, folk, country, soul, funk and roots. No global selection quota. Multi-genre classification; genre-specific evidence; no mandatory popularity threshold. Build the inventory independently from documented source evidence. Existing Electric Eye coverage is optional positive evidence, never a prerequisite.

@@ -5,7 +5,8 @@ import tempfile
 import unittest
 
 from engine.backend import build
-from engine.checkpoint import create_checkpoint, load_current, verify_checkpoint
+from engine.checkpoint import (create_checkpoint, load_current, recover_latest,
+                               verify_checkpoint)
 from engine.editorial import DEFAULT_POLICY
 from engine.export import build_export
 from engine.inventory import empty_state, reconcile_all
@@ -29,6 +30,15 @@ class CheckpointTests(unittest.TestCase):
         }, self.observed)["state"]
         return state, build_export(state, generated_at=self.observed)
 
+    def registry(self):
+        return [{"name": "Source", "url": "https://example.org/source",
+                 "genre": "jazz", "status": "adapter_tested", "enabled": False,
+                 "adapter": "ical", "audit": {"permission_confirmed": True,
+                 "endpoint": "https://example.org/source.ics",
+                 "references": ["https://example.org/source"]}},
+                {"name": "Pending", "url": "https://example.org/pending",
+                 "genre": "general", "status": "audit_pending", "enabled": False}]
+
     def test_checkpoint_round_trip_and_tamper_detection(self):
         state, export = self.state_and_export()
         with tempfile.TemporaryDirectory() as directory:
@@ -45,8 +55,7 @@ class CheckpointTests(unittest.TestCase):
     def test_unhealthy_build_cannot_advance_current(self):
         healthy = {"Source": {"status": "complete", "rows": [self.candidate()]},
                    "Pending": {"status": "not_qualified", "rows": []}}
-        registry = [{"name": "Source", "genre": "jazz"},
-                    {"name": "Pending", "genre": "general"}]
+        registry = self.registry()
         with tempfile.TemporaryDirectory() as directory:
             first = build(shadow=healthy, registry=registry,
                           policy=deepcopy(DEFAULT_POLICY), evidence={},
@@ -65,7 +74,7 @@ class CheckpointTests(unittest.TestCase):
                              first["generation"])
 
     def test_later_build_preserves_identity_and_date_history(self):
-        registry = [{"name": "Source", "genre": "rock"}]
+        registry = self.registry()[:1]
         first_shadow = {"Source": {"status": "complete",
                                    "rows": [self.candidate()]}}
         with tempfile.TemporaryDirectory() as directory:
@@ -82,6 +91,26 @@ class CheckpointTests(unittest.TestCase):
             self.assertEqual(len(state["records"]), 1)
             history = next(iter(state["records"].values()))["date_history"]
             self.assertEqual(len(history), 2)
+
+    def test_explicit_recovery_skips_corrupt_newest_generation(self):
+        state, export = self.state_and_export()
+        with tempfile.TemporaryDirectory() as directory:
+            first = create_checkpoint(directory, state, export)
+            newer = deepcopy(export)
+            newer["generated_at"] = "2026-12-06T10:00:00+01:00"
+            newer_manifest = create_checkpoint(directory, state, newer)
+            newer_path = Path(directory, newer_manifest["generation"])
+            (newer_path / "export.json").write_text("{}\n")
+            with self.assertRaises(ValueError):
+                load_current(directory)
+            recovered = recover_latest(directory)
+            self.assertEqual(recovered["generation"], first["generation"])
+            self.assertEqual(Path(directory, "CURRENT").read_text().strip(),
+                             newer_manifest["generation"])
+            repaired = recover_latest(directory, repair_pointer=True)
+            self.assertEqual(repaired["generation"], first["generation"])
+            self.assertEqual(load_current(directory)["generation"],
+                             first["generation"])
 
 
 if __name__ == "__main__":

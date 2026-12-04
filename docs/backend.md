@@ -26,6 +26,7 @@ not collected.
 Inventory schema version 1 stores:
 
 - stable canonical record IDs;
+- permanent redirects from provisional IDs retired by authoritative merges;
 - authoritative release-group identity where available;
 - stable per-provider observation IDs;
 - complete current source evidence and first/last-seen timestamps;
@@ -38,6 +39,10 @@ authoritative release-group identifier. Exact normalized artist/title/type
 similarity without that identifier creates a `possible_duplicate` research
 item and never silently merges records. Missing rows, failed sources and source
 disappearance never imply deletion, cancellation or postponement.
+When a provisional record later gains an authoritative group already represented
+by another record, its observations and date history are consolidated, its old
+ID becomes a permanent redirect, and reviewed evidence keyed to that ID follows
+the redirect.
 
 Incomplete album announcements use stable source-URL research identities.
 Repeated observations increment their occurrence count while preserving the
@@ -123,15 +128,27 @@ unhealthy build therefore leaves the previous generation addressable. Loading
 `CURRENT` rechecks hashes and schemas and fails closed on tampering or partial
 writes.
 
+If `CURRENT` itself points to a damaged generation, recovery is explicit:
+
+```sh
+python -m engine.recovery --checkpoint-root backend-checkpoints
+python -m engine.recovery --checkpoint-root backend-checkpoints --repair-current
+```
+
+The first command reports the newest hash-valid generation without changing
+state. The second atomically repoints `CURRENT`. Recovery skips corrupt or
+partial generations and never deletes or rewrites checkpoint history.
+
 ## Export format
 
-`export.json` schema version 1 contains:
+`export.json` schema version 2 contains:
 
 - `generated_at` and `inventory_updated_at`;
 - record, research and source counts;
 - the complete `releases` array;
 - the complete persistent `research_queue`;
-- latest `source_health` for all registry entries.
+- latest `source_health` for all registry entries;
+- `record_redirects`, mapping retired provisional IDs to live canonical IDs.
 
 Every release includes stable identity, release type and edition,
 authoritative IDs, candidate dates, verification state, confirmed genres,

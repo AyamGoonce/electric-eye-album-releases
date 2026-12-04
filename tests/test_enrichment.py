@@ -51,6 +51,25 @@ class EnrichmentTests(unittest.TestCase):
         self.assertEqual(record["enrichment"]["genres"], ["funk", "jazz"])
         self.assertEqual(record["editorial_assessment"]["status"], "high")
 
+    def test_redirected_evidence_follows_authoritative_merge(self):
+        state = self.state()
+        record_id = next(iter(state["records"]))
+        old_id = "retired-provisional-record"
+        state["record_redirects"][old_id] = record_id
+        url = "https://label.example/release"
+        evidence = {old_id: {
+            "dates": [{"kind": "official_release", "date": "2027-01-15",
+                       "origin_id": "label", "source_url": url,
+                       "territory": "worldwide", "authority": "primary"}],
+            "styles": [{"label": "jazz", "scope": "album", "audited": True,
+                        "source_url": url}],
+        }}
+        enriched = enrich_state(state, [{"name": "Jazz Source", "genre": "jazz"}],
+                                evidence=evidence, policy=deepcopy(DEFAULT_POLICY))
+        record = enriched["records"][record_id]
+        self.assertEqual(record["enrichment"]["verification"], "verified")
+        self.assertEqual(record["enrichment"]["genres"], ["jazz"])
+
 
 if __name__ == "__main__":
     unittest.main()

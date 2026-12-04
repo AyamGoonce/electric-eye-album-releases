@@ -9,7 +9,7 @@ import tempfile
 from engine.inventory import validate_state
 
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 def _timestamp(value):
@@ -93,20 +93,24 @@ def build_export(state, *, generated_at):
         "releases": releases,
         "research_queue": research,
         "source_health": source_health,
+        "record_redirects": deepcopy(state.get("record_redirects") or {}),
     }
     return validate_export(payload)
 
 
 def validate_export(payload):
     required = {"schema_version", "generated_at", "inventory_updated_at",
-                "counts", "releases", "research_queue", "source_health"}
+                "counts", "releases", "research_queue", "source_health",
+                "record_redirects"}
     if not isinstance(payload, dict) or set(payload) != required:
         raise ValueError("Invalid export document")
     if payload["schema_version"] != SCHEMA_VERSION:
         raise ValueError("Unsupported export schema")
     _timestamp(payload["generated_at"])
     if not isinstance(payload["releases"], list) or not isinstance(
-            payload["research_queue"], list) or not isinstance(payload["source_health"], dict):
+            payload["research_queue"], list) or not isinstance(
+            payload["source_health"], dict) or not isinstance(
+            payload["record_redirects"], dict):
         raise ValueError("Invalid export collections")
     ids = [row.get("id") for row in payload["releases"]]
     if any(not value for value in ids) or len(ids) != len(set(ids)):
@@ -115,6 +119,8 @@ def validate_export(payload):
         raise ValueError("Invalid export release count")
     if payload["counts"].get("research_items") != len(payload["research_queue"]):
         raise ValueError("Invalid export research count")
+    if set(payload["record_redirects"].values()) - set(ids):
+        raise ValueError("Export redirect references missing release")
     return payload
 
 

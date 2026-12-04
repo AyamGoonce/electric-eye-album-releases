@@ -25,6 +25,7 @@ def empty_state():
     return {
         "schema_version": SCHEMA_VERSION,
         "records": {},
+        "record_redirects": {},
         "observation_index": {},
         "source_runs": {},
         "research_queue": {},
@@ -107,6 +108,61 @@ def _group_index(records):
     return index
 
 
+def _ordered_timestamp(values, operation):
+    return operation(values, key=lambda value: datetime.fromisoformat(value))
+
+
+def _redirect_research(queue, old_id, target_id, observed_at):
+    for item in queue.values():
+        details = item.get("details") or {}
+        ids = details.get("record_ids")
+        if not isinstance(ids, list) or old_id not in ids:
+            continue
+        rewritten = sorted(set(target_id if value == old_id else value
+                               for value in ids))
+        details["record_ids"] = rewritten
+        if len(rewritten) == 1 and item.get("status") == "open":
+            item["status"] = "resolved"
+            item["last_seen"] = observed_at
+            item["resolution"] = {
+                "type": "authoritative_release_group_merge",
+                "record_id": target_id,
+                "resolved_at": observed_at,
+            }
+
+
+def _merge_records(state, old_id, target_id, observed_at):
+    """Merge an older provisional record into an authoritative group record."""
+    if old_id == target_id:
+        return target_id
+    records = state["records"]
+    old = records[old_id]
+    target = records[target_id]
+    for observation_id, observation in old["observations"].items():
+        if observation_id in target["observations"]:
+            raise ValueError("Observation occurs in multiple inventory records")
+        target["observations"][observation_id] = observation
+        state["observation_index"][observation_id] = target_id
+    target["date_history"].extend(old.get("date_history") or [])
+    target["date_history"].sort(
+        key=lambda item: (datetime.fromisoformat(item["observed_at"]),
+                          item["observation_id"]))
+    target["first_seen"] = _ordered_timestamp(
+        [target["first_seen"], old["first_seen"]], min)
+    target["last_seen"] = _ordered_timestamp(
+        [target["last_seen"], old["last_seen"]], max)
+    if not target["identity"].get("artist_ids") and old["identity"].get("artist_ids"):
+        target["identity"]["artist_ids"] = deepcopy(old["identity"]["artist_ids"])
+    del records[old_id]
+    redirects = state.setdefault("record_redirects", {})
+    for alias, destination in list(redirects.items()):
+        if destination == old_id:
+            redirects[alias] = target_id
+    redirects[old_id] = target_id
+    _redirect_research(state["research_queue"], old_id, target_id, observed_at)
+    return target_id
+
+
 def reconcile_all(previous, source_results, observed_at):
     """Reconcile a complete multi-source run into durable inventory state.
 
@@ -115,6 +171,7 @@ def reconcile_all(previous, source_results, observed_at):
     """
     _timestamp(observed_at)
     state = deepcopy(previous) if previous else empty_state()
+    state.setdefault("record_redirects", {})
     validate_state(state)
     records = state["records"]
     observation_index = state["observation_index"]
@@ -152,8 +209,12 @@ def reconcile_all(previous, source_results, observed_at):
             observation_id = _observation_id(row)
             group_id = _group_id(row)
             record_id = observation_index.get(observation_id)
-            if record_id is None and group_id:
-                record_id = groups.get(group_id)
+            group_record_id = groups.get(group_id) if group_id else None
+            if record_id is not None and group_record_id is not None and record_id != group_record_id:
+                record_id = _merge_records(state, record_id, group_record_id,
+                                           observed_at)
+            elif record_id is None and group_record_id is not None:
+                record_id = group_record_id
             is_new_record = record_id is None
             if is_new_record:
                 record_id = _record_id(observation_id, group_id)
@@ -247,6 +308,13 @@ def validate_state(state):
         raise ValueError("Unsupported inventory schema")
     if any(not isinstance(state[name], dict) for name in required - {"schema_version"}):
         raise ValueError("Invalid inventory collection")
+    redirects = state.get("record_redirects", {})
+    if not isinstance(redirects, dict):
+        raise ValueError("Invalid record redirects")
+    if set(redirects) & set(state["records"]):
+        raise ValueError("Live record cannot also be a redirect")
+    if set(redirects.values()) - set(state["records"]):
+        raise ValueError("Record redirect references missing record")
     for record_id, record in state["records"].items():
         if record.get("id") != record_id or not isinstance(record.get("observations"), dict):
             raise ValueError("Invalid inventory record")

@@ -59,6 +59,42 @@ class InventoryTests(unittest.TestCase):
         record = next(iter(state["records"].values()))
         self.assertEqual(len(record["observations"]), 2)
 
+    def test_late_authoritative_identity_consolidates_provisional_record(self):
+        group = "11111111-1111-4111-8111-111111111111"
+        first = self.reconcile(empty_state(), {
+            "Source A": {"status": "complete", "rows": [self.candidate()]},
+            "Source B": {"status": "complete", "rows": [
+                self.candidate("Source B", "two",
+                               source_url="https://example.net/two")
+            ]},
+        })
+        source_a_id = next(record_id for record_id, record in first["records"].items()
+                           if any(row["provider"] == "Source A"
+                                  for row in record["observations"].values()))
+        source_b_id = next(record_id for record_id, record in first["records"].items()
+                           if any(row["provider"] == "Source B"
+                                  for row in record["observations"].values()))
+        grouped = self.reconcile(first, {
+            "Source B": {"status": "complete", "rows": [
+                self.candidate("Source B", "two", release_group_id=group,
+                               source_url="https://example.net/two")
+            ]},
+        }, "2026-12-06T09:00:00+01:00")
+        updated = self.candidate(release_group_id=group)
+        second = self.reconcile(grouped, {
+            "Source A": {"status": "complete", "rows": [updated]},
+            "Source B": {"status": "complete", "rows": [
+                self.candidate("Source B", "two", release_group_id=group,
+                               source_url="https://example.net/two")
+            ]},
+        }, "2026-12-06T10:00:00+01:00")
+        self.assertEqual(set(second["records"]), {source_b_id})
+        self.assertEqual(second["record_redirects"][source_a_id], source_b_id)
+        self.assertEqual(len(second["records"][source_b_id]["observations"]), 2)
+        duplicate = next(iter(second["research_queue"].values()))
+        self.assertEqual(duplicate["status"], "resolved")
+        self.assertEqual(duplicate["details"]["record_ids"], [source_b_id])
+
     def test_text_similarity_never_silently_merges(self):
         state = self.reconcile(empty_state(), {
             "Source A": {"status": "complete", "rows": [self.candidate()]},

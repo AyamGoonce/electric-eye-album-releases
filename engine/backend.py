@@ -10,11 +10,13 @@ from engine.editorial import load_policy
 from engine.enrichment import enrich_state
 from engine.export import build_export
 from engine.inventory import empty_state, reconcile_all
+from engine.registry import validate_shadow_coverage
 from engine.shadow_health import unhealthy_sources
 
 
 def build(*, shadow, registry, policy, evidence, checkpoint_root,
           generated_at=None):
+    validate_shadow_coverage(registry, shadow)
     unhealthy = unhealthy_sources(shadow)
     if unhealthy:
         raise ValueError("Unhealthy shadow cannot advance state: " +

@@ -1,0 +1,25 @@
+name: Unified source discovery shadow
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['data/shadow-all-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: album-release-shadow
+  cancel-in-progress: false
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest discover -v
+      - run: python -m engine.shadow_all
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unified-shadow
+          path: shadow-all.json
+          retention-days: 3

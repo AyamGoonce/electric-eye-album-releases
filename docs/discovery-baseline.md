@@ -5,3 +5,5 @@
 Wikidata remains supplemental. Next: qualify additional primary release sources across every genre family, compare independently verified unique releases, and measure unidentified genres and selection yield. Do not equate an HTTP response or successful workflow with complete coverage.
 
 No production publication, scheduled collection, paid API, or other repository writes.
+
+2026-12-04: Press Noise live triage run 47377987540: 115 unique announcements; 78 unclear, 22 other, 7 review, 5 album research, 3 album candidates, 0 explicitly dated. Headline-only discovery is insufficient. Prioritize direct release listings and permitted structured metadata; retain feeds as supplementary research leads. Never treat missing headline dates as absence of forthcoming albums.

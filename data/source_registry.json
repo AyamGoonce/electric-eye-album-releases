@@ -31,7 +31,13 @@
       "genre": "general",
       "kind": "publication",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "notes": "Full calendar is supporter-only; do not bypass; public subset manual reference pending access review.",
+      "endpoint_review": {
+        "date": "2026-12-04",
+        "status": "located",
+        "url": "https://www.noripcord.com/release-schedule/"
+      }
     },
     {
       "name": "Norman Records",
@@ -131,11 +137,17 @@
     },
     {
       "name": "Heavy Music HQ",
-      "url": "https://heavymusichq.com/",
+      "url": "https://heavymusichq.com/heavy-metal-album-release-calendar/",
       "genre": "metal",
       "kind": "publication",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "notes": "Direct dated metal/hard rock calendar; high priority; automated access terms not yet confirmed.",
+      "endpoint_review": {
+        "date": "2026-12-04",
+        "status": "located",
+        "url": "https://heavymusichq.com/heavy-metal-album-release-calendar/"
+      }
     },
     {
       "name": "Blabbermouth",
@@ -223,7 +235,13 @@
       "genre": "jazz",
       "kind": "publication",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "notes": "Direct publicist campaign listings with artist/title/date; high priority; automated access terms not yet confirmed.",
+      "endpoint_review": {
+        "date": "2026-12-04",
+        "status": "located",
+        "url": "https://jazzfuel.com/jazz-releases/"
+      }
     },
     {
       "name": "Marlbank",
@@ -486,7 +504,13 @@
       "genre": "rock",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "notes": "Primary label announcements for blues, rock, jazz and metal; automated access terms not yet confirmed.",
+      "endpoint_review": {
+        "date": "2026-12-04",
+        "status": "located",
+        "url": "https://www.mascotlabelgroup.com/blogs/news"
+      }
     },
     {
       "name": "Nuclear Blast",
@@ -1134,11 +1158,17 @@
     },
     {
       "name": "Record Store Day",
-      "url": "https://recordstoreday.com/Preorders?view=thumbs",
+      "url": "https://recordstoreday.com/Preorder?view=thumbs",
       "genre": "general",
       "kind": "retail",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "notes": "Public preorder listings; distinguish physical format date from original release; automated access terms not yet confirmed.",
+      "endpoint_review": {
+        "date": "2026-12-04",
+        "status": "located",
+        "url": "https://recordstoreday.com/Preorder?view=thumbs"
+      }
     },
     {
       "name": "MusicBrainz core data dumps",
@@ -1168,6 +1198,33 @@
       "status": "audit_pending",
       "enabled": false,
       "notes": "Targeted album lookup candidate; review terms and rate limits. Not a comprehensive future release discovery endpoint; no artwork or preview retention."
+    },
+    {
+      "name": "ListenBrainz fresh releases",
+      "url": "https://listenbrainz.readthedocs.io/en/latest/users/api/misc.html",
+      "genre": "general",
+      "kind": "metadata_api",
+      "status": "audit_pending",
+      "enabled": false,
+      "notes": "Direct upcoming release endpoint; verify commercial service conditions and coverage."
+    },
+    {
+      "name": "CDCat",
+      "url": "https://cdcat.net/docs/api?lang=en",
+      "genre": "general",
+      "kind": "metadata_api",
+      "status": "audit_pending",
+      "enabled": false,
+      "notes": "Public API permits reuse subject to attribution and CC BY-SA; catalog scope and license compatibility require evaluation."
+    },
+    {
+      "name": "SmoothJazz",
+      "url": "https://www.smoothjazz.com/rss",
+      "genre": "jazz",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false,
+      "notes": "Explicit RSS subscription for music releases; verify date semantics and reuse conditions."
     }
   ]
 }

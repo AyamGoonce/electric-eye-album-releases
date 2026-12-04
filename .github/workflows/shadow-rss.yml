@@ -12,7 +12,7 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -22,7 +22,7 @@ jobs:
           from engine.feeds import parse_feed
           from engine.announcements import summarize_announcements
           from engine.source_gate import can_collect
-          sources=[s for s in json.load(open("data/source_registry.json"))["sources"] if s["name"] in {"Press Noise","SmoothJazz"} and can_collect(s)]
+          sources=[s for s in json.load(open("data/source_registry.json"))["sources"] if s.get("feeds") and can_collect(s)]
           feeds=[dict(f,provider=s["name"]) for s in sources for f in s["feeds"]]
           results=[]
           all_rows=[]

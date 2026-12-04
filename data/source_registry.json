@@ -420,83 +420,123 @@
     },
     {
       "name": "Sub Pop",
-      "url": null,
+      "url": "https://subpop.com/",
       "genre": "rock",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Matador",
-      "url": null,
+      "url": "https://matadorrecords.com/",
       "genre": "rock",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "4AD",
-      "url": null,
+      "url": "https://4ad.com/",
       "genre": "rock",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Domino",
-      "url": null,
+      "url": "https://dominorecordco.com/",
       "genre": "rock",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Merge",
-      "url": null,
+      "url": "https://mergerecords.com/",
       "genre": "rock",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Partisan",
-      "url": null,
+      "url": "https://partisanrecords.com/",
       "genre": "rock",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Bella Union",
-      "url": null,
+      "url": "https://bellaunion.com/",
       "genre": "rock",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "earMUSIC",
-      "url": null,
+      "url": "https://ear-music.net/",
       "genre": "rock",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "InsideOut",
-      "url": null,
+      "url": "https://insideoutmusic.com/",
       "genre": "rock",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Frontiers",
-      "url": null,
+      "url": "https://frontiers.it/",
       "genre": "rock",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Mascot",
@@ -514,523 +554,783 @@
     },
     {
       "name": "Nuclear Blast",
-      "url": null,
+      "url": "https://nuclearblast.com/",
       "genre": "metal",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Century Media",
-      "url": null,
+      "url": "https://centurymedia.com/",
       "genre": "metal",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Metal Blade",
-      "url": null,
+      "url": "https://metalblade.com/",
       "genre": "metal",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Relapse",
-      "url": null,
+      "url": "https://relapse.com/",
       "genre": "metal",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Season of Mist",
-      "url": null,
+      "url": "https://season-of-mist.com/",
       "genre": "metal",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Napalm",
-      "url": null,
+      "url": "https://napalmrecords.com/",
       "genre": "metal",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Peaceville",
-      "url": null,
+      "url": "https://peaceville.com/",
       "genre": "metal",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Southern Lord",
-      "url": null,
+      "url": "https://southernlord.com/",
       "genre": "metal",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Rise Above",
-      "url": null,
+      "url": "https://riseaboverecords.com/",
       "genre": "metal",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Epitaph",
-      "url": null,
+      "url": "https://epitaph.com/",
       "genre": "punk",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Fat Wreck Chords",
-      "url": null,
+      "url": "https://fatwreck.com/",
       "genre": "punk",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Pure Noise",
-      "url": null,
+      "url": "https://purenoise.net/",
       "genre": "punk",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Dischord",
-      "url": null,
+      "url": "https://dischord.com/",
       "genre": "punk",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Blue Note",
-      "url": null,
+      "url": "https://bluenote.com/",
       "genre": "jazz",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "ECM",
-      "url": null,
+      "url": "https://ecmrecords.com/",
       "genre": "jazz",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "ACT",
-      "url": null,
+      "url": "https://actmusic.com/",
       "genre": "jazz",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Impulse!",
-      "url": null,
+      "url": "https://impulserecords.com/",
       "genre": "jazz",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Verve",
-      "url": null,
+      "url": "https://ververecords.com/",
       "genre": "jazz",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Concord Jazz",
-      "url": null,
+      "url": "https://concord.com/",
       "genre": "jazz",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Edition",
-      "url": null,
+      "url": "https://editionrecords.com/",
       "genre": "jazz",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "International Anthem",
-      "url": null,
+      "url": "https://intlanthem.com/",
       "genre": "jazz",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Mack Avenue",
-      "url": null,
+      "url": "https://mackavenue.com/",
       "genre": "jazz",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Candid",
-      "url": null,
+      "url": "https://candidrecords.com/",
       "genre": "jazz",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Criss Cross",
-      "url": null,
+      "url": "https://crisscrossjazz.com/",
       "genre": "jazz",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Smoke Sessions",
-      "url": null,
+      "url": "https://smokesessionsrecords.com/",
       "genre": "jazz",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Alligator",
-      "url": null,
+      "url": "https://alligator.com/",
       "genre": "blues",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Ruf",
-      "url": null,
+      "url": "https://rufrecords.de/",
       "genre": "blues",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Delmark",
-      "url": null,
+      "url": "https://delmark.com/",
       "genre": "blues",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Stony Plain",
-      "url": null,
+      "url": "https://stonyplainrecords.com/",
       "genre": "blues",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Provogue",
-      "url": null,
+      "url": "https://mascotlabelgroup.com/",
       "genre": "blues",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Blind Pig",
-      "url": null,
+      "url": "https://blindpigrecords.com/",
       "genre": "blues",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Forty Below",
-      "url": null,
+      "url": "https://fortybelowrecords.com/",
       "genre": "blues",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Gulf Coast",
-      "url": null,
+      "url": "https://gulfcoastrecords.net/",
       "genre": "blues",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Little Village",
-      "url": null,
+      "url": "https://littlevillagefoundation.com/",
       "genre": "blues",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "New West",
-      "url": null,
+      "url": "https://newwestrecords.com/",
       "genre": "roots",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Rounder",
-      "url": null,
+      "url": "https://rounder.com/",
       "genre": "roots",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Yep Roc",
-      "url": null,
+      "url": "https://yeproc.com/",
       "genre": "roots",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Bloodshot",
-      "url": null,
+      "url": "https://bloodshotrecords.com/",
       "genre": "roots",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Smithsonian Folkways",
-      "url": null,
+      "url": "https://folkways.si.edu/",
       "genre": "roots",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Signature Sounds",
-      "url": null,
+      "url": "https://signaturesounds.com/",
       "genre": "roots",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Thirty Tigers",
-      "url": null,
+      "url": "https://thirtytigers.com/",
       "genre": "roots",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Oh Boy",
-      "url": null,
+      "url": "https://ohboy.com/",
       "genre": "roots",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Red House",
-      "url": null,
+      "url": "https://redhouserecords.com/",
       "genre": "roots",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Free Dirt",
-      "url": null,
+      "url": "https://freedirt.net/",
       "genre": "roots",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Daptone",
-      "url": null,
+      "url": "https://daptonerecords.com/",
       "genre": "soul_funk",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Colemine",
-      "url": null,
+      "url": "https://coleminerecords.com/",
       "genre": "soul_funk",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Big Crown",
-      "url": null,
+      "url": "https://bigcrownrecords.com/",
       "genre": "soul_funk",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Stax",
-      "url": null,
+      "url": "https://staxrecords.com/",
       "genre": "soul_funk",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Tru Thoughts",
-      "url": null,
+      "url": "https://tru-thoughts.co.uk/",
       "genre": "soul_funk",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Acid Jazz",
-      "url": null,
+      "url": "https://acidjazz.co.uk/",
       "genre": "soul_funk",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Jalapeno",
-      "url": null,
+      "url": "https://jalapenorecords.com/",
       "genre": "soul_funk",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Motown",
-      "url": null,
+      "url": "https://motownrecords.com/",
       "genre": "soul_funk",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Brownswood",
-      "url": null,
+      "url": "https://brownswoodrecordings.com/",
       "genre": "soul_funk",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Timmion",
-      "url": null,
+      "url": "https://timmion.com/",
       "genre": "soul_funk",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Rhino",
-      "url": null,
+      "url": "https://rhino.com/",
       "genre": "archival",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Bear Family",
-      "url": null,
+      "url": "https://bear-family.com/",
       "genre": "archival",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Numero Group",
-      "url": null,
+      "url": "https://numerogroup.com/",
       "genre": "archival",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Light in the Attic",
-      "url": null,
+      "url": "https://lightintheattic.net/",
       "genre": "archival",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Ace",
-      "url": null,
+      "url": "https://acerecords.co.uk/",
       "genre": "archival",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Cherry Red",
-      "url": null,
+      "url": "https://cherryred.co.uk/",
       "genre": "archival",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Omnivore",
-      "url": null,
+      "url": "https://omnivorerecordings.com/",
       "genre": "archival",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Craft",
-      "url": null,
+      "url": "https://craftrecordings.com/",
       "genre": "archival",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Resonance",
-      "url": null,
+      "url": "https://resonancerecords.org/",
       "genre": "archival",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Real Gone Music",
-      "url": null,
+      "url": "https://realgonemusic.com/",
       "genre": "archival",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "Strut",
-      "url": null,
+      "url": "https://strut-records.com/",
       "genre": "archival",
       "kind": "label",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "candidate_unverified",
+        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+      }
     },
     {
       "name": "AllMusic",

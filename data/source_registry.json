@@ -125,8 +125,26 @@
       "url": "https://www.uncut.co.uk/",
       "genre": "rock",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "manual_only",
+      "enabled": false,
+      "audit": {
+        "date": "2026-12-05",
+        "references": [
+          "https://www.uncut.co.uk/robots.txt",
+          "https://m4ow.uk/socw/2.txt"
+        ]
+      },
+      "endpoint_review": {
+        "date": "2026-12-05",
+        "status": "automation_restricted",
+        "url": "https://www.uncut.co.uk/feed/",
+        "references": [
+          "https://www.uncut.co.uk/robots.txt",
+          "https://m4ow.uk/socw/2.txt"
+        ],
+        "notes": "The robots file delegates to a Search Only Terms contract that restricts automated extraction and dataset use. A reachable feed does not override those terms."
+      },
+      "notes": "Manual reference only. Do not automate the website or feed without written permission."
     },
     {
       "name": "Stereogum",
@@ -468,8 +486,26 @@
       "url": "https://www.nme.com/",
       "genre": "pop",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "manual_only",
+      "enabled": false,
+      "audit": {
+        "date": "2026-12-05",
+        "references": [
+          "https://nmenetworks.com/policies/nme-networks-terms-of-use",
+          "https://www.nme.com/robots.txt"
+        ]
+      },
+      "endpoint_review": {
+        "date": "2026-12-05",
+        "status": "automation_restricted",
+        "url": "https://www.nme.com/feed/",
+        "references": [
+          "https://nmenetworks.com/policies/nme-networks-terms-of-use",
+          "https://www.nme.com/robots.txt"
+        ],
+        "notes": "Current terms expressly prohibit bots, crawlers, scrapers, systematic collection and metadata harvesting except narrow search/social previews. The RSS endpoint is therefore not collected."
+      },
+      "notes": "Manual reference only. Do not automate the website or feed without express permission."
     },
     {
       "name": "Clash",
@@ -779,8 +815,49 @@
       "url": "https://thebluegrasssituation.com/",
       "genre": "roots",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested",
+      "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-05",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://thebluegrasssituation.com/feed/",
+        "references": [
+          "https://thebluegrasssituation.com/",
+          "https://thebluegrasssituation.com/feed/",
+          "https://thebluegrasssituation.com/robots.txt",
+          "https://thebluegrasssituation.com/privacy-policy/"
+        ],
+        "role": "publisher-hosted RSS subscription; announcement discovery shadow only",
+        "shadow": {
+          "status": "complete",
+          "announcements": 20,
+          "errors": 0,
+          "candidates": 0,
+          "research": 0,
+          "validation": "local bounded live parse 2026-12-05"
+        }
+      },
+      "feeds": [
+        {
+          "group": "roots",
+          "url": "https://thebluegrasssituation.com/feed/"
+        }
+      ],
+      "endpoint_review": {
+        "date": "2026-12-05",
+        "status": "feed_validated",
+        "url": "https://thebluegrasssituation.com/feed/",
+        "references": [
+          "https://thebluegrasssituation.com/",
+          "https://thebluegrasssituation.com/feed/",
+          "https://thebluegrasssituation.com/robots.txt",
+          "https://thebluegrasssituation.com/privacy-policy/"
+        ],
+        "notes": "The publisher-hosted RSS endpoint parses cleanly. The robots policy does not disallow the feed and the published privacy policy contains no conflicting collection term; collection remains a bounded, noncommercial shadow."
+      },
+      "notes": "RSS transport and announcement extraction validated. The current headline window yielded no candidates; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "SoulTracks",

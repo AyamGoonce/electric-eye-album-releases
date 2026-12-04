@@ -8,29 +8,28 @@ HTTP response alone never advances a source through the qualification ladder.
 
 ## Source integration
 
-The current work retains all 138 registered providers, adds a registry-driven
-adapter layer, and qualifies 50 publisher-advertised RSS feeds across
-general/rock, metal, punk, jazz, blues, folk, country, soul/funk and archival
-coverage. Official homepage metadata advertised each feed. Applicable robots
-policies were reviewed (two feed hosts had no available robots file), and every
-endpoint was parsed with bounded requests. They are recorded as
-`adapter_tested`, not production-ready or editorially verified.
+The current work retains all 138 registered providers and adds a
+registry-driven adapter layer across general/rock, metal, punk, jazz, blues,
+folk, country, soul/funk and archival coverage. Feed/API ownership, applicable
+robots policies and published terms are reviewed before activation, and every
+qualified endpoint is parsed with bounded requests. Adapter-tested sources are
+not production-ready or editorially verified.
 
 Current registry state:
 
 - Total registered: 138
-- Access-qualified: 59 (58 feed/API/calendar sources plus the MusicBrainz core dataset)
-- Adapter assigned and tested against live transport: 58
+- Access-qualified: 60 (59 feed/API/calendar sources plus the MusicBrainz core dataset)
+- Adapter assigned and tested against live transport: 59
 - Additional importer implemented, awaiting resource-bounded live validation: 1
 - Successfully shadow-validated: 6
-- Adapter-tested: 52
+- Adapter-tested: 53
 - Latest unified-shadow result: 58 complete, 0 partial, 0 failed
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
 - Permitted but awaiting live validation: 1 (`MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
-- Manual-only: 2 (`Bandcamp Daily`, `AllMusic`)
-- Audit/qualification pending: 77
-- Remaining before every registry entry is integrated or justified: 78
+- Manual-only: 4 (`Bandcamp Daily`, `AllMusic`, `Uncut`, `NME`)
+- Audit/qualification pending: 74
+- Remaining before every registry entry is integrated or justified: 75
 
 The eleven sources added in this batch are Stereogum, Heavy Music HQ, Decibel,
 Dying Scene, Prog Report, Jazzfuel, Blues Blast, KLOF Mag, Saving Country
@@ -100,6 +99,17 @@ albums with full dates and valid release-group identities. The bounded live
 probe returned 746 releases and 282 deduplicated album candidates. They remain
 unverified open-metadata candidates; the adapter collects no artwork, audio,
 user history or personal data and is not production-enabled.
+
+The next terms-first review resolved three more registry entries. The Bluegrass
+Situation's publisher-hosted RSS feed parsed 20 announcements without error;
+its current window produced no candidates or research items, so it remains an
+unproven shadow source. Uncut was moved to `manual_only` because its robots file
+delegates to a Search Only Terms contract restricting automated extraction and
+dataset use. NME was also moved to `manual_only`: its current terms expressly
+prohibit bots, crawlers, systematic collection and metadata harvesting outside
+a narrow search/social-preview exception. Reachable RSS endpoints did not
+override either publisher's terms, and neither restricted feed is configured
+for collection.
 
 ## Implementation state
 
@@ -216,7 +226,7 @@ readiness.
 
 ## Blockers and deferred work
 
-- 77 providers still need official endpoint, terms/feed, date-semantics and
+- 74 providers still need official endpoint, terms/feed, date-semantics and
   access qualification. Reachability and robots permission are not sufficient.
 - `SmoothJazz` has a parseable new-music feed but no established dated yield;
   its structurally unusable press feed remains documented under

@@ -27,9 +27,9 @@ Current registry state:
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
 - Permitted but awaiting live validation: 1 (`MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
-- Manual-only: 4 (`Bandcamp Daily`, `AllMusic`, `Uncut`, `NME`)
-- Audit/qualification pending: 74
-- Remaining before every registry entry is integrated or justified: 75
+- Manual-only: 6 (`Bandcamp Daily`, `AllMusic`, `Uncut`, `NME`, `Sputnikmusic`, `Album of the Year`)
+- Audit/qualification pending: 72
+- Remaining before every registry entry is integrated or justified: 73
 
 The eleven sources added in this batch are Stereogum, Heavy Music HQ, Decibel,
 Dying Scene, Prog Report, Jazzfuel, Blues Blast, KLOF Mag, Saving Country
@@ -110,6 +110,14 @@ prohibit bots, crawlers, systematic collection and metadata harvesting outside
 a narrow search/social-preview exception. Reachable RSS endpoints did not
 override either publisher's terms, and neither restricted feed is configured
 for collection.
+
+The following aggregator review resolved Sputnikmusic and Album of the Year as
+`manual_only`. Sputnikmusic's official terms prohibit unauthorized spidering,
+scraping, data mining, harvesting and other automated gathering. Album of the
+Year's official terms prohibit automated access, systematic retrieval, bots,
+scrapers and data-gathering tools without written permission. Neither source
+has an adapter or automated endpoint; Album of the Year's invitation to request
+API/data-partnership access is recorded without treating it as permission.
 
 ## Implementation state
 
@@ -237,7 +245,7 @@ no source was promoted to production readiness.
 
 ## Blockers and deferred work
 
-- 74 providers still need official endpoint, terms/feed, date-semantics and
+- 72 providers still need official endpoint, terms/feed, date-semantics and
   access qualification. Reachability and robots permission are not sufficient.
 - `SmoothJazz` has a parseable new-music feed but no established dated yield;
   its structurally unusable press feed remains documented under

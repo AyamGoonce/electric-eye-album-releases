@@ -6,16 +6,48 @@
       "url": "https://www.sputnikmusic.com/newreleases/upcoming/",
       "genre": "general",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "manual_only",
+      "enabled": false,
+      "audit": {
+        "date": "2026-12-05",
+        "references": [
+          "https://www.sputnikmusic.com/terms.php"
+        ]
+      },
+      "endpoint_review": {
+        "date": "2026-12-05",
+        "status": "automation_restricted",
+        "url": "https://www.sputnikmusic.com/newreleases/upcoming/",
+        "references": [
+          "https://www.sputnikmusic.com/terms.php"
+        ],
+        "notes": "The official terms prohibit unauthorized spidering, scraping, data mining, harvesting and other automated gathering. No automated endpoint is configured."
+      },
+      "notes": "Manual reference only. Do not automate without express authorization."
     },
     {
       "name": "Album of the Year",
       "url": "https://www.albumoftheyear.org/",
       "genre": "general",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "manual_only",
+      "enabled": false,
+      "audit": {
+        "date": "2026-12-05",
+        "references": [
+          "https://www.albumoftheyear.org/terms-of-use/"
+        ]
+      },
+      "endpoint_review": {
+        "date": "2026-12-05",
+        "status": "automation_restricted",
+        "url": "https://www.albumoftheyear.org/",
+        "references": [
+          "https://www.albumoftheyear.org/terms-of-use/"
+        ],
+        "notes": "The official terms prohibit automated or non-human access, systematic retrieval, bots, scrapers and data-gathering tools without written permission."
+      },
+      "notes": "Manual reference only. The publisher invites requests for written API/data-partnership permission, but none is assumed."
     },
     {
       "name": "Metacritic",

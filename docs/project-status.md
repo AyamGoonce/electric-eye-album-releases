@@ -24,7 +24,7 @@ Current registry state:
 - Additional importer implemented, awaiting resource-bounded live validation: 1
 - Successfully shadow-validated: 6
 - Adapter-tested: 46
-- Latest unified-shadow result: 47 complete, 0 partial, 0 failed
+- Latest unified-shadow result: 52 complete, 0 partial, 0 failed
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
 - Permitted but awaiting live validation: 1 (`MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
@@ -88,6 +88,9 @@ and accuracy are still unproven. No source was enabled or promoted.
   registry-selected adapter layer and one normalized candidate contract.
 - Source failures remain isolated, collection is source-budgeted and
   deadline-bounded, and malformed candidate rows fail only their source.
+- The unified workflow uploads its diagnostic artifact and then fails the job
+  if any qualified source is partial, failed, deferred, missing an adapter or
+  reports an unknown state. A green run therefore cannot conceal source loss.
 - A failed Wikidata fallback slice is subdivided once under a ten-request cap;
   unrecovered coverage remains explicitly partial instead of being reported as
   complete. The post-push live shadow recovered all fallback slices.
@@ -149,9 +152,24 @@ reviewed exclusion explicitly. Wikidata completed with 15 rows. Transport
 completion still does not establish editorial accuracy, unique yield, public
 reuse clearance or production readiness.
 
+Commit `8762697` added the fifth feed batch. Validation run `47398251573`
+passed all 81 tests. The first unified run, `47398281139`, completed in 3
+minutes 9 seconds but its downloaded artifact exposed a transient
+HeavyMusicGuide runner-network failure: 51 complete sources, one failed source,
+86 gated sources, 22 candidates and 39 research items. The provider endpoint
+then returned HTTP 200 in a direct bounded reachability check. Retry run
+`47399081835` completed in 2 minutes 57 seconds; its artifact contained 52
+complete sources, zero partial or failed sources, 86 gated sources, 81
+candidates and 39 research items. HeavyMusicGuide recovered its 59 candidates.
+The five new sources all completed with zero feed errors: Metal Injection
+produced one candidate and one research item, Pitchfork produced two research
+items, and Clash, All About Jazz and Holler produced no current candidates.
+The transient green-with-failed-artifact result prompted the strict post-upload
+health gate described above; local validation now passes all 84 tests.
+
 ## Blockers and deferred work
 
-- 88 providers still need official endpoint, terms/feed, date-semantics and
+- 83 providers still need official endpoint, terms/feed, date-semantics and
   access qualification. Reachability and robots permission are not sufficient.
 - `SmoothJazz` has a parseable new-music feed but no established dated yield;
   its structurally unusable press feed remains documented under
@@ -173,13 +191,11 @@ reuse clearance or production readiness.
 
 ## Next actions
 
-1. Run and inspect the unified shadow for all 52 active adapters, then retain
-   complete/partial/failed evidence without production promotion.
-2. Qualify the next publisher-advertised feed batch using official evidence,
+1. Qualify the next publisher-advertised feed batch using official evidence,
    then reuse the RSS adapter without provider-specific orchestration.
-3. Give calendar/catalogue sources dedicated adapters where generic headline
+2. Give calendar/catalogue sources dedicated adapters where generic headline
    triage yields zero candidates, starting with MusicAvis.
-4. Validate the MusicBrainz core importer with a documented, bounded sample or
+3. Validate the MusicBrainz core importer with a documented, bounded sample or
    table subset before permitting any full dump on GitHub runners.
-5. Connect normalized candidates to persistent inventory and the research queue,
+4. Connect normalized candidates to persistent inventory and the research queue,
    then add source-health and unexpected-empty regression reporting.

@@ -24,7 +24,7 @@ jobs:
           from engine.wikidata import discover
           import json
           today=date.today()
-          result=discover(today.isoformat(),(today+timedelta(days=180)).isoformat(),user_agent="ElectricEyeAlbumReleases/0.1 (https://github.com/AyamGoonce/electric-eye-album-releases)")
+          result=discover(today.isoformat(),(today+timedelta(days=30)).isoformat(),user_agent="ElectricEyeAlbumReleases/0.1 (https://github.com/AyamGoonce/electric-eye-album-releases)")
           print(json.dumps({"status":result["status"],"count":len(result["rows"]),"error":result.get("error")}))
           with open("shadow-wikidata.json","w") as f:
               json.dump(result,f,indent=2)

@@ -1611,7 +1611,7 @@
       "url": "https://metal.musicavis.ca/",
       "genre": "metal",
       "kind": "calendar_feed",
-      "status": "adapter_tested",
+      "status": "shadow_validated",
       "adapter": "rss",
       "enabled": false,
       "audit": {
@@ -1622,7 +1622,13 @@
         "references": [
           "https://metal.musicavis.ca/"
         ],
-        "role": "explicit public RSS subscription; shadow only"
+        "role": "explicit public RSS subscription; shadow only",
+        "shadow": {
+          "run_id": 47382025622,
+          "announcements": 10,
+          "candidates": 0,
+          "errors": 0
+        }
       },
       "feeds": [
         {
@@ -1630,7 +1636,7 @@
           "url": "https://metal.musicavis.ca/calendar/feed.xml"
         }
       ],
-      "notes": "Derived from Wikipedia; not independent corroboration. Public reuse requires attribution/license review."
+      "notes": "Derived from Wikipedia; not independent corroboration. Public reuse requires attribution/license review. Generic headline parser yielded no album candidates; dedicated adapter needed."
     }
   ]
 }

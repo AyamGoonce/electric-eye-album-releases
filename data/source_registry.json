@@ -1525,6 +1525,26 @@
       "status": "audit_pending",
       "enabled": false,
       "notes": "Explicit RSS subscription for music releases; verify date semantics and reuse conditions."
+    },
+    {
+      "name": "HeavyMusicGuide",
+      "url": "https://heavyguide.no/feeds",
+      "genre": "metal",
+      "kind": "calendar_feed",
+      "status": "adapter_tested",
+      "enabled": false,
+      "adapter": "ical",
+      "audit": {
+        "date": "2026-12-04",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://heavyguide.no/feed/upcoming.ics",
+        "references": [
+          "https://heavyguide.no/feeds"
+        ],
+        "role": "explicit calendar subscription; shadow reading only"
+      },
+      "notes": "Provider explicitly invites calendar subscriptions. Public redistribution not cleared; no production activation."
     }
   ]
 }

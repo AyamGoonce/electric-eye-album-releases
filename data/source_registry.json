@@ -35,7 +35,7 @@
     },
     {
       "name": "Norman Records",
-      "url": "https://www.normanrecords.com/",
+      "url": "https://www.normanrecords.com/features/upcoming-album-releases/",
       "genre": "general",
       "kind": "publication",
       "status": "audit_pending",
@@ -482,7 +482,7 @@
     },
     {
       "name": "Mascot",
-      "url": null,
+      "url": "https://www.mascotlabelgroup.com/blogs/news",
       "genre": "rock",
       "kind": "label",
       "status": "audit_pending",
@@ -1028,19 +1028,54 @@
       "url": "https://musicbrainz.org/doc/MusicBrainz_API",
       "genre": "general",
       "kind": "metadata_api",
-      "status": "permitted",
+      "status": "audit_pending",
       "enabled": false,
-      "notes": "Core CC0 metadata only; review API commercial-use requirements before live execution. Exclude supplementary tags/ratings from public export; use identified user agent and <=1 request/sec.",
+      "notes": "Hosted API free for noncommercial use only; affiliate-supported site requires confirmation. Core CC0 data dumps are a separate possible route.",
       "audit": {
         "date": "2026-12-04",
         "references": [
           "https://musicbrainz.org/doc/About/Data_License",
           "https://musicbrainz.org/doc/MusicBrainz_API/Rate_Limiting",
-          "https://musicbrainz.org/doc/MusicBrainz_API/Search/ReleaseGroupSearch"
+          "https://musicbrainz.org/doc/MusicBrainz_API/Search/ReleaseGroupSearch",
+          "https://musicbrainz.org/doc/MusicBrainz_API"
         ],
         "endpoint": "https://musicbrainz.org/ws/2/release-group",
         "role": "discovery and identity enrichment"
       }
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:WikiProject_Music",
+      "genre": "general",
+      "kind": "metadata_api",
+      "status": "audit_pending",
+      "enabled": false,
+      "notes": "CC0 structured data; check query service policy and measure forthcoming release coverage."
+    },
+    {
+      "name": "Press Noise",
+      "url": "https://www.pressnoise.com/rss-feeds/",
+      "genre": "general",
+      "kind": "press_release_feed",
+      "status": "audit_pending",
+      "enabled": false,
+      "notes": "Explicit genre feeds including soul/jazz/blues and folk/country/Americana; verify reuse terms."
+    },
+    {
+      "name": "MusicRow",
+      "url": "https://musicrow.com/rss-feed/",
+      "genre": "country",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Record Store Day",
+      "url": "https://recordstoreday.com/Preorders?view=thumbs",
+      "genre": "general",
+      "kind": "retail",
+      "status": "audit_pending",
+      "enabled": false
     }
   ]
 }

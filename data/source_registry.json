@@ -85,7 +85,15 @@
       "genre": "rock",
       "kind": "publication",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "endpoint_review": {
+        "status": "feed_candidate",
+        "url": "https://www.stereogum.com/feed/",
+        "references": [
+          "https://www.rsscatalog.com/Music"
+        ],
+        "notes": "Third-party feed directory; confirm publisher feed and applicable terms before collection."
+      }
     },
     {
       "name": "BrooklynVegan",
@@ -125,7 +133,14 @@
       "genre": "metal",
       "kind": "publication",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "notes": "Terms restrict commercial use; RSS republication only unchanged. Keep automated extraction pending explicit scope review.",
+      "endpoint_review": {
+        "status": "terms_review_required",
+        "references": [
+          "https://loudwire.com/terms/"
+        ]
+      }
     },
     {
       "name": "Metal Underground",
@@ -630,8 +645,12 @@
       "status": "audit_pending",
       "enabled": false,
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+        "status": "feed_candidate",
+        "url": "https://www.metalblade.com/us/feed",
+        "references": [
+          "https://rss.feedspot.com/metal_music_rss_feeds/"
+        ],
+        "notes": "Third-party feed directory; confirm publisher feed and applicable terms before collection."
       }
     },
     {
@@ -654,8 +673,12 @@
       "status": "audit_pending",
       "enabled": false,
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
+        "status": "catalogue_identified",
+        "url": "https://www.season-of-mist.com/catalog/",
+        "references": [
+          "https://www.season-of-mist.com/catalog/",
+          "https://www.season-of-mist.com/news/?sort=none"
+        ]
       }
     },
     {
@@ -1501,7 +1524,7 @@
       "kind": "publication",
       "status": "audit_pending",
       "enabled": false,
-      "notes": "Monthly album/EP section contains dated artist/title/label rows. Offline parser implemented; automated collection permission remains unconfirmed.",
+      "notes": "Monthly album/EP section contains dated artist/title/label rows. Offline parser implemented; automated collection permission remains unconfirmed. Publisher RSS landing page lists monthly calendar articles; XML endpoint remains unconfirmed.",
       "endpoint_review": {
         "status": "parser_implemented_access_pending",
         "url": "https://musicrow.com/2026/12/mark-your-calendar-december-2026/",

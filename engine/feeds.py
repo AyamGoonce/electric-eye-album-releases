@@ -33,6 +33,14 @@ def parse_feed(payload, source_url):
                 fields[key]=(child.text or "").strip()
         title=fields.get("title","")
         url=urljoin(source_url,links[0].strip()) if links and links[0].strip() else ""
+        # RSS GUID is a permalink by default, unless explicitly marked otherwise.
+        if not url:
+            for child in entry:
+                if tag(child)=="guid" and child.get("isPermaLink","true").lower()=="true":
+                    candidate=(child.text or "").strip()
+                    if urlsplit(candidate).scheme in {"http","https"} and urlsplit(candidate).netloc:
+                        url=candidate
+                        break
         if not title or not url or urlsplit(url).scheme not in {"http","https"}:
             errors.append("missing_announcement_identity")
             continue

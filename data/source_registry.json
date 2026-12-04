@@ -1094,6 +1094,35 @@
       "kind": "retail",
       "status": "audit_pending",
       "enabled": false
+    },
+    {
+      "name": "MusicBrainz core data dumps",
+      "url": "https://musicbrainz.org/doc/MusicBrainz_Database/Download",
+      "genre": "general",
+      "kind": "open_dataset",
+      "status": "permitted",
+      "enabled": false,
+      "audit": {
+        "date": "2026-12-04",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://musicbrainz.org/doc/MusicBrainz_Database/Download",
+        "references": [
+          "https://musicbrainz.org/doc/About/Data_License",
+          "https://metabrainz.org/datasets/postgres-dumps"
+        ],
+        "role": "core metadata only"
+      },
+      "notes": "CC0 core tables; exclude supplementary data. Do not fetch full dumps on daily runners until size and resource budget evaluated."
+    },
+    {
+      "name": "Apple iTunes Search API",
+      "url": "https://performance-partners.apple.com/search-api",
+      "genre": "general",
+      "kind": "metadata_api",
+      "status": "audit_pending",
+      "enabled": false,
+      "notes": "Targeted album lookup candidate; review terms and rate limits. Not a comprehensive future release discovery endpoint; no artwork or preview retention."
     }
   ]
 }

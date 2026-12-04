@@ -14,12 +14,12 @@ Discover -> normalize -> resolve identity -> verify dates -> classify genre -> a
 Preserve existing verified future records on source failure; expire by date independently; require affirmative evidence for cancellation or changed dates. Stable release IDs must survive postponements. Unknown identities and conflicting evidence go to a persistent research queue.
  
 ## Editorial scope
-Rock, punk, metal and pop coverage must not be reduced to expand jazz, blues, folk, country, soul, funk and roots. No global selection quota. Multi-genre classification; genre-specific evidence; no mandatory popularity threshold. Existing manually selected releases are positive examples, not an exhaustive allowlist. Absence from the seed is not negative evidence.
+Rock, punk, metal and pop coverage must not be reduced to expand jazz, blues, folk, country, soul, funk and roots. No global selection quota. Multi-genre classification; genre-specific evidence; no mandatory popularity threshold. Build the inventory independently from documented source evidence. Existing Electric Eye coverage is optional positive evidence, never a prerequisite.
 Separate discovery inventory from public selection. Prefer albums; selectively include EPs, live albums, archival releases and substantial reissues. Exclude singles and cosmetic variants by default. Keep verified TBA records separate. Use official digital/international date with territory exceptions recorded.
 
 ## Build gates
 1. Source registry: candidate list, endpoint, access policy, adapter, test fixtures, unique yield and health.
-2. Seed import: preserve original entries and compare coverage.
+2. Independent baseline inventory and cross-genre discovery benchmark; no spreadsheet import required.
 3. Reusable adapters, persistent identity and evidence schemas.
 4. Editorial calibration against cross-genre positive and negative samples.
 5. Retention, overrides, deduplication, verification and regression tests.

@@ -4,7 +4,7 @@ import time
 from pathlib import Path
 from urllib.request import Request,urlopen
 from engine.adapters import build_adapters
-from engine.source_batch import run_batch
+from engine.source_batch import MAX_SOURCES, run_batch
 
 AGENT="ElectricEyeAlbumReleases/0.1 (https://github.com/AyamGoonce/electric-eye-album-releases)"
 
@@ -22,7 +22,9 @@ def run(sources, *, read=fetch, pause=time.sleep, deadline=600):
     prepared=[dict(source,adapter="rss") if source.get("feeds") and not source.get("adapter") else source
               for source in sources]
     adapters=build_adapters(read=read,pause=pause,expired=expired)
-    return run_batch(prepared,adapters,max_sources=60,should_defer=expired)["sources"]
+    return run_batch(prepared, adapters,
+                     max_sources=min(len(prepared), MAX_SOURCES),
+                     should_defer=expired)["sources"]
 
 if __name__=="__main__":
     sources=json.loads(Path("data/source_registry.json").read_text())["sources"]

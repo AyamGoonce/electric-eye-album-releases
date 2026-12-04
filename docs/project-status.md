@@ -156,8 +156,9 @@ API/data-partnership access is recorded without treating it as permission.
 - Structurally relevant but incomplete album announcements are retained in a
   validated research collection; generic news, reviews and singles are kept
   out to control noise.
-- The bounded unified runner now covers up to 60 qualified providers under the
-  existing wall-clock deadline, rather than silently deferring this batch.
+- The bounded unified runner now supports the complete 138-source registry
+  under the existing wall-clock deadline; sources beyond the deadline remain
+  explicitly deferred and fail the strict health gate.
 - The MusicBrainz CC0 core-dump importer is streaming and bounded-memory, but a
   safe download/storage/runtime envelope has not yet been validated.
 - No source is enabled, no scheduled discovery is active, and no publication

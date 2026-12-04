@@ -2,8 +2,10 @@
 from engine.source_gate import can_collect
 from engine.adapters import validate_candidate, validate_research_item
 
+MAX_SOURCES = 200
+
 def run_batch(sources, adapters, *, max_sources=12, should_defer=lambda: False):
-    if not isinstance(max_sources,int) or not 1<=max_sources<=60:
+    if not isinstance(max_sources,int) or not 1<=max_sources<=MAX_SOURCES:
         raise ValueError("Invalid source budget")
     results={}
     attempted=0

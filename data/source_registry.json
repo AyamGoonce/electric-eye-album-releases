@@ -1075,9 +1075,42 @@
       "url": "https://www.pressnoise.com/rss-feeds/",
       "genre": "general",
       "kind": "press_release_feed",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
-      "notes": "Explicit genre feeds including soul/jazz/blues and folk/country/Americana; verify reuse terms."
+      "notes": "Publisher explicitly invites feed reader access. Shadow read only; do not republish headlines, text or artwork; factual release extraction and reuse subject to separate review.",
+      "audit": {
+        "date": "2026-12-04",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://www.pressnoise.com/?feed=pn-feed&group=soul",
+        "references": [
+          "https://www.pressnoise.com/rss-feeds/",
+          "https://www.pressnoise.com/terms/"
+        ],
+        "role": "RSS reading for announcement discovery only"
+      },
+      "feeds": [
+        {
+          "group": "rock",
+          "url": "https://www.pressnoise.com/?feed=pn-feed&group=rock"
+        },
+        {
+          "group": "metal",
+          "url": "https://www.pressnoise.com/?feed=pn-feed&group=metal"
+        },
+        {
+          "group": "pop",
+          "url": "https://www.pressnoise.com/?feed=pn-feed&group=pop"
+        },
+        {
+          "group": "soul",
+          "url": "https://www.pressnoise.com/?feed=pn-feed&group=soul"
+        },
+        {
+          "group": "folk",
+          "url": "https://www.pressnoise.com/?feed=pn-feed&group=folk"
+        }
+      ]
     },
     {
       "name": "MusicRow",

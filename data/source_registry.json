@@ -1,0 +1,1022 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "name": "Sputnikmusic",
+      "url": "https://www.sputnikmusic.com/newreleases/upcoming/",
+      "genre": "general",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Album of the Year",
+      "url": "https://www.albumoftheyear.org/",
+      "genre": "general",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Metacritic",
+      "url": "https://www.metacritic.com/browse/albums/release-date/coming-soon/date",
+      "genre": "general",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "No Ripcord",
+      "url": "https://www.noripcord.com/release-schedule/",
+      "genre": "general",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Norman Records",
+      "url": "https://www.normanrecords.com/",
+      "genre": "general",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Pause & Play",
+      "url": "https://www.pauseandplay.com/",
+      "genre": "general",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Louder",
+      "url": "https://www.loudersound.com/",
+      "genre": "rock",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Mojo",
+      "url": "https://www.mojo4music.com/",
+      "genre": "rock",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Uncut",
+      "url": "https://www.uncut.co.uk/",
+      "genre": "rock",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Stereogum",
+      "url": "https://www.stereogum.com/",
+      "genre": "rock",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "BrooklynVegan",
+      "url": "https://www.brooklynvegan.com/",
+      "genre": "rock",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Prog Report",
+      "url": "https://progreport.com/",
+      "genre": "rock",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Ultimate Classic Rock",
+      "url": "https://ultimateclassicrock.com/",
+      "genre": "rock",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Metal Archives",
+      "url": "https://www.metal-archives.com/release/upcoming",
+      "genre": "metal",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Loudwire",
+      "url": "https://loudwire.com/",
+      "genre": "metal",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Metal Underground",
+      "url": "https://www.metalunderground.com/",
+      "genre": "metal",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Heavy Music HQ",
+      "url": "https://heavymusichq.com/",
+      "genre": "metal",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Blabbermouth",
+      "url": "https://blabbermouth.net/",
+      "genre": "metal",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Decibel",
+      "url": "https://www.decibelmagazine.com/",
+      "genre": "metal",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Metal Injection",
+      "url": "https://metalinjection.net/",
+      "genre": "metal",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Punknews",
+      "url": "https://www.punknews.org/",
+      "genre": "punk",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Dying Scene",
+      "url": "https://dyingscene.com/",
+      "genre": "punk",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "New Noise",
+      "url": "https://newnoisemagazine.com/",
+      "genre": "punk",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Billboard",
+      "url": "https://www.billboard.com/",
+      "genre": "pop",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "NME",
+      "url": "https://www.nme.com/",
+      "genre": "pop",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Clash",
+      "url": "https://www.clashmusic.com/",
+      "genre": "pop",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Pitchfork",
+      "url": "https://pitchfork.com/",
+      "genre": "pop",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Jazzfuel",
+      "url": "https://jazzfuel.com/jazz-releases/",
+      "genre": "jazz",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Marlbank",
+      "url": "https://marlbank.net/",
+      "genre": "jazz",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Jazzwise",
+      "url": "https://www.jazzwise.com/",
+      "genre": "jazz",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "DownBeat",
+      "url": "https://downbeat.com/",
+      "genre": "jazz",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "All About Jazz",
+      "url": "https://www.allaboutjazz.com/",
+      "genre": "jazz",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Presto Music",
+      "url": "https://www.prestomusic.com/jazz",
+      "genre": "jazz",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "JazzWeek",
+      "url": "https://www.jazzweek.com/adds/",
+      "genre": "jazz",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Blues Magazine",
+      "url": "https://www.thebluesmagazine.com/release-radar/",
+      "genre": "blues",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Blues Blast",
+      "url": "https://www.bluesblastmagazine.com/",
+      "genre": "blues",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Blues Matters",
+      "url": "https://bluesmatters.com/",
+      "genre": "blues",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "KLOF Mag",
+      "url": "https://klofmag.com/",
+      "genre": "folk",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Songlines",
+      "url": "https://www.songlines.co.uk/",
+      "genre": "folk",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Saving Country Music",
+      "url": "https://savingcountrymusic.com/",
+      "genre": "country",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Holler",
+      "url": "https://holler.country/",
+      "genre": "country",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "The Boot",
+      "url": "https://theboot.com/",
+      "genre": "country",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "No Depression",
+      "url": "https://www.nodepression.com/",
+      "genre": "roots",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Americana UK",
+      "url": "https://americana-uk.com/",
+      "genre": "roots",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "The Bluegrass Situation",
+      "url": "https://thebluegrasssituation.com/",
+      "genre": "roots",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "SoulTracks",
+      "url": "https://soultracks.com/",
+      "genre": "soul_funk",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Stereofox",
+      "url": "https://www.stereofox.com/",
+      "genre": "soul_funk",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Bandcamp Daily",
+      "url": "https://daily.bandcamp.com/",
+      "genre": "soul_funk",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Blues & Soul",
+      "url": "https://www.bluesandsoul.com/",
+      "genre": "soul_funk",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Sub Pop",
+      "url": null,
+      "genre": "rock",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Matador",
+      "url": null,
+      "genre": "rock",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "4AD",
+      "url": null,
+      "genre": "rock",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Domino",
+      "url": null,
+      "genre": "rock",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Merge",
+      "url": null,
+      "genre": "rock",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Partisan",
+      "url": null,
+      "genre": "rock",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Bella Union",
+      "url": null,
+      "genre": "rock",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "earMUSIC",
+      "url": null,
+      "genre": "rock",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "InsideOut",
+      "url": null,
+      "genre": "rock",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Frontiers",
+      "url": null,
+      "genre": "rock",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Mascot",
+      "url": null,
+      "genre": "rock",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Nuclear Blast",
+      "url": null,
+      "genre": "metal",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Century Media",
+      "url": null,
+      "genre": "metal",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Metal Blade",
+      "url": null,
+      "genre": "metal",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Relapse",
+      "url": null,
+      "genre": "metal",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Season of Mist",
+      "url": null,
+      "genre": "metal",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Napalm",
+      "url": null,
+      "genre": "metal",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Peaceville",
+      "url": null,
+      "genre": "metal",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Southern Lord",
+      "url": null,
+      "genre": "metal",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Rise Above",
+      "url": null,
+      "genre": "metal",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Epitaph",
+      "url": null,
+      "genre": "punk",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Fat Wreck Chords",
+      "url": null,
+      "genre": "punk",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Pure Noise",
+      "url": null,
+      "genre": "punk",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Dischord",
+      "url": null,
+      "genre": "punk",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Blue Note",
+      "url": null,
+      "genre": "jazz",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "ECM",
+      "url": null,
+      "genre": "jazz",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "ACT",
+      "url": null,
+      "genre": "jazz",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Impulse!",
+      "url": null,
+      "genre": "jazz",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Verve",
+      "url": null,
+      "genre": "jazz",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Concord Jazz",
+      "url": null,
+      "genre": "jazz",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Edition",
+      "url": null,
+      "genre": "jazz",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "International Anthem",
+      "url": null,
+      "genre": "jazz",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Mack Avenue",
+      "url": null,
+      "genre": "jazz",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Candid",
+      "url": null,
+      "genre": "jazz",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Criss Cross",
+      "url": null,
+      "genre": "jazz",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Smoke Sessions",
+      "url": null,
+      "genre": "jazz",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Alligator",
+      "url": null,
+      "genre": "blues",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Ruf",
+      "url": null,
+      "genre": "blues",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Delmark",
+      "url": null,
+      "genre": "blues",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Stony Plain",
+      "url": null,
+      "genre": "blues",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Provogue",
+      "url": null,
+      "genre": "blues",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Blind Pig",
+      "url": null,
+      "genre": "blues",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Forty Below",
+      "url": null,
+      "genre": "blues",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Gulf Coast",
+      "url": null,
+      "genre": "blues",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Little Village",
+      "url": null,
+      "genre": "blues",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "New West",
+      "url": null,
+      "genre": "roots",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Rounder",
+      "url": null,
+      "genre": "roots",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Yep Roc",
+      "url": null,
+      "genre": "roots",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Bloodshot",
+      "url": null,
+      "genre": "roots",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Smithsonian Folkways",
+      "url": null,
+      "genre": "roots",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Signature Sounds",
+      "url": null,
+      "genre": "roots",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Thirty Tigers",
+      "url": null,
+      "genre": "roots",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Oh Boy",
+      "url": null,
+      "genre": "roots",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Red House",
+      "url": null,
+      "genre": "roots",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Free Dirt",
+      "url": null,
+      "genre": "roots",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Daptone",
+      "url": null,
+      "genre": "soul_funk",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Colemine",
+      "url": null,
+      "genre": "soul_funk",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Big Crown",
+      "url": null,
+      "genre": "soul_funk",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Stax",
+      "url": null,
+      "genre": "soul_funk",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Tru Thoughts",
+      "url": null,
+      "genre": "soul_funk",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Acid Jazz",
+      "url": null,
+      "genre": "soul_funk",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Jalapeno",
+      "url": null,
+      "genre": "soul_funk",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Motown",
+      "url": null,
+      "genre": "soul_funk",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Brownswood",
+      "url": null,
+      "genre": "soul_funk",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Timmion",
+      "url": null,
+      "genre": "soul_funk",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Rhino",
+      "url": null,
+      "genre": "archival",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Bear Family",
+      "url": null,
+      "genre": "archival",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Numero Group",
+      "url": null,
+      "genre": "archival",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Light in the Attic",
+      "url": null,
+      "genre": "archival",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Ace",
+      "url": null,
+      "genre": "archival",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Cherry Red",
+      "url": null,
+      "genre": "archival",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Omnivore",
+      "url": null,
+      "genre": "archival",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Craft",
+      "url": null,
+      "genre": "archival",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Resonance",
+      "url": null,
+      "genre": "archival",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Real Gone Music",
+      "url": null,
+      "genre": "archival",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "Strut",
+      "url": null,
+      "genre": "archival",
+      "kind": "label",
+      "status": "audit_pending",
+      "enabled": false
+    },
+    {
+      "name": "AllMusic",
+      "url": "https://www.allmusic.com/newreleases",
+      "genre": "general",
+      "kind": "editorial_reference",
+      "status": "manual_only",
+      "enabled": false,
+      "notes": "No automated extraction without authorization."
+    },
+    {
+      "name": "MusicBrainz",
+      "url": "https://musicbrainz.org/doc/MusicBrainz_API",
+      "genre": "general",
+      "kind": "metadata_api",
+      "status": "audit_pending",
+      "enabled": false
+    }
+  ]
+}

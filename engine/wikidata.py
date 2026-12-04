@@ -1,0 +1,63 @@
+"""Bounded read-only Wikidata discovery; results are candidates, not verified dates."""
+import json
+import re
+from datetime import date
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+ENDPOINT = "https://query.wikidata.org/sparql"
+
+def query(start, end, limit=500):
+    start, end = date.fromisoformat(start), date.fromisoformat(end)
+    if start > end or not 1 <= limit <= 500:
+        raise ValueError("Invalid query bounds")
+    return f'''SELECT DISTINCT ?album ?albumLabel ?artist ?artistLabel ?date ?precision WHERE {{
+      ?album wdt:P31 wd:Q482994; p:P577 ?statement; wdt:P175 ?artist.
+      ?statement psv:P577 ?value; wikibase:rank ?rank.
+      FILTER(?rank != wikibase:DeprecatedRank)
+      ?value wikibase:timeValue ?date; wikibase:timePrecision ?precision.
+      FILTER(?precision = 11 && ?date >= "{start}T00:00:00Z"^^xsd:dateTime && ?date <= "{end}T23:59:59Z"^^xsd:dateTime)
+      SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }}
+    }} ORDER BY ?album ?artist ?date LIMIT {limit}'''
+
+def parse(payload):
+    rows = {}
+    bindings = payload["results"]["bindings"]
+    for b in bindings:
+        def value(key):
+            return b[key]["value"]
+        album, artist = value("album").rsplit("/",1)[-1], value("artist").rsplit("/",1)[-1]
+        if not all(re.fullmatch(r"Q[1-9][0-9]*", v) for v in (album, artist)):
+            raise ValueError("Invalid entity identifier")
+        if value("precision") != "11":
+            continue
+        day = date.fromisoformat(value("date")[:10]).isoformat()
+        title, name = value("albumLabel"), value("artistLabel")
+        if title == album or name == artist or not title.strip() or not name.strip():
+            continue
+        row = rows.setdefault(album, {"source":"Wikidata","source_id":album,"title":title,
+                    "source_url":"https://www.wikidata.org/wiki/"+album,"release_type":"album",
+                    "verification":"candidate","artist_ids":[],"artists":[],"candidate_dates":[]})
+        if artist not in row["artist_ids"]:
+            row["artist_ids"].append(artist)
+            row["artists"].append(name)
+        if day not in row["candidate_dates"]:
+            row["candidate_dates"].append(day)
+    for row in rows.values():
+        row["artist"] = " & ".join(row["artists"])
+        row["date"] = row["candidate_dates"][0] if len(row["candidate_dates"]) == 1 else None
+    return list(rows.values())
+
+def discover(start,end,*,user_agent,limit=500,fetch=None):
+    if not user_agent.strip():
+        raise ValueError("Identifiable user agent required")
+    q = query(start,end,limit)
+    def network(url):
+        with urlopen(Request(url,headers={"User-Agent":user_agent,"Accept":"application/sparql-results+json"}),timeout=30) as response:
+            return json.load(response)
+    try:
+        payload = (fetch or network)(ENDPOINT+"?"+urlencode({"query":q,"format":"json"}))
+        rows = parse(payload)
+        return {"status":"partial" if len(payload["results"]["bindings"])>=limit else "complete","rows":rows}
+    except Exception as exc:
+        return {"status":"failed","rows":[],"error":type(exc).__name__+": "+str(exc)}

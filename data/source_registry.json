@@ -1478,7 +1478,12 @@
       "kind": "publication",
       "status": "audit_pending",
       "enabled": false,
-      "notes": "Public monthly Mark Your Calendar includes album and EP release dates; locate canonical monthly articles and review access conditions."
+      "notes": "Monthly album/EP section contains dated artist/title/label rows. Offline parser implemented; automated collection permission remains unconfirmed.",
+      "endpoint_review": {
+        "status": "parser_implemented_access_pending",
+        "url": "https://musicrow.com/2026/12/mark-your-calendar-december-2026/",
+        "date": "2026-12-04"
+      }
     },
     {
       "name": "Record Store Day",

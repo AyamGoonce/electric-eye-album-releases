@@ -1048,9 +1048,21 @@
       "url": "https://www.wikidata.org/wiki/Wikidata:WikiProject_Music",
       "genre": "general",
       "kind": "metadata_api",
-      "status": "audit_pending",
+      "status": "permitted",
       "enabled": false,
-      "notes": "CC0 structured data; check query service policy and measure forthcoming release coverage."
+      "notes": "CC0 structured data; identified user agent, bounded query, no recurring execution; fixture validation pending.",
+      "audit": {
+        "date": "2026-12-04",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://query.wikidata.org/sparql",
+        "references": [
+          "https://www.wikidata.org/wiki/Wikidata:Licensing",
+          "https://www.wikidata.org/wiki/Wikidata:Data_access",
+          "https://www.mediawiki.org/wiki/Wikidata_Query_Service/User_Manual"
+        ],
+        "role": "candidate discovery and identity metadata"
+      }
     },
     {
       "name": "Press Noise",

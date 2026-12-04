@@ -12,13 +12,16 @@ def query(start, end, limit=500):
     if start > end or not 1 <= limit <= 500:
         raise ValueError("Invalid query bounds")
     return f'''SELECT DISTINCT ?album ?albumLabel ?artist ?artistLabel ?date ?precision WHERE {{
+      ?album wdt:P577 ?day.
+      FILTER(?day >= "{start}T00:00:00Z"^^xsd:dateTime && ?day <= "{end}T23:59:59Z"^^xsd:dateTime)
+      hint:Prior hint:rangeSafe true.
       ?album wdt:P31 wd:Q482994; p:P577 ?statement; wdt:P175 ?artist.
       ?statement psv:P577 ?value; wikibase:rank ?rank.
       FILTER(?rank != wikibase:DeprecatedRank)
       ?value wikibase:timeValue ?date; wikibase:timePrecision ?precision.
       FILTER(?precision = 11 && ?date >= "{start}T00:00:00Z"^^xsd:dateTime && ?date <= "{end}T23:59:59Z"^^xsd:dateTime)
       SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }}
-    }} ORDER BY ?album ?artist ?date LIMIT {limit}'''
+    }} LIMIT {limit}'''
 
 def parse(payload):
     rows = {}

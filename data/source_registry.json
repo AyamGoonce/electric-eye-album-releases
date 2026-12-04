@@ -1522,9 +1522,30 @@
       "url": "https://www.smoothjazz.com/rss",
       "genre": "jazz",
       "kind": "publication",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
-      "notes": "Explicit RSS subscription for music releases; verify date semantics and reuse conditions."
+      "notes": "Explicit RSS subscription; not necessarily forthcoming albums; public reuse not cleared.",
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://www.smoothjazz.com/loft/rss.xml",
+        "references": [
+          "https://www.smoothjazz.com/rss"
+        ],
+        "role": "explicit feed subscription, shadow reading only"
+      },
+      "feeds": [
+        {
+          "group": "jazz_new_music",
+          "url": "https://www.smoothjazz.com/loft/rss.xml"
+        },
+        {
+          "group": "jazz_press",
+          "url": "https://www.smoothjazz.com/press/rss.xml"
+        }
+      ]
     },
     {
       "name": "HeavyMusicGuide",

@@ -15,6 +15,22 @@ class AnnouncementTests(unittest.TestCase):
         row={"source_url":"https://example.org/a","headline":"Artist announces album ‘Example’"}
         self.assertEqual(summarize_announcements([row,row])["unique_announcements"],1)
 
+    def test_incomplete_album_announcement_enters_research_once(self):
+        row={"source_url":"https://example.org/a",
+             "headline":"New album forthcoming from Artist",
+             "announcement_date":"Fri, 04 Dec 2026 10:00:00 GMT"}
+        result=summarize_announcements([row,row])
+        self.assertEqual(result["research"],[{
+            "headline":row["headline"],"source_url":row["source_url"],
+            "announcement_date":row["announcement_date"],
+            "reason":"album_identity_or_date_incomplete"}])
+
+    def test_unclear_and_non_album_announcements_stay_out_of_research(self):
+        rows=[{"source_url":"https://example.org/a","headline":"Artist announces new single"},
+              {"source_url":"https://example.org/b","headline":"General label news"},
+              {"source_url":"https://example.org/c","headline":"Artist album review"}]
+        self.assertEqual(summarize_announcements(rows)["research"],[])
+
     def test_explicit_dates(self):
         for suffix in ("out on January 15, 2027","due out 15 January 2027","out on 2027-01-15"):
             self.assertEqual(triage("Artist announces album ‘Example’ "+suffix)["date"],"2027-01-15")

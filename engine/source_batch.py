@@ -1,9 +1,9 @@
 """Bounded sequential shadow runner for explicitly qualified adapters."""
 from engine.source_gate import can_collect
-from engine.adapters import validate_candidate
+from engine.adapters import validate_candidate, validate_research_item
 
 def run_batch(sources, adapters, *, max_sources=12, should_defer=lambda: False):
-    if not isinstance(max_sources,int) or not 1<=max_sources<=20:
+    if not isinstance(max_sources,int) or not 1<=max_sources<=40:
         raise ValueError("Invalid source budget")
     results={}
     attempted=0
@@ -28,8 +28,15 @@ def run_batch(sources, adapters, *, max_sources=12, should_defer=lambda: False):
                 raise ValueError("Invalid adapter response")
             if result["status"]=="failed" and result["rows"]:
                 raise ValueError("Failed adapter returned candidates")
+            research=result.get("research",[])
+            if not isinstance(research,list):
+                raise ValueError("Invalid adapter research output")
+            if result["status"]=="failed" and research:
+                raise ValueError("Failed adapter returned research items")
             for row in result["rows"]:
                 validate_candidate(row)
+            for item in research:
+                validate_research_item(item)
             results[name]=result
         except Exception as exc:
             results[name]={"status":"failed","rows":[],"error":type(exc).__name__+": "+str(exc)}

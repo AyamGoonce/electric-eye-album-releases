@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 7
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: |
           python - <<'PY'
           import json,time
@@ -43,7 +43,7 @@ jobs:
           with open("shadow-rss.json","w") as f: json.dump({"feeds":results,"summary":summary},f,indent=2)
           if all(r["status"]=="failed" for r in results): raise SystemExit(1)
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: rss-shadow

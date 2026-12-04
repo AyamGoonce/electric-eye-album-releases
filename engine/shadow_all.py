@@ -22,11 +22,14 @@ def run(sources, *, read=fetch, pause=time.sleep, deadline=600):
     prepared=[dict(source,adapter="rss") if source.get("feeds") and not source.get("adapter") else source
               for source in sources]
     adapters=build_adapters(read=read,pause=pause,expired=expired)
-    return run_batch(prepared,adapters,max_sources=20,should_defer=expired)["sources"]
+    return run_batch(prepared,adapters,max_sources=40,should_defer=expired)["sources"]
 
 if __name__=="__main__":
     sources=json.loads(Path("data/source_registry.json").read_text())["sources"]
     result=run(sources)
     Path("shadow-all.json").write_text(json.dumps(result,indent=2))
-    print(json.dumps({name:{**{k:v for k,v in row.items() if k!="rows"},"candidates":len(row.get("rows",[]))} for name,row in result.items() if row["status"]!="not_qualified"}))
+    print(json.dumps({name:{**{k:v for k,v in row.items() if k not in {"rows","research"}},
+                                 "candidates":len(row.get("rows",[])),
+                                 "research":len(row.get("research",[]))}
+                      for name,row in result.items() if row["status"]!="not_qualified"}))
     print("Source status counts:",json.dumps({status:sum(r["status"]==status for r in result.values()) for status in sorted({r["status"] for r in result.values()})}))

@@ -60,16 +60,32 @@
       "url": "https://www.loudersound.com/",
       "genre": "rock",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://www.loudersound.com/feeds.xml",
+        "references": ["https://www.loudersound.com/", "https://www.loudersound.com/feeds.xml", "https://www.loudersound.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 50, "errors": 0, "candidates": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "rock", "url": "https://www.loudersound.com/feeds.xml"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://www.loudersound.com/feeds.xml", "references": ["https://www.loudersound.com/", "https://www.loudersound.com/feeds.xml", "https://www.loudersound.com/robots.txt"], "notes": "Official homepage metadata advertises this feed; robots review explicitly allowed it and a bounded live parse completed."},
+      "notes": "RSS transport and announcement extraction validated, but the current headline window yielded no candidates; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Mojo",
       "url": "https://www.mojo4music.com/",
       "genre": "rock",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://rss.onebauer.media/api/feed-aggregator?hostname=https://www.mojo4music.com",
+        "references": ["https://www.mojo4music.com/", "https://rss.onebauer.media/api/feed-aggregator?hostname=https://www.mojo4music.com", "https://rss.onebauer.media/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 22, "errors": 0, "candidates": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "rock", "url": "https://rss.onebauer.media/api/feed-aggregator?hostname=https://www.mojo4music.com"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://rss.onebauer.media/api/feed-aggregator?hostname=https://www.mojo4music.com", "references": ["https://www.mojo4music.com/", "https://rss.onebauer.media/api/feed-aggregator?hostname=https://www.mojo4music.com", "https://rss.onebauer.media/robots.txt"], "notes": "Official homepage metadata advertises this feed and a bounded live parse completed; the feed origin robots file was unavailable during review, so no robots allowance is claimed."},
+      "notes": "RSS transport and announcement extraction validated, but the current headline window yielded no candidates; release-date usefulness and public reuse are not cleared. Feed-origin robots were unavailable during review."
     },
     {
       "name": "Uncut",
@@ -162,8 +178,16 @@
       "url": "https://ultimateclassicrock.com/",
       "genre": "rock",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://ultimateclassicrock.com/feed/",
+        "references": ["https://ultimateclassicrock.com/", "https://ultimateclassicrock.com/feed/", "https://ultimateclassicrock.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 35, "errors": 0, "candidates": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "rock", "url": "https://ultimateclassicrock.com/feed/"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://ultimateclassicrock.com/feed/", "references": ["https://ultimateclassicrock.com/", "https://ultimateclassicrock.com/feed/", "https://ultimateclassicrock.com/robots.txt"], "notes": "Official homepage metadata advertises this feed; robots review explicitly allowed it and a bounded live parse completed."},
+      "notes": "RSS transport and announcement extraction validated, but the current headline window yielded no candidates; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Metal Archives",
@@ -280,8 +304,16 @@
       "url": "https://www.punknews.org/",
       "genre": "punk",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://static.punknews.org/feeds/punknews.rdf",
+        "references": ["https://www.punknews.org/", "https://static.punknews.org/feeds/punknews.rdf", "https://static.punknews.org/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 15, "errors": 0, "candidates": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "punk", "url": "https://static.punknews.org/feeds/punknews.rdf"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://static.punknews.org/feeds/punknews.rdf", "references": ["https://www.punknews.org/", "https://static.punknews.org/feeds/punknews.rdf", "https://static.punknews.org/robots.txt"], "notes": "Official homepage metadata advertises this feed; robots review explicitly allowed it and a bounded live parse completed."},
+      "notes": "RSS transport and announcement extraction validated, but the current headline window yielded no candidates; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Dying Scene",
@@ -366,8 +398,16 @@
       "url": "https://marlbank.net/",
       "genre": "jazz",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://marlbank.net/feed/",
+        "references": ["https://marlbank.net/", "https://marlbank.net/feed/", "https://marlbank.net/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 12, "errors": 0, "candidates": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "jazz", "url": "https://marlbank.net/feed/"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://marlbank.net/feed/", "references": ["https://marlbank.net/", "https://marlbank.net/feed/", "https://marlbank.net/robots.txt"], "notes": "Official homepage metadata advertises this feed; robots review explicitly allowed it and a bounded live parse completed."},
+      "notes": "RSS transport and announcement extraction validated, but the current headline window yielded no candidates; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Jazzwise",
@@ -414,8 +454,16 @@
       "url": "https://www.thebluesmagazine.com/release-radar/",
       "genre": "blues",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://www.thebluesmagazine.com/feed/",
+        "references": ["https://www.thebluesmagazine.com/release-radar/", "https://www.thebluesmagazine.com/feed/", "https://www.thebluesmagazine.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 10, "errors": 0, "candidates": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "blues", "url": "https://www.thebluesmagazine.com/feed/"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://www.thebluesmagazine.com/feed/", "references": ["https://www.thebluesmagazine.com/release-radar/", "https://www.thebluesmagazine.com/feed/", "https://www.thebluesmagazine.com/robots.txt"], "notes": "Official homepage metadata advertises this feed; robots review explicitly allowed it and a bounded live parse completed."},
+      "notes": "RSS transport and announcement extraction validated, but the current headline window yielded no candidates; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Blues Blast",
@@ -438,8 +486,16 @@
       "url": "https://bluesmatters.com/",
       "genre": "blues",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://bluesmatters.com/feed/",
+        "references": ["https://bluesmatters.com/", "https://bluesmatters.com/feed/", "https://bluesmatters.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 10, "errors": 0, "candidates": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "blues", "url": "https://bluesmatters.com/feed/"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://bluesmatters.com/feed/", "references": ["https://bluesmatters.com/", "https://bluesmatters.com/feed/", "https://bluesmatters.com/robots.txt"], "notes": "Official homepage metadata advertises this feed; robots review explicitly allowed it and a bounded live parse completed."},
+      "notes": "RSS transport and announcement extraction validated, but the current headline window yielded no candidates; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "KLOF Mag",
@@ -494,16 +550,32 @@
       "url": "https://theboot.com/",
       "genre": "country",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://theboot.com/feed/",
+        "references": ["https://theboot.com/", "https://theboot.com/feed/", "https://theboot.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 35, "errors": 0, "candidates": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "country", "url": "https://theboot.com/feed/"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://theboot.com/feed/", "references": ["https://theboot.com/", "https://theboot.com/feed/", "https://theboot.com/robots.txt"], "notes": "Official homepage metadata advertises this feed; robots review explicitly allowed it and a bounded live parse completed."},
+      "notes": "RSS transport and announcement extraction validated, but the current headline window yielded no candidates; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "No Depression",
       "url": "https://www.nodepression.com/",
       "genre": "roots",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://nodepression.org/rss/",
+        "references": ["https://www.nodepression.com/", "https://nodepression.org/rss/", "https://nodepression.org/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 15, "errors": 0, "candidates": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "roots", "url": "https://nodepression.org/rss/"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://nodepression.org/rss/", "references": ["https://www.nodepression.com/", "https://nodepression.org/rss/", "https://nodepression.org/robots.txt"], "notes": "The registry homepage redirects domains and its metadata advertises this feed; feed-origin robots review explicitly allowed it and a bounded live parse completed."},
+      "notes": "RSS transport and announcement extraction validated, but the current headline window yielded no candidates; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Americana UK",
@@ -526,16 +598,32 @@
       "url": "https://soultracks.com/",
       "genre": "soul_funk",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://soultracks.com/feed/",
+        "references": ["https://soultracks.com/", "https://soultracks.com/feed/", "https://soultracks.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 20, "errors": 0, "candidates": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "soul_funk", "url": "https://soultracks.com/feed/"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://soultracks.com/feed/", "references": ["https://soultracks.com/", "https://soultracks.com/feed/", "https://soultracks.com/robots.txt"], "notes": "Official homepage metadata advertises this feed; robots review explicitly allowed it and a bounded live parse completed."},
+      "notes": "RSS transport and announcement extraction validated, but the current headline window yielded no candidates; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Stereofox",
       "url": "https://www.stereofox.com/",
       "genre": "soul_funk",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://api.stereofox.com/feed/",
+        "references": ["https://www.stereofox.com/", "https://api.stereofox.com/feed/", "https://api.stereofox.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 10, "errors": 0, "candidates": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "soul_funk", "url": "https://api.stereofox.com/feed/"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://api.stereofox.com/feed/", "references": ["https://www.stereofox.com/", "https://api.stereofox.com/feed/", "https://api.stereofox.com/robots.txt"], "notes": "Official homepage metadata advertises this feed; feed-origin robots review explicitly allowed it and a bounded live parse completed."},
+      "notes": "RSS transport and announcement extraction validated, but the current headline window yielded no candidates; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Bandcamp Daily",
@@ -708,13 +796,21 @@
       "url": "https://www.mascotlabelgroup.com/blogs/news",
       "genre": "rock",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
-      "notes": "Primary label announcements for blues, rock, jazz and metal; automated access terms not yet confirmed.",
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://www.mascotlabelgroup.com/blogs/news.atom",
+        "references": ["https://www.mascotlabelgroup.com/blogs/news", "https://www.mascotlabelgroup.com/blogs/news.atom", "https://www.mascotlabelgroup.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 30, "errors": 0, "candidates": 0, "research": 9, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "rock", "url": "https://www.mascotlabelgroup.com/blogs/news.atom"}],
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared.",
       "endpoint_review": {
-        "date": "2026-12-04",
-        "status": "located",
-        "url": "https://www.mascotlabelgroup.com/blogs/news"
+        "date": "2026-12-04", "status": "feed_validated", "url": "https://www.mascotlabelgroup.com/blogs/news.atom",
+        "references": ["https://www.mascotlabelgroup.com/blogs/news", "https://www.mascotlabelgroup.com/blogs/news.atom", "https://www.mascotlabelgroup.com/robots.txt"],
+        "notes": "Official homepage metadata advertises this feed; robots review explicitly allowed it and a bounded live parse completed."
       }
     },
     {
@@ -802,36 +898,66 @@
       "url": "https://peaceville.com/",
       "genre": "metal",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://peaceville.com/feed/",
+        "references": ["https://peaceville.com/", "https://peaceville.com/feed/", "https://peaceville.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 10, "errors": 0, "candidates": 0, "research": 2, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "metal", "url": "https://peaceville.com/feed/"}],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-04", "status": "feed_validated", "url": "https://peaceville.com/feed/",
+        "references": ["https://peaceville.com/", "https://peaceville.com/feed/", "https://peaceville.com/robots.txt"],
+        "notes": "Official homepage metadata advertises this feed; robots review explicitly allowed it and a bounded live parse completed."
+      },
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Southern Lord",
       "url": "https://southernlord.com/",
       "genre": "metal",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://southernlord.com/feed/",
+        "references": ["https://southernlord.com/", "https://southernlord.com/feed/", "https://southernlord.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 10, "errors": 0, "candidates": 0, "research": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "metal", "url": "https://southernlord.com/feed/"}],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-04", "status": "feed_validated", "url": "https://southernlord.com/feed/",
+        "references": ["https://southernlord.com/", "https://southernlord.com/feed/", "https://southernlord.com/robots.txt"],
+        "notes": "Official homepage metadata advertises this feed; robots review explicitly allowed it and a bounded live parse completed."
+      },
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Rise Above",
       "url": "https://riseaboverecords.com/",
       "genre": "metal",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://riseaboverecords.com/feed/",
+        "references": ["https://riseaboverecords.com/", "https://riseaboverecords.com/feed/", "https://riseaboverecords.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "unexpected_empty", "announcements": 0, "errors": 0, "candidates": 0, "research": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "metal", "url": "https://riseaboverecords.com/feed/"}],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-04", "status": "feed_empty_review", "url": "https://riseaboverecords.com/feed/",
+        "references": ["https://riseaboverecords.com/", "https://riseaboverecords.com/feed/", "https://riseaboverecords.com/robots.txt"],
+        "notes": "Official homepage metadata advertises this feed and robots review explicitly allowed it, but a valid feed parsed zero items."
+      },
+      "notes": "A valid RSS feed parsed zero items, so usefulness and live yield remain unresolved; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Epitaph",
@@ -862,36 +988,66 @@
       "url": "https://purenoise.net/",
       "genre": "punk",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://www.purenoise.net/feed/",
+        "references": ["https://purenoise.net/", "https://www.purenoise.net/feed/", "https://www.purenoise.net/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 10, "errors": 0, "candidates": 1, "research": 3, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "punk", "url": "https://www.purenoise.net/feed/"}],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-04", "status": "feed_validated", "url": "https://www.purenoise.net/feed/",
+        "references": ["https://purenoise.net/", "https://www.purenoise.net/feed/", "https://www.purenoise.net/robots.txt"],
+        "notes": "Official homepage metadata advertises this feed; robots review explicitly allowed it and a bounded live parse completed."
+      },
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Dischord",
       "url": "https://dischord.com/",
       "genre": "punk",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://dischord.com/news.rss",
+        "references": ["https://dischord.com/", "https://dischord.com/news.rss", "https://dischord.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 15, "errors": 0, "candidates": 0, "research": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "punk", "url": "https://dischord.com/news.rss"}],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-04", "status": "feed_validated", "url": "https://dischord.com/news.rss",
+        "references": ["https://dischord.com/", "https://dischord.com/news.rss", "https://dischord.com/robots.txt"],
+        "notes": "Official homepage metadata advertises this feed; robots review explicitly allowed it and a bounded live parse completed."
+      },
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Blue Note",
       "url": "https://bluenote.com/",
       "genre": "jazz",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://www.bluenote.com/feed/",
+        "references": ["https://bluenote.com/", "https://www.bluenote.com/feed/", "https://www.bluenote.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 10, "errors": 0, "candidates": 0, "research": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "jazz", "url": "https://www.bluenote.com/feed/"}],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-04", "status": "feed_validated", "url": "https://www.bluenote.com/feed/",
+        "references": ["https://bluenote.com/", "https://www.bluenote.com/feed/", "https://www.bluenote.com/robots.txt"],
+        "notes": "Official homepage metadata advertises this feed; robots review explicitly allowed it and a bounded live parse completed."
+      },
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "ECM",
@@ -910,12 +1066,22 @@
       "url": "https://actmusic.com/",
       "genre": "jazz",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://actmusic.com/blog.rss",
+        "references": ["https://actmusic.com/", "https://actmusic.com/blog.rss", "https://actmusic.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "unexpected_empty", "announcements": 0, "errors": 0, "candidates": 0, "research": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "jazz", "url": "https://actmusic.com/blog.rss"}],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-04", "status": "feed_empty_review", "url": "https://actmusic.com/blog.rss",
+        "references": ["https://actmusic.com/", "https://actmusic.com/blog.rss", "https://actmusic.com/robots.txt"],
+        "notes": "Official homepage metadata advertises this feed, but feed-origin robots were unavailable during review and a valid feed parsed zero items; no robots allowance is claimed."
+      },
+      "notes": "A valid RSS feed parsed zero items, so usefulness and live yield remain unresolved; release-date usefulness and public reuse are not cleared. Feed-origin robots were unavailable during review."
     },
     {
       "name": "Impulse!",
@@ -934,12 +1100,22 @@
       "url": "https://ververecords.com/",
       "genre": "jazz",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://www.ververecords.com/feed/",
+        "references": ["https://ververecords.com/", "https://www.ververecords.com/feed/", "https://www.ververecords.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 2, "errors": 0, "candidates": 0, "research": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "jazz", "url": "https://www.ververecords.com/feed/"}],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-04", "status": "feed_validated", "url": "https://www.ververecords.com/feed/",
+        "references": ["https://ververecords.com/", "https://www.ververecords.com/feed/", "https://www.ververecords.com/robots.txt"],
+        "notes": "Official homepage metadata advertises this feed; robots review explicitly allowed it and a bounded live parse completed."
+      },
+      "notes": "RSS transport and announcement extraction validated, but current items are non-release placeholders, so usefulness remains unresolved; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Concord Jazz",
@@ -958,12 +1134,22 @@
       "url": "https://editionrecords.com/",
       "genre": "jazz",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://editionrecords.com/feed/",
+        "references": ["https://editionrecords.com/", "https://editionrecords.com/feed/", "https://editionrecords.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 10, "errors": 0, "candidates": 0, "research": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "jazz", "url": "https://editionrecords.com/feed/"}],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-04", "status": "feed_validated", "url": "https://editionrecords.com/feed/",
+        "references": ["https://editionrecords.com/", "https://editionrecords.com/feed/", "https://editionrecords.com/robots.txt"],
+        "notes": "Official homepage metadata advertises this feed; robots review explicitly allowed it and a bounded live parse completed."
+      },
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "International Anthem",
@@ -1018,12 +1204,22 @@
       "url": "https://smokesessionsrecords.com/",
       "genre": "jazz",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://smokesessionsrecords.com/feed/",
+        "references": ["https://smokesessionsrecords.com/", "https://smokesessionsrecords.com/feed/", "https://smokesessionsrecords.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "unexpected_empty", "announcements": 0, "errors": 0, "candidates": 0, "research": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "jazz", "url": "https://smokesessionsrecords.com/feed/"}],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-04", "status": "feed_empty_review", "url": "https://smokesessionsrecords.com/feed/",
+        "references": ["https://smokesessionsrecords.com/", "https://smokesessionsrecords.com/feed/", "https://smokesessionsrecords.com/robots.txt"],
+        "notes": "Official homepage metadata advertises this feed and robots review explicitly allowed it, but a valid feed parsed zero items."
+      },
+      "notes": "A valid RSS feed parsed zero items, so usefulness and live yield remain unresolved; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Alligator",

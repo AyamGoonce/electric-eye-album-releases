@@ -20,6 +20,8 @@ REQUIRED_CANDIDATE_FIELDS = frozenset({
     "date_precision", "territory", "source_url", "observed_at",
     "evidence_type", "verification",
 })
+REQUIRED_RESEARCH_FIELDS = frozenset({"headline", "source_url", "reason"})
+OPTIONAL_RESEARCH_FIELDS = frozenset({"announcement_date"})
 
 
 def _text(value):
@@ -101,6 +103,24 @@ def validate_candidate(row):
         raise ValueError("Invalid candidate source identifier")
 
 
+def validate_research_item(item):
+    if not isinstance(item, dict):
+        raise ValueError("Invalid research item")
+    keys = set(item)
+    if not REQUIRED_RESEARCH_FIELDS.issubset(keys) or not keys.issubset(
+            REQUIRED_RESEARCH_FIELDS | OPTIONAL_RESEARCH_FIELDS):
+        raise ValueError("Invalid research item")
+    if not _text(item.get("headline")) or not _text(item.get("source_url")):
+        raise ValueError("Invalid research item")
+    if item.get("reason") != "album_identity_or_date_incomplete":
+        raise ValueError("Invalid research reason")
+    parsed = urlsplit(item["source_url"])
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        raise ValueError("Invalid research source URL")
+    if "announcement_date" in item and not _text(item["announcement_date"]):
+        raise ValueError("Invalid research announcement date")
+
+
 def _dedupe(rows):
     unique = []
     seen = set()
@@ -109,6 +129,17 @@ def _dedupe(rows):
         if key not in seen:
             seen.add(key)
             unique.append(row)
+    return unique
+
+
+def _dedupe_research(items):
+    unique = []
+    seen = set()
+    for item in items:
+        key = item["source_url"]
+        if key not in seen:
+            seen.add(key)
+            unique.append(item)
     return unique
 
 
@@ -128,6 +159,7 @@ def build_adapters(*, read, pause, expired=lambda: False,
     def rss(source):
         feeds = []
         candidates = []
+        research = []
         configured = source.get("feeds") or []
         if not configured:
             raise ValueError("RSS source has no feeds")
@@ -141,6 +173,7 @@ def build_adapters(*, read, pause, expired=lambda: False,
                 summary = summarize_announcements(parsed["rows"])
                 candidates.extend(normalized(summary["candidates"], source,
                                              "publisher_announcement"))
+                research.extend(summary["research"])
                 feeds.append({"group": group, "status": parsed["status"],
                               "announcements": len(parsed["rows"]),
                               "errors": len(parsed["errors"]),
@@ -152,7 +185,8 @@ def build_adapters(*, read, pause, expired=lambda: False,
         failed = sum(item["status"] == "failed" for item in feeds)
         complete = all(item["status"] == "parsed" for item in feeds)
         status = "complete" if complete else ("failed" if failed == len(feeds) else "partial")
-        return {"status": status, "feeds": feeds, "rows": _dedupe(candidates)}
+        return {"status": status, "feeds": feeds, "rows": _dedupe(candidates),
+                "research": _dedupe_research(research)}
 
     def ical(source):
         endpoint = source["audit"]["endpoint"]

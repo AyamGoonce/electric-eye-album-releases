@@ -8,28 +8,28 @@ HTTP response alone never advances a source through the qualification ladder.
 
 ## Source integration
 
-The current integration batch retains all 138 registered providers and adds a
-registry-driven adapter layer. Eleven publisher-advertised RSS feeds have been
-qualified across general/rock, metal, punk, jazz, blues, folk, country and
-archival coverage. Each was advertised in official homepage metadata, allowed
-by the publisher's robots policy, parsed with bounded requests, and returned
-10--40 valid announcement records with no parser errors. They are recorded as
+The current work retains all 138 registered providers, adds a registry-driven
+adapter layer, and qualifies 33 publisher-advertised RSS feeds across
+general/rock, metal, punk, jazz, blues, folk, country, soul/funk and archival
+coverage. Official homepage metadata advertised each feed. Applicable robots
+policies were reviewed (two feed hosts had no available robots file), and every
+endpoint was parsed with bounded requests. They are recorded as
 `adapter_tested`, not production-ready or editorially verified.
 
-Expected registry state after this batch:
+Current registry state:
 
 - Total registered: 138
-- Access-qualified: 19 (18 feed/API/calendar sources plus the MusicBrainz core dataset)
-- Adapter assigned and tested against live transport: 18
+- Access-qualified: 41 (40 feed/API/calendar sources plus the MusicBrainz core dataset)
+- Adapter assigned and tested against live transport: 40
 - Additional importer implemented, awaiting resource-bounded live validation: 1
 - Successfully shadow-validated: 6
-- Adapter-tested: 12 (11 complete transport probes, 1 partially operational)
-- Partially operational: 1 (`SmoothJazz`)
+- Adapter-tested: 34
+- Partial or unresolved live yield: 4 (`SmoothJazz` plus three unexpected-empty feeds)
 - Permitted but awaiting live validation: 1 (`MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
 - Manual-only: 2 (`Bandcamp Daily`, `AllMusic`)
-- Audit/qualification pending: 117
-- Remaining before every registry entry is integrated or justified: 118
+- Audit/qualification pending: 95
+- Remaining before every registry entry is integrated or justified: 96
 
 The eleven sources added in this batch are Stereogum, Heavy Music HQ, Decibel,
 Dying Scene, Prog Report, Jazzfuel, Blues Blast, KLOF Mag, Saving Country
@@ -44,6 +44,19 @@ release candidates in their current windows. They therefore remain
 `adapter_tested`. The result is useful negative evidence: generic announcement
 headlines alone do not yet provide adequate release-calendar yield.
 
+The second feed batch adds Louder, Mojo, Ultimate Classic Rock, Punknews,
+Marlbank, Blues Magazine, Blues Matters, The Boot, No Depression, SoulTracks
+and Stereofox. All feeds were populated and parsed cleanly, but conservative
+headline triage produced no release candidates in the observed windows.
+
+The third feed batch adds Mascot, Peaceville, Southern Lord, Rise Above, Pure
+Noise, Dischord, Blue Note, ACT, Verve, Edition and Smoke Sessions. Mascot and
+Peaceville supplied 11 incomplete album announcements retained for research;
+Pure Noise supplied one candidate and three research items. Rise Above, ACT and
+Smoke Sessions returned valid but empty feeds and are explicitly marked
+`unexpected_empty`; their live usefulness is unresolved. Verve's two current
+items were non-release placeholders.
+
 ## Implementation state
 
 - RSS/Atom, iCalendar, JSON-LD, MusicRow HTML and Wikidata discovery now use a
@@ -53,6 +66,11 @@ headlines alone do not yet provide adequate release-calendar yield.
 - iCalendar rows retain provider attribution and deduplicate repeated UIDs.
 - Candidate IDs are date-independent so a postponement does not create a new
   source identity.
+- Structurally relevant but incomplete album announcements are retained in a
+  validated research collection; generic news, reviews and singles are kept
+  out to control noise.
+- The bounded unified runner now covers up to 40 qualified providers under the
+  existing wall-clock deadline, rather than silently deferring this batch.
 - The MusicBrainz CC0 core-dump importer is streaming and bounded-memory, but a
   safe download/storage/runtime envelope has not yet been validated.
 - No source is enabled, no scheduled discovery is active, and no publication
@@ -60,20 +78,22 @@ headlines alone do not yet provide adequate release-calendar yield.
 
 ## Workflow evidence
 
-Before this batch, GitHub Actions had 53 runs: 28 successful, 24 superseded
+At the initial audit, GitHub Actions had 53 runs: 28 successful, 24 superseded
 validation runs cancelled by concurrency, and one historical Wikidata timeout.
-The latest validation run, `47387407472`, passed all 60 then-current tests. The
-latest unified shadow, `47385239397`, reported six complete sources, one partial
-source and 131 not qualified. The historical Wikidata failure was corrected by
-a 30-day window with a 10-day sliced fallback.
+Validation run `47390400433` passed all 71 tests in the first adapter batch.
+Unified shadow run `47390427075` then completed with 17 complete sources, one
+partial source and 120 gated sources. Its artifact showed 14 Wikidata rows, 59
+HeavyMusicGuide rows, two Press Noise candidates and one KLOF candidate; the
+other new feeds yielded no candidates. The historical Wikidata failure remains
+corrected by a 30-day window with a 10-day sliced fallback.
 
-The current batch must not be described as GitHub shadow-validated until its
-post-push validation and unified-shadow artifacts have been inspected. Record
-those run IDs and outcomes here after completion.
+The second and third feed batches, research retention, 40-source budget and
+workflow action upgrades still require their post-push GitHub validation and
+unified-shadow artifacts to be inspected before any status promotion.
 
 ## Blockers and deferred work
 
-- 117 providers still need official endpoint, terms/feed, date-semantics and
+- 95 providers still need official endpoint, terms/feed, date-semantics and
   access qualification. Reachability and robots permission are not sufficient.
 - `SmoothJazz` has a useful new-music feed but its press feed produces identity
   errors; keep the source partial until that feed is repaired or deliberately
@@ -91,7 +111,7 @@ those run IDs and outcomes here after completion.
 
 ## Next actions
 
-1. Run and inspect the unified shadow for all 18 qualified adapters; advance
+1. Run and inspect the unified shadow for all 40 qualified adapters; advance
    only sources with accurate, useful release discovery.
 2. Qualify the next publisher-advertised feed batch using official evidence,
    then reuse the RSS adapter without provider-specific orchestration.

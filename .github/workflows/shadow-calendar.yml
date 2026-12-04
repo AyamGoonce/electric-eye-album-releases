@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: |
           python - <<'PY'
           import json
@@ -33,7 +33,7 @@ jobs:
           with open("shadow-calendar.json","w") as f: json.dump(result,f)
           if result["status"]=="failed": raise SystemExit(1)
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: calendar-shadow

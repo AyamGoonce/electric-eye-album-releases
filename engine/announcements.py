@@ -28,6 +28,7 @@ def summarize_announcements(rows):
     counts={}
     seen=set()
     candidates=[]
+    research=[]
     for row in rows:
         key=row.get("source_url")
         if not key or key in seen:
@@ -38,7 +39,14 @@ def summarize_announcements(rows):
         counts[status]=counts.get(status,0)+1
         if status=="album_candidate":
             candidates.append({**result,"source_url":key})
-    return {"unique_announcements":len(seen),"counts":counts,"candidates":candidates}
+        elif status=="album_research":
+            item={"headline":row["headline"],"source_url":key,
+                  "reason":"album_identity_or_date_incomplete"}
+            if row.get("announcement_date"):
+                item["announcement_date"]=row["announcement_date"]
+            research.append(item)
+    return {"unique_announcements":len(seen),"counts":counts,
+            "candidates":candidates,"research":research}
 
 # Require explicit release wording and an explicit four-digit year.
 MONTHS = {name.casefold(): i for i, name in enumerate(

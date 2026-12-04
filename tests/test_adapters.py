@@ -36,6 +36,17 @@ class AdapterTests(unittest.TestCase):
         result=build_adapters(read=read,pause=lambda _:None)["rss"](source)
         self.assertEqual(result["status"],"partial")
 
+    def test_rss_retains_and_deduplicates_only_album_research(self):
+        source=self.source("Label","rss")
+        source["feeds"]=[{"group":"a","url":"https://example.org/a"},
+                         {"group":"b","url":"https://example.org/b"}]
+        payload='<rss><channel><item><title>New album forthcoming from Artist</title><link>https://example.org/research</link><pubDate>Fri, 04 Dec 2026 10:00:00 GMT</pubDate></item><item><title>General label news</title><link>https://example.org/noise</link></item></channel></rss>'
+        result=build_adapters(read=lambda _:payload,pause=lambda _:None)["rss"](source)
+        self.assertEqual(result["rows"],[])
+        self.assertEqual(len(result["research"]),1)
+        self.assertEqual(result["research"][0]["source_url"],"https://example.org/research")
+        self.assertEqual(result["research"][0]["reason"],"album_identity_or_date_incomplete")
+
     def test_jsonld_adapter_translates_status(self):
         source=self.source("Label","jsonld")
         payload='<script type="application/ld+json">{"@type":"MusicAlbum","name":"Album","byArtist":{"name":"Artist"},"datePublished":"2027-01-15"}</script>'

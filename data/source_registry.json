@@ -382,8 +382,15 @@
       "url": "https://daily.bandcamp.com/",
       "genre": "soul_funk",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "manual_only",
+      "enabled": false,
+      "notes": "Bandcamp acceptable use policy prohibits scraping.",
+      "audit": {
+        "date": "2026-12-04",
+        "references": [
+          "https://get.bandcamp.help/en/articles/15263124-bandcamp-s-acceptable-use-and-moderation-policy"
+        ]
+      }
     },
     {
       "name": "Blues & Soul",
@@ -1008,15 +1015,32 @@
       "kind": "editorial_reference",
       "status": "manual_only",
       "enabled": false,
-      "notes": "No automated extraction without authorization."
+      "notes": "No automated extraction without authorization.",
+      "audit": {
+        "date": "2026-12-04",
+        "references": [
+          "https://www.allmusic.com/terms-of-service"
+        ]
+      }
     },
     {
       "name": "MusicBrainz",
       "url": "https://musicbrainz.org/doc/MusicBrainz_API",
       "genre": "general",
       "kind": "metadata_api",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "permitted",
+      "enabled": false,
+      "notes": "Core CC0 metadata only; review API commercial-use requirements before live execution. Exclude supplementary tags/ratings from public export; use identified user agent and <=1 request/sec.",
+      "audit": {
+        "date": "2026-12-04",
+        "references": [
+          "https://musicbrainz.org/doc/About/Data_License",
+          "https://musicbrainz.org/doc/MusicBrainz_API/Rate_Limiting",
+          "https://musicbrainz.org/doc/MusicBrainz_API/Search/ReleaseGroupSearch"
+        ],
+        "endpoint": "https://musicbrainz.org/ws/2/release-group",
+        "role": "discovery and identity enrichment"
+      }
     }
   ]
 }

@@ -53,7 +53,21 @@ def run(sources, *, read=fetch, pause=time.sleep, deadline=600):
                 pause(2)
             elif name=="Wikidata":
                 today=date.today()
-                results[name]=discover(today.isoformat(),(today+timedelta(days=30)).isoformat(),user_agent=AGENT)
+                try:
+                    results[name]=discover(today.isoformat(),(today+timedelta(days=30)).isoformat(),user_agent=AGENT)
+                except (TimeoutError,OSError) as exc:
+                    pause(3)
+                    rows=[]
+                    failures=[]
+                    for offset in (0,10,20):
+                        try:
+                            part=discover((today+timedelta(days=offset)).isoformat(),(today+timedelta(days=offset+10)).isoformat(),user_agent=AGENT)
+                            rows.extend(part.get("rows",[]))
+                            if part.get("status")!="complete": failures.append(str(offset))
+                        except Exception as error:
+                            failures.append(str(offset)+": "+str(error))
+                        pause(2)
+                    results[name]={"status":("partial" if failures else "complete") if rows else ("failed" if failures else "complete"),"rows":rows,"fallback":"10-day slices","errors":failures}
             else:
                 results[name]={"status":"adapter_missing"}
         except Exception as exc:

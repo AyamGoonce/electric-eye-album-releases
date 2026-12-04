@@ -30,14 +30,47 @@
       "url": "https://www.noripcord.com/release-schedule/",
       "genre": "general",
       "kind": "publication",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
-      "notes": "Full calendar is supporter-only; do not bypass; public subset manual reference pending access review.",
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://www.noripcord.com/rss/",
+        "references": [
+          "https://www.noripcord.com/",
+          "https://www.noripcord.com/rss/",
+          "https://www.noripcord.com/robots.txt"
+        ],
+        "role": "publisher-advertised public RSS subscription; announcement discovery shadow only",
+        "shadow": {
+          "status": "complete",
+          "announcements": 15,
+          "errors": 0,
+          "candidates": 0,
+          "research": 0,
+          "validation": "local bounded live parse 2026-12-04"
+        }
+      },
+      "feeds": [
+        {
+          "group": "general",
+          "url": "https://www.noripcord.com/rss/"
+        }
+      ],
       "endpoint_review": {
         "date": "2026-12-04",
-        "status": "located",
-        "url": "https://www.noripcord.com/release-schedule/"
-      }
+        "status": "feed_validated",
+        "url": "https://www.noripcord.com/rss/",
+        "references": [
+          "https://www.noripcord.com/",
+          "https://www.noripcord.com/rss/",
+          "https://www.noripcord.com/robots.txt"
+        ],
+        "notes": "The official homepage advertises this RSS feed and robots permits it; the separate full release calendar remains supporter-only and was not accessed."
+      },
+      "notes": "Public RSS transport and announcement extraction validated for shadow discovery only. The supporter-only release calendar remains out of scope; public reuse is not cleared."
     },
     {
       "name": "Norman Records",
@@ -202,15 +235,49 @@
       "url": "https://loudwire.com/",
       "genre": "metal",
       "kind": "publication",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
-      "notes": "Terms restrict commercial use; RSS republication only unchanged. Keep automated extraction pending explicit scope review.",
-      "endpoint_review": {
-        "status": "terms_review_required",
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://loudwire.com/feed/",
         "references": [
+          "https://loudwire.com/",
+          "https://loudwire.com/feed/",
+          "https://loudwire.com/robots.txt",
           "https://loudwire.com/terms/"
-        ]
-      }
+        ],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {
+          "status": "complete",
+          "announcements": 35,
+          "errors": 0,
+          "candidates": 0,
+          "research": 1,
+          "validation": "local bounded live parse 2026-12-04"
+        }
+      },
+      "feeds": [
+        {
+          "group": "metal",
+          "url": "https://loudwire.com/feed/"
+        }
+      ],
+      "endpoint_review": {
+        "date": "2026-12-04",
+        "status": "feed_validated",
+        "url": "https://loudwire.com/feed/",
+        "references": [
+          "https://loudwire.com/",
+          "https://loudwire.com/feed/",
+          "https://loudwire.com/robots.txt",
+          "https://loudwire.com/terms/"
+        ],
+        "notes": "Homepage metadata advertises the RSS feed, robots permits the path, and the terms specifically allow unchanged RSS republication while separately restricting automated website use. Only the feed is collected."
+      },
+      "notes": "RSS transport and announcement extraction validated for feed-only shadow use. No website automation, production activation, transformed feed republication or public reuse is cleared."
     },
     {
       "name": "Metal Underground",
@@ -272,8 +339,49 @@
       "url": "https://blabbermouth.net/",
       "genre": "metal",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested",
+      "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://blabbermouth.net/feed",
+        "references": [
+          "https://blabbermouth.net/",
+          "https://blabbermouth.net/feed",
+          "https://blabbermouth.net/robots.txt",
+          "https://blabbermouth.net/terms-of-service"
+        ],
+        "role": "publisher-advertised RSS subscription; noncommercial announcement research shadow only",
+        "shadow": {
+          "status": "complete",
+          "announcements": 30,
+          "errors": 0,
+          "candidates": 1,
+          "research": 3,
+          "validation": "local bounded live parse 2026-12-04"
+        }
+      },
+      "feeds": [
+        {
+          "group": "metal",
+          "url": "https://blabbermouth.net/feed"
+        }
+      ],
+      "endpoint_review": {
+        "date": "2026-12-04",
+        "status": "feed_validated",
+        "url": "https://blabbermouth.net/feed",
+        "references": [
+          "https://blabbermouth.net/",
+          "https://blabbermouth.net/feed",
+          "https://blabbermouth.net/robots.txt",
+          "https://blabbermouth.net/terms-of-service"
+        ],
+        "notes": "Homepage metadata and visible RSS icons advertise this feed and robots allows it. Terms limit site use to personal noncommercial purposes, so validation is confined to the nonpublishing research shadow."
+      },
+      "notes": "RSS transport and announcement extraction validated for noncommercial shadow research only; public or commercial reuse is not cleared."
     },
     {
       "name": "Decibel",
@@ -478,8 +586,49 @@
       "url": "https://www.jazzweek.com/adds/",
       "genre": "jazz",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested",
+      "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://www.jazzweek.com/feed/",
+        "references": [
+          "https://www.jazzweek.com/",
+          "https://www.jazzweek.com/feed/",
+          "https://www.jazzweek.com/robots.txt",
+          "https://www.jazzweek.com/terms-and-conditions/"
+        ],
+        "role": "publisher-advertised RSS subscription; noncommercial announcement research shadow only",
+        "shadow": {
+          "status": "complete",
+          "announcements": 10,
+          "errors": 0,
+          "candidates": 0,
+          "research": 0,
+          "validation": "local bounded live parse 2026-12-04"
+        }
+      },
+      "feeds": [
+        {
+          "group": "jazz",
+          "url": "https://www.jazzweek.com/feed/"
+        }
+      ],
+      "endpoint_review": {
+        "date": "2026-12-04",
+        "status": "feed_validated",
+        "url": "https://www.jazzweek.com/feed/",
+        "references": [
+          "https://www.jazzweek.com/",
+          "https://www.jazzweek.com/feed/",
+          "https://www.jazzweek.com/robots.txt",
+          "https://www.jazzweek.com/terms-and-conditions/"
+        ],
+        "notes": "Homepage metadata advertises the RSS feed and robots allows it. Terms restrict nonregistered use to personal noncommercial viewing, so no chart data, protected release data or feed content is republished."
+      },
+      "notes": "RSS transport and announcement extraction validated for noncommercial shadow research only; chart/release data and public reuse remain out of scope."
     },
     {
       "name": "Blues Magazine",
@@ -1954,13 +2103,46 @@
       "url": "https://musicrow.com/rss-feed/",
       "genre": "country",
       "kind": "publication",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
-      "notes": "Monthly album/EP section contains dated artist/title/label rows. Offline parser implemented; automated collection permission remains unconfirmed. Publisher RSS landing page lists monthly calendar articles; XML endpoint remains unconfirmed.",
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://musicrow.com/feed/",
+        "references": [
+          "https://musicrow.com/rss-feed/",
+          "https://musicrow.com/feed/",
+          "https://musicrow.com/robots.txt"
+        ],
+        "role": "publisher-labeled RSS subscription; announcement discovery shadow only",
+        "shadow": {
+          "status": "complete",
+          "announcements": 10,
+          "errors": 0,
+          "candidates": 0,
+          "research": 0,
+          "validation": "local bounded live parse 2026-12-04"
+        }
+      },
+      "feeds": [
+        {
+          "group": "country",
+          "url": "https://musicrow.com/feed/"
+        }
+      ],
+      "notes": "Publisher-labeled RSS transport and announcement extraction validated for shadow discovery. The separate monthly album/EP HTML parser remains offline-only until page-collection permission is confirmed; public reuse is not cleared.",
       "endpoint_review": {
-        "status": "parser_implemented_access_pending",
-        "url": "https://musicrow.com/2026/12/mark-your-calendar-december-2026/",
-        "date": "2026-12-04"
+        "status": "feed_validated_calendar_access_pending",
+        "url": "https://musicrow.com/feed/",
+        "date": "2026-12-04",
+        "references": [
+          "https://musicrow.com/rss-feed/",
+          "https://musicrow.com/feed/",
+          "https://musicrow.com/robots.txt"
+        ],
+        "notes": "The official RSS Feed page identifies the subscription surface, the XML endpoint parses cleanly and robots permits it. This does not authorize collection of the richer monthly calendar page."
       }
     },
     {

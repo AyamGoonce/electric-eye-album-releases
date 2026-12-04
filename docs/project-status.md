@@ -9,7 +9,7 @@ HTTP response alone never advances a source through the qualification ladder.
 ## Source integration
 
 The current work retains all 138 registered providers, adds a registry-driven
-adapter layer, and qualifies 45 publisher-advertised RSS feeds across
+adapter layer, and qualifies 50 publisher-advertised RSS feeds across
 general/rock, metal, punk, jazz, blues, folk, country, soul/funk and archival
 coverage. Official homepage metadata advertised each feed. Applicable robots
 policies were reviewed (two feed hosts had no available robots file), and every
@@ -19,18 +19,18 @@ endpoint was parsed with bounded requests. They are recorded as
 Current registry state:
 
 - Total registered: 138
-- Access-qualified: 53 (52 feed/API/calendar sources plus the MusicBrainz core dataset)
-- Adapter assigned and tested against live transport: 52
+- Access-qualified: 58 (57 feed/API/calendar sources plus the MusicBrainz core dataset)
+- Adapter assigned and tested against live transport: 57
 - Additional importer implemented, awaiting resource-bounded live validation: 1
 - Successfully shadow-validated: 6
-- Adapter-tested: 46
+- Adapter-tested: 51
 - Latest unified-shadow result: 52 complete, 0 partial, 0 failed
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
 - Permitted but awaiting live validation: 1 (`MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
 - Manual-only: 2 (`Bandcamp Daily`, `AllMusic`)
-- Audit/qualification pending: 83
-- Remaining before every registry entry is integrated or justified: 84
+- Audit/qualification pending: 78
+- Remaining before every registry entry is integrated or justified: 79
 
 The eleven sources added in this batch are Stereogum, Heavy Music HQ, Decibel,
 Dying Scene, Prog Report, Jazzfuel, Blues Blast, KLOF Mag, Saving Country
@@ -81,6 +81,17 @@ other feeds produced no candidates in their current windows. Pitchfork remains
 shadow-only because its terms do not clear content reuse. All About Jazz's feed
 directory explicitly permits compatible-site display, but its editorial yield
 and accuracy are still unproven. No source was enabled or promoted.
+
+The sixth feed batch adds Blabbermouth, Loudwire, No Ripcord, JazzWeek and
+MusicRow. All five publisher-advertised feeds parsed cleanly with bounded
+requests and zero feed errors. Blabbermouth produced one undated candidate and
+three research items; Loudwire produced one research item; the other three
+feeds produced no current candidates. The access scopes remain deliberately
+narrow: Blabbermouth and JazzWeek are noncommercial research shadows,
+Loudwire collection is confined to the specifically permitted RSS surface,
+No Ripcord's supporter-only release calendar was not accessed, and MusicRow's
+richer monthly calendar page remains uncollected. No source was enabled or
+cleared for public content reuse.
 
 ## Implementation state
 
@@ -169,7 +180,7 @@ health gate described above; local validation now passes all 84 tests.
 
 ## Blockers and deferred work
 
-- 83 providers still need official endpoint, terms/feed, date-semantics and
+- 78 providers still need official endpoint, terms/feed, date-semantics and
   access qualification. Reachability and robots permission are not sufficient.
 - `SmoothJazz` has a parseable new-music feed but no established dated yield;
   its structurally unusable press feed remains documented under
@@ -191,11 +202,13 @@ health gate described above; local validation now passes all 84 tests.
 
 ## Next actions
 
-1. Qualify the next publisher-advertised feed batch using official evidence,
+1. Run and inspect the unified shadow for all 57 active adapters under the
+   strict health gate, retaining exact complete/partial/failed evidence.
+2. Qualify the next publisher-advertised feed batch using official evidence,
    then reuse the RSS adapter without provider-specific orchestration.
-2. Give calendar/catalogue sources dedicated adapters where generic headline
+3. Give calendar/catalogue sources dedicated adapters where generic headline
    triage yields zero candidates, starting with MusicAvis.
-3. Validate the MusicBrainz core importer with a documented, bounded sample or
+4. Validate the MusicBrainz core importer with a documented, bounded sample or
    table subset before permitting any full dump on GitHub runners.
-4. Connect normalized candidates to persistent inventory and the research queue,
+5. Connect normalized candidates to persistent inventory and the research queue,
    then add source-health and unexpected-empty regression reporting.

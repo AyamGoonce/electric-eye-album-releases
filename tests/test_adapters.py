@@ -79,3 +79,46 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(result["status"],"complete")
         self.assertEqual(len(result["rows"]),1)
 
+    def test_wikidata_failed_slice_uses_bounded_subdivision(self):
+        calls=[]
+        def row(identifier,day):
+            return {"source_id":identifier,"artist":"Artist","title":"Album "+identifier,
+                    "date":day,"release_type":"album",
+                    "source_url":"https://www.wikidata.org/wiki/"+identifier}
+        def discover(start,end,**kwargs):
+            calls.append((start,end))
+            if len(calls)==1 or (start,end)==("2027-01-01","2027-01-10"):
+                return {"status":"failed","rows":[],"error":"TimeoutError: timed out"}
+            return {"status":"complete","rows":[row("Q"+str(len(calls)),start)]}
+        source=self.source("Wikidata","wikidata","https://query.wikidata.org/sparql")
+        result=build_adapters(read=lambda _:None,pause=lambda _:None,
+                              today=date(2027,1,1),wikidata_discover=discover)["wikidata"](source)
+        self.assertEqual(calls,[
+            ("2027-01-01","2027-01-31"),
+            ("2027-01-01","2027-01-10"),
+            ("2027-01-01","2027-01-05"),
+            ("2027-01-06","2027-01-10"),
+            ("2027-01-11","2027-01-20"),
+            ("2027-01-21","2027-01-31"),
+        ])
+        self.assertEqual(result["status"],"complete")
+        self.assertEqual(result["errors"],[])
+        self.assertNotIn("error",result)
+
+    def test_wikidata_unrecovered_subdivision_remains_partial(self):
+        calls=[]
+        good={"source_id":"Q1","artist":"Artist","title":"Album","date":"2027-01-15",
+              "release_type":"album","source_url":"https://www.wikidata.org/wiki/Q1"}
+        def discover(start,end,**kwargs):
+            calls.append((start,end))
+            if len(calls)==1 or start=="2027-01-01":
+                return {"status":"failed","rows":[],"error":"TimeoutError: timed out"}
+            return {"status":"complete","rows":[good]}
+        source=self.source("Wikidata","wikidata","https://query.wikidata.org/sparql")
+        result=build_adapters(read=lambda _:None,pause=lambda _:None,
+                              today=date(2027,1,1),wikidata_discover=discover)["wikidata"](source)
+        self.assertLessEqual(len(calls),10)
+        self.assertEqual(result["status"],"partial")
+        self.assertTrue(result["errors"])
+        self.assertIn("TimeoutError",result["error"])
+

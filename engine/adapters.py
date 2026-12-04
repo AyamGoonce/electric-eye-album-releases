@@ -222,21 +222,49 @@ def build_adapters(*, read, pause, expired=lambda: False,
                                                    "open_metadata")}
         rows = []
         failures = []
-        for offset in (0, 10, 20):
+        requests = 1
+        max_requests = 10
+
+        def collect(start, finish, *, split=True):
+            nonlocal requests
             if expired():
-                failures.append(str(offset) + ": deferred")
-                continue
-            part = wikidata_discover((today + timedelta(days=offset)).isoformat(),
-                                      (today + timedelta(days=offset + 10)).isoformat(),
+                failures.append(start.isoformat() + ".." + finish.isoformat() + ": deferred")
+                return False
+            if requests >= max_requests:
+                failures.append(start.isoformat() + ".." + finish.isoformat() + ": request budget exhausted")
+                return False
+            requests += 1
+            part = wikidata_discover(start.isoformat(), finish.isoformat(),
                                       user_agent="ElectricEyeAlbumReleases/0.1 (https://github.com/AyamGoonce/electric-eye-album-releases)")
-            rows.extend(part.get("rows", []))
-            if part.get("status") != "complete":
-                failures.append(str(offset) + ": " + str(part.get("error") or part.get("status")))
             pause(2)
+            if part.get("status") == "complete":
+                rows.extend(part.get("rows", []))
+                return True
+            days = (finish - start).days + 1
+            if split and days > 1:
+                midpoint = start + timedelta(days=(days // 2) - 1)
+                left = collect(start, midpoint, split=False)
+                right = collect(midpoint + timedelta(days=1), finish, split=False)
+                if left and right:
+                    return True
+            # Partial responses still contribute useful candidates, but failed
+            # or incomplete coverage must remain explicit in the final status.
+            rows.extend(part.get("rows", []))
+            failures.append(start.isoformat() + ".." + finish.isoformat() + ": " +
+                            str(part.get("error") or part.get("status")))
+            return False
+
+        # Disjoint windows cover the inclusive 31-day range. A failed 10/11-day
+        # slice gets one bounded subdivision, producing at most ten requests in
+        # total including the initial broad query.
+        for start_offset, end_offset in ((0, 9), (10, 19), (20, 30)):
+            collect(today + timedelta(days=start_offset),
+                    today + timedelta(days=end_offset))
         status = ("partial" if failures else "complete") if rows else "failed"
         return {"status": status, "rows": normalized(rows, source, "open_metadata"),
-                "fallback": "10-day slices", "errors": failures,
-                "error": result.get("error")}
+                "fallback": "10-day slices with bounded subdivision",
+                "errors": failures,"initial_error":result.get("error"),
+                **({"error":"; ".join(failures)} if failures else {})}
 
     return {"rss": rss, "ical": ical, "jsonld": jsonld,
             "musicrow": musicrow, "wikidata": wikidata}

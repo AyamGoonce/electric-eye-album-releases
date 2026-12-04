@@ -24,7 +24,8 @@ Current registry state:
 - Additional importer implemented, awaiting resource-bounded live validation: 1
 - Successfully shadow-validated: 6
 - Adapter-tested: 41
-- Partial or unresolved live yield: 5 (`Ace` plus four unexpected-empty feeds)
+- Latest unified-shadow result: 45 complete, 2 partial (`Ace` and `Wikidata`)
+- Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
 - Permitted but awaiting live validation: 1 (`MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
 - Manual-only: 2 (`Bandcamp Daily`, `AllMusic`)
@@ -77,6 +78,9 @@ limitation explicit instead of leaving an irreparable feed in the active set.
   registry-selected adapter layer and one normalized candidate contract.
 - Source failures remain isolated, collection is source-budgeted and
   deadline-bounded, and malformed candidate rows fail only their source.
+- A failed Wikidata fallback slice is subdivided once under a ten-request cap;
+  unrecovered coverage remains explicitly partial instead of being reported as
+  complete. This refinement awaits post-push live evidence.
 - iCalendar rows retain provider attribution and deduplicate repeated UIDs.
 - Candidate IDs are date-independent so a postponement does not create a new
   source identity.
@@ -106,9 +110,17 @@ batches. Unified shadow run `47392078929` completed in 2 minutes 18 seconds;
 its downloaded artifact contained 39 complete sources, one partial source, 98
 gated sources, 78 candidates, 34 research items and zero failed sources. The
 candidate breakdown was 59 Heavy Music Guide, 15 Wikidata, two Press Noise,
-one KLOF and one Pure Noise row. The fourth batch, 60-source budget,
-SmoothJazz deferral and `setup-python` runtime upgrade still require a new
-post-push validation and unified-shadow artifact before any status promotion.
+one KLOF and one Pure Noise row.
+
+Commit `4a29af0` was pushed after the fourth feed batch, 60-source budget,
+SmoothJazz deferral and runtime upgrade. Validation run `47393515351` passed
+all 78 tests on `setup-python@v7`. Unified shadow run `47393543448` succeeded;
+its downloaded artifact contained 45 complete sources, two partial sources, 91
+gated (`not_qualified`) sources, 80 candidates, 36 research items and zero
+failed sources. SmoothJazz completed with its malformed press feed deferred.
+Ace remained partial because of one malformed item. Wikidata timed out after
+retaining 15 rows, so it was partial rather than failed. This evidence does not
+promote any source to production readiness.
 
 ## Blockers and deferred work
 
@@ -119,6 +131,9 @@ post-push validation and unified-shadow artifact before any status promotion.
   `deferred_feeds` and must not be reactivated without an identity-safe parser.
 - Stax, Rise Above, ACT and Smoke Sessions are valid but unexpectedly empty;
   Ace is partial because of one malformed item. None is production-ready.
+- Wikidata retained 15 rows in the latest unified shadow but ended partial with
+  a `TimeoutError`; its bounded fallback and health reporting still require
+  reliability review before production use.
 - MusicAvis transports successfully but the generic headline adapter has not
   produced release candidates; it needs a dedicated semantics review.
 - Announcement feeds often contain no explicit release date in their headline.
@@ -132,8 +147,8 @@ post-push validation and unified-shadow artifact before any status promotion.
 
 ## Next actions
 
-1. Run and inspect the unified shadow for all 47 qualified adapters; advance
-   only sources with accurate, useful release discovery.
+1. Investigate the Ace malformed item and Wikidata timeout, then rerun the
+   unified shadow; advance only sources with accurate, useful release discovery.
 2. Qualify the next publisher-advertised feed batch using official evidence,
    then reuse the RSS adapter without provider-specific orchestration.
 3. Give calendar/catalogue sources dedicated adapters where generic headline

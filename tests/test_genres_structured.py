@@ -1,0 +1,37 @@
+import json
+import unittest
+from engine.genres import classify
+from engine.structured import parse_albums
+
+class GenreTests(unittest.TestCase):
+    def evidence(self,label,**kw):
+        item={"label":label,"source_url":"https://example.org","scope":"album","audited":True}
+        item.update(kw)
+        return item
+    def test_multi_genre(self):
+        self.assertEqual(classify([self.evidence("Jazz-funk")])["genres"],["funk","jazz"])
+        self.assertEqual(classify([self.evidence("Blues Rock")])["genres"],["blues","rock"])
+    def test_no_substring(self):
+        self.assertEqual(classify([self.evidence("metallic pop sculpture")])["genres"],[])
+    def test_source_hint_only(self):
+        r=classify([self.evidence("jazz",scope="source")])
+        self.assertEqual(r["status"],"research")
+        self.assertEqual(r["hints"],["jazz"])
+    def test_all_families(self):
+        for genre in ("rock","metal","punk","pop","jazz","blues","folk","country","soul","funk","roots"):
+            self.assertIn(genre,classify([self.evidence(genre)])["genres"])
+
+class StructuredTests(unittest.TestCase):
+    def parse(self,node):
+        return parse_albums('<script type="application/ld+json">'+json.dumps(node)+'</script>',"https://example.org/releases")
+    def test_album(self):
+        r=self.parse({"@graph":[{"@type":"MusicAlbum","name":"Example","byArtist":{"name":"Artist"},"datePublished":"2027-01-15","genre":"Jazz"}]})
+        self.assertEqual(r["rows"][0]["date"],"2027-01-15")
+        self.assertEqual(r["rows"][0]["verification"],"candidate")
+    def test_product_not_album(self):
+        self.assertEqual(self.parse({"@type":"Product","name":"Example"})["rows"],[])
+    def test_partial_date(self):
+        r=self.parse({"@type":"MusicAlbum","name":"Example","byArtist":"Artist","datePublished":"2027-01"})
+        self.assertIsNone(r["rows"][0]["date"])
+    def test_malformed(self):
+        self.assertEqual(parse_albums('<script type="application/ld+json">{bad}</script>',"https://example.org")["status"],"partial")

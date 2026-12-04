@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-04 (Europe/Paris)
+Updated: 2026-12-05 (Europe/Paris)
 
 This document is the persistent hand-off for source integration and production
 readiness. Source-state counts come from `data/source_registry.json`; a live
@@ -24,7 +24,7 @@ Current registry state:
 - Additional importer implemented, awaiting resource-bounded live validation: 1
 - Successfully shadow-validated: 6
 - Adapter-tested: 52
-- Latest unified-shadow result: 57 complete, 0 partial, 0 failed
+- Latest unified-shadow result: 58 complete, 0 partial, 0 failed
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
 - Permitted but awaiting live validation: 1 (`MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
@@ -197,6 +197,21 @@ completed with zero errors: Blabbermouth contributed one candidate and three
 research items, Loudwire contributed one research item, and No Ripcord,
 JazzWeek and MusicRow contributed no current candidates. Transport health does
 not expand any source's recorded permission scope or establish production
+readiness.
+
+Commit `ec0d149` added the ListenBrainz fresh-releases adapter. Validation run
+`47402384266` passed all 89 tests. The first strict unified run,
+`47402393374`, completed in 7 minutes 2 seconds and correctly failed its health
+gate: ListenBrainz itself completed with 282 candidates, but four bounded
+Wikidata slices timed out, leaving 57 complete sources, one partial source, 80
+gated sources, 365 candidates and 42 research items. The artifact remained
+available for diagnosis and no publication state was advanced. Retry run
+`47403685077` completed in 3 minutes 22 seconds and passed the strict gate. Its
+downloaded artifact contained 58 complete sources, zero partial or failed
+sources, 80 gated sources, 365 candidates and 42 research items. ListenBrainz
+contributed 283 deduplicated primary-album candidates, while Wikidata completed
+with 15 candidates. This validates bounded transport and parsing only; the new
+records remain unverified candidates and no source was promoted to production
 readiness.
 
 ## Blockers and deferred work

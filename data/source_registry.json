@@ -446,12 +446,29 @@
       "url": "https://subpop.com/",
       "genre": "rock",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
       "endpoint_review": {
         "status": "candidate_unverified",
         "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+      },
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://www.subpop.com/news.rss",
+        "references": [
+          "https://www.subpop.com/news/page/247.php"
+        ],
+        "role": "explicit label RSS subscription; read-only shadow"
+      },
+      "feeds": [
+        {
+          "group": "rock",
+          "url": "https://www.subpop.com/news.rss"
+        }
+      ]
     },
     {
       "name": "Matador",

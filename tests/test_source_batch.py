@@ -23,15 +23,15 @@ class BatchTests(unittest.TestCase):
     def test_budget(self):
         r=run_batch([self.source("a"),self.source("b")],{"test":lambda s:{"status":"complete","rows":[]}},max_sources=1)
         self.assertEqual(r["sources"]["b"]["status"],"deferred")
-    def test_maximum_budget_allows_40_and_defers_next_source(self):
-        sources=[self.source(str(index)) for index in range(41)]
-        r=run_batch(sources,{"test":lambda s:{"status":"complete","rows":[]}},max_sources=40)
-        self.assertEqual(r["attempted"],40)
-        self.assertEqual(r["sources"]["39"]["status"],"complete")
-        self.assertEqual(r["sources"]["40"]["status"],"deferred")
-    def test_budget_above_40_is_rejected(self):
+    def test_maximum_budget_allows_60_and_defers_next_source(self):
+        sources=[self.source(str(index)) for index in range(61)]
+        r=run_batch(sources,{"test":lambda s:{"status":"complete","rows":[]}},max_sources=60)
+        self.assertEqual(r["attempted"],60)
+        self.assertEqual(r["sources"]["59"]["status"],"complete")
+        self.assertEqual(r["sources"]["60"]["status"],"deferred")
+    def test_budget_above_60_is_rejected(self):
         with self.assertRaises(ValueError):
-            run_batch([],{},max_sources=41)
+            run_batch([],{},max_sources=61)
     def test_malformed_candidate_fails_source(self):
         r=run_batch([self.source("a")],{"test":lambda s:{"status":"complete","rows":[{}]}})
         self.assertEqual(r["sources"]["a"]["status"],"failed")

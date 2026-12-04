@@ -1238,12 +1238,22 @@
       "url": "https://rufrecords.de/",
       "genre": "blues",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://wordpress.rufrecords.de/feed/",
+        "references": ["https://rufrecords.de/", "https://wordpress.rufrecords.de/feed/", "https://wordpress.rufrecords.de/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 10, "errors": 0, "candidates": 0, "research": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "blues", "url": "https://wordpress.rufrecords.de/feed/"}],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-04", "status": "feed_validated", "url": "https://wordpress.rufrecords.de/feed/",
+        "references": ["https://rufrecords.de/", "https://wordpress.rufrecords.de/feed/", "https://wordpress.rufrecords.de/robots.txt"],
+        "notes": "Official homepage metadata advertises this feed; feed-origin robots review explicitly allowed it and a bounded live parse completed."
+      },
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Delmark",
@@ -1296,12 +1306,22 @@
       "url": "https://blindpigrecords.com/",
       "genre": "blues",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://www.blindpigrecords.com/blog-feed.xml",
+        "references": ["https://blindpigrecords.com/", "https://www.blindpigrecords.com/blog-feed.xml", "https://www.blindpigrecords.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 20, "errors": 0, "candidates": 0, "research": 2, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "blues", "url": "https://www.blindpigrecords.com/blog-feed.xml"}],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-04", "status": "feed_validated", "url": "https://www.blindpigrecords.com/blog-feed.xml",
+        "references": ["https://blindpigrecords.com/", "https://www.blindpigrecords.com/blog-feed.xml", "https://www.blindpigrecords.com/robots.txt"],
+        "notes": "Official homepage metadata advertises this feed; feed-origin robots review explicitly allowed it and a bounded live parse completed."
+      },
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Forty Below",
@@ -1332,12 +1352,22 @@
       "url": "https://littlevillagefoundation.com/",
       "genre": "blues",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://littlevillagefoundation.com/feed/",
+        "references": ["https://littlevillagefoundation.com/", "https://littlevillagefoundation.com/feed/", "https://littlevillagefoundation.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 8, "errors": 0, "candidates": 0, "research": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "blues", "url": "https://littlevillagefoundation.com/feed/"}],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-04", "status": "feed_validated", "url": "https://littlevillagefoundation.com/feed/",
+        "references": ["https://littlevillagefoundation.com/", "https://littlevillagefoundation.com/feed/", "https://littlevillagefoundation.com/robots.txt"],
+        "notes": "Official homepage metadata advertises this feed; robots review explicitly allowed it and a bounded live parse completed."
+      },
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "New West",
@@ -1368,12 +1398,22 @@
       "url": "https://yeproc.com/",
       "genre": "roots",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://www.yeproc.com/feed/",
+        "references": ["https://yeproc.com/", "https://www.yeproc.com/feed/", "https://www.yeproc.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 10, "errors": 0, "candidates": 2, "research": 0, "validation": "local bounded live parse 2026-12-04", "notes": "The two extracted candidates are undated historical-looking announcements and do not establish forthcoming-release usefulness."}
+      },
+      "feeds": [{"group": "roots", "url": "https://www.yeproc.com/feed/"}],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-04", "status": "feed_validated", "url": "https://www.yeproc.com/feed/",
+        "references": ["https://yeproc.com/", "https://www.yeproc.com/feed/", "https://www.yeproc.com/robots.txt"],
+        "notes": "Official homepage metadata advertises this feed; feed-origin robots review explicitly allowed it and a bounded live parse completed."
+      },
+      "notes": "RSS transport and announcement extraction validated, but the two extracted candidates are undated historical-looking announcements and do not establish forthcoming-release usefulness; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Bloodshot",
@@ -1500,12 +1540,22 @@
       "url": "https://staxrecords.com/",
       "genre": "soul_funk",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://staxrecords.com/feed/",
+        "references": ["https://staxrecords.com/", "https://staxrecords.com/feed/", "https://staxrecords.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "unexpected_empty", "announcements": 0, "errors": 0, "candidates": 0, "research": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "soul_funk", "url": "https://staxrecords.com/feed/"}],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-04", "status": "feed_empty_review", "url": "https://staxrecords.com/feed/",
+        "references": ["https://staxrecords.com/", "https://staxrecords.com/feed/", "https://staxrecords.com/robots.txt"],
+        "notes": "Official homepage metadata advertises this feed and robots review explicitly allowed it, but a valid feed parsed zero items."
+      },
+      "notes": "A valid RSS feed parsed zero items, so usefulness and live yield remain unresolved; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Tru Thoughts",
@@ -1536,12 +1586,22 @@
       "url": "https://jalapenorecords.com/",
       "genre": "soul_funk",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://www.jalapenorecords.com/blog-feed.xml",
+        "references": ["https://jalapenorecords.com/", "https://www.jalapenorecords.com/blog-feed.xml", "https://www.jalapenorecords.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 20, "errors": 0, "candidates": 0, "research": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "soul_funk", "url": "https://www.jalapenorecords.com/blog-feed.xml"}],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-04", "status": "feed_validated", "url": "https://www.jalapenorecords.com/blog-feed.xml",
+        "references": ["https://jalapenorecords.com/", "https://www.jalapenorecords.com/blog-feed.xml", "https://www.jalapenorecords.com/robots.txt"],
+        "notes": "Official homepage metadata advertises this feed; feed-origin robots review explicitly allowed it and a bounded live parse completed."
+      },
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Motown",
@@ -1632,12 +1692,22 @@
       "url": "https://acerecords.co.uk/",
       "genre": "archival",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://acerecords.co.uk/news.rss",
+        "references": ["https://acerecords.co.uk/", "https://acerecords.co.uk/news.rss", "https://acerecords.co.uk/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "partial", "announcements": 153, "errors": 1, "candidates": 0, "research": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "archival", "url": "https://acerecords.co.uk/news.rss"}],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-04", "status": "feed_partial_review", "url": "https://acerecords.co.uk/news.rss",
+        "references": ["https://acerecords.co.uk/", "https://acerecords.co.uk/news.rss", "https://acerecords.co.uk/robots.txt"],
+        "notes": "Official homepage metadata advertises this feed and robots review explicitly allowed it; bounded parsing was partial because one announcement identity was malformed."
+      },
+      "notes": "RSS transport parsed 153 announcements with one malformed announcement identity; extraction and usefulness remain unresolved, and release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Cherry Red",
@@ -1921,7 +1991,7 @@
       "kind": "publication",
       "status": "adapter_tested",
       "enabled": false,
-      "notes": "Explicit RSS subscription; not necessarily forthcoming albums; public reuse not cleared. Live test partial: new music parsed, press feed identity extraction failed; no dated candidates established.",
+      "notes": "Explicit RSS subscription; not necessarily forthcoming albums; public reuse not cleared. The new-music feed parses, but no dated candidates are established. The press feed is deferred because all 31 observed items had empty title elements and cannot be identified without article-body heuristics.",
       "adapter": "rss",
       "audit": {
         "date": "2026-12-04",
@@ -1934,22 +2004,26 @@
         "role": "explicit feed subscription, shadow reading only",
         "shadow": {
           "run_id": 47381032534,
-          "status": "partial",
+          "status": "complete",
           "groups": {
-            "jazz_new_music": 378,
-            "jazz_press": 0
+            "jazz_new_music": 378
           },
-          "errors": 31
+          "errors": 0,
+          "validation": "press feed formally deferred after bounded structure review 2026-12-04"
         }
       },
       "feeds": [
         {
           "group": "jazz_new_music",
           "url": "https://www.smoothjazz.com/loft/rss.xml"
-        },
+        }
+      ],
+      "deferred_feeds": [
         {
           "group": "jazz_press",
-          "url": "https://www.smoothjazz.com/press/rss.xml"
+          "url": "https://www.smoothjazz.com/press/rss.xml",
+          "date": "2026-12-04",
+          "reason": "All 31 observed items had empty title elements; description-body inference is not permitted for identity extraction."
         }
       ]
     },

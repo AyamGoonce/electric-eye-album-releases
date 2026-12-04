@@ -22,7 +22,7 @@ def run(sources, *, read=fetch, pause=time.sleep, deadline=600):
     prepared=[dict(source,adapter="rss") if source.get("feeds") and not source.get("adapter") else source
               for source in sources]
     adapters=build_adapters(read=read,pause=pause,expired=expired)
-    return run_batch(prepared,adapters,max_sources=40,should_defer=expired)["sources"]
+    return run_batch(prepared,adapters,max_sources=60,should_defer=expired)["sources"]
 
 if __name__=="__main__":
     sources=json.loads(Path("data/source_registry.json").read_text())["sources"]

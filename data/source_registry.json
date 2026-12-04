@@ -132,8 +132,26 @@
       "url": "https://www.metalunderground.com/",
       "genre": "metal",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested",
+      "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://feeds.feedburner.com/metalunderground",
+        "references": [
+          "https://www.metalunderground.com/tools/newsfeeds/"
+        ],
+        "role": "publisher offered RSS subscription, read-only shadow"
+      },
+      "feeds": [
+        {
+          "group": "metal",
+          "url": "https://feeds.feedburner.com/metalunderground"
+        }
+      ],
+      "notes": "Use published feed only, not blocked website extraction; public reuse not cleared."
     },
     {
       "name": "Heavy Music HQ",
@@ -1454,7 +1472,8 @@
       "genre": "country",
       "kind": "publication",
       "status": "audit_pending",
-      "enabled": false
+      "enabled": false,
+      "notes": "Public monthly Mark Your Calendar includes album and EP release dates; locate canonical monthly articles and review access conditions."
     },
     {
       "name": "Record Store Day",
@@ -1524,7 +1543,7 @@
       "kind": "publication",
       "status": "adapter_tested",
       "enabled": false,
-      "notes": "Explicit RSS subscription; not necessarily forthcoming albums; public reuse not cleared.",
+      "notes": "Explicit RSS subscription; not necessarily forthcoming albums; public reuse not cleared. Live test partial: new music parsed, press feed identity extraction failed; no dated candidates established.",
       "adapter": "rss",
       "audit": {
         "date": "2026-12-04",
@@ -1534,7 +1553,16 @@
         "references": [
           "https://www.smoothjazz.com/rss"
         ],
-        "role": "explicit feed subscription, shadow reading only"
+        "role": "explicit feed subscription, shadow reading only",
+        "shadow": {
+          "run_id": 47381032534,
+          "status": "partial",
+          "groups": {
+            "jazz_new_music": 378,
+            "jazz_press": 0
+          },
+          "errors": 31
+        }
       },
       "feeds": [
         {

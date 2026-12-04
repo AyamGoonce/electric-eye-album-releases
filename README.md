@@ -1,2 +1,30 @@
-# electric-eye-album-releases
-Electric Eye automated album release discovery and editorial calendar
+# Electric Eye — Upcoming Album Releases
+
+Independent editorial release calendar for https://www.electriceyerock.com/p/album-reviews.html.
+
+## Hard constraints
+- Zero incremental spend: standard public GitHub runners only; no paid APIs, cloud billing or AI inference.
+- Never write to the concert calendar, newsletter repositories, existing Apps Scripts or Google Cloud projects. Optional integrations read public snapshots only, with local caches.
+- No scheduled jobs or live publication until shadow runs, access audit and editorial calibration pass.
+- No credentials, private editorial notes, copyrighted source dumps or unlicensed artwork in the public repository.
+- Respect source terms, robots instructions, rate limits and data reuse permissions. Do not circumvent access controls. AllMusic is manual-only absent authorization.
+
+## Pipeline
+Discover -> normalize -> resolve identity -> verify dates -> classify genre -> assess editorial relevance -> reconcile persistent records -> validate -> publish a separate JSON feed.
+Preserve existing verified future records on source failure; expire by date independently; require affirmative evidence for cancellation or changed dates. Stable release IDs must survive postponements. Unknown identities and conflicting evidence go to a persistent research queue.
+ 
+## Editorial scope
+Rock, punk, metal and pop coverage must not be reduced to expand jazz, blues, folk, country, soul, funk and roots. No global selection quota. Multi-genre classification; genre-specific evidence; no mandatory popularity threshold. Existing manually selected releases are positive examples, not an exhaustive allowlist. Absence from the seed is not negative evidence.
+Separate discovery inventory from public selection. Prefer albums; selectively include EPs, live albums, archival releases and substantial reissues. Exclude singles and cosmetic variants by default. Keep verified TBA records separate. Use official digital/international date with territory exceptions recorded.
+
+## Build gates
+1. Source registry: candidate list, endpoint, access policy, adapter, test fixtures, unique yield and health.
+2. Seed import: preserve original entries and compare coverage.
+3. Reusable adapters, persistent identity and evidence schemas.
+4. Editorial calibration against cross-genre positive and negative samples.
+5. Retention, overrides, deduplication, verification and regression tests.
+6. Manual shadow runs; no public publication.
+7. Independent static feed and collapsible Blogger UI, preserving review archive.
+8. Daily scheduling after checking existing schedules and resource constraints.
+
+Current state: registry initialized; all sources disabled. No scraping or publication workflow active.

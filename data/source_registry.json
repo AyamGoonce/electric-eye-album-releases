@@ -296,8 +296,16 @@
       "url": "https://metalinjection.net/",
       "genre": "metal",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://metalinjection.net/feed/",
+        "references": ["https://metalinjection.net/rss-feeds", "https://metalinjection.net/feed/", "https://metalinjection.net/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 25, "errors": 0, "candidates": 1, "research": 1, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "metal", "url": "https://metalinjection.net/feed/"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://metalinjection.net/feed/", "references": ["https://metalinjection.net/rss-feeds", "https://metalinjection.net/feed/", "https://metalinjection.net/robots.txt"], "notes": "The official RSS page advertises this feed; robots content signals allow search and reference use, and a bounded live parse completed."},
+      "notes": "RSS transport and announcement extraction validated for shadow reference only; public reuse is not cleared."
     },
     {
       "name": "Punknews",
@@ -360,16 +368,32 @@
       "url": "https://www.clashmusic.com/",
       "genre": "pop",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://www.clashmusic.com/category/news/feed/",
+        "references": ["https://www.clashmusic.com/", "https://www.clashmusic.com/category/news/feed/", "https://www.clashmusic.com/robots.txt"],
+        "role": "publisher-advertised news RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 10, "errors": 0, "candidates": 0, "research": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "pop", "url": "https://www.clashmusic.com/category/news/feed/"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://www.clashmusic.com/category/news/feed/", "references": ["https://www.clashmusic.com/", "https://www.clashmusic.com/category/news/feed/", "https://www.clashmusic.com/robots.txt"], "notes": "The official homepage footer advertises the News RSS Feed; robots review allows it and requests retain the declared crawl delay."},
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Pitchfork",
       "url": "https://pitchfork.com/",
       "genre": "pop",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://pitchfork.com/info/rss/",
+        "references": ["https://pitchfork.com/info/rss/", "https://pitchfork.com/feed/feed-news/rss", "https://pitchfork.com/feed/feed-album-reviews/rss", "https://pitchfork.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 58, "errors": 0, "candidates": 0, "research": 2, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "pop_news", "url": "https://pitchfork.com/feed/feed-news/rss"}, {"group": "pop_reviews", "url": "https://pitchfork.com/feed/feed-album-reviews/rss"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://pitchfork.com/info/rss/", "references": ["https://pitchfork.com/info/rss/", "https://pitchfork.com/feed/feed-news/rss", "https://pitchfork.com/feed/feed-album-reviews/rss", "https://pitchfork.com/robots.txt"], "notes": "The official RSS directory advertises both feeds and robots review explicitly allows RSS paths; bounded live parsing completed."},
+      "notes": "RSS transport and announcement extraction validated for shadow subscription only; site terms prohibit content reuse, so public reuse is not cleared."
     },
     {
       "name": "Jazzfuel",
@@ -430,8 +454,16 @@
       "url": "https://www.allaboutjazz.com/",
       "genre": "jazz",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://www.allaboutjazz.com/jazz-rss-feeds",
+        "references": ["https://www.allaboutjazz.com/jazz-rss-feeds", "https://www.allaboutjazz.com/rss_reviews.xml", "https://www.allaboutjazz.com/rss_news_jfc.xml", "https://www.allaboutjazz.com/robots.txt"],
+        "role": "publisher-advertised reusable RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 40, "errors": 0, "candidates": 0, "research": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "jazz_reviews", "url": "https://www.allaboutjazz.com/rss_reviews.xml"}, {"group": "jazz_news", "url": "https://www.allaboutjazz.com/rss_news_jfc.xml"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://www.allaboutjazz.com/jazz-rss-feeds", "references": ["https://www.allaboutjazz.com/jazz-rss-feeds", "https://www.allaboutjazz.com/rss_reviews.xml", "https://www.allaboutjazz.com/rss_news_jfc.xml", "https://www.allaboutjazz.com/robots.txt"], "notes": "The official RSS directory invites subscription and compatible-site display; both feeds parsed cleanly. The robots endpoint was challenge-protected during review, so feed-page permission is the controlling evidence."},
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and editorial accuracy remain unproven."
     },
     {
       "name": "Presto Music",
@@ -542,8 +574,16 @@
       "url": "https://holler.country/",
       "genre": "country",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://feeds.feedburner.com/hollercountry",
+        "references": ["https://www.holler.country/about", "https://feeds.feedburner.com/hollercountry", "https://www.holler.country/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 20, "errors": 0, "candidates": 0, "research": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "country", "url": "https://feeds.feedburner.com/hollercountry"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://feeds.feedburner.com/hollercountry", "references": ["https://www.holler.country/about", "https://feeds.feedburner.com/hollercountry", "https://www.holler.country/robots.txt"], "notes": "The official About page advertises this Feedburner feed; the publisher robots file allows collection and lists its RSS sitemap, and a bounded live parse completed."},
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "The Boot",

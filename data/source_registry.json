@@ -84,16 +84,45 @@
       "url": "https://www.stereogum.com/",
       "genre": "rock",
       "kind": "publication",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
-      "endpoint_review": {
-        "status": "feed_candidate",
-        "url": "https://www.stereogum.com/feed/",
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://stereogum.com/feed",
         "references": [
-          "https://www.rsscatalog.com/Music"
+          "https://www.stereogum.com/",
+          "https://stereogum.com/feed",
+          "https://stereogum.com/robots.txt"
         ],
-        "notes": "Third-party feed directory; confirm publisher feed and applicable terms before collection."
-      }
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {
+          "status": "complete",
+          "announcements": 40,
+          "errors": 0,
+          "validation": "local bounded live parse 2026-12-04"
+        }
+      },
+      "feeds": [
+        {
+          "group": "rock",
+          "url": "https://stereogum.com/feed"
+        }
+      ],
+      "endpoint_review": {
+        "date": "2026-12-04",
+        "status": "feed_validated",
+        "url": "https://stereogum.com/feed",
+        "references": [
+          "https://www.stereogum.com/",
+          "https://stereogum.com/feed",
+          "https://stereogum.com/robots.txt"
+        ],
+        "notes": "Official homepage advertises this feed via rel=alternate; robots review allowed the feed and a bounded live parse completed."
+      },
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "BrooklynVegan",
@@ -108,8 +137,25 @@
       "url": "https://progreport.com/",
       "genre": "rock",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested",
+      "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://progreport.com/feed/",
+        "references": ["https://progreport.com/", "https://progreport.com/feed/", "https://progreport.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 10, "errors": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "rock", "url": "https://progreport.com/feed/"}],
+      "endpoint_review": {
+        "date": "2026-12-04", "status": "feed_validated", "url": "https://progreport.com/feed/",
+        "references": ["https://progreport.com/", "https://progreport.com/feed/", "https://progreport.com/robots.txt"],
+        "notes": "Official homepage advertises this feed via rel=alternate; robots review allowed the feed and a bounded live parse completed."
+      },
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Ultimate Classic Rock",
@@ -178,13 +224,23 @@
       "url": "https://heavymusichq.com/heavy-metal-album-release-calendar/",
       "genre": "metal",
       "kind": "publication",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
-      "notes": "Direct dated metal/hard rock calendar; high priority; automated access terms not yet confirmed.",
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0,
+        "endpoint": "https://heavymusichq.com/feed/",
+        "references": ["https://heavymusichq.com/heavy-metal-album-release-calendar/", "https://heavymusichq.com/feed/", "https://heavymusichq.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 10, "errors": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "metal", "url": "https://heavymusichq.com/feed/"}],
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared.",
       "endpoint_review": {
         "date": "2026-12-04",
-        "status": "located",
-        "url": "https://heavymusichq.com/heavy-metal-album-release-calendar/"
+        "status": "feed_validated", "url": "https://heavymusichq.com/feed/",
+        "references": ["https://heavymusichq.com/heavy-metal-album-release-calendar/", "https://heavymusichq.com/feed/", "https://heavymusichq.com/robots.txt"],
+        "notes": "Official homepage advertises this feed via rel=alternate; robots review allowed the feed and a bounded live parse completed."
       }
     },
     {
@@ -200,8 +256,16 @@
       "url": "https://www.decibelmagazine.com/",
       "genre": "metal",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://www.decibelmagazine.com/feed/",
+        "references": ["https://www.decibelmagazine.com/", "https://www.decibelmagazine.com/feed/", "https://www.decibelmagazine.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 10, "errors": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "metal", "url": "https://www.decibelmagazine.com/feed/"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://www.decibelmagazine.com/feed/", "references": ["https://www.decibelmagazine.com/", "https://www.decibelmagazine.com/feed/", "https://www.decibelmagazine.com/robots.txt"], "notes": "Official homepage advertises this feed via rel=alternate; robots review allowed the feed and a bounded live parse completed."},
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Metal Injection",
@@ -224,8 +288,16 @@
       "url": "https://dyingscene.com/",
       "genre": "punk",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://dyingscene.com/feed/",
+        "references": ["https://dyingscene.com/", "https://dyingscene.com/feed/", "https://dyingscene.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 10, "errors": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "punk", "url": "https://dyingscene.com/feed/"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://dyingscene.com/feed/", "references": ["https://dyingscene.com/", "https://dyingscene.com/feed/", "https://dyingscene.com/robots.txt"], "notes": "Official homepage advertises this feed via rel=alternate; robots review allowed the feed and a bounded live parse completed."},
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "New Noise",
@@ -272,13 +344,21 @@
       "url": "https://jazzfuel.com/jazz-releases/",
       "genre": "jazz",
       "kind": "publication",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
-      "notes": "Direct publicist campaign listings with artist/title/date; high priority; automated access terms not yet confirmed.",
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://jazzfuel.com/feed/",
+        "references": ["https://jazzfuel.com/jazz-releases/", "https://jazzfuel.com/feed/", "https://jazzfuel.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 10, "errors": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "jazz", "url": "https://jazzfuel.com/feed/"}],
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared.",
       "endpoint_review": {
-        "date": "2026-12-04",
-        "status": "located",
-        "url": "https://jazzfuel.com/jazz-releases/"
+        "date": "2026-12-04", "status": "feed_validated", "url": "https://jazzfuel.com/feed/",
+        "references": ["https://jazzfuel.com/jazz-releases/", "https://jazzfuel.com/feed/", "https://jazzfuel.com/robots.txt"],
+        "notes": "Official homepage advertises this feed via rel=alternate; robots review allowed the feed and a bounded live parse completed."
       }
     },
     {
@@ -342,8 +422,16 @@
       "url": "https://www.bluesblastmagazine.com/",
       "genre": "blues",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://www.bluesblastmagazine.com/feed/",
+        "references": ["https://www.bluesblastmagazine.com/", "https://www.bluesblastmagazine.com/feed/", "https://www.bluesblastmagazine.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 10, "errors": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "blues", "url": "https://www.bluesblastmagazine.com/feed/"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://www.bluesblastmagazine.com/feed/", "references": ["https://www.bluesblastmagazine.com/", "https://www.bluesblastmagazine.com/feed/", "https://www.bluesblastmagazine.com/robots.txt"], "notes": "Official homepage advertises this feed via rel=alternate; robots review allowed the feed and a bounded live parse completed."},
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Blues Matters",
@@ -358,8 +446,16 @@
       "url": "https://klofmag.com/",
       "genre": "folk",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://klofmag.com/feed/",
+        "references": ["https://klofmag.com/", "https://klofmag.com/feed/", "https://klofmag.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 14, "errors": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "folk", "url": "https://klofmag.com/feed/"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://klofmag.com/feed/", "references": ["https://klofmag.com/", "https://klofmag.com/feed/", "https://klofmag.com/robots.txt"], "notes": "Official homepage advertises this feed via rel=alternate; robots review allowed the feed and a bounded live parse completed."},
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Songlines",
@@ -374,8 +470,16 @@
       "url": "https://savingcountrymusic.com/",
       "genre": "country",
       "kind": "publication",
-      "status": "audit_pending",
-      "enabled": false
+      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://savingcountrymusic.com/feed/",
+        "references": ["https://savingcountrymusic.com/", "https://savingcountrymusic.com/feed/", "https://savingcountrymusic.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 38, "errors": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "country", "url": "https://savingcountrymusic.com/feed/"}],
+      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://savingcountrymusic.com/feed/", "references": ["https://savingcountrymusic.com/", "https://savingcountrymusic.com/feed/", "https://savingcountrymusic.com/robots.txt"], "notes": "Official homepage advertises this feed via rel=alternate; robots review allowed the feed and a bounded live parse completed."},
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Holler",
@@ -950,12 +1054,22 @@
       "url": "https://delmark.com/",
       "genre": "blues",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://delmark.com/feed/",
+        "references": ["https://delmark.com/", "https://delmark.com/feed/", "https://delmark.com/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 10, "errors": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "blues", "url": "https://delmark.com/feed/"}],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-04", "status": "feed_validated", "url": "https://delmark.com/feed/",
+        "references": ["https://delmark.com/", "https://delmark.com/feed/", "https://delmark.com/robots.txt"],
+        "notes": "Official homepage advertises this feed via rel=alternate; robots review allowed the feed and a bounded live parse completed."
+      },
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Stony Plain",
@@ -1370,12 +1484,22 @@
       "url": "https://resonancerecords.org/",
       "genre": "archival",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "rss",
+      "audit": {
+        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://resonancerecords.org/feed/",
+        "references": ["https://resonancerecords.org/", "https://resonancerecords.org/feed/", "https://resonancerecords.org/robots.txt"],
+        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
+        "shadow": {"status": "complete", "announcements": 10, "errors": 0, "validation": "local bounded live parse 2026-12-04"}
+      },
+      "feeds": [{"group": "archival", "url": "https://resonancerecords.org/feed/"}],
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-04", "status": "feed_validated", "url": "https://resonancerecords.org/feed/",
+        "references": ["https://resonancerecords.org/", "https://resonancerecords.org/feed/", "https://resonancerecords.org/robots.txt"],
+        "notes": "Official homepage advertises this feed via rel=alternate; robots review allowed the feed and a bounded live parse completed."
+      },
+      "notes": "RSS transport and announcement extraction validated; release-date usefulness and public reuse are not cleared."
     },
     {
       "name": "Real Gone Music",
@@ -1443,6 +1567,7 @@
       "kind": "metadata_api",
       "status": "shadow_validated",
       "enabled": false,
+      "adapter": "wikidata",
       "notes": "Successful bounded 30-day probe: 14 candidates, no error, run 47374949662. Coverage and record accuracy not yet audited; supplemental source only.",
       "audit": {
         "date": "2026-12-04",
@@ -1470,6 +1595,7 @@
       "kind": "press_release_feed",
       "status": "shadow_validated",
       "enabled": false,
+      "adapter": "rss",
       "notes": "Publisher explicitly invites feed reader access. Shadow read only; do not republish headlines, text or artwork; factual release extraction and reuse subject to separate review. Five feeds parsed successfully; announcement relevance and factual extraction not yet validated.",
       "audit": {
         "date": "2026-12-04",

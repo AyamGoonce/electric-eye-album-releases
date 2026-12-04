@@ -27,4 +27,7 @@ Separate discovery inventory from public selection. Prefer albums; selectively i
 7. Independent static feed and collapsible Blogger UI, preserving review archive.
 8. Daily scheduling after checking existing schedules and resource constraints.
 
-Current state: registry initialized; all sources disabled. No scraping or publication workflow active.
+Current state: all sources remain disabled for production and no publication or
+scheduled workflow is active. Manual shadow workflows exercise explicitly
+qualified sources only. See `docs/project-status.md` for current integration
+counts, validation evidence, blockers and next tasks.

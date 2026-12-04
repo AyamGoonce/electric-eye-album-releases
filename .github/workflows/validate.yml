@@ -5,7 +5,8 @@ on:
     paths:
       - 'engine/**'
       - 'tests/**'
-      - '.github/workflows/validate.yml'
+      - 'data/source_registry.json'
+      - '.github/workflows/**'
 permissions:
   contents: read
 concurrency:

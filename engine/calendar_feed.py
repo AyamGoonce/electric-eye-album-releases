@@ -2,11 +2,12 @@
 from datetime import datetime
 import re
 
-def parse_calendar(text, source_url):
+def parse_calendar(text, source_url, *, provider="HeavyMusicGuide", genre_hints=("metal",)):
     if len(text)>5_000_000 or "BEGIN:VCALENDAR" not in text or "END:VCALENDAR" not in text:
         raise ValueError("Invalid calendar")
     lines=re.sub(r"\r?\n[ \t]","",text).splitlines()
     rows=[]
+    seen=set()
     event=None
     errors=0
     for line in lines:
@@ -22,7 +23,12 @@ def parse_calendar(text, source_url):
                 parts=re.split(r"\s+[–—-]\s+",title,maxsplit=1)
                 if len(parts)!=2 or not all(p.strip() for p in parts):
                     raise ValueError("Unresolved artist/title")
-                rows.append({"source":"HeavyMusicGuide","source_id":event["UID"],"artist":parts[0].strip(),"title":parts[1].strip(),"date":day,"source_url":source_url,"verification":"candidate","genre_hints":["metal"]})
+                uid=event["UID"].strip()
+                if not uid:
+                    raise ValueError("Missing UID")
+                if uid not in seen:
+                    seen.add(uid)
+                    rows.append({"source":provider,"source_id":uid,"artist":parts[0].strip(),"title":parts[1].strip(),"date":day,"source_url":source_url,"verification":"candidate","genre_hints":list(genre_hints)})
             except (KeyError,ValueError):
                 errors+=1
             event=None

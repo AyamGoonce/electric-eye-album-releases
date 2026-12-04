@@ -1,0 +1,208 @@
+"""Reusable, registry-driven source adapters with one candidate contract.
+
+Adapters only discover candidates.  They do not promote source dates to verified
+release dates or perform editorial filtering.
+"""
+from datetime import date, datetime, timedelta, timezone
+from urllib.parse import urlsplit
+from uuid import NAMESPACE_URL, uuid5
+
+from engine.announcements import summarize_announcements
+from engine.calendar_feed import parse_calendar
+from engine.feeds import parse_feed
+from engine.musicrow import parse_monthly
+from engine.structured import parse_albums
+from engine.wikidata import discover as discover_wikidata
+
+
+REQUIRED_CANDIDATE_FIELDS = frozenset({
+    "provider", "source", "source_id", "artist", "title", "release_type",
+    "date_precision", "territory", "source_url", "observed_at",
+    "evidence_type", "verification",
+})
+
+
+def _text(value):
+    return value.strip() if isinstance(value, str) else ""
+
+
+def normalize_candidate(row, source, *, evidence_type, observed_at):
+    """Return a source candidate in the shared adapter schema."""
+    candidate = dict(row)
+    provider = _text(source.get("name"))
+    artist = _text(candidate.get("artist"))
+    title = _text(candidate.get("title"))
+    source_url = _text(candidate.get("source_url") or candidate.get("album_url"))
+    source_id = _text(candidate.get("source_id") or candidate.get("announcement_id") or
+                      candidate.get("album_url"))
+    if not source_id and provider and artist and title:
+        # Some qualified calendars expose several records on one page but no
+        # row ID.  Keep the fallback date-independent so postponements do not
+        # create new source identities.
+        source_id = str(uuid5(NAMESPACE_URL,
+                              provider + ":" + artist.casefold() + ":" + title.casefold()))
+    if not provider or not artist or not title or not source_id:
+        raise ValueError("Missing candidate identity")
+    parsed = urlsplit(source_url)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        raise ValueError("Invalid candidate source URL")
+    raw_date = candidate.get("date")
+    if raw_date is not None:
+        if not isinstance(raw_date, str) or len(raw_date) != 10:
+            raise ValueError("Invalid candidate date")
+        try:
+            if date.fromisoformat(raw_date).isoformat() != raw_date:
+                raise ValueError("Invalid candidate date")
+        except ValueError as exc:
+            raise ValueError("Invalid candidate date") from exc
+    candidate.update({
+        "provider": provider,
+        "source": provider,
+        "source_id": source_id,
+        "artist": artist,
+        "title": title,
+        "release_type": _text(candidate.get("release_type")) or "album",
+        "date": raw_date,
+        "date_precision": "day" if raw_date else "unknown",
+        "territory": _text(candidate.get("territory")) or "unknown",
+        "source_url": source_url,
+        "observed_at": observed_at,
+        "evidence_type": evidence_type,
+        "verification": "candidate",
+    })
+    return candidate
+
+
+def validate_candidate(row):
+    if not isinstance(row, dict) or not REQUIRED_CANDIDATE_FIELDS.issubset(row):
+        raise ValueError("Invalid normalized candidate")
+    textual = REQUIRED_CANDIDATE_FIELDS - {"verification"}
+    if any(not _text(row.get(field)) for field in textual):
+        raise ValueError("Invalid normalized candidate")
+    if row["source"] != row["provider"]:
+        raise ValueError("Candidate source/provider mismatch")
+    if row.get("verification") != "candidate":
+        raise ValueError("Adapter candidates must remain unverified")
+    if row.get("date_precision") not in {"day", "unknown"}:
+        raise ValueError("Invalid candidate date precision")
+    if bool(row.get("date")) != (row.get("date_precision") == "day"):
+        raise ValueError("Candidate date precision mismatch")
+    try:
+        observed = datetime.fromisoformat(row["observed_at"])
+        if observed.tzinfo is None:
+            raise ValueError
+    except (TypeError, ValueError) as exc:
+        raise ValueError("Invalid candidate observation timestamp") from exc
+    # Reuse the strict checks without rewriting provider-owned optional fields.
+    normalized = normalize_candidate(row, {"name": row.get("provider")},
+                                     evidence_type=row.get("evidence_type"),
+                                     observed_at=row.get("observed_at"))
+    if normalized["source_id"] != row["source_id"]:
+        raise ValueError("Invalid candidate source identifier")
+
+
+def _dedupe(rows):
+    unique = []
+    seen = set()
+    for row in rows:
+        key = (row["provider"], row["source_id"])
+        if key not in seen:
+            seen.add(key)
+            unique.append(row)
+    return unique
+
+
+def build_adapters(*, read, pause, expired=lambda: False,
+                   observed_at=None, today=None,
+                   wikidata_discover=discover_wikidata):
+    """Build adapters with injected I/O so shadow tests stay deterministic."""
+    observed_at = observed_at or datetime.now(timezone.utc).isoformat()
+    today = today or date.today()
+
+    def normalized(rows, source, evidence_type):
+        return _dedupe([normalize_candidate(row, source,
+                                            evidence_type=evidence_type,
+                                            observed_at=observed_at)
+                        for row in rows])
+
+    def rss(source):
+        feeds = []
+        candidates = []
+        configured = source.get("feeds") or []
+        if not configured:
+            raise ValueError("RSS source has no feeds")
+        for feed in configured:
+            group = feed.get("group", "general")
+            if expired():
+                feeds.append({"group": group, "status": "deferred"})
+                continue
+            try:
+                parsed = parse_feed(read(feed["url"]), feed["url"])
+                summary = summarize_announcements(parsed["rows"])
+                candidates.extend(normalized(summary["candidates"], source,
+                                             "publisher_announcement"))
+                feeds.append({"group": group, "status": parsed["status"],
+                              "announcements": len(parsed["rows"]),
+                              "errors": len(parsed["errors"]),
+                              "triage": summary["counts"]})
+            except Exception as exc:
+                feeds.append({"group": group, "status": "failed",
+                              "error": type(exc).__name__ + ": " + str(exc)})
+            pause(2)
+        failed = sum(item["status"] == "failed" for item in feeds)
+        complete = all(item["status"] == "parsed" for item in feeds)
+        status = "complete" if complete else ("failed" if failed == len(feeds) else "partial")
+        return {"status": status, "feeds": feeds, "rows": _dedupe(candidates)}
+
+    def ical(source):
+        endpoint = source["audit"]["endpoint"]
+        genre = source.get("genre")
+        result = parse_calendar(read(endpoint), endpoint, provider=source["name"],
+                                genre_hints=(() if genre in {None, "general"} else (genre,)))
+        result["rows"] = normalized(result["rows"], source, "calendar_subscription")
+        pause(2)
+        return result
+
+    def jsonld(source):
+        endpoint = source["audit"]["endpoint"]
+        parsed = parse_albums(read(endpoint), endpoint)
+        status = "complete" if parsed["status"] == "parsed" else "partial"
+        return {**parsed, "status": status,
+                "rows": normalized(parsed["rows"], source, "structured_metadata")}
+
+    def musicrow(source):
+        endpoint = source["audit"]["endpoint"]
+        year = source.get("calendar_year")
+        if not isinstance(year, int):
+            raise ValueError("MusicRow adapter requires calendar_year")
+        parsed = parse_monthly(read(endpoint), endpoint, year)
+        return {**parsed, "rows": normalized(parsed["rows"], source,
+                                              "editorial_release_calendar")}
+
+    def wikidata(source):
+        end = today + timedelta(days=30)
+        result = wikidata_discover(today.isoformat(), end.isoformat(),
+                                    user_agent="ElectricEyeAlbumReleases/0.1 (https://github.com/AyamGoonce/electric-eye-album-releases)")
+        if result.get("status") != "failed":
+            return {**result, "rows": normalized(result.get("rows", []), source,
+                                                   "open_metadata")}
+        rows = []
+        failures = []
+        for offset in (0, 10, 20):
+            if expired():
+                failures.append(str(offset) + ": deferred")
+                continue
+            part = wikidata_discover((today + timedelta(days=offset)).isoformat(),
+                                      (today + timedelta(days=offset + 10)).isoformat(),
+                                      user_agent="ElectricEyeAlbumReleases/0.1 (https://github.com/AyamGoonce/electric-eye-album-releases)")
+            rows.extend(part.get("rows", []))
+            if part.get("status") != "complete":
+                failures.append(str(offset) + ": " + str(part.get("error") or part.get("status")))
+            pause(2)
+        status = ("partial" if failures else "complete") if rows else "failed"
+        return {"status": status, "rows": normalized(rows, source, "open_metadata"),
+                "fallback": "10-day slices", "errors": failures,
+                "error": result.get("error")}
+
+    return {"rss": rss, "ical": ical, "jsonld": jsonld,
+            "musicrow": musicrow, "wikidata": wikidata}

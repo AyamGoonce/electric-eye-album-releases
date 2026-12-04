@@ -1,0 +1,70 @@
+import unittest
+from datetime import date
+
+from engine.adapters import build_adapters
+
+
+class AdapterTests(unittest.TestCase):
+    def source(self,name,adapter,endpoint="https://example.org/releases"):
+        return {"name":name,"adapter":adapter,"genre":"rock","status":"adapter_tested",
+                "audit":{"endpoint":endpoint}}
+
+    def test_rss_normalizes_and_deduplicates_across_feeds(self):
+        source=self.source("Label","rss")
+        source["feeds"]=[{"group":"a","url":"https://example.org/a"},
+                         {"group":"b","url":"https://example.org/b"}]
+        payload='<rss><channel><item><title>Artist announces album ‘Album’ out January 15, 2027</title><link>https://example.org/story</link></item></channel></rss>'
+        adapter=build_adapters(read=lambda _:payload,pause=lambda _:None,
+                               observed_at="2026-12-04T00:00:00+00:00")["rss"]
+        result=adapter(source)
+        self.assertEqual(result["status"],"complete")
+        self.assertEqual(len(result["rows"]),1)
+        row=result["rows"][0]
+        self.assertEqual((row["provider"],row["date_precision"],row["evidence_type"]),
+                         ("Label","day","publisher_announcement"))
+        self.assertEqual(row["verification"],"candidate")
+
+    def test_rss_partial_feed_failure(self):
+        source=self.source("Label","rss")
+        source["feeds"]=[{"group":"a","url":"https://example.org/a"},
+                         {"group":"b","url":"https://example.org/b"}]
+        payload='<rss><channel><item><title>News</title><link>https://example.org/story</link></item></channel></rss>'
+        def read(url):
+            if url.endswith("/a"):
+                raise TimeoutError("test")
+            return payload
+        result=build_adapters(read=read,pause=lambda _:None)["rss"](source)
+        self.assertEqual(result["status"],"partial")
+
+    def test_jsonld_adapter_translates_status(self):
+        source=self.source("Label","jsonld")
+        payload='<script type="application/ld+json">{"@type":"MusicAlbum","name":"Album","byArtist":{"name":"Artist"},"datePublished":"2027-01-15"}</script>'
+        result=build_adapters(read=lambda _:payload,pause=lambda _:None)["jsonld"](source)
+        self.assertEqual(result["status"],"complete")
+        self.assertEqual(result["rows"][0]["release_type"],"album")
+
+    def test_page_calendar_rows_receive_distinct_date_independent_ids(self):
+        source=self.source("Calendar","musicrow")
+        source["calendar_year"]=2027
+        payload='<h3>Album/EP Releases:</h3><p>January 15<br>A/One/Label<br>B/Two/Label</p>'
+        adapter=build_adapters(read=lambda _:payload,pause=lambda _:None)["musicrow"]
+        first=adapter(source)["rows"]
+        source["calendar_year"]=2028
+        later=adapter(source)["rows"]
+        self.assertEqual(len({row["source_id"] for row in first}),2)
+        self.assertEqual(first[0]["source_id"],later[0]["source_id"])
+
+    def test_wikidata_failed_window_uses_slices(self):
+        calls=[]
+        def discover(start,end,**kwargs):
+            calls.append((start,end))
+            if len(calls)==1:
+                return {"status":"failed","rows":[],"error":"timeout"}
+            return {"status":"complete","rows":[{"source_id":"Q1","artist":"Artist","title":"Album","date":"2027-01-05","release_type":"album","source_url":"https://www.wikidata.org/wiki/Q1"}]}
+        source=self.source("Wikidata","wikidata","https://query.wikidata.org/sparql")
+        result=build_adapters(read=lambda _:None,pause=lambda _:None,
+                              today=date(2027,1,1),wikidata_discover=discover)["wikidata"](source)
+        self.assertEqual(len(calls),4)
+        self.assertEqual(result["status"],"complete")
+        self.assertEqual(len(result["rows"]),1)
+

@@ -218,9 +218,21 @@ def validate_export(payload):
             payload["source_health"], dict) or not isinstance(
             payload["record_redirects"], dict):
         raise ValueError("Invalid export collections")
+    if any(not isinstance(row, dict) for row in payload["releases"]):
+        raise ValueError("Invalid export release")
     ids = [row.get("id") for row in payload["releases"]]
-    if any(not value for value in ids) or len(ids) != len(set(ids)):
+    if any(not isinstance(value, str) or not value for value in ids) or len(ids) != len(set(ids)):
         raise ValueError("Invalid export release identity")
+    if any(row.get("release_group_id") is not None and (not isinstance(row["release_group_id"], str) or not row["release_group_id"].strip()) for row in payload["releases"]):
+        raise ValueError("Invalid export release-group identity")
+    groups = [row.get("release_group_id") for row in payload["releases"] if row.get("release_group_id")]
+    if len(groups) != len(set(groups)):
+        raise ValueError("Duplicate authoritative release-group identity")
+    if any(not isinstance(row.get("evidence"), list) for row in payload["releases"]):
+        raise ValueError("Invalid export source evidence")
+    observation_ids = [item.get("observation_id") for row in payload["releases"] for item in row["evidence"] if isinstance(item, dict)]
+    if any(not isinstance(value, str) or not value for value in observation_ids) or len(observation_ids) != len(set(observation_ids)):
+        raise ValueError("Invalid export observation identity")
     if payload["counts"].get("releases") != len(payload["releases"]):
         raise ValueError("Invalid export release count")
     if payload["counts"].get("research_items") != len(payload["research_queue"]):

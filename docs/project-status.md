@@ -1,5 +1,12 @@
 # Project status
 
+## Export identity validation (2026-12-06)
+
+Export validation now rejects duplicate authoritative release-group IDs and
+duplicate source-observation IDs, in addition to duplicate public release IDs.
+Existing validation checkpoints remain readable. This strengthens the local
+publication gate; cross-source provisional matches still require review.
+
 ## Inactive runtime workflow and enrichment-only path (2026-12-06)
 
 The inactive daily/manual template now restores and captures runtime bundles

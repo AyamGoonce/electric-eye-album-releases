@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from engine.export import build_export, write_json, write_jsonl
+from engine.export import build_export, validate_export, write_json, write_jsonl
 from engine.inventory import empty_state, reconcile_all
 
 
@@ -88,6 +88,19 @@ class ExportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaisesRegex(ValueError, "release fields"):
                 write_json(Path(directory) / "export.json", invalid)
+
+    def test_duplicate_authoritative_or_observation_id_is_rejected(self):
+        payload = build_export(self.state(), generated_at=self.observed)
+        second = deepcopy(payload["releases"][0])
+        second["id"] = "different-release"
+        payload["releases"][0]["release_group_id"] = "same-group"
+        second["release_group_id"] = "same-group"
+        payload["releases"].append(second)
+        with self.assertRaisesRegex(ValueError, "release-group"):
+            validate_export(payload)
+        second["release_group_id"] = "different-group"
+        with self.assertRaisesRegex(ValueError, "observation identity"):
+            validate_export(payload)
 
     def test_postponement_diagnostics_and_territorial_date_evidence(self):
         state = self.state()

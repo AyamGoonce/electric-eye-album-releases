@@ -23,7 +23,7 @@ Current registry state:
 - Additional offline importer format-tested but resource-deferred: 1
 - Successfully shadow-validated: 6
 - Adapter-tested: 55
-- Latest unified-shadow result: 59 complete, 0 partial, 0 failed (before the Stony Plain addition)
+- Latest unified-shadow result: 61 complete, 77 gated, 0 partial, 0 failed
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
 - Resource-blocked: 1 (`MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
@@ -148,6 +148,9 @@ candidates or research items, so usefulness and public reuse remain unproven.
   and carry reviewed enrichment evidence forward through the redirect.
 - Incomplete announcements use durable URL identities with occurrence counts,
   and manual research resolutions survive re-observation.
+- Reviewed research decisions now have a strict versioned input file; unknown
+  queue IDs, unknown record references, malformed timestamps and invalid
+  statuses fail closed before a checkpoint can advance.
 - Reviewed date, style and editorial evidence can enrich stable records;
   discovery dates remain unverified and registry genres remain hints only.
 - Editorial scoring is policy-file driven and emits non-final assessment bands.
@@ -156,13 +159,15 @@ candidates or research items, so usefulness and public reuse remain unproven.
   evidence; every backend build also requires exact shadow/registry coverage.
 - Atomic content-addressed checkpoints retain hash-verified generations and
   export complete schema-versioned JSON plus JSONL without publication
-  filtering. Explicit recovery can inspect or atomically restore the newest
-  valid generation without deleting history.
-- A local build from strict shadow run `47446366849` produced 386 retained
-  release records and 53 open research items (38 incomplete announcements and
-  15 conservative duplicate reviews). All 386 correctly remain unverified and
-  in the research assessment band. The schema-version-2 rebuild and recovery
-  inspection also completed locally after all 111 regression tests passed.
+  filtering. Verification also recomputes the inventory-to-export projection
+  and checks exact JSONL equality. Explicit recovery can inspect or atomically
+  restore the newest valid generation without deleting history.
+- Strict shadow run `47451569403` passed the source-health and expected-yield
+  gates with 61 complete sources, 77 gated sources, 186 candidates and 39
+  adapter research items. A clean local backend build from that artifact
+  retained all 186 releases, created one additional conservative duplicate
+  review, exported 40 open research items and verified recovery. All 120
+  regression tests passed before the research workflow commit.
 
 - RSS/Atom, iCalendar, JSON-LD, MusicRow HTML and Wikidata discovery now use a
   registry-selected adapter layer and one normalized candidate contract.
@@ -293,6 +298,15 @@ or research rows. ListenBrainz contributed 304 candidates and Wikidata
 completed with 15. No restricted feed was requested by the unified runner and
 no source was promoted to production readiness.
 
+Commit `937204e` added the reviewed expected-yield regression gate. Strict
+unified shadow run `47451569403` completed in 3 minutes 8 seconds and passed:
+61 sources completed, 77 were correctly gated, and none was partial or failed.
+The artifact contained 186 candidates and 39 incomplete-announcement research
+items. Candidate volume is lower than the immediately preceding run because
+the bounded live metadata windows changed; this is normal inventory input, not
+deletion evidence. The persistent backend retained the artifact as 186 release
+records and 40 research items, with no publication or website mutation.
+
 ## Blockers and deferred work
 
 - 68 providers still need official endpoint, terms/feed, date-semantics and
@@ -310,8 +324,8 @@ no source was promoted to production readiness.
   Article-body collection must not be assumed; investigate publisher-provided
   structured metadata or catalogue endpoints under separate access review.
 - Expected-yield health baselines still need broader source-specific calibration;
-  persistent reconciliation, research queues, integrity-checked checkpoints,
-  recovery and complete export are now connected end to end.
+  persistent reconciliation, reviewed research decisions, integrity-checked
+  checkpoints, recovery and complete export are connected end to end.
 - Main-branch protection, action SHA pinning and longer artifact retention are
   production-hardening tasks, not evidence that a source is integrated.
 
@@ -324,5 +338,6 @@ no source was promoted to production readiness.
 3. Keep the MusicBrainz JSON dump route resource-blocked unless a documented
    storage/runtime budget outside the 12-minute runner is approved; continue
    using the bounded ListenBrainz adapter for operational open metadata.
-4. Add source-specific expected-yield baselines and regression reporting without
-   converting empty feeds or disappearances into release-state claims.
+4. Expand source-specific expected-yield baselines as additional qualified
+   sources establish reviewed nonempty evidence, without converting empty
+   feeds or disappearances into release-state claims.

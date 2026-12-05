@@ -27,12 +27,14 @@ not collected.
 
 For a future production run, `--mode retained` allows a limited number of
 unhealthy qualified sources only when a previously verified checkpoint exists
-and each affected source has a successful run no more than seven days old.
+and each affected source has a prior successful run.
 At most ten percent of qualified sources (or one source, whichever is greater)
 may fail. Partial rows from affected sources are discarded, retained observations
 remain in inventory, and their health is marked failed. Invalid checkpoint,
-stale history, widespread failure, incomplete registry coverage, and invalid
+invalid history, widespread failure, incomplete registry coverage, and invalid
 exports still fail closed. Strict mode remains the default for qualification.
+Retained source health escalates to a warning after seven days and critical
+after thirty days; age never deletes the retained observations.
 
 `docs/production-publication.yml.template` is inert outside `.github/workflows`.
 It specifies one daily schedule and manual dispatch with a shared job and
@@ -137,6 +139,24 @@ timestamps. Existing retained Wikidata and source-native album observations
 continue to contribute their own typed evidence. Empty cache entries are kept
 to avoid repeated requests; entries become eligible for refresh after 90 days
 by default, configurable with `--max-age-days`.
+
+Electric Eye artist evidence comes from a committed, read-only snapshot of the
+concert project's reviewed mappings, identity overrides and published artist
+index. Refresh it explicitly with:
+
+```sh
+python -m engine.electric_eye --concert-repo /path/to/idf_concert_calendar \
+  --source-ref <reviewed-commit> --index-ref <published-index-commit>
+```
+
+The cache records both commit hashes and reviewed evidence. Exact names and
+index aliases require a unique match; conflicting MusicBrainz IDs and ambiguous
+identities are rejected. Name-only matches and their styles are provisional
+hints, while matching MusicBrainz IDs can support an artist classification.
+Combined concert-display genre buckets are not split into invented genres.
+Schema 6 exports the Electric Eye artist URL when present, match details and
+genre classifications with album/artist scope, source and confidence level.
+The cache is bundled: backend builds never access the concert repository.
 
 ## Record-label and artwork metadata
 

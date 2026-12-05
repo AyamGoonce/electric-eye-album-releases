@@ -1,0 +1,107 @@
+"""Read-only snapshot and conservative matching of Electric Eye artist evidence."""
+import argparse
+import json
+from pathlib import Path
+import re
+import subprocess
+from urllib.parse import quote
+
+from engine.identity import normalize
+from engine.genres import STYLE_MAP, normalize as normalize_style
+from engine.metadata_refresh import _atomic_json
+
+REPO = "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/"
+PATTERN = re.compile(r"(?:dominant MusicBrainz tags:|Exact Bandcamp artist match; tags:|Wikidata genres:|subgenres map to one defensible public bucket:)\s*(.+?)(?:\.$|$)", re.I)
+
+
+def snapshot(repo, source_ref, index_ref):
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(repo), *args], text=True)
+    source_sha = git("rev-parse", source_ref + "^{commit}").strip()
+    index_sha = git("rev-parse", index_ref + "^{commit}").strip()
+    def read(rev, path):
+        return json.loads(git("show", rev + ":" + path))
+    mappings = read(source_sha, "concert_calendar/genre_mappings.json")
+    overrides = read(source_sha, "concert_calendar/artist_identity_overrides.json")
+    index = read(index_sha, "proof/artist-index.json")
+    if mappings.get("version") != 1 or overrides.get("schemaVersion") != 1 or index.get("schemaVersion") != 1:
+        raise ValueError("Unsupported Electric Eye source schema")
+    mapping_by_name = {}
+    for row in mappings["artists"]:
+        mapping_by_name.setdefault(normalize(row["artist"]), []).append(row)
+    indexed_names = {normalize(row["canonicalName"]) for row in index["artists"]}
+    source_only = [{"canonicalName": row["artist"], "slug": None, "aliases": [],
+                    "alternateSpellings": [], "ambiguityClass": "distinctive"}
+                   for row in mappings["artists"] if normalize(row["artist"]) not in indexed_names]
+    artists = []
+    for row in [*index["artists"], *source_only]:
+        name, slug = row["canonicalName"], row["slug"]
+        if (slug is not None and (not isinstance(slug, str) or not re.fullmatch(r"[a-z0-9-]+", slug))) or row.get("hideFromArtistIndex"):
+            continue
+        matches = mapping_by_name.get(normalize(name), [])
+        evidence = []
+        review = None
+        if len(matches) == 1:
+            item = matches[0]
+            review = {key: item.get(key) for key in ("genre", "evidence_source", "evidence_type", "evidence_url", "review_date", "notes")}
+            match = PATTERN.search(item.get("notes") or "")
+            labels = [x.strip() for x in match.group(1).split(",")] if match else []
+            if not labels and item.get("genre") == "Pop":
+                labels = ["pop"]
+            url = item.get("evidence_url") or REPO + source_sha + "/concert_calendar/genre_mappings.json"
+            for label in labels:
+                if normalize_style(label) in STYLE_MAP:
+                    evidence.append({"label": label, "scope": "artist", "audited": True, "source_url": url})
+        override = overrides.get("artists", {}).get(name, {})
+        excluded = {normalize_style(x) for x in override.get("excludedGenres") or []}
+        evidence = [x for x in evidence if normalize_style(x["label"]) not in excluded]
+        for label in override.get("genres") or []:
+            if normalize_style(label) in STYLE_MAP and normalize_style(label) not in excluded:
+                evidence.append({"label": label, "scope": "artist", "audited": True, "source_url": REPO + source_sha + "/concert_calendar/artist_identity_overrides.json"})
+        artists.append({"name": name, "slug": slug, "aliases": row.get("aliases") or [],
+                        "alternate_spellings": row.get("alternateSpellings") or [],
+                        "musicbrainz_id": row.get("musicBrainzId"),
+                        "ambiguity": row.get("ambiguityClass"), "evidence": evidence, "review": review})
+    return {"schema_version": 1, "source_revision": source_sha, "index_revision": index_sha, "artists": artists}
+
+
+def match(record, cache):
+    if not isinstance(cache, dict) or cache.get("schema_version") != 1 or not isinstance(cache.get("artists"), list):
+        raise ValueError("Invalid Electric Eye cache")
+    identity = record["identity"]
+    ids = identity.get("artist_ids") or []
+    if len(ids) > 1:
+        return None
+    name = normalize(identity["artist"])
+    matches = []
+    for row in cache["artists"]:
+        known_id = row.get("musicbrainz_id")
+        if ids and known_id and ids[0] != known_id:
+            continue
+        id_match = bool(ids and known_id and ids[0] == known_id)
+        names = [row["name"], *row.get("aliases", []), *row.get("alternate_spellings", [])]
+        if not id_match and (row.get("ambiguity") not in {None, "distinctive"} or name not in {normalize(x) for x in names}):
+            continue
+        matches.append((row, id_match))
+    if len(matches) != 1:
+        return None
+    row, id_match = matches[0]
+    return {"artist_url": "https://archive.electriceyerock.com/artist/" + quote(row["slug"], safe="") + "/" if row["slug"] else None,
+            "match_status": "identifier_confirmed" if id_match else "provisional_name",
+            "evidence": row["evidence"]}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--concert-repo", required=True)
+    parser.add_argument("--source-ref", required=True)
+    parser.add_argument("--index-ref", required=True)
+    parser.add_argument("--output", default="data/electric_eye_cache.json")
+    args = parser.parse_args()
+    document = snapshot(Path(args.concert_repo), args.source_ref, args.index_ref)
+    _atomic_json(args.output, document)
+    print(json.dumps({"artists": len(document["artists"]), "with_evidence": sum(bool(x["evidence"]) for x in document["artists"]), "source_revision": document["source_revision"], "index_revision": document["index_revision"]}))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,39 @@
+import unittest
+
+from engine.electric_eye import match
+from engine.editorial import DEFAULT_POLICY
+from engine.enrichment import enrich_state
+from tests import test_enrichment
+
+
+class ElectricEyeTests(unittest.TestCase):
+    def setUp(self):
+        self.row = {"name": "The Example", "slug": "the-example", "aliases": ["Example"],
+                    "alternate_spellings": [], "musicbrainz_id": "artist-id",
+                    "ambiguity": "distinctive", "evidence": [{"label": "jazz",
+                    "scope": "artist", "audited": True, "source_url": "https://example.org/evidence"}]}
+        self.cache = {"schema_version": 1, "artists": [self.row]}
+
+    def test_exact_alias_and_identifier_conflicts(self):
+        record = {"identity": {"artist": "Example", "artist_ids": []}}
+        self.assertEqual(match(record, self.cache)["match_status"], "provisional_name")
+        record["identity"]["artist_ids"] = ["different"]
+        self.assertIsNone(match(record, self.cache))
+        record["identity"]["artist_ids"] = ["artist-id"]
+        self.assertEqual(match(record, self.cache)["match_status"], "identifier_confirmed")
+        self.cache["artists"].append(dict(self.row, slug="another"))
+        self.assertIsNone(match(record, self.cache))
+
+    def test_provisional_evidence_is_hint_and_id_promotes(self):
+        state = test_enrichment.EnrichmentTests().state()
+        record = next(iter(state["records"].values()))
+        record["identity"]["artist"] = "The Example"
+        result = enrich_state(state, [{"name": "Jazz Source", "genre": "general"}], policy=DEFAULT_POLICY, electric_eye_cache=self.cache)
+        enrichment = next(iter(result["records"].values()))["enrichment"]
+        self.assertEqual(enrichment["genres"], [])
+        self.assertEqual(enrichment["genre_hints"], ["jazz"])
+        self.assertEqual(enrichment["electric_eye_artist_match"]["match_status"], "provisional_name")
+        record["identity"]["artist_ids"] = ["artist-id"]
+        result = enrich_state(state, [{"name": "Jazz Source", "genre": "general"}], policy=DEFAULT_POLICY, electric_eye_cache=self.cache)
+        self.assertEqual(next(iter(result["records"].values()))["enrichment"]["genres"], ["jazz"])
+

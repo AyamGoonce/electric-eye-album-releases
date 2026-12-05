@@ -18,7 +18,7 @@ from engine.shadow_health import unhealthy_sources
 
 def build(*, shadow, registry, policy, evidence, resolutions, checkpoint_root,
           generated_at=None, metadata_cache=None, label_mappings=None,
-          genre_cache=None, mode="strict"):
+          genre_cache=None, electric_eye_cache=None, mode="strict"):
     validate_shadow_coverage(registry, shadow)
     unhealthy = unhealthy_sources(shadow, registry)
     current = load_current(checkpoint_root)
@@ -37,7 +37,8 @@ def build(*, shadow, registry, policy, evidence, resolutions, checkpoint_root,
     enriched = enrich_state(reviewed, registry,
                             evidence=evidence, policy=policy,
                             metadata_cache=metadata_cache,
-                            label_mappings=label_mappings, genre_cache=genre_cache)
+                            label_mappings=label_mappings, genre_cache=genre_cache,
+                            electric_eye_cache=electric_eye_cache)
     export = build_export(enriched, generated_at=generated_at)
     manifest = create_checkpoint(checkpoint_root, enriched, export)
     return {"generation": manifest["generation"],
@@ -46,7 +47,7 @@ def build(*, shadow, registry, policy, evidence, resolutions, checkpoint_root,
 
 
 def retained_results(shadow, registry, unhealthy, current, generated_at):
-    """Use only validated prior observations for a small, recently healthy minority."""
+    """Use validated prior observations for a small minority, warning on age."""
     automated = sum(source["status"] in {"adapter_tested", "shadow_validated", "enabled"} for source in registry)
     if not current or len(unhealthy) > max(1, automated // 10):
         raise ValueError("Retained mode requires a checkpoint and limited failures")
@@ -61,10 +62,12 @@ def retained_results(shadow, registry, unhealthy, current, generated_at):
             age = now - last
         except (KeyError, ValueError, TypeError) as exc:
             raise ValueError("No valid retained source history: " + name) from exc
-        if last.tzinfo is None or age < timedelta(0) or age > timedelta(days=7):
-            raise ValueError("Retained source data is stale: " + name)
+        if last.tzinfo is None or age < timedelta(0):
+            raise ValueError("Invalid retained source history: " + name)
+        warning = ("critical" if age >= timedelta(days=30) else
+                   "warning" if age >= timedelta(days=7) else "recent")
         result[name] = {"status": "failed", "rows": [], "research": [],
-                        "error": "Retained previous observations: " + reason}
+                        "error": f"Retained previous observations: {reason}; staleness={warning}; age_days={age.days}"}
     return result
 
 
@@ -83,6 +86,7 @@ def main(argv=None):
     parser.add_argument("--metadata-cache", default="data/release_metadata_cache.json")
     parser.add_argument("--label-mappings", default="data/label_mappings.json")
     parser.add_argument("--genre-cache", default="data/genre_cache.json")
+    parser.add_argument("--electric-eye-cache", default="data/electric_eye_cache.json")
     parser.add_argument("--mode", choices=("strict", "retained"), default="strict")
     args = parser.parse_args(argv)
     result = build(shadow=_json(args.shadow),
@@ -92,7 +96,7 @@ def main(argv=None):
                    resolutions=_json(args.resolutions),
                    metadata_cache=_json(args.metadata_cache),
                    label_mappings=_json(args.label_mappings),
-                   genre_cache=_json(args.genre_cache), mode=args.mode,
+                   genre_cache=_json(args.genre_cache), electric_eye_cache=_json(args.electric_eye_cache), mode=args.mode,
                    checkpoint_root=args.checkpoint_root)
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0

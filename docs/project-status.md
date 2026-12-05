@@ -1,5 +1,22 @@
 # Project status
 
+## Electric Eye snapshot and retention update (2026-12-05)
+
+A read-only, commit-pinned snapshot combines 851 indexed identities and
+1,165 additional reviewed mapping identities. It retains 386 identities with
+usable exact style evidence, reviewed provenance and available artist URLs.
+On the 197-record validation inventory, 12 records have unique provisional
+artist matches, including 10 Electric Eye URLs. Confirmed genre coverage is
+unchanged at 1 record (0.51%); name matches remain hints until identity is
+corroborated. Schema 6 exports match confidence and scoped genre evidence.
+The backend has no runtime dependency on the concert repository.
+
+Retained-source staleness now raises warnings after seven days and critical
+warnings after 30, preserving observations. Strict qualification and the
+production failure-count limit remain in place. The scheduled publication
+template remains inactive; durable production storage, atomic promotion and
+rollback remain unfinished, so the project is not yet MVP production ready.
+
 ## Cache-first genre and production preparation (2026-12-05)
 
 Genre maintenance now uses a persistent MusicBrainz release-group and
@@ -12,8 +29,8 @@ one of 197 current records received a recognized genre (0.51%). Many responses
 had no qualifying genre and some returned 503. Coverage remains a significant
 open task, not a basis for claiming the genre requirement is complete.
 
-The backend now has an explicit retained-data mode with a seven-day source
-freshness limit and a failure-count ceiling. Strict qualification remains the
+The backend now has an explicit retained-data mode with a failure-count ceiling.
+The later update above replaces its original seven-day hard limit with warnings. Strict qualification remains the
 default. A disabled production workflow template specifies daily and manual
 triggers, shared concurrency, checkpoint restoration and validation. Its seed
 artifact, durable backup, publication destination and atomic promotion remain

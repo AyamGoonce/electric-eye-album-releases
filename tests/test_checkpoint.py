@@ -129,10 +129,10 @@ class CheckpointTests(unittest.TestCase):
             current = load_current(directory)
             self.assertEqual(current["export"]["releases"][0]["candidate_dates"], ["2027-01-15"])
             self.assertEqual(current["state"]["source_runs"]["Source"]["status"], "failed")
-            pointer = Path(directory, "CURRENT").read_text()
-            with self.assertRaisesRegex(ValueError, "stale"):
-                build(shadow=bad, checkpoint_root=directory, generated_at="2026-12-14T10:00:00+01:00", mode="retained", **args)
-            self.assertEqual(Path(directory, "CURRENT").read_text(), pointer)
+            build(shadow=bad, checkpoint_root=directory, generated_at="2026-12-14T10:00:00+01:00", mode="retained", **args)
+            self.assertIn("staleness=warning", load_current(directory)["state"]["source_runs"]["Source"]["error"])
+            build(shadow=bad, checkpoint_root=directory, generated_at="2027-01-15T10:00:00+01:00", mode="retained", **args)
+            self.assertIn("staleness=critical", load_current(directory)["state"]["source_runs"]["Source"]["error"])
 
     def test_explicit_recovery_skips_corrupt_newest_generation(self):
         state, export = self.state_and_export()

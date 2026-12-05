@@ -8,6 +8,7 @@ from engine.inventory import validate_state
 from engine.pipeline import evaluate, research_reasons
 from engine.release_metadata import enrich_release_metadata
 from engine.genre_cache import styles_for, validate_cache
+from engine.electric_eye import match as match_electric_eye
 
 
 SOURCE_GENRE_HINTS = {
@@ -134,7 +135,7 @@ def _source_style_evidence(observation):
 
 
 def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
-                 label_mappings=None, genre_cache=None):
+                 label_mappings=None, genre_cache=None, electric_eye_cache=None):
     """Return a copy enriched from explicit evidence plus nonbinding source hints."""
     validate_state(state)
     validate_policy(policy)
@@ -146,6 +147,12 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
         reviewed = _reviewed_for(record_id, result, evidence)
         styles = deepcopy(reviewed.get("styles") or [])
         styles.extend(styles_for(record, genre_cache))
+        electric_eye = match_electric_eye(record, electric_eye_cache) if electric_eye_cache is not None else None
+        if electric_eye:
+            for item in deepcopy(electric_eye["evidence"]):
+                if electric_eye["match_status"] == "provisional_name":
+                    item.update(scope="source", audited=False)
+                styles.append(item)
         dates = deepcopy(reviewed.get("dates") or [])
         for observation in record["observations"].values():
             source = by_name.get(observation["provider"], {})
@@ -168,6 +175,12 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
                             styles=styles,
                             editorial=deepcopy(reviewed.get("editorial") or []),
                             policy=policy)
+        classifications = [{"label": item["label"], "scope": item["scope"],
+                            "status": ("strongly_supported" if item["source_url"].startswith("https://musicbrainz.org/") else "confirmed"),
+                            "source_url": item["source_url"]}
+                           for item in styles if item.get("scope") in {"album", "artist"} and item.get("audited") is True]
+        if electric_eye and electric_eye["match_status"] == "provisional_name":
+            classifications.extend({"label": item["label"], "scope": "artist", "status": "provisional", "source_url": item["source_url"]} for item in electric_eye["evidence"])
         record["enrichment"] = {
             "verification": assessed["verification"],
             "verified_date": assessed["verified_date"],
@@ -177,6 +190,9 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
             "research_reasons": research_reasons(assessed),
             "date_evidence": dates,
             "genre_evidence": [item for item in styles if item.get("scope") in {"album", "artist"}],
+            "electric_eye_artist_url": electric_eye["artist_url"] if electric_eye else None,
+            "electric_eye_artist_match": electric_eye,
+            "genre_classifications": classifications,
         }
         record["editorial_assessment"] = assessed["editorial_assessment"]
     result = enrich_release_metadata(result, registry,

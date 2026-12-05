@@ -120,8 +120,13 @@ def verify_checkpoint(path):
     with (path / "export.json").open(encoding="utf-8") as handle:
         export = validate_export(json.load(handle))
     expected_export = build_export(state, generated_at=export["generated_at"])
+    if export["schema_version"] in {4, 5}:
+        expected_export["schema_version"] = export["schema_version"]
+        for row in expected_export["releases"]:
+            row.pop("electric_eye_artist_url")
+            row.pop("electric_eye_artist_match")
+            row.pop("genre_classifications")
     if export["schema_version"] == 4:
-        expected_export["schema_version"] = 4
         expected_export["diagnostics"].pop("genre_coverage")
         for row in expected_export["releases"]:
             row.pop("genre_evidence")

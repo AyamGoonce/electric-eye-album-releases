@@ -18,19 +18,19 @@ not production-ready or editorially verified.
 Current registry state:
 
 - Total registered: 138
-- Access-qualified: 62 (61 feed/API/calendar sources plus the MusicBrainz core dataset)
+- Access-approved: 62 (61 feed/API/calendar sources plus the resource-deferred MusicBrainz JSON dataset)
 - Adapter assigned and tested against live transport: 61
-- Additional importer implemented, awaiting resource-bounded live validation: 1
+- Additional offline importer format-tested but resource-deferred: 1
 - Successfully shadow-validated: 6
 - Adapter-tested: 55
 - Latest unified-shadow result: 59 complete, 0 partial, 0 failed (before the Stony Plain addition)
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
-- Permitted but awaiting live validation: 1 (`MusicBrainz core data dumps`)
+- Resource-blocked: 1 (`MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
 - Manual-only: 8 (`Bandcamp Daily`, `AllMusic`, `Uncut`, `NME`, `Sputnikmusic`, `Album of the Year`, `International Anthem`, `New West`)
 - Audit/qualification pending: 68
-- Registry entries with a final automated or manual disposition: 69
-- Remaining before every registry entry is integrated or justified: 69
+- Registry entries with a final automated, manual or blocked disposition: 70
+- Remaining before every registry entry is integrated or justified: 68
 
 The eleven sources added in this batch are Stereogum, Heavy Music HQ, Decibel,
 Dying Scene, Prog Report, Jazzfuel, Blues Blast, KLOF Mag, Saving Country
@@ -185,8 +185,10 @@ candidates or research items, so usefulness and public reuse remain unproven.
 - The bounded unified runner now supports the complete 138-source registry
   under the existing wall-clock deadline; sources beyond the deadline remain
   explicitly deferred and fail the strict health gate.
-- The MusicBrainz CC0 core-dump importer is streaming and bounded-memory, but a
-  safe download/storage/runtime envelope has not yet been validated.
+- The MusicBrainz CC0 JSON-dump importer is streaming and bounded-memory, but
+  the current release-group archive is approximately 1 GB compressed and does
+  not fit the zero-cost 12-minute runner envelope. It is explicitly
+  resource-blocked rather than presented as an operational source.
 - No source is enabled, no scheduled discovery is active, and no publication
   feed or Blogger component is deployed.
 
@@ -289,7 +291,7 @@ no source was promoted to production readiness.
 
 ## Blockers and deferred work
 
-- 72 providers still need official endpoint, terms/feed, date-semantics and
+- 68 providers still need official endpoint, terms/feed, date-semantics and
   access qualification. Reachability and robots permission are not sufficient.
 - `SmoothJazz` has a parseable new-music feed but no established dated yield;
   its structurally unusable press feed remains documented under
@@ -303,9 +305,9 @@ no source was promoted to production readiness.
 - Announcement feeds often contain no explicit release date in their headline.
   Article-body collection must not be assumed; investigate publisher-provided
   structured metadata or catalogue endpoints under separate access review.
-- Persistent reconciliation, a durable research queue, expected-yield health
-  baselines, last-known-good publication state, and recovery validation are not
-  yet connected end to end.
+- Expected-yield health baselines still need broader source-specific calibration;
+  persistent reconciliation, research queues, integrity-checked checkpoints,
+  recovery and complete export are now connected end to end.
 - Main-branch protection, action SHA pinning and longer artifact retention are
   production-hardening tasks, not evidence that a source is integrated.
 
@@ -315,7 +317,8 @@ no source was promoted to production readiness.
    then reuse the RSS adapter without provider-specific orchestration.
 2. Give calendar/catalogue sources dedicated adapters where generic headline
    triage yields zero candidates, starting with MusicAvis.
-3. Validate the MusicBrainz core importer with a documented, bounded sample or
-   table subset before permitting any full dump on GitHub runners.
-4. Connect normalized candidates to persistent inventory and the research queue,
-   then add source-health and unexpected-empty regression reporting.
+3. Keep the MusicBrainz JSON dump route resource-blocked unless a documented
+   storage/runtime budget outside the 12-minute runner is approved; continue
+   using the bounded ListenBrainz adapter for operational open metadata.
+4. Add source-specific expected-yield baselines and regression reporting without
+   converting empty feeds or disappearances into release-state claims.

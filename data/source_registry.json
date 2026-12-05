@@ -2375,20 +2375,31 @@
       "url": "https://musicbrainz.org/doc/MusicBrainz_Database/Download",
       "genre": "general",
       "kind": "open_dataset",
-      "status": "permitted",
+      "status": "blocked",
       "enabled": false,
       "audit": {
         "date": "2026-12-04",
         "permission_confirmed": true,
         "cost": 0,
-        "endpoint": "https://musicbrainz.org/doc/MusicBrainz_Database/Download",
+        "endpoint": "https://data.metabrainz.org/pub/musicbrainz/data/json-dumps/",
         "references": [
           "https://musicbrainz.org/doc/About/Data_License",
-          "https://metabrainz.org/datasets/postgres-dumps"
+          "https://metabrainz.org/datasets/postgres-dumps",
+          "https://data.metabrainz.org/pub/musicbrainz/data/json-dumps/"
         ],
-        "role": "core metadata only"
+        "role": "offline core metadata only"
       },
-      "notes": "CC0 core tables; exclude supplementary data. Do not fetch full dumps on daily runners until size and resource budget evaluated."
+      "endpoint_review": {
+        "date": "2026-12-05",
+        "status": "resource_deferred",
+        "url": "https://data.metabrainz.org/pub/musicbrainz/data/json-dumps/",
+        "references": [
+          "https://metabrainz.org/datasets/postgres-dumps",
+          "https://data.metabrainz.org/pub/musicbrainz/data/json-dumps/"
+        ],
+        "notes": "The implemented streaming importer matches the official CC0 JSONL release-group archive format, but the current archive is approximately 1 GB compressed. A full twice-weekly scan does not fit the repository's zero-cost 12-minute runner envelope."
+      },
+      "notes": "Resource-deferred offline route. The importer remains tested against representative archives, excludes supplementary tags and ratings, and must not be scheduled unless a documented external storage/runtime budget is approved."
     },
     {
       "name": "Apple iTunes Search API",

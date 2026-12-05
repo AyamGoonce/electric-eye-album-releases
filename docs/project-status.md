@@ -1,5 +1,24 @@
 # Project status
 
+## Cache-first genre and production preparation (2026-12-05)
+
+Genre maintenance now uses a persistent MusicBrainz release-group and
+single-artist ID cache, independent of discovery. It retains structured,
+positively voted genre names and source links, bounds and spaces requests,
+retries failures, and refreshes cached entries after 90 days. The export adds
+genre evidence and coverage diagnostics (schema 5); schema-4 checkpoints still
+verify. The first bounded live sample cached 56 release groups and 39 artists;
+one of 197 current records received a recognized genre (0.51%). Many responses
+had no qualifying genre and some returned 503. Coverage remains a significant
+open task, not a basis for claiming the genre requirement is complete.
+
+The backend now has an explicit retained-data mode with a seven-day source
+freshness limit and a failure-count ceiling. Strict qualification remains the
+default. A disabled production workflow template specifies daily and manual
+triggers, shared concurrency, checkpoint restoration and validation. Its seed
+artifact, durable backup, publication destination and atomic promotion remain
+to be established before activation. No scheduled production job is active.
+
 Updated: 2026-12-05 (Europe/Paris)
 
 This document is the persistent hand-off for source integration and production

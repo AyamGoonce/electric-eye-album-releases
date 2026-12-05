@@ -10,6 +10,7 @@ on:
       - 'data/enrichment_evidence.json'
       - 'data/label_mappings.json'
       - 'data/release_metadata_cache.json'
+      - 'data/genre_cache.json'
       - '.github/workflows/**'
 permissions:
   contents: read

@@ -1,0 +1,49 @@
+# Inert template: do not move into .github/workflows before production approval.
+name: Album release production preparation
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+    inputs:
+      seed_run_id:
+        description: 'Successful run containing the initial backend-checkpoint artifact'
+        required: false
+        type: string
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: album-release-production
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -v
+      - name: Restore validated checkpoint artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SEED_RUN_ID: ${{ inputs.seed_run_id }}
+        run: |
+          run_id="$SEED_RUN_ID"
+          if [ -z "$run_id" ]; then
+            run_id="$(gh run list --workflow production-publication.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId')"
+          fi
+          test -n "$run_id"
+          gh run download "$run_id" --name backend-checkpoint --dir backend-checkpoints
+          python -m engine.recovery --checkpoint-root backend-checkpoints
+      - run: python -m engine.shadow_all
+      - run: python -m engine.backend --shadow shadow-all.json --checkpoint-root backend-checkpoints --mode retained
+      - run: python -m engine.recovery --checkpoint-root backend-checkpoints
+      - uses: actions/upload-artifact@v6
+        with:
+          name: backend-checkpoint
+          path: backend-checkpoints
+          retention-days: 90
+          if-no-files-found: error
+# Publication destination and atomic promotion are deliberately absent.

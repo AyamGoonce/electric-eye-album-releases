@@ -9,7 +9,7 @@ import tempfile
 from engine.inventory import validate_state
 
 
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 RELEASE_FIELDS = frozenset({
     "id", "artist", "title", "release_type", "edition", "release_group_id",
     "artist_ids", "candidate_dates", "verified_date", "verification", "genres",
@@ -19,7 +19,7 @@ RELEASE_FIELDS = frozenset({
     "label_catalogue_urls", "catalogue_numbers", "label_metadata_provenance",
     "label_verification_status", "artwork_urls", "artwork_provenance",
     "artwork",
-    "date_evidence", "territorial_dates",
+    "date_evidence", "territorial_dates", "genre_evidence",
 })
 ASSESSMENT_STATUSES = frozenset({
     "unassessed", "high", "review", "low", "research", "excluded",
@@ -93,6 +93,7 @@ def _release(record, source_runs):
         "genres": sorted(set(enrichment.get("genres") or [])),
         "genre_hints": sorted(set(enrichment.get("genre_hints") or [])),
         "unknown_styles": sorted(set(enrichment.get("unknown_styles") or [])),
+        "genre_evidence": deepcopy(enrichment.get("genre_evidence") or []),
         "research_reasons": sorted(set(enrichment.get("research_reasons") or [])),
         "assessment": assessment,
         "status": record.get("status", "candidate"),
@@ -179,6 +180,8 @@ def build_export(state, *, generated_at):
             "sources": len(source_health),
         },
         "diagnostics": {
+            "genre_coverage": {"records": sum(bool(row["genres"]) for row in releases),
+                               "percent": round(100 * sum(bool(row["genres"]) for row in releases) / len(releases), 2) if releases else 0.0},
             "label_coverage": {"records": labelled, "verified_records": label_verified,
                                "catalogue_number_records": catalogued,
                                "percent": round(100 * labelled / len(releases), 2) if releases else 0.0},
@@ -202,7 +205,7 @@ def validate_export(payload):
                 "record_redirects", "diagnostics"}
     if not isinstance(payload, dict) or set(payload) != required:
         raise ValueError("Invalid export document")
-    if payload["schema_version"] != SCHEMA_VERSION:
+    if payload["schema_version"] not in {4, SCHEMA_VERSION}:
         raise ValueError("Unsupported export schema")
     _timestamp(payload["generated_at"])
     if payload["inventory_updated_at"] is not None:
@@ -225,8 +228,11 @@ def validate_export(payload):
     if payload["counts"].get("sources") != len(payload["source_health"]):
         raise ValueError("Invalid export source count")
     for row in payload["releases"]:
-        if set(row) != RELEASE_FIELDS:
+        expected_fields = RELEASE_FIELDS if payload["schema_version"] == SCHEMA_VERSION else RELEASE_FIELDS - {"genre_evidence"}
+        if set(row) != expected_fields:
             raise ValueError("Invalid export release fields")
+        if payload["schema_version"] == SCHEMA_VERSION and (not isinstance(row["genre_evidence"], list) or any(not isinstance(item, dict) or set(item) != {"label", "scope", "audited", "source_url"} or item.get("scope") not in {"album", "artist"} or item.get("audited") is not True or not isinstance(item.get("label"), str) or not item["label"].strip() or not isinstance(item.get("source_url"), str) or not item["source_url"].startswith(("https://", "http://")) for item in row["genre_evidence"])):
+            raise ValueError("Invalid export genre evidence")
         if any(not isinstance(row[field], str) or not row[field]
                for field in ("id", "artist", "title", "release_type", "edition",
                              "verification", "status", "first_seen", "last_seen")):
@@ -332,6 +338,11 @@ def validate_export(payload):
                 for row in payload["releases"]),
         },
     }
+    if payload["schema_version"] == SCHEMA_VERSION:
+        expected_diagnostics["genre_coverage"] = {
+            "records": sum(bool(row["genres"]) for row in payload["releases"]),
+            "percent": round(100 * sum(bool(row["genres"]) for row in payload["releases"]) / len(payload["releases"]), 2) if payload["releases"] else 0.0,
+        }
     if payload["diagnostics"] != expected_diagnostics:
         raise ValueError("Invalid export diagnostics")
     research_ids = [item.get("id") for item in payload["research_queue"]

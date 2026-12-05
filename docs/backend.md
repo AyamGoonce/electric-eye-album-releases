@@ -25,6 +25,24 @@ baseline previously established a populated feed or structured candidate set.
 `not_qualified` registry entries are retained in source-health output but are
 not collected.
 
+For a future production run, `--mode retained` allows a limited number of
+unhealthy qualified sources only when a previously verified checkpoint exists
+and each affected source has a successful run no more than seven days old.
+At most ten percent of qualified sources (or one source, whichever is greater)
+may fail. Partial rows from affected sources are discarded, retained observations
+remain in inventory, and their health is marked failed. Invalid checkpoint,
+stale history, widespread failure, incomplete registry coverage, and invalid
+exports still fail closed. Strict mode remains the default for qualification.
+
+`docs/production-publication.yml.template` is inert outside `.github/workflows`.
+It specifies one daily schedule and manual dispatch with a shared job and
+non-cancelling concurrency. It restores a verified prior checkpoint artifact,
+then prepares a replacement artifact only after tests and backend validation.
+The first run requires a valid seed artifact; artifact retention is 90 days,
+so backups and availability must be established before activation. Publication
+destination and atomic promotion are deliberately not implemented. This is not
+an activated production workflow.
+
 ## Persistent inventory
 
 Inventory schema version 1 stores:
@@ -104,6 +122,21 @@ Discovery dates are not verification evidence. A date becomes verified only
 under the explicit independent-origin rules in `engine.verification`. Registry
 genre families are nonbinding hints; they never become confirmed album or
 artist genres. Unknown style labels remain visible for taxonomy review.
+
+Genre maintenance is independent of discovery. Run
+`python -m engine.genre_cache --export <checkpoint>/export.json --max-requests 25`
+to fill the persistent identifier-keyed cache using MusicBrainz structured
+genres. Requests are spaced by at least 1.1 seconds and failures remain
+retryable. Album and single-artist IDs are alternated; the Various Artists ID
+and ambiguous multiple-artist credits never supply artist fallback genres.
+Only genre entries with at least two net community votes are accepted, and only
+exact recognized style mappings classify. These community metadata assertions
+are evidence, not editorial review or a guarantee of accuracy. Album and artist
+source URLs appear in schema-5 `genre_evidence`; the cache retains retrieval
+timestamps. Existing retained Wikidata and source-native album observations
+continue to contribute their own typed evidence. Empty cache entries are kept
+to avoid repeated requests; entries become eligible for refresh after 90 days
+by default, configurable with `--max-age-days`.
 
 ## Record-label and artwork metadata
 

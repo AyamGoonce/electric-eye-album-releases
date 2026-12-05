@@ -7,6 +7,7 @@ from engine.editorial import validate_policy
 from engine.inventory import validate_state
 from engine.pipeline import evaluate, research_reasons
 from engine.release_metadata import enrich_release_metadata
+from engine.genre_cache import styles_for, validate_cache
 
 
 SOURCE_GENRE_HINTS = {
@@ -133,16 +134,18 @@ def _source_style_evidence(observation):
 
 
 def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
-                 label_mappings=None):
+                 label_mappings=None, genre_cache=None):
     """Return a copy enriched from explicit evidence plus nonbinding source hints."""
     validate_state(state)
     validate_policy(policy)
     evidence = _validate_evidence(evidence, state, policy)
+    genre_cache = validate_cache(genre_cache or {"schema_version": 1, "release_groups": {}, "artists": {}})
     by_name = {source["name"]: source for source in registry}
     result = deepcopy(state)
     for record_id, record in result["records"].items():
         reviewed = _reviewed_for(record_id, result, evidence)
         styles = deepcopy(reviewed.get("styles") or [])
+        styles.extend(styles_for(record, genre_cache))
         dates = deepcopy(reviewed.get("dates") or [])
         for observation in record["observations"].values():
             source = by_name.get(observation["provider"], {})
@@ -173,6 +176,7 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
             "unknown_styles": assessed["unknown_styles"],
             "research_reasons": research_reasons(assessed),
             "date_evidence": dates,
+            "genre_evidence": [item for item in styles if item.get("scope") in {"album", "artist"}],
         }
         record["editorial_assessment"] = assessed["editorial_assessment"]
     result = enrich_release_metadata(result, registry,

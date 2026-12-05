@@ -1,0 +1,393 @@
+{
+  "artists": {
+    "01ffb2fb-566e-400e-91fb-905b3d86ba4b": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "094825f4-824e-4ab9-9739-75b3d2328509": {
+      "genres": [
+        "dubstep"
+      ],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "0ab56946-db56-4458-a882-af77d19cbc45": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "0cedb1b8-9c7e-45d5-8836-52550daf07ab": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "0f906212-a9cd-4837-b5cb-519819e66e87": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "112227ba-6b00-4886-815c-ffdbae24b6a2": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "14462bd2-b852-454f-a193-2ddb471dffe7": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "18bd263c-c93f-42ef-acf0-a37f4367a68e": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "18d5b778-5564-42ca-b0cf-1d40b156ccae": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "194229eb-eac8-462b-a723-5f3141dbc3b7": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "1a30328b-20b2-48bd-8e56-2884d3b040c0": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "1a9698b0-618a-4164-87cc-d80331539cac": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "1b6768a9-c6ee-4db0-93c2-14195b3cc50f": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "1bc50c56-38a0-4302-a8b7-3701005b3daf": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "21b69dfa-97c0-42d0-baab-41906b578e43": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "21e4dca6-ba07-4a9a-afcf-eacc738c8d3c": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "23caeef7-b9c1-48aa-9fdb-5ac41dbe8c99": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "24f99171-edaa-4fd3-83bb-349ae43e9ef2": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "258bc482-9d02-4baa-885f-2968405d931e": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "264ab4d8-9b83-4c37-8c2a-a3fcdc11e6f0": {
+      "genres": [
+        "hip hop"
+      ],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "28e16668-e94c-4e2a-9432-56d053b3bebe": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "2c1bff04-cb95-4ea8-b20f-46311fe0a2af": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "32615211-7b13-4dfd-97aa-4e9468834c06": {
+      "genres": [
+        "melodic black metal"
+      ],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "330cfb88-41a8-4a8f-8680-0dc67af3301b": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "33a4a8b8-38db-4bda-8b54-11c062d51e3a": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "33cef085-cd0e-4d72-8f30-3acb1cc3cbe0": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "33e4259b-388a-44ce-b75b-7bb48f08f9d2": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "3439245a-99c6-412f-9d3c-490fb7206e54": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "40a08a96-b269-4677-b0ee-5ba7cb1bc4c1": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "416a8fc2-076b-4d9f-b972-a067e6b80e04": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "45e323a7-0f67-4c64-9480-d8750a283326": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "480ef047-d73a-466c-bac3-c55b42b7f9c7": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "4d771e79-f29f-46c2-a29c-2624567f5900": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "55c982fc-b8ea-4302-8957-323ca348310c": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "58183098-12ed-4624-87c3-6974db326416": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "5c73e423-e132-40c5-9688-4c6ee9f28ce4": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "5f9c2812-d547-47d2-bcf4-f3b38452d1fe": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "5fde3528-8641-4578-a031-37748a7c20ca": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "67c72e4e-8940-4b6c-bb44-74fbbffc7a01": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    }
+  },
+  "release_groups": {
+    "05c4b98b-516c-4b69-b61b-43335ad68543": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "0841476b-b95d-4b0c-ba5b-8c7593285efb": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "0bb5c86a-5e0b-4f66-8f00-231ae7b5b6f9": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "10b15110-e8fa-4750-b8a3-74e970979a64": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "11fcb2a4-efe5-4b68-bd06-e549cea6b985": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "142544f1-6486-452c-812b-cb4bdef735a2": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "15c391fd-7ccd-4253-8d4d-f4a44761a558": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "18c7a18d-6670-4b94-a7ab-9e7fbefb204f": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "1ad83e0d-7d6e-4c50-9ef9-0bfe8f290e1d": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "1d83d402-60eb-4686-a7eb-3927dc147034": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "1f06dade-d544-4ce7-a995-7a2e50f297e2": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "233b1d25-4fd6-4763-a462-ad30169fcfea": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "23873c17-6ec0-4dbe-ba4b-1b34f015ab5d": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "24b672d5-6e82-42ad-925a-4961a79481e8": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "30888d24-34ec-464a-b46d-c6ed4a60d5e1": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "3122dd7c-570b-4f48-b07c-9dd7585080c6": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "31b49c3d-1348-4fb4-9091-192994664256": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "3309b817-715f-45f3-a58a-1f47c0964ff7": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "3603558b-e6a9-4f05-91ac-f460e4a18dee": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "3829152e-a0d2-4a5d-aade-3418545accf9": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "38d3e7a6-8d4e-4cdb-a091-5245f2fceb00": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "38f7d6fe-5208-48e1-8648-68c112468ab0": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "39f55945-d4db-49b5-99dd-ba00234993a9": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "3ab66696-2414-434b-a6f8-4117ace1e633": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:42:31+00:00"
+    },
+    "3b293f19-6dc2-4ee4-b7ee-67376b52fc0c": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "3b87db6f-baf6-4f14-8d55-577a784ed81b": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "3e937f23-f7cc-4a8c-8625-14785fdbfae2": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "3fb1672e-d3b4-4548-b10d-72ad1098fc34": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "3ff08a26-b51b-48f5-a22c-7c7d434b8039": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "4244c16d-b39f-4d04-bc3b-2941d416b6dd": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "42ddc397-6be5-4f89-b688-9f8d4f5cf187": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "46816dd2-bd77-46f5-bb67-6feb6c92d08d": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "47e7021f-f327-4096-8f0d-4d3d6d1949b8": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "48c3fe2d-f3c1-454d-afcd-47bee16cf218": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "494c0c96-6289-4dd9-867d-7d2deeff4ad3": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "4ab5184f-6da7-4144-adcd-4a494fee41d1": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "4af8e3fd-be84-4be5-bb4b-cea411a33ae2": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "4d1f7467-4fd8-4799-adae-d44b0ce8b71b": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "5010cef1-6eed-4bf1-8c3c-214ab3fe9901": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:43:24+00:00"
+    },
+    "52facc6e-00fa-4513-8ef7-6c75edb83466": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "5a055b44-544f-4bdd-9111-dc48975b88b9": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "5e49d570-b640-470a-80e1-a3986c0847bb": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "5fae96cb-a135-49fb-9b0b-9e82f2c7f958": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "63677175-591d-438a-89c2-03b092c9bd87": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "6498279d-045c-4d7c-be23-ce81213f5ac8": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "69cf1eef-4706-4d82-a158-11c02f68414e": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "6a255b05-3ff1-46c0-aa8f-2552cb2f48a0": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "6b4e10fd-4481-4c13-a6ad-f5aee965c516": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "6f132d44-bed0-47ca-a6bf-a4908f011936": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "700d3bf3-45b2-4cf7-bf1f-25b1e6414f0f": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "74579e5f-e323-4d6f-bde2-cc40c9f35658": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "74801b9e-78eb-4456-bbcd-3c8d6facace5": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "7ada6fa1-94c7-4d5d-9fc1-269f39a4bafb": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "7d98076b-7cdb-49fe-bad4-d56d26ad8ea0": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "80b3d1b5-eebb-437d-a54a-bd0b959362d2": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    },
+    "841efbee-c3e4-4ddb-8ec9-2e1f8d4d2e0c": {
+      "genres": [],
+      "retrieved_at": "2026-12-05T16:44:34+00:00"
+    }
+  },
+  "schema_version": 1
+}

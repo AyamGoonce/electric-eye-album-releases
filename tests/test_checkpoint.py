@@ -114,6 +114,26 @@ class CheckpointTests(unittest.TestCase):
             history = next(iter(state["records"].values()))["date_history"]
             self.assertEqual(len(history), 2)
 
+    def test_retained_mode_requires_recent_valid_checkpoint_and_discards_partial_rows(self):
+        healthy = {"Source": {"status": "complete", "rows": [self.candidate()]},
+                   "Pending": {"status": "not_qualified", "rows": []}}
+        bad = deepcopy(healthy)
+        bad["Source"] = {"status": "partial", "rows": [self.candidate("2028-01-01")]}
+        args = dict(registry=self.registry(), policy=deepcopy(DEFAULT_POLICY), evidence={},
+                    resolutions={"schema_version": 1, "resolutions": {}})
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(ValueError):
+                build(shadow=bad, checkpoint_root=directory, generated_at=self.observed, mode="retained", **args)
+            build(shadow=healthy, checkpoint_root=directory, generated_at=self.observed, **args)
+            build(shadow=bad, checkpoint_root=directory, generated_at="2026-12-06T10:00:00+01:00", mode="retained", **args)
+            current = load_current(directory)
+            self.assertEqual(current["export"]["releases"][0]["candidate_dates"], ["2027-01-15"])
+            self.assertEqual(current["state"]["source_runs"]["Source"]["status"], "failed")
+            pointer = Path(directory, "CURRENT").read_text()
+            with self.assertRaisesRegex(ValueError, "stale"):
+                build(shadow=bad, checkpoint_root=directory, generated_at="2026-12-14T10:00:00+01:00", mode="retained", **args)
+            self.assertEqual(Path(directory, "CURRENT").read_text(), pointer)
+
     def test_explicit_recovery_skips_corrupt_newest_generation(self):
         state, export = self.state_and_export()
         with tempfile.TemporaryDirectory() as directory:

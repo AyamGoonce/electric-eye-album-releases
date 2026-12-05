@@ -427,6 +427,19 @@ as a manual/cached research and enrichment source. Existing observations remain
 in persistent inventory. This preserves its structural genre/label value
 without making a rate-limited public query service a six-hour build dependency.
 
+Strict unified shadow run `47539220535` then passed in 3 minutes 19 seconds:
+63 qualified sources completed, 75 were correctly gated, and none was partial
+or failed. The artifact contained 197 candidates and 43 source research items;
+Numero Group contributed its three direct catalogue records. A complete local
+schema-version-4 backend build produced 197 persistent releases and 51 open
+research items, and explicit recovery inspection found the generation
+available. Diagnostics report verified label metadata on 80 releases (40.61%),
+catalogue numbers on 19, artwork on 89 (45.18%), eight records with typed date
+evidence, and all 197 observations seen in their latest run. Current confirmed
+genre coverage is zero because the only live structured-genre provider was
+operationally deferred; the typed JSON-LD/Wikidata machinery and exact taxonomy
+remain tested, and unsupported source-level hints are intentionally not promoted.
+
 ## Blockers and deferred work
 
 - 54 providers still need official endpoint, terms/feed, date-semantics and

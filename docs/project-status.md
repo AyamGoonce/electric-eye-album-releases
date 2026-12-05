@@ -23,7 +23,7 @@ Current registry state:
 - Additional offline importer format-tested but resource-deferred: 1
 - Successfully shadow-validated: 6
 - Adapter-tested: 56
-- Latest unified-shadow result: 61 complete, 77 gated, 0 partial, 0 failed
+- Latest unified-shadow result: 62 complete, 76 gated, 0 partial, 0 failed
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
 - Resource-blocked: 1 (`MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
@@ -203,6 +203,11 @@ is configured.
   retained all 186 releases, created one additional conservative duplicate
   review, exported 40 open research items and verified recovery. All 120
   regression tests passed before the research workflow commit.
+- After Metal Blade integration, strict shadow run `47509661078` passed with
+  62 complete sources, 76 gated sources, 200 candidates and 44 adapter research
+  items. A clean backend build retained all 200 releases, added two conservative
+  duplicate reviews, exported 46 open research items and verified checkpoint
+  recovery. All 122 regression tests passed before the run.
 
 - RSS/Atom, iCalendar, JSON-LD, MusicRow HTML and Wikidata discovery now use a
   registry-selected adapter layer and one normalized candidate contract.
@@ -341,6 +346,15 @@ items. Candidate volume is lower than the immediately preceding run because
 the bounded live metadata windows changed; this is normal inventory input, not
 deletion evidence. The persistent backend retained the artifact as 186 release
 records and 40 research items, with no publication or website mutation.
+
+Commit `ad1b49c` added the Metal Blade feed and exact label-headline extraction
+fixtures. Strict unified shadow run `47509661078` completed in 3 minutes 25
+seconds and passed every health and expected-yield gate. Its artifact contained
+62 complete sources, 76 gated sources, 200 candidates and 44 source research
+items; Metal Blade contributed seven candidates and four research items. The
+complete local backend rebuild retained all 200 release records, exported 46
+open research items and passed explicit recovery inspection. No production or
+website state was changed.
 
 ## Blockers and deferred work
 

@@ -1,5 +1,13 @@
 # Project status
 
+## Alligator source qualification (2026-12-06)
+
+Alligator Records has a relevant upcoming blues announcement and permits its
+news path in robots.txt. A publisher-advertised subscription or explicit
+automated collection and redistribution permission was not located, so the
+source is manual-only pending further permission evidence. This does not
+assert an explicit automation prohibition.
+
 ## Export identity validation (2026-12-06)
 
 Export validation now rejects duplicate authoritative release-group IDs and
@@ -180,10 +188,10 @@ Current registry state:
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
 - Blocked: 3 (`Matador`, `4AD`, `MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
-- Manual-only: 18
-- Audit/qualification pending: 54
-- Registry entries with an automated, manual or blocked disposition: 84
-- Remaining before every registry entry is integrated or justified: 54
+- Manual-only: 19
+- Audit/qualification pending: 53
+- Registry entries with an automated, manual or blocked disposition: 85
+- Remaining before every registry entry is integrated or justified: 53
 
 The eleven sources added in this batch are Stereogum, Heavy Music HQ, Decibel,
 Dying Scene, Prog Report, Jazzfuel, Blues Blast, KLOF Mag, Saving Country

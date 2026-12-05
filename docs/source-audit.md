@@ -1,5 +1,12 @@
 # Source qualification
 
+Alligator Records was reviewed on 2026-12-06. Its official news page carries
+an upcoming blues release and its robots file allows that path, but the review
+did not locate a publisher-advertised subscription or automated collection and
+redistribution permission. It is manual-only pending a documented permitted
+feed, licensed catalogue or permission; this is not a claim that the site
+expressly prohibits automated access. No adapter was enabled.
+
 HeavyMusicGuide's advertised upcoming calendar explicitly supplies a genre in
 each release event's `CATEGORIES` field. On 2026-12-05 a single bounded live
 subscription returned 59 records and all 59 categories mapped to the genre

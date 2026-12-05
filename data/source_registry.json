@@ -1707,12 +1707,16 @@
       "url": "https://alligator.com/",
       "genre": "blues",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "manual_only",
       "enabled": false,
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-06",
+        "status": "automated_reuse_uncleared",
+        "url": "https://www.alligator.com/news/pg/1/",
+        "references": ["https://www.alligator.com/", "https://www.alligator.com/robots.txt", "https://www.alligator.com/news/pg/1/"],
+        "notes": "The official news page contains an upcoming blues album announcement. The robots policy permits the news path, but no publisher-advertised subscription or automated collection and redistribution permission was located in this review; the homepage reserves rights. Robots allowance alone does not clear reuse."
+      },
+      "notes": "Manual research only pending a documented permitted feed, licensed catalogue, or explicit automated reuse permission. This is not a finding that automated access is expressly prohibited."
     },
     {
       "name": "Ruf",

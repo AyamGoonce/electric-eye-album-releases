@@ -232,6 +232,12 @@ does not cause expiry, cancellation or deletion. A later explicit postponement
 reactivates the same stable record as `candidate`. Both states remain in the
 complete export, with status totals reported in diagnostics.
 
+Each exported source observation includes `seen_in_latest_run`. Retained
+observations remain false after a source failure, partial disappearance or
+empty complete run; they are not deleted or reinterpreted. Source-retention
+diagnostics count current and retained observations plus records with no
+observation seen in the latest run.
+
 `releases.jsonl` contains the same complete release objects, one per line, for
 batch consumers. Downstream website integration should consume this documented
 schema or a separately versioned projection; it must not read internal state

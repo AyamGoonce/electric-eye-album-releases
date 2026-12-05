@@ -408,6 +408,10 @@ report candidate/past totals. Exact structured genre aliases used by Wikidata
 now map without substring inference. Shadow artifacts must also match the
 registry's automated/gated state, preventing stale pre-qualification artifacts
 from advancing a checkpoint.
+Every exported observation now also reports whether it was seen in its source's
+latest run. Retained observations and records with no current observation are
+counted diagnostically, making failure/disappearance retention observable
+without converting it into cancellation or deletion.
 
 ## Blockers and deferred work
 

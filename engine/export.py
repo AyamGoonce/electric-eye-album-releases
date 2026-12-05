@@ -36,7 +36,7 @@ def _timestamp(value):
     return value
 
 
-def _release(record):
+def _release(record, source_runs):
     identity = record["identity"]
     observations = []
     dates = set()
@@ -54,6 +54,9 @@ def _release(record):
             "evidence_type": row["evidence_type"],
             "first_seen": row["first_seen"],
             "last_seen": row["last_seen"],
+            "seen_in_latest_run": (
+                row["last_seen"] == (source_runs.get(row["provider"]) or {}).get(
+                    "observed_at")),
         })
     enrichment = deepcopy(record.get("enrichment") or {})
     assessment = deepcopy(record.get("editorial_assessment") or {
@@ -135,10 +138,11 @@ def build_export(state, *, generated_at):
     """Export every inventory record; assessment is metadata, never a filter."""
     validate_state(state)
     _timestamp(generated_at)
-    releases = [_release(record) for _, record in sorted(state["records"].items())]
-    research = [deepcopy(item) for _, item in sorted(state["research_queue"].items())]
     source_health = {name: deepcopy(run)
                      for name, run in sorted(state["source_runs"].items())}
+    releases = [_release(record, source_health)
+                for _, record in sorted(state["records"].items())]
+    research = [deepcopy(item) for _, item in sorted(state["research_queue"].items())]
     labelled = sum(bool(row["record_label_names"]) for row in releases)
     label_verified = sum(row["label_verification_status"] in {
         "official_source", "verified_metadata"} for row in releases)
@@ -151,6 +155,17 @@ def build_export(state, *, generated_at):
     inventory_status = {
         status: sum(row["status"] == status for row in releases)
         for status in ("candidate", "past")
+    }
+    observations = [item for row in releases for item in row["evidence"]]
+    source_retention = {
+        "observations": len(observations),
+        "seen_in_latest_run": sum(item["seen_in_latest_run"] for item in observations),
+        "retained_observations": sum(not item["seen_in_latest_run"]
+                                     for item in observations),
+        "records_without_latest_observation": sum(
+            bool(row["evidence"]) and
+            not any(item["seen_in_latest_run"] for item in row["evidence"])
+            for row in releases),
     }
     payload = {
         "schema_version": SCHEMA_VERSION,
@@ -171,6 +186,7 @@ def build_export(state, *, generated_at):
                                  "percent": round(100 * illustrated / len(releases), 2) if releases else 0.0},
             "date_changes": date_changes,
             "inventory_status": inventory_status,
+            "source_retention": source_retention,
         },
         "releases": releases,
         "research_queue": research,
@@ -258,6 +274,10 @@ def validate_export(payload):
                     raise ValueError
             except (TypeError, ValueError) as exc:
                 raise ValueError("Invalid export candidate date") from exc
+        if any(not isinstance(item, dict) or
+               not isinstance(item.get("seen_in_latest_run"), bool)
+               for item in row["evidence"]):
+            raise ValueError("Invalid export source retention evidence")
         if row["verified_date"] is not None:
             try:
                 if date.fromisoformat(row["verified_date"]).isoformat() != row["verified_date"]:
@@ -295,6 +315,21 @@ def validate_export(payload):
         "inventory_status": {
             status: sum(row["status"] == status for row in payload["releases"])
             for status in ("candidate", "past")
+        },
+        "source_retention": {
+            "observations": sum(len(row["evidence"])
+                                for row in payload["releases"]),
+            "seen_in_latest_run": sum(
+                item.get("seen_in_latest_run") is True
+                for row in payload["releases"] for item in row["evidence"]),
+            "retained_observations": sum(
+                item.get("seen_in_latest_run") is False
+                for row in payload["releases"] for item in row["evidence"]),
+            "records_without_latest_observation": sum(
+                bool(row["evidence"]) and not any(
+                    item.get("seen_in_latest_run") is True
+                    for item in row["evidence"])
+                for row in payload["releases"]),
         },
     }
     if payload["diagnostics"] != expected_diagnostics:

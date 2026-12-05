@@ -51,6 +51,7 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(release["genres"], ["funk", "jazz"])
         self.assertEqual(release["assessment"]["status"], "high")
         self.assertEqual(release["evidence"][0]["provider"], "Source")
+        self.assertTrue(release["evidence"][0]["seen_in_latest_run"])
         self.assertIn("research_reasons", release)
 
     def test_export_does_not_filter_unassessed_records(self):
@@ -108,6 +109,20 @@ class ExportTests(unittest.TestCase):
                          {"candidate": 1, "past": 0})
         self.assertEqual(payload["releases"][0]["territorial_dates"],
                          [{"territory": "GB", "date": "2027-02-01"}])
+
+    def test_retained_observations_are_visible_after_source_failure(self):
+        state = self.state()
+        state["source_runs"]["Source"].update({
+            "status": "failed", "observed_at": "2026-12-06T10:00:00+01:00",
+            "candidate_count": 0, "research_count": 0,
+            "last_success_at": self.observed,
+        })
+        payload = build_export(state, generated_at="2026-12-06T10:00:00+01:00")
+        self.assertFalse(payload["releases"][0]["evidence"][0]["seen_in_latest_run"])
+        self.assertEqual(payload["diagnostics"]["source_retention"], {
+            "observations": 1, "seen_in_latest_run": 0,
+            "retained_observations": 1, "records_without_latest_observation": 1,
+        })
 
 
 if __name__ == "__main__":

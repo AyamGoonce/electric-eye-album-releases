@@ -5,8 +5,13 @@ on:
     - cron: '17 4 * * *'
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'Full collection, enrichment-only, or validation-only'
+        type: choice
+        options: [full, enrichment, validate]
+        default: full
       seed_run_id:
-        description: 'Successful run containing the initial backend-checkpoint artifact'
+        description: 'Successful run containing the initial runtime-state artifact'
         required: false
         type: string
 permissions:
@@ -25,7 +30,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -v
-      - name: Restore validated checkpoint artifact
+      - name: Restore verified runtime bundle
         env:
           GH_TOKEN: ${{ github.token }}
           SEED_RUN_ID: ${{ inputs.seed_run_id }}
@@ -35,15 +40,46 @@ jobs:
             run_id="$(gh run list --workflow production-publication.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId')"
           fi
           test -n "$run_id"
-          gh run download "$run_id" --name backend-checkpoint --dir backend-checkpoints
-          python -m engine.recovery --checkpoint-root backend-checkpoints
-      - run: python -m engine.shadow_all
-      - run: python -m engine.backend --shadow shadow-all.json --checkpoint-root backend-checkpoints --mode retained
-      - run: python -m engine.recovery --checkpoint-root backend-checkpoints
+          gh run download "$run_id" --name runtime-state --dir runtime-state
+          bundle_id="$(tr -d '\n' < runtime-state/CURRENT)"
+          python -m engine.runtime_bundle restore --bundle-root runtime-state --generation "$bundle_id" --destination restored-state
+      - name: Full source collection
+        if: github.event_name == 'schedule' || inputs.mode == 'full'
+        run: python -m engine.shadow_all
+      - name: Reconcile collection using retained data safeguards
+        if: github.event_name == 'schedule' || inputs.mode == 'full'
+        run: >-
+          python -m engine.backend --shadow shadow-all.json
+          --checkpoint-root restored-state/checkpoint --mode retained
+          --genre-cache restored-state/cache/genre-cache.json
+          --metadata-cache restored-state/cache/release-metadata-cache.json
+          --electric-eye-cache restored-state/cache/electric-eye-cache.json
+      - name: Process bounded enrichment queue
+        if: github.event_name == 'schedule' || inputs.mode != 'validate'
+        run: |
+          generation="$(tr -d '\n' < restored-state/checkpoint/CURRENT)"
+          python -m engine.enrichment_queue --export "restored-state/checkpoint/$generation/export.json" --queue restored-state/cache/genre-queue.json --cache restored-state/cache/genre-cache.json --budget 25
+      - name: Reassess using refreshed cache
+        if: github.event_name == 'schedule' || inputs.mode != 'validate'
+        run: >-
+          python -m engine.reenrich --checkpoint-root restored-state/checkpoint
+          --genre-cache restored-state/cache/genre-cache.json
+          --metadata-cache restored-state/cache/release-metadata-cache.json
+          --electric-eye-cache restored-state/cache/electric-eye-cache.json
+      - run: python -m engine.recovery --checkpoint-root restored-state/checkpoint
+      - run: python -m engine.diagnostics --checkpoint-root restored-state/checkpoint
+      - name: Capture verified runtime bundle
+        run: >-
+          python -m engine.runtime_bundle capture --bundle-root runtime-state
+          --checkpoint-root restored-state/checkpoint
+          --genre-queue restored-state/cache/genre-queue.json
+          --genre-cache restored-state/cache/genre-cache.json
+          --release-metadata-cache restored-state/cache/release-metadata-cache.json
+          --electric-eye-cache restored-state/cache/electric-eye-cache.json
       - uses: actions/upload-artifact@v6
         with:
-          name: backend-checkpoint
-          path: backend-checkpoints
+          name: runtime-state
+          path: runtime-state
           retention-days: 90
           if-no-files-found: error
 # Publication destination and atomic promotion are deliberately absent.

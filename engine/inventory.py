@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import tempfile
 from uuid import NAMESPACE_URL, uuid5
+from zoneinfo import ZoneInfo
 
 from engine.adapters import validate_candidate, validate_research_item
 from engine.identity import normalize
@@ -124,6 +125,20 @@ def _date_change_type(previous, current, *, initial=False):
     if current < previous:
         return "advanced"
     return "unchanged"
+
+
+def update_lifecycle(state, observed_at):
+    """Expire dated records in Paris time without interpreting disappearance."""
+    _timestamp(observed_at)
+    as_of = datetime.fromisoformat(observed_at).astimezone(ZoneInfo("Europe/Paris")).date()
+    changes = 0
+    for record in state["records"].values():
+        dates = [date.fromisoformat(row["date"]) for row in record["observations"].values() if row.get("date")]
+        status = "past" if dates and max(dates) < as_of else "candidate"
+        if record.get("status") != status:
+            record["status"] = status
+            changes += 1
+    return changes
 
 
 def _redirect_research(queue, old_id, target_id, observed_at):
@@ -372,14 +387,7 @@ def reconcile_all(previous, source_results, observed_at):
     # Lifecycle is date-driven, never disappearance-driven. Records remain in
     # inventory after release and can return to candidate if a source later
     # supplies an explicit postponement into the future.
-    as_of = datetime.fromisoformat(observed_at).date()
-    for record in records.values():
-        dates = [date.fromisoformat(row["date"])
-                 for row in record["observations"].values() if row.get("date")]
-        status = "past" if dates and max(dates) < as_of else "candidate"
-        if record.get("status") != status:
-            record["status"] = status
-            changes["status_changes"] += 1
+    changes["status_changes"] += update_lifecycle(state, observed_at)
 
     state["updated_at"] = observed_at
     validate_state(state)

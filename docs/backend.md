@@ -38,7 +38,8 @@ after thirty days; age never deletes the retained observations.
 
 `docs/production-publication.yml.template` is inert outside `.github/workflows`.
 It specifies one daily schedule and manual dispatch with a shared job and
-non-cancelling concurrency. It restores a verified prior checkpoint artifact,
+non-cancelling concurrency. The manual mode can select full collection,
+enrichment-only or validation-only. It restores a verified runtime bundle,
 then prepares a replacement artifact only after tests and backend validation.
 The first run requires a valid seed artifact; artifact retention is 90 days,
 so backups and availability must be established before activation. Publication
@@ -179,7 +180,9 @@ seven days near release or 30 days otherwise; positive results refresh after
 90 days. Inactive identifiers are retained but are not queried. Each request
 checkpoints the cache and queue separately; an interruption between those
 writes can repeat at most the last lookup. Both files need durable storage in
-the future production workflow; the inactive template does not yet do this.
+the future production workflow. The inactive template carries the queue and cache in its bundled artifact;
+its remote retention and publication behavior still require deployment design
+and isolated workflow validation.
 
 `engine.apple_match` contains an offline conservative matcher for future
 Apple Search API work. It requires a separately verified Apple artist ID,
@@ -220,6 +223,9 @@ genre classifications with album/artist scope, source and confidence level.
 The cache is bundled: backend builds never access the concert repository.
 ListenBrainz release tags are retained as provisional album-scoped observations
 with the API endpoint as provenance; a tag alone does not confirm a genre.
+`python -m engine.reenrich --checkpoint-root <checkpoint-root>` re-evaluates
+cached evidence without discovery or altering source run timestamps. It also
+updates date-driven expiry using the current Paris date.
 
 The optional MusicBrainz archive importer streams the release-group member and
 enforces configurable scan, output and line-size limits. A malformed record or

@@ -1,5 +1,15 @@
 # Project status
 
+## Inactive runtime workflow and enrichment-only path (2026-12-06)
+
+The inactive daily/manual template now restores and captures runtime bundles
+and supports full collection, enrichment-only and validation-only modes.
+An enrichment-only command has been tested against the restored 204-record
+checkpoint, retaining source observations and history. Date-driven expiry now
+uses the Paris date in both collection and enrichment-only runs. The template
+has not been installed or executed in GitHub Actions; remote durable storage,
+source-specific modes, atomic remote promotion and deployment remain open.
+
 ## Portable state snapshot (2026-12-06)
 
 An immutable local runtime bundle now captures a verified checkpoint with the

@@ -40,6 +40,26 @@ class ListenBrainzTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_fresh_releases({})
 
+    def test_release_tags_are_provisional_and_preserve_provenance(self):
+        from engine.adapters import normalize_candidate
+        from engine.editorial import DEFAULT_POLICY
+        from engine.enrichment import enrich_state
+        from engine.inventory import empty_state, reconcile_all
+        release = self.release(release_tags=["jazz", "jazz", "instrumental"])
+        row, = parse_fresh_releases({"payload": {"releases": [release]}})
+        self.assertEqual(row["genre_hints"], ["jazz", "instrumental"])
+        timestamp = "2026-12-05T10:00:00+00:00"
+        source = {"name": "ListenBrainz", "genre": "general"}
+        row = normalize_candidate(row, source, evidence_type="open_metadata", observed_at=timestamp)
+        state = reconcile_all(empty_state(), {"ListenBrainz": {"status": "complete", "rows": [row]}}, timestamp)["state"]
+        record = next(iter(enrich_state(state, [source], policy=DEFAULT_POLICY)["records"].values()))
+        self.assertEqual(record["enrichment"]["genres"], [])
+        self.assertEqual(record["enrichment"]["genre_hints"], ["jazz"])
+        self.assertEqual(record["enrichment"]["genre_classifications"][0]["status"], "provisional")
+        self.assertIn("listenbrainz.org", record["enrichment"]["genre_classifications"][0]["source_url"])
+        with self.assertRaises(ValueError):
+            parse_fresh_releases({"payload": {"releases": [self.release(release_tags="jazz")]}})
+
 
 if __name__ == "__main__":
     unittest.main()

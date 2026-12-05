@@ -1,5 +1,15 @@
 # Project status
 
+## ListenBrainz release-tag retention (2026-12-06)
+
+The fresh-release response exposes `release_tags`, previously discarded.
+The adapter now retains these as provisional album-scoped evidence with
+ListenBrainz provenance, never as confirmed genre on their own. An isolated
+one-request refresh returned 112 album candidates, nine with tags; the
+retained inventory grew to 204 records and 23 have provisional-only genre
+hints. Confirmed genre coverage remained 62 records (30.39%). Tag origin and
+confidence are insufficient to treat unreviewed tag clouds as authoritative.
+
 ## Apple matching groundwork (2026-12-06)
 
 An offline Apple Search API result matcher now requires a separately verified

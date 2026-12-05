@@ -29,6 +29,9 @@ def parse_fresh_releases(payload):
         except ValueError as exc:
             raise ValueError("Invalid fresh release date") from exc
         artist_ids = [str(UUID(value)) for value in release.get("artist_mbids", [])]
+        tags = release.get("release_tags") or []
+        if not isinstance(tags, list) or len(tags) > 200 or any(not isinstance(tag, str) or not tag.strip() or len(tag) > 200 for tag in tags):
+            raise ValueError("Invalid release tags")
         seen.add(group_id)
         rows.append({
             "source_id": group_id,
@@ -40,5 +43,8 @@ def parse_fresh_releases(payload):
             "release_type": "album",
             "verification": "candidate",
             "source_url": "https://musicbrainz.org/release-group/" + group_id,
+            "genre_hints": list(dict.fromkeys(tags)),
+            "genre_hint_scope": "album",
+            "genre_hint_source_url": "https://api.listenbrainz.org/1/explore/fresh-releases",
         })
     return rows

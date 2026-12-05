@@ -206,6 +206,8 @@ Combined concert-display genre buckets are not split into invented genres.
 Schema 6 exports the Electric Eye artist URL when present, match details and
 genre classifications with album/artist scope, source and confidence level.
 The cache is bundled: backend builds never access the concert repository.
+ListenBrainz release tags are retained as provisional album-scoped observations
+with the API endpoint as provenance; a tag alone does not confirm a genre.
 
 The optional MusicBrainz archive importer streams the release-group member and
 enforces configurable scan, output and line-size limits. A malformed record or

@@ -160,6 +160,12 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
             if date_evidence:
                 dates.append(date_evidence)
             styles.extend(_source_style_evidence(observation))
+            hints = observation.get("genre_hints") or []
+            hint_url = observation.get("genre_hint_source_url") or observation["source_url"]
+            if not isinstance(hints, list) or not _source_url(hint_url) or any(not isinstance(label, str) or not label.strip() for label in hints):
+                raise ValueError("Invalid source genre hints")
+            for label in hints:
+                styles.append({"label": label, "scope": "source", "audited": False, "source_url": hint_url})
             for label in SOURCE_GENRE_HINTS.get(source.get("genre"), ()):
                 styles.append({
                     "label": label,
@@ -181,6 +187,9 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
                            for item in styles if item.get("scope") in {"album", "artist"} and item.get("audited") is True]
         if electric_eye and electric_eye["match_status"] == "provisional_name":
             classifications.extend({"label": item["label"], "scope": "artist", "status": "provisional", "source_url": item["source_url"]} for item in electric_eye["evidence"])
+        for observation in record["observations"].values():
+            if observation.get("genre_hint_scope") == "album":
+                classifications.extend({"label": label, "scope": "album", "status": "provisional", "source_url": observation.get("genre_hint_source_url") or observation["source_url"]} for label in observation.get("genre_hints") or [])
         record["enrichment"] = {
             "verification": assessed["verification"],
             "verified_date": assessed["verified_date"],

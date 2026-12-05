@@ -45,6 +45,24 @@ so backups and availability must be established before activation. Publication
 destination and atomic promotion are deliberately not implemented. This is not
 an activated production workflow.
 
+For isolated publication rehearsals, `python -m engine.publication publish
+--checkpoint-root <checkpoint-root> --publication-root <local-directory>`
+verifies the current checkpoint, writes an immutable content-addressed export
+and immutable manifest, verifies both, then atomically replaces `current.json`.
+It rejects empty upcoming inventories, loss of prior stable identities without
+redirects, and a drop greater than 50% when at least ten previously upcoming
+releases are still due. The baseline is recalculated at the candidate date so
+normal expiration is not treated as collapse. Date comparisons use Paris time.
+`verify --publication-root <local-directory>` validates the current pointer;
+`rollback --publication-root <local-directory> --generation <sha256>` validates
+and promotes an earlier immutable manifest. A filesystem lock serializes local
+writers. Generations are retained until an explicit future retention policy.
+
+These are local filesystem guarantees, not a deployed hosting adapter. Any
+future remote publisher must separately implement serialized writes, durable
+storage, conditional/atomic pointer promotion and post-upload verification.
+The inactive workflow does not yet provide those guarantees.
+
 ## Persistent inventory
 
 Inventory schema version 1 stores:

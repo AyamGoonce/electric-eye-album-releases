@@ -1,5 +1,16 @@
 # Project status
 
+## Local publication safeguards (2026-12-05)
+
+Local shadow publication now creates content-addressed export assets and
+manifests, verifies checksums and schema, guards stable IDs and unexpected
+upcoming-inventory collapse, serializes writers, and atomically promotes a
+pointer. Previous generations can be verified and explicitly restored. Tests
+cover interrupted promotion, idempotency, corrupt or missing assets, invalid
+checkpoints, identity loss, collapse and rollback. This is an isolated local
+implementation; durable remote storage and atomic hosting promotion remain
+unfinished and publication is not activated.
+
 ## Electric Eye snapshot and retention update (2026-12-05)
 
 A read-only, commit-pinned snapshot combines 851 indexed identities and

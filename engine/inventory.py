@@ -404,6 +404,7 @@ def validate_state(state):
         raise ValueError("Record redirect references missing record")
     if state.get("updated_at") is not None:
         _timestamp(state["updated_at"])
+    _group_index(state["records"])
     indexed_observations = set()
     for record_id, record in state["records"].items():
         if record.get("id") != record_id or not isinstance(record.get("observations"), dict):

@@ -158,6 +158,24 @@ continue to contribute their own typed evidence. Empty cache entries are kept
 to avoid repeated requests; entries become eligible for refresh after 90 days
 by default, configurable with `--max-age-days`.
 
+For incremental maintenance, `python -m engine.enrichment_queue --export
+<checkpoint>/export.json --queue <durable-path>/genre-queue.json --budget 25`
+creates or resumes a queue keyed by release-group and artist IDs. It seeds
+from the existing cache, prioritizes due jobs and nearer release dates, applies
+exponential failure backoff, and records errors. Empty results retry after
+seven days near release or 30 days otherwise; positive results refresh after
+90 days. Inactive identifiers are retained but are not queried. Each request
+checkpoints the cache and queue separately; an interruption between those
+writes can repeat at most the last lookup. Both files need durable storage in
+the future production workflow; the inactive template does not yet do this.
+
+`python -m engine.diagnostics --checkpoint-root <checkpoint-root>` reports
+overall and dated-upcoming genre coverage, evidence scope, unresolved identity,
+per-source contribution and retained-observation health. Supply
+`--previous-checkpoint-root` to compare stable IDs and classification changes.
+Genre counts are overlapping, and source counts are not additive because a
+release may have observations from multiple sources.
+
 Electric Eye artist evidence comes from a committed, read-only snapshot of the
 concert project's reviewed mappings, identity overrides and published artist
 index. Refresh it explicitly with:

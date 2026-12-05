@@ -13,6 +13,11 @@ class GenreTests(unittest.TestCase):
         self.assertEqual(classify([self.evidence("Blues Rock")])["genres"],["blues","rock"])
     def test_no_substring(self):
         self.assertEqual(classify([self.evidence("metallic pop sculpture")])["genres"],[])
+    def test_expanded_exact_taxonomy_keeps_multiple_supported_families(self):
+        self.assertEqual(classify([self.evidence("indie rock")])["genres"], ["indie", "rock"])
+        self.assertEqual(classify([self.evidence("alternative country")])["genres"], ["alternative", "americana", "country", "roots"])
+        self.assertEqual(classify([self.evidence("dubstep")])["genres"], ["electronic"])
+        self.assertEqual(classify([self.evidence("hip hop")])["genres"], ["hip_hop"])
     def test_source_hint_only(self):
         r=classify([self.evidence("jazz",scope="source")])
         self.assertEqual(r["status"],"research")

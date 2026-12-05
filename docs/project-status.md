@@ -1,5 +1,19 @@
 # Project status
 
+## Genre scheduling and coverage diagnostics (2026-12-05)
+
+The incremental MusicBrainz queue seeds existing positive and negative cache
+entries, rotates failed lookups, spaces requests, prioritizes near releases,
+and persists retries and errors after each request. Its future production
+storage is still to be wired. The exact taxonomy now includes alternative,
+indie, electronic, Americana and hip-hop as distinct, potentially overlapping
+families. On the existing 197-record validation inventory, cached evidence
+classifies 3 releases (1.52%), including 3 of 186 dated upcoming releases
+(1.61%). This remains far below the requested coverage target. One bounded
+25-request run returned 17 negative results, eight failures and no new
+positive results; failures remain retryable. Diagnostics expose the full
+inventory, upcoming subset, source contribution, evidence scope and changes.
+
 ## Local publication safeguards (2026-12-05)
 
 Local shadow publication now creates content-addressed export assets and

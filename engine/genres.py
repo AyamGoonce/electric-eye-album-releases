@@ -22,6 +22,13 @@ FAMILIES = {
 "soul":"soul|soul music|neo soul|deep soul|southern soul|northern soul|psychedelic soul|modern soul|soul blues|rhythm and blues|r&b|contemporary r&b|gospel soul",
 "funk":"funk|funk music|jazz funk|funk rock|psychedelic funk|deep funk|p funk|boogie funk",
 "roots":"roots|roots music|roots rock|americana|bluegrass|cajun|zydeco|old time|appalachian folk|alt country|alternative country|rockabilly"}
+FAMILIES.update({
+    "alternative": "alternative|alternative music|alternative rock|alternative metal|alternative country",
+    "indie": "indie|indie music|indie rock|indie pop|indie folk",
+    "electronic": "electronic|electronic music|electronica|electropop|synth pop|dubstep|techno|house music|ambient music",
+    "americana": "americana|americana music|alt country|alternative country",
+    "hip_hop": "hip hop|hip hop music|rap|rap music",
+})
 STYLE_MAP={}
 for family, styles in FAMILIES.items():
     for style in styles.split("|"):

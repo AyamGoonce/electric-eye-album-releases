@@ -1,0 +1,74 @@
+name: Runtime state shadow rehearsal
+on:
+  workflow_dispatch:
+    inputs:
+      seed_run_id:
+        description: 'Run containing unified-shadow or runtime-state artifact'
+        required: true
+        type: string
+      seed_kind:
+        description: 'Bootstrap from discovery or resume a runtime bundle'
+        required: true
+        type: choice
+        options: [discovery, runtime]
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: album-release-runtime-shadow
+  cancel-in-progress: false
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -v
+      - name: Download seed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SEED_RUN_ID: ${{ inputs.seed_run_id }}
+          SEED_KIND: ${{ inputs.seed_kind }}
+        run: |
+          if [ "$SEED_KIND" = runtime ]; then
+            gh run download "$SEED_RUN_ID" --name runtime-state-shadow --dir runtime-state
+            bundle_id="$(tr -d '\n' < runtime-state/CURRENT)"
+            python -m engine.runtime_bundle restore --bundle-root runtime-state --generation "$bundle_id" --destination restored-state
+          else
+            gh run download "$SEED_RUN_ID" --name unified-shadow --dir discovery-seed
+            mkdir -p restored-state/cache
+            cp data/genre_cache.json restored-state/cache/genre-cache.json
+            cp data/release_metadata_cache.json restored-state/cache/release-metadata-cache.json
+            cp data/electric_eye_cache.json restored-state/cache/electric-eye-cache.json
+            python -m engine.backend --shadow discovery-seed/shadow-all.json --checkpoint-root restored-state/checkpoint
+          fi
+      - name: Process a small bounded enrichment batch
+        run: |
+          generation="$(tr -d '\n' < restored-state/checkpoint/CURRENT)"
+          python -m engine.enrichment_queue --export "restored-state/checkpoint/$generation/export.json" --queue restored-state/cache/genre-queue.json --cache restored-state/cache/genre-cache.json --budget 3
+      - name: Rebuild without discovery
+        run: >-
+          python -m engine.reenrich --checkpoint-root restored-state/checkpoint
+          --genre-cache restored-state/cache/genre-cache.json
+          --metadata-cache restored-state/cache/release-metadata-cache.json
+          --electric-eye-cache restored-state/cache/electric-eye-cache.json
+      - run: python -m engine.diagnostics --checkpoint-root restored-state/checkpoint
+      - name: Rehearse local publication
+        run: python -m engine.publication publish --checkpoint-root restored-state/checkpoint --publication-root publication-shadow
+      - name: Capture runtime state
+        run: >-
+          python -m engine.runtime_bundle capture --bundle-root runtime-state
+          --checkpoint-root restored-state/checkpoint
+          --genre-queue restored-state/cache/genre-queue.json
+          --genre-cache restored-state/cache/genre-cache.json
+          --release-metadata-cache restored-state/cache/release-metadata-cache.json
+          --electric-eye-cache restored-state/cache/electric-eye-cache.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: runtime-state-shadow
+          path: runtime-state
+          retention-days: 3
+          if-no-files-found: error

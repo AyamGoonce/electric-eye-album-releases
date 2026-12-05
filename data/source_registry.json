@@ -2247,24 +2247,70 @@
       "url": "https://numerogroup.com/",
       "genre": "archival",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "numero_catalogue",
+      "label_identity": {
+        "name": "Numero Group",
+        "official_label_url": "https://numerogroup.com/",
+        "catalogue_url": "https://numerogroup.com/"
+      },
+      "date_evidence": {
+        "kind": "official_release",
+        "authority": "primary",
+        "territory": "US"
+      },
+      "audit": {
+        "date": "2026-12-05",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://numerogroup.com/",
+        "references": [
+          "https://numerogroup.com/",
+          "https://numerogroup.com/robots.txt",
+          "https://numerogroup.com/agents.md",
+          "https://numerogroup.com/policies/terms-of-service"
+        ],
+        "role": "official public label pre-order catalogue; one identified read-only homepage request",
+        "shadow": {
+          "status": "complete",
+          "candidates": 3,
+          "errors": 0,
+          "validation": "bounded live parse on 2026-12-05"
+        }
+      },
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-05",
+        "status": "catalogue_validated",
+        "url": "https://numerogroup.com/",
+        "references": [
+          "https://numerogroup.com/robots.txt",
+          "https://numerogroup.com/agents.md",
+          "https://numerogroup.com/policies/terms-of-service"
+        ],
+        "notes": "Published agent guidance permits identified read-only public HTML browsing and names product and collection paths. The homepage pre-order carousel exposes exact release date, artist, title, catalogue number, format, product URL and label-hosted artwork. The adapter performs no shopping action and excludes undated or 45-only entries."
+      },
+      "notes": "Direct official catalogue integration; US date claims remain territorial and are not promoted to worldwide dates. One homepage request per run, no product-detail requests."
     },
     {
       "name": "Light in the Attic",
       "url": "https://lightintheattic.net/",
       "genre": "archival",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "manual_only",
       "enabled": false,
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-05",
+        "status": "mixed_retail_date_semantics",
+        "url": "https://lightintheattic.net/pages/faq",
+        "references": [
+          "https://lightintheattic.net/",
+          "https://lightintheattic.net/pages/faq",
+          "https://lightintheattic.net/robots.txt"
+        ],
+        "notes": "The store mixes Light in the Attic titles with distributed third-party labels. Its FAQ defines displayed preorder dates as mutable fulfillment dates subject to manufacturing delays, so they cannot be treated as official album-release dates or implicit Light in the Attic label attribution."
+      },
+      "notes": "Manual research only until an official-label-only catalogue with explicit digital/international release semantics is documented. Do not classify the retailer/distributor catalogue as label evidence."
     },
     {
       "name": "Ace",
@@ -2293,12 +2339,20 @@
       "url": "https://cherryred.co.uk/",
       "genre": "archival",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "manual_only",
       "enabled": false,
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-05",
+        "status": "automation_prohibited",
+        "url": "https://www.cherryred.co.uk/terms-conditions",
+        "references": [
+          "https://www.cherryred.co.uk/",
+          "https://www.cherryred.co.uk/terms-conditions",
+          "https://www.cherryred.co.uk/robots.txt"
+        ],
+        "notes": "The published terms explicitly prohibit automated web scraping, crawling, extraction, linking or ingestion of site content without advance authorization. No adapter or automated request is permitted."
+      },
+      "notes": "Manual-only under explicit published restrictions; retain only as a human research lead unless written authorization is obtained."
     },
     {
       "name": "Omnivore",

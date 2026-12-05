@@ -16,6 +16,7 @@ from engine.ecm_catalogue import candidate as ecm_candidate
 from engine.ecm_catalogue import parse_catalogue as parse_ecm_catalogue
 from engine.ecm_catalogue import parse_product_date as parse_ecm_product_date
 from engine.musicrow import parse_monthly
+from engine.numero_catalogue import parse_catalogue as parse_numero_catalogue
 from engine.structured import parse_albums
 from engine.wikidata import discover as discover_wikidata
 
@@ -309,6 +310,13 @@ def build_adapters(*, read, pause, expired=lambda: False,
                 **({"error": "ECM catalogue detail coverage incomplete"}
                    if incomplete else {})}
 
+    def numero_catalogue(source):
+        rows = parse_numero_catalogue(read(source["audit"]["endpoint"]), today=today)
+        pause(1)
+        return {"status": "complete", "rows": normalized(
+            rows, source, "official_catalogue"), "catalogue_count": len(rows)}
+
     return {"rss": rss, "ical": ical, "jsonld": jsonld,
             "musicrow": musicrow, "listenbrainz": listenbrainz,
-            "wikidata": wikidata, "ecm_catalogue": ecm_catalogue}
+            "wikidata": wikidata, "ecm_catalogue": ecm_catalogue,
+            "numero_catalogue": numero_catalogue}

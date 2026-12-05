@@ -30,3 +30,13 @@ manual_only and blocked cannot be enabled. Document evidence and reviewer decisi
   release metadata in an interactive browser, but bounded non-browser access
   receives an AWS WAF challenge. No challenge bypass or browser scraping is
   implemented; revisit only with documented permission or an official feed/API.
+- Numero Group: adapter-tested against one identified read-only request to its
+  official homepage, as permitted by the store's published agent guidance. The
+  dated preorder carousel yields exact US dates, artist, title, catalogue
+  number, format, product URL and link-only artwork. Undated and 45-only items
+  are excluded without product-detail requests.
+- Light in the Attic: manual-only. Its store mixes label and third-party
+  distributed inventory, while its FAQ describes mutable preorder fulfillment
+  dates rather than authoritative international release dates.
+- Cherry Red: manual-only. Its 2026 terms explicitly prohibit automated
+  scraping, crawling and extraction without advance authorization.

@@ -390,13 +390,18 @@ are retained as German territorial claims. The 2026-12-05 bounded inspection
 found 37 catalogue cards but no December-or-later listing, so a zero-current
 result is valid. Matador and 4AD were moved from pending to blocked because
 their otherwise useful official shops return an AWS WAF challenge to bounded
-non-browser requests; the backend does not bypass that control. Registry state
-is now 57 audit-pending, 57 adapter-tested, 6 shadow-validated, 15 manual-only
-and 3 blocked (81 of 138 sources dispositioned; 63 automated adapters).
+non-browser requests; the backend does not bypass that control. Numero Group
+now joins ECM with a one-request official preorder carousel, which
+currently yields three exact US-dated albums with catalogue numbers and
+link-only artwork. Light in the Attic is manual-only because its mixed retail
+catalogue exposes mutable fulfillment dates, and Cherry Red is manual-only
+under an explicit automated-extraction prohibition. Registry state is now 54
+audit-pending, 58 adapter-tested, 6 shadow-validated, 17 manual-only and 3
+blocked (84 of 138 sources dispositioned; 64 automated adapters).
 
 ## Blockers and deferred work
 
-- 57 providers still need official endpoint, terms/feed, date-semantics and
+- 54 providers still need official endpoint, terms/feed, date-semantics and
   access qualification. Reachability and robots permission are not sufficient.
 - Matador and 4AD have rich direct catalogues but are blocked by an AWS WAF
   challenge for bounded machine access. They require documented permission or

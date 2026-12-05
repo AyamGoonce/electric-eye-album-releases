@@ -91,7 +91,7 @@ class AdapterTests(unittest.TestCase):
         source=self.source("Wikidata","wikidata","https://query.wikidata.org/sparql")
         result=build_adapters(read=lambda _:None,pause=lambda _:None,
                               today=date(2027,1,1),wikidata_discover=discover)["wikidata"](source)
-        self.assertEqual(len(calls),4)
+        self.assertEqual(len(calls),7)
         self.assertEqual(result["status"],"complete")
         self.assertEqual(len(result["rows"]),1)
 
@@ -103,19 +103,20 @@ class AdapterTests(unittest.TestCase):
                     "source_url":"https://www.wikidata.org/wiki/"+identifier}
         def discover(start,end,**kwargs):
             calls.append((start,end))
-            if len(calls)==1 or (start,end)==("2027-01-01","2027-01-10"):
+            if (start,end)==("2027-01-01","2027-01-07"):
                 return {"status":"failed","rows":[],"error":"TimeoutError: timed out"}
             return {"status":"complete","rows":[row("Q"+str(len(calls)),start)]}
         source=self.source("Wikidata","wikidata","https://query.wikidata.org/sparql")
         result=build_adapters(read=lambda _:None,pause=lambda _:None,
                               today=date(2027,1,1),wikidata_discover=discover)["wikidata"](source)
         self.assertEqual(calls,[
-            ("2027-01-01","2027-01-31"),
-            ("2027-01-01","2027-01-10"),
-            ("2027-01-01","2027-01-05"),
-            ("2027-01-06","2027-01-10"),
-            ("2027-01-11","2027-01-20"),
-            ("2027-01-21","2027-01-31"),
+            ("2027-01-01","2027-01-07"),
+            ("2027-01-01","2027-01-03"),
+            ("2027-01-04","2027-01-07"),
+            ("2027-01-08","2027-01-14"),
+            ("2027-01-15","2027-01-21"),
+            ("2027-01-22","2027-01-28"),
+            ("2027-01-29","2027-01-31"),
         ])
         self.assertEqual(result["status"],"complete")
         self.assertEqual(result["errors"],[])

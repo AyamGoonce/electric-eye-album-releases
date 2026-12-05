@@ -232,15 +232,9 @@ def build_adapters(*, read, pause, expired=lambda: False,
             rows, source, "open_metadata")}
 
     def wikidata(source):
-        end = today + timedelta(days=30)
-        result = wikidata_discover(today.isoformat(), end.isoformat(),
-                                    user_agent="ElectricEyeAlbumReleases/0.1 (https://github.com/AyamGoonce/electric-eye-album-releases)")
-        if result.get("status") != "failed":
-            return {**result, "rows": normalized(result.get("rows", []), source,
-                                                   "open_metadata")}
         rows = []
         failures = []
-        requests = 1
+        requests = 0
         max_requests = 10
 
         def collect(start, finish, *, split=True):
@@ -272,16 +266,17 @@ def build_adapters(*, read, pause, expired=lambda: False,
                             str(part.get("error") or part.get("status")))
             return False
 
-        # Disjoint windows cover the inclusive 31-day range. A failed 10/11-day
-        # slice gets one bounded subdivision, producing at most ten requests in
-        # total including the initial broad query.
-        for start_offset, end_offset in ((0, 9), (10, 19), (20, 30)):
+        # Five disjoint windows cover the inclusive 31-day range without one
+        # expensive broad query. A failed slice gets one bounded subdivision,
+        # keeping the hard ceiling at ten requests.
+        for start_offset, end_offset in ((0, 6), (7, 13), (14, 20), (21, 27),
+                                         (28, 30)):
             collect(today + timedelta(days=start_offset),
                     today + timedelta(days=end_offset))
         status = ("partial" if failures else "complete") if rows else "failed"
         return {"status": status, "rows": normalized(rows, source, "open_metadata"),
-                "fallback": "10-day slices with bounded subdivision",
-                "errors": failures,"initial_error":result.get("error"),
+                "strategy": "seven-day slices with bounded subdivision",
+                "requests": requests, "errors": failures,
                 **({"error":"; ".join(failures)} if failures else {})}
 
     def ecm_catalogue(source):

@@ -1,0 +1,38 @@
+from copy import deepcopy
+import unittest
+
+from engine.apple_match import affiliate_url, match_album
+
+
+class AppleMatchTests(unittest.TestCase):
+    def setUp(self):
+        self.release = {"artist": "Example", "title": "Album", "release_type": "album", "edition": "original", "candidate_dates": ["2027-01-15"]}
+        self.row = {"artistId": 10, "collectionId": 20, "artistName": "Example", "collectionName": "Album", "collectionType": "Album", "trackCount": 10, "releaseDate": "2027-01-15T00:00:00Z", "collectionViewUrl": "https://music.apple.com/us/album/album/20?uo=4", "artistViewUrl": "https://music.apple.com/us/artist/example/10", "primaryGenreName": "Rock"}
+
+    def match(self, rows):
+        return match_album(self.release, rows, verified_apple_artist_id=10, storefront="us")
+
+    def test_exact_verified_identity_and_affiliate(self):
+        result = self.match([self.row])
+        self.assertEqual(result["status"], "verified")
+        self.assertEqual(result["genre_evidence"][0]["scope"], "album")
+        self.assertEqual(affiliate_url(result["album_url"] + "&at=old", "abc123"), "https://music.apple.com/us/album/album/20?uo=4&at=abc123")
+
+    def test_rejects_mismatched_artist_date_edition_and_single(self):
+        for field, value in (("artistId", 11), ("artistName", "Someone Else"), ("releaseDate", "2026-01-15T00:00:00Z"), ("collectionName", "Album (Deluxe)"), ("trackCount", 1), ("collectionViewUrl", "https://music.apple.com/gb/album/album/20"), ("collectionViewUrl", "https://music.apple.com/us/album/album/20?i=999")):
+            candidate = deepcopy(self.row)
+            candidate[field] = value
+            self.assertEqual(self.match([candidate])["status"], "not_found", field)
+        self.release["edition"] = "reissue"
+        self.assertEqual(self.match([self.row])["status"], "unsupported_edition_or_type")
+
+    def test_rejects_ambiguous_results_and_bad_urls(self):
+        other = deepcopy(self.row)
+        other["collectionId"] = 21
+        other["collectionViewUrl"] = "https://music.apple.com/us/album/album/21"
+        self.assertEqual(self.match([self.row, other])["status"], "ambiguous")
+        with self.assertRaises(ValueError):
+            affiliate_url("https://music.apple.com.evil.example/a", "abc123")
+        with self.assertRaises(ValueError):
+            match_album(self.release, [self.row], verified_apple_artist_id=None, storefront="us")
+

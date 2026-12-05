@@ -169,6 +169,17 @@ checkpoints the cache and queue separately; an interruption between those
 writes can repeat at most the last lookup. Both files need durable storage in
 the future production workflow; the inactive template does not yet do this.
 
+`engine.apple_match` contains an offline conservative matcher for future
+Apple Search API work. It requires a separately verified Apple artist ID,
+matching artist and album names, a matching exact date and storefront, and a
+unique original album result. It rejects short track lists, track-specific
+links, multi-artist credits, reissues and editions until they can be resolved
+reliably. Affiliate formatting accepts a configured token; no token has been
+located or embedded. This is a tested matching component only: no Apple search,
+link export, artwork use, identity crosswalk or affiliate integration is active.
+Apple's Search API terms impose promotional-content and badge requirements;
+those must be addressed before using its artwork in an eventual frontend.
+
 `python -m engine.diagnostics --checkpoint-root <checkpoint-root>` reports
 overall and dated-upcoming genre coverage, evidence scope, unresolved identity,
 per-source contribution and retained-observation health. Supply

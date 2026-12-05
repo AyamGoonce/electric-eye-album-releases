@@ -1,0 +1,96 @@
+"""Conservative, offline matching for Apple iTunes Search API album results.
+
+No search, credential, affiliate token, artwork reuse, or publishing is done
+here. The caller must supply a separately verified Apple artist identifier.
+"""
+from datetime import datetime
+import re
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+from engine.genres import STYLE_MAP, normalize as normalize_genre
+from engine.identity import normalize
+
+
+def _positive_id(value):
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
+def _apple_url(value, kind, identifier):
+    if not isinstance(value, str):
+        return False
+    parsed = urlsplit(value)
+    parts = parsed.path.strip("/").split("/")
+    try:
+        port = parsed.port
+    except ValueError:
+        return False
+    return (parsed.scheme == "https" and parsed.hostname == "music.apple.com" and
+            parsed.username is None and parsed.password is None and port in {None, 443} and
+            len(parts) >= 3 and parts[1] == kind and
+            parts[-1] in {str(identifier), "id" + str(identifier)} and
+            (kind != "album" or not any(key == "i" for key, _ in parse_qsl(parsed.query))))
+
+
+def affiliate_url(url, token):
+    """Append one configured affiliate token to a verified Apple Music URL."""
+    parsed = urlsplit(url)
+    if (parsed.scheme != "https" or parsed.hostname != "music.apple.com" or
+            parsed.username is not None or parsed.password is not None or parsed.port not in {None, 443}):
+        raise ValueError("Invalid Apple Music URL")
+    if not isinstance(token, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", token):
+        raise ValueError("Invalid affiliate token")
+    query = [(key, value) for key, value in parse_qsl(parsed.query, keep_blank_values=True) if key != "at"]
+    query.append(("at", token))
+    return urlunsplit((parsed.scheme, parsed.netloc, parsed.path, urlencode(query), parsed.fragment))
+
+
+def match_album(release, results, *, verified_apple_artist_id, storefront):
+    """Return a unique supported exact album match or an explicit no-match status."""
+    if not _positive_id(verified_apple_artist_id):
+        raise ValueError("A separately verified Apple artist ID is required")
+    if not isinstance(storefront, str) or not re.fullmatch(r"[a-z]{2}", storefront):
+        raise ValueError("Invalid Apple storefront")
+    if not isinstance(results, list):
+        raise ValueError("Invalid Apple result collection")
+    if release.get("release_type") != "album" or release.get("edition", "original") != "original" or len(release.get("artist_ids") or []) > 1:
+        return {"status": "unsupported_edition_or_type"}
+    dates = set(release.get("candidate_dates") or [])
+    if release.get("verified_date"):
+        dates.add(release["verified_date"])
+    matches = {}
+    for row in results:
+        if not isinstance(row, dict) or row.get("artistId") != verified_apple_artist_id or not _positive_id(row.get("collectionId")):
+            continue
+        if (row.get("collectionType") != "Album" or not isinstance(row.get("trackCount"), int) or isinstance(row["trackCount"], bool) or row["trackCount"] < 7 or
+                not isinstance(row.get("artistName"), str) or not isinstance(row.get("collectionName"), str) or
+                normalize(row["artistName"]) != normalize(release["artist"]) or normalize(row["collectionName"]) != normalize(release["title"])):
+            continue
+        if re.search(r"\b(?:single|ep|deluxe|remaster(?:ed)?|anniversary|reissue|live)\b", row["collectionName"], re.I):
+            continue
+        try:
+            released = datetime.fromisoformat(row["releaseDate"].replace("Z", "+00:00")).date().isoformat()
+        except (ValueError, KeyError, TypeError, AttributeError):
+            continue
+        if released not in dates or not _apple_url(row.get("collectionViewUrl"), "album", row["collectionId"]):
+            continue
+        if urlsplit(row["collectionViewUrl"]).path.strip("/").split("/")[0] != storefront:
+            continue
+        identifier = row["collectionId"]
+        if identifier in matches and matches[identifier] != row:
+            return {"status": "ambiguous"}
+        matches[identifier] = row
+    if not matches:
+        return {"status": "not_found"}
+    if len(matches) != 1:
+        return {"status": "ambiguous"}
+    row = next(iter(matches.values()))
+    result = {"status": "verified", "album_id": row["collectionId"],
+              "artist_id": verified_apple_artist_id, "album_url": row["collectionViewUrl"],
+              "storefront": storefront, "genre_evidence": []}
+    genre = row.get("primaryGenreName")
+    if isinstance(genre, str) and normalize_genre(genre) in STYLE_MAP:
+        result["genre_evidence"].append({"label": genre, "scope": "album", "audited": True, "source_url": row["collectionViewUrl"]})
+    artist_url = row.get("artistViewUrl")
+    if _apple_url(artist_url, "artist", verified_apple_artist_id) and urlsplit(artist_url).path.strip("/").split("/")[0] == storefront:
+        result["artist_url"] = artist_url
+    return result

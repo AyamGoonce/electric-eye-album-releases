@@ -1,5 +1,15 @@
 # Project status
 
+## Apple matching groundwork (2026-12-06)
+
+An offline Apple Search API result matcher now requires a separately verified
+Apple artist ID and exact name, title, date, storefront and unique album match.
+It rejects short or track-specific results, multiple artists and unverified
+editions; tests cover ambiguity and affiliate query formatting. This is not a
+live provider integration: no artist crosswalk, persisted Apple cache, exported
+links or verified affiliate token has been established. Apple promotional
+artwork requirements also remain for later frontend integration.
+
 ## Degraded shadow recovery (2026-12-06)
 
 Strict unified shadow run 47579880713 failed closed: ACT reported network

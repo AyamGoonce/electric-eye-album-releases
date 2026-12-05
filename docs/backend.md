@@ -196,6 +196,12 @@ Schema 6 exports the Electric Eye artist URL when present, match details and
 genre classifications with album/artist scope, source and confidence level.
 The cache is bundled: backend builds never access the concert repository.
 
+The optional MusicBrainz archive importer streams the release-group member and
+enforces configurable scan, output and line-size limits. A malformed record or
+reached limit returns partial status; the CLI then exits nonzero and leaves its
+previous output untouched. It has only been tested with synthetic archives and
+is not an enabled source or a substitute for provisioning the upstream dump.
+
 ## Record-label and artwork metadata
 
 Label and artwork enrichment is additive and never an eligibility gate. The

@@ -1,5 +1,27 @@
 # Project status
 
+## Degraded shadow recovery (2026-12-06)
+
+Strict unified shadow run 47579880713 failed closed: ACT reported network
+unreachable and Metal Blade timed out. HeavyMusicGuide completed with 59
+records and 59 explicit genre categories. Replaying the same artifact in an
+isolated retained-data build preserved previous observations and produced 200
+inventory records, 175 dated upcoming records, 62 classified records (31.0%
+overall; 35.43% upcoming), and seven retained observations. A local immutable
+publication of that checkpoint and rollback to the previous validated local
+generation both succeeded. This does not constitute a hosted production
+publication test; provider reuse restrictions and durable hosting remain open.
+
+## Bounded MusicBrainz dump import (2026-12-06)
+
+The streaming importer now enforces configurable scan, match and line-size
+ceilings, deduplicates release-group identifiers, and reports partial results
+when a limit or malformed input is encountered. A synthetic 100,000-line
+stream completed with one deduplicated record and approximately 4.9 KB of
+traced Python allocations after the fixture was constructed. This is a bounded
+synthetic check, not validation of the full upstream archive; the full dump
+remains resource-blocked and has not been promoted to an automated source.
+
 ## Artist link safety (2026-12-06)
 
 Electric Eye artist URLs now require a matching MusicBrainz identifier and an

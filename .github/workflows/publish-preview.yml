@@ -1,0 +1,44 @@
+name: Publish isolated album release preview
+on:
+  push:
+    branches: [test-publication]
+    paths: ['.github/workflows/publish-preview.yml', 'preview/build_preview.py']
+  workflow_dispatch:
+    inputs:
+      seed_run_id:
+        description: Successful runtime-state shadow run
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: album-release-public-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/test-publication'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Fetch validated runtime artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.seed_run_id || '47581907649' }}
+        run: |
+          test "$(gh run view "$RUN_ID" --json conclusion --jq .conclusion)" = success
+          gh run download "$RUN_ID" --name runtime-state-shadow --dir "$RUNNER_TEMP/preview-runtime"
+      - name: Build public-safe preview
+        run: python preview/build_preview.py --bundle "$RUNNER_TEMP/preview-runtime" --output preview/public
+      - name: Commit immutable generation and pointer together
+        run: |
+          git add preview/public
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh isolated album release preview"
+          git push origin HEAD:refs/heads/test-publication

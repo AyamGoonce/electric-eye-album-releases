@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 from engine.editorial import validate_policy
 from engine.inventory import validate_state
 from engine.pipeline import evaluate, research_reasons
+from engine.release_metadata import enrich_release_metadata
 
 
 SOURCE_GENRE_HINTS = {
@@ -98,7 +99,8 @@ def _reviewed_for(record_id, state, evidence):
     return merged
 
 
-def enrich_state(state, registry, *, evidence=None, policy):
+def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
+                 label_mappings=None):
     """Return a copy enriched from explicit evidence plus nonbinding source hints."""
     validate_state(state)
     validate_policy(policy)
@@ -134,5 +136,8 @@ def enrich_state(state, registry, *, evidence=None, policy):
             "research_reasons": research_reasons(assessed),
         }
         record["editorial_assessment"] = assessed["editorial_assessment"]
+    result = enrich_release_metadata(result, registry,
+                                     metadata_cache=metadata_cache,
+                                     label_mappings=label_mappings)
     validate_state(result)
     return result

@@ -16,7 +16,7 @@ from engine.shadow_health import unhealthy_sources
 
 
 def build(*, shadow, registry, policy, evidence, resolutions, checkpoint_root,
-          generated_at=None):
+          generated_at=None, metadata_cache=None, label_mappings=None):
     validate_shadow_coverage(registry, shadow)
     unhealthy = unhealthy_sources(shadow, registry)
     if unhealthy:
@@ -29,7 +29,9 @@ def build(*, shadow, registry, policy, evidence, resolutions, checkpoint_root,
     reconciled = reconcile_all(previous, shadow, generated_at)
     reviewed = apply_resolutions(reconciled["state"], resolutions)
     enriched = enrich_state(reviewed, registry,
-                            evidence=evidence, policy=policy)
+                            evidence=evidence, policy=policy,
+                            metadata_cache=metadata_cache,
+                            label_mappings=label_mappings)
     export = build_export(enriched, generated_at=generated_at)
     manifest = create_checkpoint(checkpoint_root, enriched, export)
     return {"generation": manifest["generation"],
@@ -49,12 +51,16 @@ def main(argv=None):
     parser.add_argument("--policy", default="data/editorial_policy.json")
     parser.add_argument("--evidence", default="data/enrichment_evidence.json")
     parser.add_argument("--resolutions", default="data/research_resolutions.json")
+    parser.add_argument("--metadata-cache", default="data/release_metadata_cache.json")
+    parser.add_argument("--label-mappings", default="data/label_mappings.json")
     args = parser.parse_args(argv)
     result = build(shadow=_json(args.shadow),
                    registry=_json(args.registry)["sources"],
                    policy=load_policy(args.policy),
                    evidence=_json(args.evidence),
                    resolutions=_json(args.resolutions),
+                   metadata_cache=_json(args.metadata_cache),
+                   label_mappings=_json(args.label_mappings),
                    checkpoint_root=args.checkpoint_root)
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0

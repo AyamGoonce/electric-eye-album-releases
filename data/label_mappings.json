@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "labels": {
+    "metal-blade-records": {
+      "canonical_name": "Metal Blade Records",
+      "aliases": [
+        "Metal Blade"
+      ],
+      "official_label_url": "https://www.metalblade.com/"
+    }
+  }
+}

@@ -9,12 +9,16 @@ import tempfile
 from engine.inventory import validate_state
 
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 RELEASE_FIELDS = frozenset({
     "id", "artist", "title", "release_type", "edition", "release_group_id",
     "artist_ids", "candidate_dates", "verified_date", "verification", "genres",
     "genre_hints", "unknown_styles", "research_reasons", "assessment", "status",
     "first_seen", "last_seen", "evidence", "date_history",
+    "label_assignments", "record_label_names", "official_label_urls",
+    "label_catalogue_urls", "catalogue_numbers", "label_metadata_provenance",
+    "label_verification_status", "artwork_urls", "artwork_provenance",
+    "artwork",
 })
 ASSESSMENT_STATUSES = frozenset({
     "unassessed", "high", "review", "low", "research", "excluded",
@@ -57,6 +61,19 @@ def _release(record):
         "breakdown": {},
         "policy_version": None,
     })
+    metadata = deepcopy(record.get("release_metadata") or {})
+    labels = metadata.get("label_assignments") or []
+    artwork = metadata.get("artwork") or []
+    label_statuses = {item["verification_status"] for item in labels}
+    label_status = ("official_source" if "official_source" in label_statuses else
+                    "verified_metadata" if "verified_metadata" in label_statuses else
+                    "unverified" if labels else "missing")
+    label_provenance = []
+    for item in labels:
+        label_provenance.extend(deepcopy(item["provenance"]))
+    artwork_provenance = []
+    for item in artwork:
+        artwork_provenance.extend(deepcopy(item["provenance"]))
     return {
         "id": record["id"],
         "artist": identity["artist"],
@@ -78,7 +95,31 @@ def _release(record):
         "last_seen": record["last_seen"],
         "evidence": observations,
         "date_history": deepcopy(record.get("date_history") or []),
+        "label_assignments": labels,
+        "record_label_names": sorted({item["name"] for item in labels}),
+        "official_label_urls": sorted({item["official_label_url"] for item in labels
+                                       if item.get("official_label_url")}),
+        "label_catalogue_urls": sorted({item["catalogue_url"] for item in labels
+                                        if item.get("catalogue_url")}),
+        "catalogue_numbers": sorted({item["catalogue_number"] for item in labels
+                                     if item.get("catalogue_number")}),
+        "label_metadata_provenance": _dedupe_objects(label_provenance),
+        "label_verification_status": label_status,
+        "artwork_urls": [item["url"] for item in artwork],
+        "artwork_provenance": _dedupe_objects(artwork_provenance),
+        "artwork": artwork,
     }
+
+
+def _dedupe_objects(values):
+    unique = []
+    seen = set()
+    for value in values:
+        key = json.dumps(value, sort_keys=True)
+        if key not in seen:
+            seen.add(key)
+            unique.append(value)
+    return unique
 
 
 def build_export(state, *, generated_at):
@@ -89,6 +130,11 @@ def build_export(state, *, generated_at):
     research = [deepcopy(item) for _, item in sorted(state["research_queue"].items())]
     source_health = {name: deepcopy(run)
                      for name, run in sorted(state["source_runs"].items())}
+    labelled = sum(bool(row["record_label_names"]) for row in releases)
+    label_verified = sum(row["label_verification_status"] in {
+        "official_source", "verified_metadata"} for row in releases)
+    catalogued = sum(bool(row["catalogue_numbers"]) for row in releases)
+    illustrated = sum(bool(row["artwork_urls"]) for row in releases)
     payload = {
         "schema_version": SCHEMA_VERSION,
         "generated_at": generated_at,
@@ -99,6 +145,13 @@ def build_export(state, *, generated_at):
             "open_research_items": sum(item.get("status") == "open"
                                        for item in research),
             "sources": len(source_health),
+        },
+        "diagnostics": {
+            "label_coverage": {"records": labelled, "verified_records": label_verified,
+                               "catalogue_number_records": catalogued,
+                               "percent": round(100 * labelled / len(releases), 2) if releases else 0.0},
+            "artwork_coverage": {"records": illustrated,
+                                 "percent": round(100 * illustrated / len(releases), 2) if releases else 0.0},
         },
         "releases": releases,
         "research_queue": research,
@@ -111,7 +164,7 @@ def build_export(state, *, generated_at):
 def validate_export(payload):
     required = {"schema_version", "generated_at", "inventory_updated_at",
                 "counts", "releases", "research_queue", "source_health",
-                "record_redirects"}
+                "record_redirects", "diagnostics"}
     if not isinstance(payload, dict) or set(payload) != required:
         raise ValueError("Invalid export document")
     if payload["schema_version"] != SCHEMA_VERSION:
@@ -148,7 +201,11 @@ def validate_export(payload):
         if datetime.fromisoformat(row["first_seen"]) > datetime.fromisoformat(row["last_seen"]):
             raise ValueError("Invalid export release chronology")
         for field in ("artist_ids", "candidate_dates", "genres", "genre_hints",
-                      "unknown_styles", "research_reasons", "evidence", "date_history"):
+                      "unknown_styles", "research_reasons", "evidence", "date_history",
+                      "label_assignments", "record_label_names", "official_label_urls",
+                      "label_catalogue_urls", "catalogue_numbers",
+                      "label_metadata_provenance", "artwork_urls", "artwork_provenance",
+                      "artwork"):
             if not isinstance(row[field], list):
                 raise ValueError("Invalid export release collection")
         for value in row["candidate_dates"]:
@@ -167,6 +224,29 @@ def validate_export(payload):
         if (not isinstance(assessment, dict) or
                 assessment.get("status") not in ASSESSMENT_STATUSES):
             raise ValueError("Invalid export assessment")
+        if row["label_verification_status"] not in {
+                "official_source", "verified_metadata", "unverified", "missing"}:
+            raise ValueError("Invalid label verification status")
+    expected_diagnostics = {
+        "label_coverage": {
+            "records": sum(bool(row["record_label_names"]) for row in payload["releases"]),
+            "verified_records": sum(row["label_verification_status"] in {
+                "official_source", "verified_metadata"} for row in payload["releases"]),
+            "catalogue_number_records": sum(bool(row["catalogue_numbers"])
+                                             for row in payload["releases"]),
+            "percent": round(100 * sum(bool(row["record_label_names"])
+                                       for row in payload["releases"]) /
+                             len(payload["releases"]), 2) if payload["releases"] else 0.0,
+        },
+        "artwork_coverage": {
+            "records": sum(bool(row["artwork_urls"]) for row in payload["releases"]),
+            "percent": round(100 * sum(bool(row["artwork_urls"])
+                                       for row in payload["releases"]) /
+                             len(payload["releases"]), 2) if payload["releases"] else 0.0,
+        },
+    }
+    if payload["diagnostics"] != expected_diagnostics:
+        raise ValueError("Invalid export diagnostics")
     research_ids = [item.get("id") for item in payload["research_queue"]
                     if isinstance(item, dict)]
     if (len(research_ids) != len(payload["research_queue"]) or

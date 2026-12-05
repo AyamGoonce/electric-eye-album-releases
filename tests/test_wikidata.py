@@ -12,7 +12,25 @@ class WikidataTests(unittest.TestCase):
         self.assertEqual(parse({"results":{"bindings":[self.binding(precision="9")]}}),[])
     def test_bounded(self):
         self.assertIn("LIMIT 500",query("2026-12-04","2027-01-01"))
+        self.assertIn("wdt:P264", query("2026-12-04","2027-01-01"))
         r=discover("2026-12-04","2027-12-31",user_agent="Test",limit=1,fetch=lambda _:{"results":{"bindings":[self.binding()]}})
         self.assertEqual(r["status"],"partial")
     def test_failure(self):
         self.assertEqual(discover("2026-12-04","2027-12-31",user_agent="Test",fetch=lambda _: {})["status"],"failed")
+
+    def test_label_and_artwork_metadata(self):
+        binding = self.binding()
+        binding.update({
+            "recordLabel": {"value": "http://www.wikidata.org/entity/Q9"},
+            "recordLabelLabel": {"value": "Example Records"},
+            "recordLabelWebsite": {"value": "https://records.example/"},
+            "albumWebsite": {"value": "https://records.example/album"},
+            "image": {"value": "https://upload.wikimedia.org/example.jpg"},
+        })
+        row, = parse({"results": {"bindings": [binding]}})
+        self.assertEqual(row["label_assignments"][0]["name"], "Example Records")
+        self.assertEqual(row["label_assignments"][0]["official_label_url"],
+                         "https://records.example/")
+        self.assertEqual(row["label_assignments"][0]["catalogue_url"],
+                         "https://records.example/album")
+        self.assertEqual(row["artwork"][0]["usage_rights"], "link_only")

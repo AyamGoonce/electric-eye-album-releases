@@ -1169,6 +1169,11 @@
       "status": "adapter_tested",
       "enabled": false,
       "adapter": "rss",
+      "label_identity": {
+        "name": "Metal Blade Records",
+        "official_label_url": "https://www.metalblade.com/",
+        "catalogue_url": "https://www.metalblade.com/us/releases/"
+      },
       "audit": {
         "date": "2026-12-05",
         "permission_confirmed": true,

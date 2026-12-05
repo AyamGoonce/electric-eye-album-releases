@@ -56,6 +56,17 @@ def validate_registry(sources):
                 for feed in feeds:
                     _url(feed.get("url") if isinstance(feed, dict) else None,
                          "feed URL for " + name)
+        label = source.get("label_identity")
+        if label is not None:
+            if (source.get("kind") != "label" or not isinstance(label, dict)
+                    or set(label) - {"name", "imprint", "official_label_url",
+                                     "catalogue_url"}
+                    or not isinstance(label.get("name"), str)
+                    or not label["name"].strip()):
+                raise ValueError("Invalid label identity for " + name)
+            _url(label.get("official_label_url"), "official label URL for " + name)
+            if label.get("catalogue_url"):
+                _url(label["catalogue_url"], "label catalogue URL for " + name)
     return sources
 
 

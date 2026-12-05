@@ -17,7 +17,8 @@ python -m engine.backend \
 
 Optional arguments select the registry, assessment policy and reviewed
 enrichment evidence files. `--resolutions` selects the reviewed research
-decisions file. The command refuses to advance state if any active
+decisions file. `--metadata-cache` and `--label-mappings` select cached
+release-level metadata and exact reviewed label aliases. The command refuses to advance state if any active
 source is partial, failed, deferred, missing an adapter or otherwise unhealthy.
 It also rejects an unexpected zero-yield regression when a reviewed live
 baseline previously established a populated feed or structured candidate set.
@@ -104,6 +105,38 @@ under the explicit independent-origin rules in `engine.verification`. Registry
 genre families are nonbinding hints; they never become confirmed album or
 artist genres. Unknown style labels remain visible for taxonomy review.
 
+## Record-label and artwork metadata
+
+Label and artwork enrichment is additive and never an eligibility gate. The
+build combines metadata exposed by a source, audited official-label source
+identity, and `data/release_metadata_cache.json`. Cache lookups reuse stable
+record IDs, MusicBrainz release-group IDs and Wikidata entity IDs; the normal
+backend build performs no per-record network requests. Exact reviewed aliases
+in `data/label_mappings.json` normalize names without fuzzy matching. Territory,
+imprint and catalogue number remain paired, preserving regional issues and
+reissues.
+
+Every assignment is typed as `record_label`, carries provenance and has an
+`official_source`, `verified_metadata` or `unverified` status. Distributor,
+retailer and publication entities are rejected. Artwork carries provenance and
+an explicit `link_only`, `licensed` or `public_domain` usage mode; a URL does
+not imply permission to copy an image.
+
+MusicBrainz enrichment is a bounded, cache-first maintenance operation:
+
+```sh
+python -m engine.metadata_refresh \
+  --export backend-checkpoints/<generation>/export.json \
+  --cache data/release_metadata_cache.json \
+  --max-requests 25
+```
+
+Only uncached release groups are requested, at most the configured budget, and
+requests are spaced. Release-level label-info retains multiple labels,
+territories and catalogue numbers. Cover Art Archive front-image URLs are
+link-only metadata with MusicBrainz release provenance. Missing metadata never
+removes a release.
+
 ## Configurable assessment
 
 `data/editorial_policy.json` defines:
@@ -153,7 +186,7 @@ partial generations and never deletes or rewrites checkpoint history.
 
 ## Export format
 
-`export.json` schema version 2 contains:
+`export.json` schema version 3 contains:
 
 - `generated_at` and `inventory_updated_at`;
 - record, research and source counts;
@@ -161,6 +194,8 @@ partial generations and never deletes or rewrites checkpoint history.
 - the complete persistent `research_queue`;
 - latest `source_health` for all registry entries;
 - `record_redirects`, mapping retired provisional IDs to live canonical IDs.
+- label and artwork coverage diagnostics, including verified-label and
+  catalogue-number coverage.
 
 Every release includes stable identity, release type and edition,
 authoritative IDs, candidate dates, verification state, confirmed genres,
@@ -169,6 +204,14 @@ first/last-seen timestamps, source evidence and date history. Unassessed and
 low-assessment records are not filtered out. Reviewed evidence is schema-checked
 and must reference a live or redirected record ID; malformed or orphaned
 evidence fails the build instead of disappearing silently.
+
+The label contract exposes `label_assignments` plus the integration-friendly
+`record_label_names`, `official_label_urls`, `label_catalogue_urls`,
+`catalogue_numbers`, `label_metadata_provenance` and
+`label_verification_status` fields. Artwork is exposed as `artwork_urls` and
+`artwork_provenance`; structured `artwork` entries retain their usage mode.
+Fields remain empty, with status `missing`, when no
+legitimate evidence is available.
 
 `releases.jsonl` contains the same complete release objects, one per line, for
 batch consumers. Downstream website integration should consume this documented

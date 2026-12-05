@@ -356,6 +356,23 @@ complete local backend rebuild retained all 200 release records, exported 46
 open research items and passed explicit recovery inspection. No production or
 website state was changed.
 
+The backend now includes additive record-label and artwork enrichment. Audited
+official-label sources, source-native metadata, MusicBrainz release-level
+label-info and Wikidata metadata converge through an identifier-keyed cache.
+The schema preserves multiple labels, territories, imprints and catalogue
+numbers with exact alias normalization and claim-level provenance; non-label
+commercial entities are rejected. Export schema version 3 exposes flattened
+integration fields and structured assignments, while diagnostics report label,
+verified-label, catalogue-number and artwork coverage. Missing metadata does
+not affect discovery, assessment or retention, and the normal build never
+performs per-record enrichment requests.
+The validated 200-release baseline currently has verified record-label metadata
+for 77 releases (38.5%), catalogue numbers for 16 (8%) and artwork links for 86
+(43%). The cache holds 115 of 116 reusable MusicBrainz release-group lookups;
+one identifier remains retryable after a provider-side 503. MusicBrainz's
+special-purpose `[no label]` entity is explicitly rejected and is not counted
+as label coverage.
+
 ## Blockers and deferred work
 
 - 60 providers still need official endpoint, terms/feed, date-semantics and

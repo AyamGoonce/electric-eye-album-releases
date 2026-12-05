@@ -1,0 +1,2867 @@
+{
+  "records": {},
+  "release_groups": {
+    "02fc68d7-8303-4d4d-92e3-dc1a25b3c722": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/5303396f-4d90-491b-abad-514d314f170d"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/5303396f-4d90-491b-abad-514d314f170d/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "05c4b98b-516c-4b69-b61b-43335ad68543": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/e743f31f-faa3-48c1-aace-4c2cdfc982cd"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/e743f31f-faa3-48c1-aace-4c2cdfc982cd/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "0841476b-b95d-4b0c-ba5b-8c7593285efb": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/58cc0537-cdde-4b3c-9ff0-8ba858199cb8"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/58cc0537-cdde-4b3c-9ff0-8ba858199cb8/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Pathologically Explicit Recordings",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/58cc0537-cdde-4b3c-9ff0-8ba858199cb8"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "0bb5c86a-5e0b-4f66-8f00-231ae7b5b6f9": {
+      "artwork": [],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Demon Valley Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/c58991db-86be-4b7c-a23c-90f3063b2605"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "10b15110-e8fa-4750-b8a3-74e970979a64": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/244e6310-7f10-4e2f-800e-109c7344f54b"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/244e6310-7f10-4e2f-800e-109c7344f54b/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "11fcb2a4-efe5-4b68-bd06-e549cea6b985": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/656b6231-d94a-454f-b675-2844ddd7acdd"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/656b6231-d94a-454f-b675-2844ddd7acdd/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "142544f1-6486-452c-812b-cb4bdef735a2": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/eb58c589-4de9-4630-bf9a-282bb1a4d403"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/eb58c589-4de9-4630-bf9a-282bb1a4d403/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Ma Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/eb58c589-4de9-4630-bf9a-282bb1a4d403"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "15c391fd-7ccd-4253-8d4d-f4a44761a558": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/61ed356b-a73a-42bc-8044-451613382a87"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/61ed356b-a73a-42bc-8044-451613382a87/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "18c7a18d-6670-4b94-a7ab-9e7fbefb204f": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/1da1f893-118b-4b25-b3c6-b0ea4722124a"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/1da1f893-118b-4b25-b3c6-b0ea4722124a/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Time to Kill Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/1da1f893-118b-4b25-b3c6-b0ea4722124a"
+            }
+          ],
+          "territory": "unknown",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "1ad83e0d-7d6e-4c50-9ef9-0bfe8f290e1d": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/7f17c8da-3353-4b23-a744-c2a8f3190824"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/7f17c8da-3353-4b23-a744-c2a8f3190824/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Omerta Music Research LTD",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/7f17c8da-3353-4b23-a744-c2a8f3190824"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "1d83d402-60eb-4686-a7eb-3927dc147034": {
+      "artwork": [],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Metal Productions",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/29eee32d-edb3-42cc-aa37-16b905f00611"
+            }
+          ],
+          "territory": "unknown",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "1f06dade-d544-4ce7-a995-7a2e50f297e2": {
+      "artwork": [],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Metal Productions",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/51cf0f3b-42f7-41dc-8911-83b5175036d1"
+            }
+          ],
+          "territory": "unknown",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "233b1d25-4fd6-4763-a462-ad30169fcfea": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/60d7dc7c-b02e-4738-a182-50828a7e6a10"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/60d7dc7c-b02e-4738-a182-50828a7e6a10/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "23873c17-6ec0-4dbe-ba4b-1b34f015ab5d": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/bf76b111-9320-4e9a-a653-8176dabe34d7"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/bf76b111-9320-4e9a-a653-8176dabe34d7/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": "CBZ009VS",
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Circus Bizarre Music",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/bf76b111-9320-4e9a-a653-8176dabe34d7"
+            }
+          ],
+          "territory": "GB",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "24b672d5-6e82-42ad-925a-4961a79481e8": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/d363ae76-919c-4a25-9c19-e8eb6cb74374"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/d363ae76-919c-4a25-9c19-e8eb6cb74374/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "recordJet",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/d363ae76-919c-4a25-9c19-e8eb6cb74374"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "30888d24-34ec-464a-b46d-c6ed4a60d5e1": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/4c1180cc-f992-4737-ae22-c1e6533eb93d"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/4c1180cc-f992-4737-ae22-c1e6533eb93d/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "31b49c3d-1348-4fb4-9091-192994664256": {
+      "artwork": [],
+      "labels": []
+    },
+    "3309b817-715f-45f3-a58a-1f47c0964ff7": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/b9000517-3fde-4c66-ad10-cabf21f28e36"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/b9000517-3fde-4c66-ad10-cabf21f28e36/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Maledetta Discoteca Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/b9000517-3fde-4c66-ad10-cabf21f28e36"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "3603558b-e6a9-4f05-91ac-f460e4a18dee": {
+      "artwork": [],
+      "labels": [
+        {
+          "catalogue_number": "Shadowcd058",
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Shadow Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/2796f5e1-436a-4e55-83e4-007adddb4ecf"
+            }
+          ],
+          "territory": "SE",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "3829152e-a0d2-4a5d-aade-3418545accf9": {
+      "artwork": [],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Metalville",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/1d10e98e-5877-4813-b232-2d3cde298479"
+            }
+          ],
+          "territory": "DE",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "38d3e7a6-8d4e-4cdb-a091-5245f2fceb00": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/3ed39713-f868-439e-9df2-bbb7effc2927"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/3ed39713-f868-439e-9df2-bbb7effc2927/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "38f7d6fe-5208-48e1-8648-68c112468ab0": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/4fbd5c2d-5af8-4f9f-b32c-0c12d656465d"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/4fbd5c2d-5af8-4f9f-b32c-0c12d656465d/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Sea Level Sounds",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/4fbd5c2d-5af8-4f9f-b32c-0c12d656465d"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "39f55945-d4db-49b5-99dd-ba00234993a9": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/d354fd90-c426-409e-aa8c-1ecb34ed0992"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/d354fd90-c426-409e-aa8c-1ecb34ed0992/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "3ab66696-2414-434b-a6f8-4117ace1e633": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/f2b2affd-4157-4685-8c0c-9d5712616ebe"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/f2b2affd-4157-4685-8c0c-9d5712616ebe/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "S!X - Music",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/f2b2affd-4157-4685-8c0c-9d5712616ebe"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "3b293f19-6dc2-4ee4-b7ee-67376b52fc0c": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:28:50+00:00",
+              "source_url": "https://musicbrainz.org/release/86aa6c91-5921-4fe0-8c82-e3a427d2125a"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/86aa6c91-5921-4fe0-8c82-e3a427d2125a/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "3b87db6f-baf6-4f14-8d55-577a784ed81b": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/aa75c653-fcf5-4f38-895a-a7df07286140"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/aa75c653-fcf5-4f38-895a-a7df07286140/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Lacerated Enemy Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/aa75c653-fcf5-4f38-895a-a7df07286140"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "3e937f23-f7cc-4a8c-8625-14785fdbfae2": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/93569b08-52b7-4abc-ae9b-2f1ddcc9bea6"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/93569b08-52b7-4abc-ae9b-2f1ddcc9bea6/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Amputated Vein Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/93569b08-52b7-4abc-ae9b-2f1ddcc9bea6"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "3fb1672e-d3b4-4548-b10d-72ad1098fc34": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/95c87867-117d-4e21-84a1-d0ec34c4398d"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/95c87867-117d-4e21-84a1-d0ec34c4398d/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "3ff08a26-b51b-48f5-a22c-7c7d434b8039": {
+      "artwork": [],
+      "labels": []
+    },
+    "4244c16d-b39f-4d04-bc3b-2941d416b6dd": {
+      "artwork": [],
+      "labels": []
+    },
+    "42ddc397-6be5-4f89-b688-9f8d4f5cf187": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/d9f1aaff-7220-41fc-b78d-f903f15aa703"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/d9f1aaff-7220-41fc-b78d-f903f15aa703/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": "[none]",
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Season of Mist",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/d9f1aaff-7220-41fc-b78d-f903f15aa703"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "46816dd2-bd77-46f5-bb67-6feb6c92d08d": {
+      "artwork": [],
+      "labels": [
+        {
+          "catalogue_number": "TOOLOST31795662601149525",
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Keystone Recomposition",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/60263386-7ae2-40a4-91b8-0596afb42d66"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "47e7021f-f327-4096-8f0d-4d3d6d1949b8": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/de2b12ca-8cd1-438a-8fc1-7447845bbf41"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/de2b12ca-8cd1-438a-8fc1-7447845bbf41/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "48c3fe2d-f3c1-454d-afcd-47bee16cf218": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/9abdbf60-019b-4708-b142-a1ce0d6f1125"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/9abdbf60-019b-4708-b142-a1ce0d6f1125/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "BrotherswaggStudioRecords",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/9abdbf60-019b-4708-b142-a1ce0d6f1125"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "494c0c96-6289-4dd9-867d-7d2deeff4ad3": {
+      "artwork": [],
+      "labels": []
+    },
+    "4ab5184f-6da7-4144-adcd-4a494fee41d1": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/665f1f35-646e-40cc-bfb0-8cc0dbb3ceaa"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/665f1f35-646e-40cc-bfb0-8cc0dbb3ceaa/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Next Door Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/665f1f35-646e-40cc-bfb0-8cc0dbb3ceaa"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "4af8e3fd-be84-4be5-bb4b-cea411a33ae2": {
+      "artwork": [],
+      "labels": [
+        {
+          "catalogue_number": "AF071LP",
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Analogical Force",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/69e7c9d4-d28c-4ec9-b733-0417a91cf42e"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "4d1f7467-4fd8-4799-adae-d44b0ce8b71b": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/0c50427f-4b28-4cbc-9e8a-2a36504b5d2d"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/0c50427f-4b28-4cbc-9e8a-2a36504b5d2d/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "5010cef1-6eed-4bf1-8c3c-214ab3fe9901": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/4d544533-45b5-4225-acb3-0b1ffecdeac4"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/4d544533-45b5-4225-acb3-0b1ffecdeac4/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": "[none]",
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Long Branch Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/4d544533-45b5-4225-acb3-0b1ffecdeac4"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "51ba28e0-b680-4c4e-9f7c-ecc6901beaf6": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/abe98cd1-0d07-4769-85c4-26a99c78220a"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/abe98cd1-0d07-4769-85c4-26a99c78220a/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "52facc6e-00fa-4513-8ef7-6c75edb83466": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/a5e94d37-aed0-47a0-b896-1767f5b069f9"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/a5e94d37-aed0-47a0-b896-1767f5b069f9/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": "gr.muz.alb111226",
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "grpoint",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/a5e94d37-aed0-47a0-b896-1767f5b069f9"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "5a055b44-544f-4bdd-9111-dc48975b88b9": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/02ea57d5-e093-4c2e-9f49-37bfa45b7818"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/02ea57d5-e093-4c2e-9f49-37bfa45b7818/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": "SER005",
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Second End Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/02ea57d5-e093-4c2e-9f49-37bfa45b7818"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "5a70a533-8952-4c9b-93a7-78b7820b54a5": {
+      "artwork": [],
+      "labels": []
+    },
+    "5e49d570-b640-470a-80e1-a3986c0847bb": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/c7dcb2bc-e738-482a-9122-8e00e220f823"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/c7dcb2bc-e738-482a-9122-8e00e220f823/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Debemur Morti Productions",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/c7dcb2bc-e738-482a-9122-8e00e220f823"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "5fae96cb-a135-49fb-9b0b-9e82f2c7f958": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/0cf6c4e2-d6a2-43d9-ad31-ea140ee1ccef"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/0cf6c4e2-d6a2-43d9-ad31-ea140ee1ccef/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "62be6460-1364-4d71-904a-a4b591f8519c": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/329fc341-d522-4b1d-8fc9-5d83a4f6bcd2"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/329fc341-d522-4b1d-8fc9-5d83a4f6bcd2/front-500",
+          "usage_rights": "link_only"
+        },
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/80e176c4-4f38-4f4a-a038-f7899a766ab6"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/80e176c4-4f38-4f4a-a038-f7899a766ab6/front-500",
+          "usage_rights": "link_only"
+        },
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/a313f629-dffd-4282-af62-8ce46fdb8939"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/a313f629-dffd-4282-af62-8ce46fdb8939/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Columbia",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/329fc341-d522-4b1d-8fc9-5d83a4f6bcd2"
+            }
+          ],
+          "territory": "US",
+          "verification_status": "verified_metadata"
+        },
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "RECORDS",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/329fc341-d522-4b1d-8fc9-5d83a4f6bcd2"
+            }
+          ],
+          "territory": "US",
+          "verification_status": "verified_metadata"
+        },
+        {
+          "catalogue_number": "SICP-31877",
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Sony Records International",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/a313f629-dffd-4282-af62-8ce46fdb8939"
+            }
+          ],
+          "territory": "JP",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "63677175-591d-438a-89c2-03b092c9bd87": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/bb843175-c5ed-417f-a436-84a8eaa88d10"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/bb843175-c5ed-417f-a436-84a8eaa88d10/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Subjangle",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/bb843175-c5ed-417f-a436-84a8eaa88d10"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "6498279d-045c-4d7c-be23-ce81213f5ac8": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:29:38+00:00",
+              "source_url": "https://musicbrainz.org/release/4db66a37-2771-4009-86a4-6eb2e138aa3b"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/4db66a37-2771-4009-86a4-6eb2e138aa3b/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "65b661f5-7f7f-4663-8017-f4485edab3f8": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/9fd570ff-41b6-4957-b33d-da2e5dca0c88"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/9fd570ff-41b6-4957-b33d-da2e5dca0c88/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": "TOOLOST31795662780861431",
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Keystone Recomposition",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/9fd570ff-41b6-4957-b33d-da2e5dca0c88"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "69cf1eef-4706-4d82-a158-11c02f68414e": {
+      "artwork": [],
+      "labels": [
+        {
+          "catalogue_number": "Erstwhile 108",
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Erstwhile Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/71527f5c-84e7-4da6-8560-57aab20d3a8c"
+            }
+          ],
+          "territory": "unknown",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "6a255b05-3ff1-46c0-aa8f-2552cb2f48a0": {
+      "artwork": [],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Beyond the Top Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/9b63bf76-bac8-4084-be3a-e8596eab2a2c"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "6b4e10fd-4481-4c13-a6ad-f5aee965c516": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/4a41bc9a-86c8-4c1d-b4b2-6cb6b1a2daa0"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/4a41bc9a-86c8-4c1d-b4b2-6cb6b1a2daa0/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "6e9bcd41-2146-4d58-8718-361c6945238e": {
+      "artwork": [],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Rite Field Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/5ee3331e-6258-4934-a8a7-17970faa44cc"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "6f132d44-bed0-47ca-a6bf-a4908f011936": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/4d23beba-8c8a-4cff-b5e7-5ca0694466c7"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/4d23beba-8c8a-4cff-b5e7-5ca0694466c7/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": "MESH0126",
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Mesh",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/4d23beba-8c8a-4cff-b5e7-5ca0694466c7"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "700d3bf3-45b2-4cf7-bf1f-25b1e6414f0f": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/d2b28572-7fc1-49d2-9d45-4e831e9bfc04"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/d2b28572-7fc1-49d2-9d45-4e831e9bfc04/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": "9XO-DIGITAL-42",
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "9XO Media",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/d2b28572-7fc1-49d2-9d45-4e831e9bfc04"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "731e10c7-8e4a-4f59-a8e7-7594f3302fcc": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/831a82ea-427f-4f05-a655-ca062021d7b8"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/831a82ea-427f-4f05-a655-ca062021d7b8/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Microcultures",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/831a82ea-427f-4f05-a655-ca062021d7b8"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "74579e5f-e323-4d6f-bde2-cc40c9f35658": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/f74cff78-72b0-40c1-b16d-21724a3c0300"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/f74cff78-72b0-40c1-b16d-21724a3c0300/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "I See Colors",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/f74cff78-72b0-40c1-b16d-21724a3c0300"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "74801b9e-78eb-4456-bbcd-3c8d6facace5": {
+      "artwork": [],
+      "labels": []
+    },
+    "7ada6fa1-94c7-4d5d-9fc1-269f39a4bafb": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/571db1d9-e3f8-4f00-8c4a-9fb90448a4e5"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/571db1d9-e3f8-4f00-8c4a-9fb90448a4e5/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "7d98076b-7cdb-49fe-bad4-d56d26ad8ea0": {
+      "artwork": [],
+      "labels": []
+    },
+    "80b3d1b5-eebb-437d-a54a-bd0b959362d2": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/58324f8f-eff3-4fd3-aa4e-06403a636b8d"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/58324f8f-eff3-4fd3-aa4e-06403a636b8d/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "83bfcbcb-7f74-454c-8f59-a1baf6d028f4": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/55eea6b6-d2fb-451b-b7a0-99e7ae70eb7b"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/55eea6b6-d2fb-451b-b7a0-99e7ae70eb7b/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Another Record",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/55eea6b6-d2fb-451b-b7a0-99e7ae70eb7b"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "841efbee-c3e4-4ddb-8ec9-2e1f8d4d2e0c": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/cea00437-2dcf-4a15-9183-c450a0c2075f"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/cea00437-2dcf-4a15-9183-c450a0c2075f/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Howlin Banana Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/cea00437-2dcf-4a15-9183-c450a0c2075f"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "84d052fd-be53-4b0e-93f4-a3f2251e1860": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/9ab77363-fc44-4f28-9989-df714ee8b598"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/9ab77363-fc44-4f28-9989-df714ee8b598/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "8614e743-a6d6-46d9-a135-61d86bfd0e33": {
+      "artwork": [],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Syrup Moose Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/c722af96-5fe9-426d-9b8d-c745eb89b1aa"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "8825c5b0-f526-4ff4-8a6f-bbd9f35b3f65": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/0efa2fc6-619e-4e8b-bdbb-babe3d2a01e1"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/0efa2fc6-619e-4e8b-bdbb-babe3d2a01e1/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Comatose Music",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/0efa2fc6-619e-4e8b-bdbb-babe3d2a01e1"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "8a73db37-c398-4d95-8966-3ce68eedd2ec": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/d73ad4b6-d6bc-476e-bad8-2bd97b117707"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/d73ad4b6-d6bc-476e-bad8-2bd97b117707/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Helicopter",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/d73ad4b6-d6bc-476e-bad8-2bd97b117707"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "8cbb0e61-7426-4e68-9d83-0b41ee2bb02f": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:30:18+00:00",
+              "source_url": "https://musicbrainz.org/release/ce6c01c4-c918-482e-abe0-43c32412e6f9"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/ce6c01c4-c918-482e-abe0-43c32412e6f9/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "8ce21411-2f5c-427f-9a2b-813576ae8b93": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:23+00:00",
+              "source_url": "https://musicbrainz.org/release/70ddad06-c08e-4f19-9e1c-55757414ac68"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/70ddad06-c08e-4f19-9e1c-55757414ac68/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Rock Company Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:23+00:00",
+              "source_url": "https://musicbrainz.org/release/70ddad06-c08e-4f19-9e1c-55757414ac68"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "8ef82e4f-2847-44aa-a7fd-d6db16f25912": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/415d44dd-4ff0-4c19-8a9f-d3584e6523c6"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/415d44dd-4ff0-4c19-8a9f-d3584e6523c6/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Drowned By Locals",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/415d44dd-4ff0-4c19-8a9f-d3584e6523c6"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "929a126d-d5fb-4a0c-8d4f-3afb2500a79a": {
+      "artwork": [],
+      "labels": []
+    },
+    "93520dca-a91e-46a7-a7e9-1b31cfa8b0ca": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/6b11313f-1448-4909-be53-bbe64057b73c"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/6b11313f-1448-4909-be53-bbe64057b73c/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Napalm Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/6b11313f-1448-4909-be53-bbe64057b73c"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "93eb4b98-7f71-4f1c-b7f1-13bb2385de32": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/31130fe9-f3d6-417d-aba0-b69feb68e905"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/31130fe9-f3d6-417d-aba0-b69feb68e905/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "9c005c30-4d96-4eee-94c8-63486fb4eb23": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/7842e401-2959-4a59-af78-a7ab16653e44"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/7842e401-2959-4a59-af78-a7ab16653e44/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Raw Tapes",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/7842e401-2959-4a59-af78-a7ab16653e44"
+            }
+          ],
+          "territory": "unknown",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "9d56bc33-c415-4321-bf41-a8f7f11296f9": {
+      "artwork": [],
+      "labels": []
+    },
+    "9ff45cda-40ed-4b29-883f-efd51b22c92c": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/2ffd4f30-e526-4334-b6bc-389aedf1d4f1"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/2ffd4f30-e526-4334-b6bc-389aedf1d4f1/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "a0a7267f-cbbf-441f-88d6-426f5de05649": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/739e448d-7606-4eb0-b18c-4031f38a098e"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/739e448d-7606-4eb0-b18c-4031f38a098e/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Memphis Industries",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/739e448d-7606-4eb0-b18c-4031f38a098e"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "a1eab7cc-af92-4cb1-a165-21a15f459cfc": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/ea9e9702-2e25-4ae1-a512-45cfc36ab508"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/ea9e9702-2e25-4ae1-a512-45cfc36ab508/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "a2755ff6-2645-40ec-aa44-bb1a1ab35083": {
+      "artwork": [],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Metal Productions",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/9a7e5450-b506-4b3e-8c06-6f7470e1a801"
+            }
+          ],
+          "territory": "unknown",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "a42b3a60-7ce2-49ef-ace3-8aedb39d6c32": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/1c375584-9e35-4688-a67a-4b3ae41ec969"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/1c375584-9e35-4688-a67a-4b3ae41ec969/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "a52e5edb-50b9-424b-b06d-593430db0a21": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/0ad278c9-a53b-4eca-ac0a-89399e823eb0"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/0ad278c9-a53b-4eca-ac0a-89399e823eb0/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "a63a4321-ca12-4b02-ae89-151ffa6bfbad": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/b9b4e98f-50cf-43e1-8950-4f765130c2ee"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/b9b4e98f-50cf-43e1-8950-4f765130c2ee/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": "[none]",
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Napalm Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/b9b4e98f-50cf-43e1-8950-4f765130c2ee"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        },
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Napalm Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/e98c36be-c581-490a-87ed-189c597617c2"
+            }
+          ],
+          "territory": "unknown",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "a679da1b-4190-47e0-b311-8170b3b96459": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/37f1a2f1-f7dd-4104-a6c4-e3979b8fbac2"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/37f1a2f1-f7dd-4104-a6c4-e3979b8fbac2/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Room40",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/37f1a2f1-f7dd-4104-a6c4-e3979b8fbac2"
+            }
+          ],
+          "territory": "AU",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "a7e5ee2a-24de-4991-a48b-f6e02004fcf3": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/a45adc52-2d89-40bc-8a03-436770f33974"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/a45adc52-2d89-40bc-8a03-436770f33974/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "InFiné",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/a45adc52-2d89-40bc-8a03-436770f33974"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "a9528150-474f-4b7f-b715-d169063465db": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/5b563297-7418-4c9e-a64e-f2819dfc652d"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/5b563297-7418-4c9e-a64e-f2819dfc652d/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Bindrune Recordings",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/5b563297-7418-4c9e-a64e-f2819dfc652d"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "aa6856dd-f571-4a1b-ae50-dd2fb733f5ca": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/adb5fb0a-3fd6-4694-8ee5-f4149a901f38"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/adb5fb0a-3fd6-4694-8ee5-f4149a901f38/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Air Transe Music",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/adb5fb0a-3fd6-4694-8ee5-f4149a901f38"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "aa90af7a-e968-40db-ae63-d60e44327d28": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/2008907e-dc5b-415d-b513-d1cf06738ecf"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/2008907e-dc5b-415d-b513-d1cf06738ecf/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "abc8227f-a52c-477e-87fd-d2d0031b4e11": {
+      "artwork": [],
+      "labels": []
+    },
+    "ac8a8367-d8bf-453b-865e-da6016cb74cc": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/2f03d767-12d5-4c83-94a5-5dc622e09334"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/2f03d767-12d5-4c83-94a5-5dc622e09334/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Universal Music Group",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/2f03d767-12d5-4c83-94a5-5dc622e09334"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "b1ff9e39-388a-4604-9544-6e907ffb7104": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/860f1ef1-9537-49ee-a68f-5cc7f81410cf"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/860f1ef1-9537-49ee-a68f-5cc7f81410cf/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Tantana Records",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:00+00:00",
+              "source_url": "https://musicbrainz.org/release/860f1ef1-9537-49ee-a68f-5cc7f81410cf"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "b4d04cf8-f4d2-4211-a008-db1b66c6e2a2": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/f9da974e-db76-4294-9e9e-e320bfb082ff"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/f9da974e-db76-4294-9e9e-e320bfb082ff/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Play It Again Sam",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/f9da974e-db76-4294-9e9e-e320bfb082ff"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "b6d37f4b-c8ba-498a-9f9d-02dbb31be8d0": {
+      "artwork": [],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Lewis Media Co.",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/b1281176-5a5c-42dc-805f-6b1b3d2b511b"
+            }
+          ],
+          "territory": "unknown",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "bc29edd3-efee-4b5c-94e7-0cd88e39318a": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/4fe70195-8425-4df9-8bea-8fe57ad19f6f"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/4fe70195-8425-4df9-8bea-8fe57ad19f6f/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "iMusician | matoy",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/4fe70195-8425-4df9-8bea-8fe57ad19f6f"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "bedd9db9-cc5a-4b44-ae46-6cc7fb6fc0b9": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/8aebf639-93e5-40c9-b142-2e8783e4774a"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/8aebf639-93e5-40c9-b142-2e8783e4774a/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Scissor Tail",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/8aebf639-93e5-40c9-b142-2e8783e4774a"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "c6462ec4-5bd3-45a8-bb9c-6d33d48f88df": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:23+00:00",
+              "source_url": "https://musicbrainz.org/release/0ef7d451-063a-4666-a30c-73cc799b1039"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/0ef7d451-063a-4666-a30c-73cc799b1039/front-500",
+          "usage_rights": "link_only"
+        },
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:23+00:00",
+              "source_url": "https://musicbrainz.org/release/12fbf857-07ad-4de5-bd55-7cf0b2e576c5"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/12fbf857-07ad-4de5-bd55-7cf0b2e576c5/front-500",
+          "usage_rights": "link_only"
+        },
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:23+00:00",
+              "source_url": "https://musicbrainz.org/release/4f937f1c-bf40-43d3-abd2-e759f5d41367"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/4f937f1c-bf40-43d3-abd2-e759f5d41367/front-500",
+          "usage_rights": "link_only"
+        },
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:23+00:00",
+              "source_url": "https://musicbrainz.org/release/5d02783f-bf5f-44ed-9369-0953171c6719"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/5d02783f-bf5f-44ed-9369-0953171c6719/front-500",
+          "usage_rights": "link_only"
+        },
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:23+00:00",
+              "source_url": "https://musicbrainz.org/release/7de9cc88-cb79-407b-a851-596518f5d835"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/7de9cc88-cb79-407b-a851-596518f5d835/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": "HOM 041 LP",
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "House of Mythology",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:23+00:00",
+              "source_url": "https://musicbrainz.org/release/0ef7d451-063a-4666-a30c-73cc799b1039"
+            }
+          ],
+          "territory": "unknown",
+          "verification_status": "verified_metadata"
+        },
+        {
+          "catalogue_number": "[none]",
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "House of Mythology",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:23+00:00",
+              "source_url": "https://musicbrainz.org/release/12fbf857-07ad-4de5-bd55-7cf0b2e576c5"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        },
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "House of Mythology",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:23+00:00",
+              "source_url": "https://musicbrainz.org/release/4f937f1c-bf40-43d3-abd2-e759f5d41367"
+            }
+          ],
+          "territory": "unknown",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "cac5caa3-967e-45ac-9a41-7dfa2c3d8ff5": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/14bc7e67-d55e-4448-830a-534e9b2fe931"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/14bc7e67-d55e-4448-830a-534e9b2fe931/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "cba99d46-1f4d-46ae-819b-be94d148b10b": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/43d652c2-35d8-4d16-a8e2-fba065fa8227"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/43d652c2-35d8-4d16-a8e2-fba065fa8227/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Hammock Music",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/43d652c2-35d8-4d16-a8e2-fba065fa8227"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "cc0c5388-ddd8-4c23-bf74-a06746e4b8a9": {
+      "artwork": [],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Thirty Tigers",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:46+00:00",
+              "source_url": "https://musicbrainz.org/release/c946362d-e250-4611-9669-9ceeaa5c366f"
+            }
+          ],
+          "territory": "unknown",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "d3dbcdd7-1cae-4c17-8251-d80cc7d02f9f": {
+      "artwork": [],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "The Narrative Drive",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/485dfc38-cbbe-4e99-9eba-3ae16147d63e"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "d600e698-5851-48de-a80e-db47ad65f7ce": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/1c3a4b2e-9c43-4b22-a69a-d3e5015f7f84"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/1c3a4b2e-9c43-4b22-a69a-d3e5015f7f84/front-500",
+          "usage_rights": "link_only"
+        },
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/c86e9f5f-8242-44ea-942d-86d405196a56"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/c86e9f5f-8242-44ea-942d-86d405196a56/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "daeaf627-acff-46b3-a958-cbfc7daf5a3e": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:23+00:00",
+              "source_url": "https://musicbrainz.org/release/25b4adfa-6bee-4869-9b13-a5794ac6e6b4"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/25b4adfa-6bee-4869-9b13-a5794ac6e6b4/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "e0152cc7-ae9d-4de4-9799-33990228e35e": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/12ec8289-8639-42e0-9e0d-3136f0538a79"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/12ec8289-8639-42e0-9e0d-3136f0538a79/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "e2a41a10-f84d-4259-a0da-6f56b26f8ad6": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/f589a181-5ace-41e4-a696-ab6fde672b7a"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/f589a181-5ace-41e4-a696-ab6fde672b7a/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Échos Singuliers",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/f589a181-5ace-41e4-a696-ab6fde672b7a"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "ea041607-d96b-4061-8912-f4552ac0bbbb": {
+      "artwork": [],
+      "labels": []
+    },
+    "ecb31634-84d1-415a-8545-09b953c139fa": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/852696c8-1f63-4db7-99cf-bc8d680007d4"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/852696c8-1f63-4db7-99cf-bc8d680007d4/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "ed198392-0aba-496f-a95f-8dba05445b86": {
+      "artwork": [],
+      "labels": []
+    },
+    "f1a48b08-08fa-4369-856a-eddb640f02a3": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/a8555374-f72c-4663-8180-21bc7e2f511e"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/a8555374-f72c-4663-8180-21bc7e2f511e/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Balmat",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/a8555374-f72c-4663-8180-21bc7e2f511e"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "f48bb67f-cc86-4b92-ae68-7cc81629243b": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/8067fbbf-dccd-4aef-8d86-b52e741b20d7"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/8067fbbf-dccd-4aef-8d86-b52e741b20d7/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Mattoomusic",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:31:45+00:00",
+              "source_url": "https://musicbrainz.org/release/8067fbbf-dccd-4aef-8d86-b52e741b20d7"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "f4b3aae9-453a-4c56-adb3-9fac8582869c": {
+      "artwork": [],
+      "labels": []
+    },
+    "f7955d7d-3359-458b-8e28-f4564c15ab88": {
+      "artwork": [],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "NomadikMedia Music Entertainment",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:23+00:00",
+              "source_url": "https://musicbrainz.org/release/1ea0dd42-8083-4cba-ad0e-6cd3e1f83fd7"
+            }
+          ],
+          "territory": "CA",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "f7e794c4-de7f-4a41-9919-5a90ed5ad760": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:23+00:00",
+              "source_url": "https://musicbrainz.org/release/fc80c2e7-1148-4a05-a108-fc0c50b6dffc"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/fc80c2e7-1148-4a05-a108-fc0c50b6dffc/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "f998816c-8903-4807-b668-639aeb257e8c": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:23+00:00",
+              "source_url": "https://musicbrainz.org/release/b69c86d6-31ef-4e79-a444-9ee316a41cec"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/b69c86d6-31ef-4e79-a444-9ee316a41cec/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    },
+    "faad27d2-b715-401a-9997-aa42ba605c76": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:23+00:00",
+              "source_url": "https://musicbrainz.org/release/4b24649a-9da5-4fff-9025-2e4a41f2c788"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/4b24649a-9da5-4fff-9025-2e4a41f2c788/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": null,
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "Cold Transmission Music",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:23+00:00",
+              "source_url": "https://musicbrainz.org/release/4b24649a-9da5-4fff-9025-2e4a41f2c788"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "ff36fb48-918c-4d76-8ea9-e0b5f7623f71": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:23+00:00",
+              "source_url": "https://musicbrainz.org/release/4289cf07-96a4-44a3-8959-b6cc6d42c473"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/4289cf07-96a4-44a3-8959-b6cc6d42c473/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": [
+        {
+          "catalogue_number": "[none]",
+          "catalogue_url": null,
+          "entity_type": "record_label",
+          "imprint": null,
+          "name": "BadMoodMan Music",
+          "official_label_url": null,
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:23+00:00",
+              "source_url": "https://musicbrainz.org/release/4289cf07-96a4-44a3-8959-b6cc6d42c473"
+            }
+          ],
+          "territory": "XW",
+          "verification_status": "verified_metadata"
+        }
+      ]
+    },
+    "ffb63da0-c250-4321-8ac9-543c71d92c39": {
+      "artwork": [
+        {
+          "provenance": [
+            {
+              "provider": "MusicBrainz",
+              "retrieved_at": "2026-12-05T11:32:23+00:00",
+              "source_url": "https://musicbrainz.org/release/8935ed89-f9d3-4dda-8da1-df59fe1a330a"
+            }
+          ],
+          "url": "https://coverartarchive.org/release/8935ed89-f9d3-4dda-8da1-df59fe1a330a/front-500",
+          "usage_rights": "link_only"
+        }
+      ],
+      "labels": []
+    }
+  },
+  "schema_version": 1,
+  "wikidata": {}
+}

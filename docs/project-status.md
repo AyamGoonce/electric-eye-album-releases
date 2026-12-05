@@ -396,8 +396,8 @@ currently yields three exact US-dated albums with catalogue numbers and
 link-only artwork. Light in the Attic is manual-only because its mixed retail
 catalogue exposes mutable fulfillment dates, and Cherry Red is manual-only
 under an explicit automated-extraction prohibition. Registry state is now 54
-audit-pending, 58 adapter-tested, 6 shadow-validated, 17 manual-only and 3
-blocked (84 of 138 sources dispositioned; 64 automated adapters).
+audit-pending, 58 adapter-tested, 5 shadow-validated, 18 manual-only and 3
+blocked (84 of 138 sources dispositioned; 63 automated adapters).
 
 Persistent lifecycle now marks a record `past` only when every current exact
 source date precedes the build date. The record and its evidence remain in the
@@ -420,6 +420,12 @@ genre-enriched Wikidata query now skips the timeout-prone 31-day broad request
 and uses five deterministic seven-day slices with recursive subdivision under
 a strict ten-request ceiling. Partial coverage remains a hard failure rather than being
 accepted as a successful empty or incomplete run.
+
+After four strict runs repeatedly returned partial Wikidata coverage despite
+bounded slicing, Wikidata was removed from the live discovery gate and retained
+as a manual/cached research and enrichment source. Existing observations remain
+in persistent inventory. This preserves its structural genre/label value
+without making a rate-limited public query service a six-hour build dependency.
 
 ## Blockers and deferred work
 

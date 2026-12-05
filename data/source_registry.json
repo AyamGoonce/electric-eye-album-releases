@@ -2464,10 +2464,9 @@
       "url": "https://www.wikidata.org/wiki/Wikidata:WikiProject_Music",
       "genre": "general",
       "kind": "metadata_api",
-      "status": "shadow_validated",
+      "status": "manual_only",
       "enabled": false,
-      "adapter": "wikidata",
-      "notes": "Successful bounded 30-day probe: 14 candidates, no error, run 47374949662. Coverage and record accuracy not yet audited; supplemental source only.",
+      "notes": "Manual/cached supplemental research only. A 2026-12-04 probe once completed with 14 candidates, but repeated strict runs 47536138245, 47536879574, 47537743771 and 47538315222 produced partial coverage after bounded retries. Existing observations remain retained; the public query service is not a six-hour build dependency.",
       "audit": {
         "date": "2026-12-04",
         "permission_confirmed": true,
@@ -2485,6 +2484,16 @@
           "candidates": 14,
           "status": "complete"
         }
+      },
+      "endpoint_review": {
+        "date": "2026-12-05",
+        "status": "operationally_deferred",
+        "url": "https://query.wikidata.org/sparql",
+        "references": [
+          "https://www.wikidata.org/wiki/Wikidata:Data_access",
+          "https://www.mediawiki.org/wiki/Wikidata_Query_Service/User_Manual"
+        ],
+        "notes": "Permitted and useful for manual/cached enrichment, but bounded genre-enriched queries repeatedly returned partial timeout coverage. Do not treat partial results as a complete run or make the public service an operational checkpoint dependency."
       }
     },
     {

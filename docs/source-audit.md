@@ -40,3 +40,7 @@ manual_only and blocked cannot be enabled. Document evidence and reviewer decisi
   dates rather than authoritative international release dates.
 - Cherry Red: manual-only. Its 2026 terms explicitly prohibit automated
   scraping, crawling and extraction without advance authorization.
+- Wikidata: manual/cached research only. Access is permitted, but four strict
+  full-registry runs produced partial timeout coverage even after bounded
+  seven-day slicing and subdivision. Existing observations are retained; the
+  public query service is not an operational checkpoint dependency.

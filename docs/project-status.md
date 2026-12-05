@@ -417,8 +417,8 @@ Unified shadow runs `47536138245` and `47536879574` failed closed without
 advancing backend state: the first saw a transient Metal Blade timeout plus
 partial Wikidata coverage, and the retry isolated Wikidata as partial. The
 genre-enriched Wikidata query now skips the timeout-prone 31-day broad request
-and uses five deterministic seven-day slices with at most one bounded
-subdivision each. Partial coverage remains a hard failure rather than being
+and uses five deterministic seven-day slices with recursive subdivision under
+a strict ten-request ceiling. Partial coverage remains a hard failure rather than being
 accepted as a successful empty or incomplete run.
 
 ## Blockers and deferred work

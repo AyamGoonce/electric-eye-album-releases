@@ -255,8 +255,8 @@ def build_adapters(*, read, pause, expired=lambda: False,
             days = (finish - start).days + 1
             if split and days > 1:
                 midpoint = start + timedelta(days=(days // 2) - 1)
-                left = collect(start, midpoint, split=False)
-                right = collect(midpoint + timedelta(days=1), finish, split=False)
+                left = collect(start, midpoint, split=True)
+                right = collect(midpoint + timedelta(days=1), finish, split=True)
                 if left and right:
                     return True
             # Partial responses still contribute useful candidates, but failed

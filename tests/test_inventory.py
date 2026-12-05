@@ -152,6 +152,21 @@ class InventoryTests(unittest.TestCase):
                 save_state(path, invalid)
             self.assertEqual(load_state(path), state)
 
+    def test_internal_state_inconsistency_is_rejected(self):
+        state = self.reconcile(empty_state(), {
+            "Source A": {"status": "complete", "rows": [self.candidate()]},
+        })
+        invalid = json.loads(json.dumps(state))
+        observation_id = next(iter(invalid["observation_index"]))
+        invalid["observation_index"]["orphan"] = invalid["observation_index"][observation_id]
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            save_state(Path(tempfile.gettempdir()) / "must-not-write.json", invalid)
+
+        invalid = json.loads(json.dumps(state))
+        invalid["source_runs"]["Source A"]["candidate_count"] = -1
+        with self.assertRaisesRegex(ValueError, "source run count"):
+            save_state(Path(tempfile.gettempdir()) / "must-not-write.json", invalid)
+
 
 if __name__ == "__main__":
     unittest.main()

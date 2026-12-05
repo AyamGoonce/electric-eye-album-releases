@@ -315,17 +315,76 @@ def validate_state(state):
         raise ValueError("Live record cannot also be a redirect")
     if set(redirects.values()) - set(state["records"]):
         raise ValueError("Record redirect references missing record")
+    if state.get("updated_at") is not None:
+        _timestamp(state["updated_at"])
+    indexed_observations = set()
     for record_id, record in state["records"].items():
         if record.get("id") != record_id or not isinstance(record.get("observations"), dict):
             raise ValueError("Invalid inventory record")
         if not record.get("identity", {}).get("artist") or not record["identity"].get("title"):
             raise ValueError("Invalid inventory identity")
+        first_seen = _timestamp(record.get("first_seen"))
+        last_seen = _timestamp(record.get("last_seen"))
+        if datetime.fromisoformat(first_seen) > datetime.fromisoformat(last_seen):
+            raise ValueError("Invalid inventory record chronology")
+        history = record.get("date_history")
+        if not isinstance(history, list):
+            raise ValueError("Invalid inventory date history")
         for observation_id, observation in record["observations"].items():
             validate_candidate(observation)
+            if observation_id != _observation_id(observation):
+                raise ValueError("Invalid observation identity")
+            indexed_observations.add(observation_id)
             if state["observation_index"].get(observation_id) != record_id:
                 raise ValueError("Invalid observation index")
+            observation_first = _timestamp(observation.get("first_seen"))
+            observation_last = _timestamp(observation.get("last_seen"))
+            if datetime.fromisoformat(observation_first) > datetime.fromisoformat(observation_last):
+                raise ValueError("Invalid observation chronology")
+        for item in history:
+            if (not isinstance(item, dict) or
+                    item.get("observation_id") not in record["observations"]):
+                raise ValueError("Invalid inventory date history")
+            _timestamp(item.get("observed_at"))
+            for field in ("date", "previous_date"):
+                value = item.get(field)
+                if value is not None:
+                    try:
+                        if date.fromisoformat(value).isoformat() != value:
+                            raise ValueError
+                    except (TypeError, ValueError) as exc:
+                        raise ValueError("Invalid inventory date history") from exc
     if set(state["observation_index"].values()) - set(state["records"]):
         raise ValueError("Observation index references missing record")
+    if set(state["observation_index"]) != indexed_observations:
+        raise ValueError("Observation index does not match records")
+    for source, run in state["source_runs"].items():
+        if not isinstance(source, str) or not source or not isinstance(run, dict):
+            raise ValueError("Invalid source run")
+        if run.get("status") not in RUN_STATUSES:
+            raise ValueError("Invalid source run status")
+        _timestamp(run.get("observed_at"))
+        if run.get("last_success_at") is not None:
+            _timestamp(run["last_success_at"])
+        for field in ("candidate_count", "research_count"):
+            value = run.get(field)
+            if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+                raise ValueError("Invalid source run count")
+    for queue_id, item in state["research_queue"].items():
+        if (not isinstance(item, dict) or item.get("id") != queue_id or
+                item.get("reason") not in {
+                    "possible_duplicate", "album_identity_or_date_incomplete"} or
+                item.get("status") not in {"open", "resolved", "dismissed"} or
+                not isinstance(item.get("details"), dict) or
+                not isinstance(item.get("sources"), list) or
+                any(not isinstance(value, str) or not value
+                    for value in item["sources"]) or
+                isinstance(item.get("occurrences"), bool) or
+                not isinstance(item.get("occurrences"), int) or
+                item["occurrences"] < 1):
+            raise ValueError("Invalid research queue item")
+        _timestamp(item.get("first_seen"))
+        _timestamp(item.get("last_seen"))
     _group_index(state["records"])
     return state
 

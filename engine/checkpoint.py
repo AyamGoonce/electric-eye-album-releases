@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from engine.export import validate_export
+from engine.export import build_export, validate_export
 from engine.inventory import validate_state
 
 
@@ -116,9 +116,19 @@ def verify_checkpoint(path):
         if len(payload) != expected.get("bytes") or sha256(payload).hexdigest() != expected.get("sha256"):
             raise ValueError("Checkpoint integrity failure: " + name)
     with (path / "inventory.json").open(encoding="utf-8") as handle:
-        validate_state(json.load(handle))
+        state = validate_state(json.load(handle))
     with (path / "export.json").open(encoding="utf-8") as handle:
-        validate_export(json.load(handle))
+        export = validate_export(json.load(handle))
+    expected_export = build_export(state, generated_at=export["generated_at"])
+    if export != expected_export:
+        raise ValueError("Checkpoint export does not match inventory")
+    rows = []
+    with (path / "releases.jsonl").open(encoding="utf-8") as handle:
+        for line in handle:
+            if line.strip():
+                rows.append(json.loads(line))
+    if rows != export["releases"]:
+        raise ValueError("Checkpoint JSONL does not match export")
     return manifest
 
 

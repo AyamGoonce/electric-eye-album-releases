@@ -16,7 +16,8 @@ python -m engine.backend \
 ```
 
 Optional arguments select the registry, assessment policy and reviewed
-enrichment evidence files. The command refuses to advance state if any active
+enrichment evidence files. `--resolutions` selects the reviewed research
+decisions file. The command refuses to advance state if any active
 source is partial, failed, deferred, missing an adapter or otherwise unhealthy.
 It also rejects an unexpected zero-yield regression when a reviewed live
 baseline previously established a populated feed or structured candidate set.
@@ -50,6 +51,14 @@ Incomplete album announcements use stable source-URL research identities.
 Repeated observations increment their occurrence count while preserving the
 original `first_seen`. A manually resolved research entry retains its
 resolution if the issue reappears.
+
+Reviewed queue decisions live in `data/research_resolutions.json`, not in an
+immutable checkpoint. Each entry identifies a queue ID, sets `resolved` or
+`dismissed`, and records a typed, timezone-stamped review note with optional
+record or source evidence. Unknown queue IDs, unknown record IDs and malformed
+decisions fail the build. Applying the file after reconciliation makes the
+decision reproducible and ensures that a recurring observation cannot silently
+reopen reviewed work.
 
 ## Enrichment evidence
 
@@ -127,8 +136,9 @@ The manifest records SHA-256 and byte length for every payload. Files are
 written and synchronized in a temporary generation before an atomic directory
 rename. `CURRENT` advances only after the generation verifies. A failed or
 unhealthy build therefore leaves the previous generation addressable. Loading
-`CURRENT` rechecks hashes and schemas and fails closed on tampering or partial
-writes.
+`CURRENT` rechecks hashes, schemas, the exact inventory-to-export projection
+and JSONL-to-JSON equality, and fails closed on tampering, cross-file drift or
+partial writes.
 
 If `CURRENT` itself points to a damaged generation, recovery is explicit:
 

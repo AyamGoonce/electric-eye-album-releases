@@ -1,4 +1,5 @@
 from copy import deepcopy
+from hashlib import sha256
 import json
 from pathlib import Path
 import tempfile
@@ -52,6 +53,23 @@ class CheckpointTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 load_current(directory)
 
+    def test_cross_file_mismatch_is_rejected_even_with_updated_manifest_hash(self):
+        state, export = self.state_and_export()
+        with tempfile.TemporaryDirectory() as directory:
+            manifest = create_checkpoint(directory, state, export)
+            path = Path(directory, manifest["generation"])
+            jsonl = path / "releases.jsonl"
+            jsonl.write_text("", encoding="utf-8")
+            altered = json.loads((path / "manifest.json").read_text())
+            payload = jsonl.read_bytes()
+            altered["files"]["releases.jsonl"] = {
+                "sha256": sha256(payload).hexdigest(), "bytes": len(payload),
+            }
+            (path / "manifest.json").write_text(
+                json.dumps(altered, indent=2, sort_keys=True) + "\n")
+            with self.assertRaisesRegex(ValueError, "JSONL does not match"):
+                verify_checkpoint(path)
+
     def test_unhealthy_build_cannot_advance_current(self):
         healthy = {"Source": {"status": "complete", "rows": [self.candidate()]},
                    "Pending": {"status": "not_qualified", "rows": []}}
@@ -59,6 +77,7 @@ class CheckpointTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             first = build(shadow=healthy, registry=registry,
                           policy=deepcopy(DEFAULT_POLICY), evidence={},
+                          resolutions={"schema_version": 1, "resolutions": {}},
                           checkpoint_root=directory, generated_at=self.observed)
             pointer = Path(directory, "CURRENT").read_text()
             unhealthy = deepcopy(healthy)
@@ -67,6 +86,7 @@ class CheckpointTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build(shadow=unhealthy, registry=registry,
                       policy=deepcopy(DEFAULT_POLICY), evidence={},
+                      resolutions={"schema_version": 1, "resolutions": {}},
                       checkpoint_root=directory,
                       generated_at="2026-12-06T10:00:00+01:00")
             self.assertEqual(Path(directory, "CURRENT").read_text(), pointer)
@@ -80,11 +100,13 @@ class CheckpointTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             build(shadow=first_shadow, registry=registry,
                   policy=deepcopy(DEFAULT_POLICY), evidence={},
+                  resolutions={"schema_version": 1, "resolutions": {}},
                   checkpoint_root=directory, generated_at=self.observed)
             changed = self.candidate("2027-02-01")
             changed["observed_at"] = "2026-12-06T10:00:00+01:00"
             build(shadow={"Source": {"status": "complete", "rows": [changed]}},
                   registry=registry, policy=deepcopy(DEFAULT_POLICY), evidence={},
+                  resolutions={"schema_version": 1, "resolutions": {}},
                   checkpoint_root=directory,
                   generated_at="2026-12-06T10:00:00+01:00")
             state = load_current(directory)["state"]

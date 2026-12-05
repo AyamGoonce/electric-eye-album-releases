@@ -10,11 +10,12 @@ from engine.editorial import load_policy
 from engine.enrichment import enrich_state
 from engine.export import build_export
 from engine.inventory import empty_state, reconcile_all
+from engine.research import apply_resolutions
 from engine.registry import validate_shadow_coverage
 from engine.shadow_health import unhealthy_sources
 
 
-def build(*, shadow, registry, policy, evidence, checkpoint_root,
+def build(*, shadow, registry, policy, evidence, resolutions, checkpoint_root,
           generated_at=None):
     validate_shadow_coverage(registry, shadow)
     unhealthy = unhealthy_sources(shadow, registry)
@@ -26,7 +27,8 @@ def build(*, shadow, registry, policy, evidence, checkpoint_root,
     generated_at = generated_at or datetime.now(
         ZoneInfo("Europe/Paris")).isoformat(timespec="seconds")
     reconciled = reconcile_all(previous, shadow, generated_at)
-    enriched = enrich_state(reconciled["state"], registry,
+    reviewed = apply_resolutions(reconciled["state"], resolutions)
+    enriched = enrich_state(reviewed, registry,
                             evidence=evidence, policy=policy)
     export = build_export(enriched, generated_at=generated_at)
     manifest = create_checkpoint(checkpoint_root, enriched, export)
@@ -46,11 +48,13 @@ def main(argv=None):
     parser.add_argument("--registry", default="data/source_registry.json")
     parser.add_argument("--policy", default="data/editorial_policy.json")
     parser.add_argument("--evidence", default="data/enrichment_evidence.json")
+    parser.add_argument("--resolutions", default="data/research_resolutions.json")
     args = parser.parse_args(argv)
     result = build(shadow=_json(args.shadow),
                    registry=_json(args.registry)["sources"],
                    policy=load_policy(args.policy),
                    evidence=_json(args.evidence),
+                   resolutions=_json(args.resolutions),
                    checkpoint_root=args.checkpoint_root)
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0

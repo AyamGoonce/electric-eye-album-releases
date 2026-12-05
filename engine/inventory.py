@@ -385,6 +385,20 @@ def validate_state(state):
             raise ValueError("Invalid research queue item")
         _timestamp(item.get("first_seen"))
         _timestamp(item.get("last_seen"))
+        resolution = item.get("resolution")
+        if item.get("status") in {"resolved", "dismissed"}:
+            if (not isinstance(resolution, dict) or
+                    not isinstance(resolution.get("type"), str) or
+                    not resolution["type"].strip()):
+                raise ValueError("Invalid research queue resolution")
+            resolved_at = resolution.get("reviewed_at", resolution.get("resolved_at"))
+            _timestamp(resolved_at)
+            record_id = resolution.get("record_id")
+            if (record_id is not None and record_id not in state["records"] and
+                    record_id not in redirects):
+                raise ValueError("Research resolution references missing record")
+        elif resolution is not None:
+            raise ValueError("Open research queue item cannot have a resolution")
     _group_index(state["records"])
     return state
 

@@ -50,6 +50,7 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(release["genres"], ["funk", "jazz"])
         self.assertEqual(release["assessment"]["status"], "high")
         self.assertEqual(release["evidence"][0]["provider"], "Source")
+        self.assertIn("research_reasons", release)
 
     def test_export_does_not_filter_unassessed_records(self):
         state = self.state()

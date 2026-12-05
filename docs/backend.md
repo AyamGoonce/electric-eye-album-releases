@@ -154,9 +154,11 @@ partial generations and never deletes or rewrites checkpoint history.
 
 Every release includes stable identity, release type and edition,
 authoritative IDs, candidate dates, verification state, confirmed genres,
-genre hints, unknown styles, assessment details, first/last-seen timestamps,
-source evidence and date history. Unassessed and low-assessment records are not
-filtered out.
+genre hints, unknown styles, explicit research reasons, assessment details,
+first/last-seen timestamps, source evidence and date history. Unassessed and
+low-assessment records are not filtered out. Reviewed evidence is schema-checked
+and must reference a live or redirected record ID; malformed or orphaned
+evidence fails the build instead of disappearing silently.
 
 `releases.jsonl` contains the same complete release objects, one per line, for
 batch consumers. Downstream website integration should consume this documented

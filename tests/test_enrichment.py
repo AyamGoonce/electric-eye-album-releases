@@ -70,6 +70,20 @@ class EnrichmentTests(unittest.TestCase):
         self.assertEqual(record["enrichment"]["verification"], "verified")
         self.assertEqual(record["enrichment"]["genres"], ["jazz"])
 
+    def test_invalid_or_orphaned_reviewed_evidence_fails_visibly(self):
+        state = self.state()
+        record_id = next(iter(state["records"]))
+        with self.assertRaisesRegex(ValueError, "unknown record"):
+            enrich_state(state, [{"name": "Jazz Source", "genre": "jazz"}],
+                         evidence={"typo": {}}, policy=deepcopy(DEFAULT_POLICY))
+        invalid = {record_id: {"styles": [{
+            "label": "jazz", "scope": "source", "audited": True,
+            "source_url": "not-a-url",
+        }]}}
+        with self.assertRaisesRegex(ValueError, "style evidence"):
+            enrich_state(state, [{"name": "Jazz Source", "genre": "jazz"}],
+                         evidence=invalid, policy=deepcopy(DEFAULT_POLICY))
+
 
 if __name__ == "__main__":
     unittest.main()

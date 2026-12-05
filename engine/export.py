@@ -62,6 +62,7 @@ def _release(record):
         "genres": sorted(set(enrichment.get("genres") or [])),
         "genre_hints": sorted(set(enrichment.get("genre_hints") or [])),
         "unknown_styles": sorted(set(enrichment.get("unknown_styles") or [])),
+        "research_reasons": sorted(set(enrichment.get("research_reasons") or [])),
         "assessment": assessment,
         "status": record.get("status", "candidate"),
         "first_seen": record["first_seen"],

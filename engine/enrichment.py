@@ -1,5 +1,7 @@
 """Apply reviewed evidence and source hints without inferring verification."""
 from copy import deepcopy
+from datetime import date
+from urllib.parse import urlsplit
 
 from engine.editorial import validate_policy
 from engine.inventory import validate_state
@@ -20,20 +22,59 @@ SOURCE_GENRE_HINTS = {
 }
 
 
-def _validate_evidence(document):
+def _source_url(value):
+    parsed = urlsplit(value) if isinstance(value, str) else None
+    return bool(parsed and parsed.scheme in {"http", "https"} and parsed.netloc)
+
+
+def _validate_evidence(document, state, policy):
     if document is None:
         return {}
     if not isinstance(document, dict):
         raise ValueError("Invalid enrichment evidence")
     allowed = {"dates", "styles", "editorial", "override"}
+    known_ids = set(state["records"]) | set(state.get("record_redirects", {}))
     for record_id, entry in document.items():
         if not isinstance(record_id, str) or not isinstance(entry, dict) or not set(entry) <= allowed:
             raise ValueError("Invalid enrichment evidence entry")
+        if record_id not in known_ids:
+            raise ValueError("Enrichment evidence references unknown record")
         for field in ("dates", "styles", "editorial"):
             if field in entry and not isinstance(entry[field], list):
                 raise ValueError("Invalid enrichment evidence list")
         if entry.get("override") not in {None, "include", "exclude"}:
             raise ValueError("Invalid editorial override")
+        for item in entry.get("dates") or []:
+            if not isinstance(item, dict) or set(item) != {
+                    "kind", "date", "origin_id", "source_url", "territory",
+                    "authority"}:
+                raise ValueError("Invalid reviewed date evidence")
+            try:
+                valid_date = date.fromisoformat(item["date"]).isoformat() == item["date"]
+            except (TypeError, ValueError):
+                valid_date = False
+            if (item["kind"] != "official_release" or not valid_date or
+                    not isinstance(item["origin_id"], str) or not item["origin_id"].strip() or
+                    not _source_url(item["source_url"]) or
+                    not isinstance(item["territory"], str) or not item["territory"].strip() or
+                    item["authority"] not in {"primary", "editorial"}):
+                raise ValueError("Invalid reviewed date evidence")
+        for item in entry.get("styles") or []:
+            if (not isinstance(item, dict) or set(item) != {
+                    "label", "scope", "audited", "source_url"} or
+                    not isinstance(item["label"], str) or not item["label"].strip() or
+                    item["scope"] not in {"album", "artist"} or
+                    item["audited"] is not True or not _source_url(item["source_url"])):
+                raise ValueError("Invalid reviewed style evidence")
+        for item in entry.get("editorial") or []:
+            strength = item.get("strength") if isinstance(item, dict) else None
+            if (not isinstance(item, dict) or set(item) != {
+                    "category", "strength", "audited", "source_url"} or
+                    item["category"] not in policy["weights"] or
+                    isinstance(strength, bool) or not isinstance(strength, (int, float)) or
+                    not 0 <= strength <= 1 or item["audited"] is not True or
+                    not _source_url(item["source_url"])):
+                raise ValueError("Invalid reviewed editorial evidence")
     return document
 
 
@@ -61,7 +102,7 @@ def enrich_state(state, registry, *, evidence=None, policy):
     """Return a copy enriched from explicit evidence plus nonbinding source hints."""
     validate_state(state)
     validate_policy(policy)
-    evidence = _validate_evidence(evidence)
+    evidence = _validate_evidence(evidence, state, policy)
     by_name = {source["name"]: source for source in registry}
     result = deepcopy(state)
     for record_id, record in result["records"].items():

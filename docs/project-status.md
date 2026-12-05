@@ -27,10 +27,10 @@ Current registry state:
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
 - Resource-blocked: 1 (`MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
-- Manual-only: 8 (`Bandcamp Daily`, `AllMusic`, `Uncut`, `NME`, `Sputnikmusic`, `Album of the Year`, `International Anthem`, `New West`)
-- Audit/qualification pending: 68
-- Registry entries with a final automated, manual or blocked disposition: 70
-- Remaining before every registry entry is integrated or justified: 68
+- Manual-only: 9 (`Bandcamp Daily`, `AllMusic`, `Uncut`, `NME`, `Sputnikmusic`, `Album of the Year`, `International Anthem`, `New West`, `Merge`)
+- Audit/qualification pending: 67
+- Registry entries with a final automated, manual or blocked disposition: 71
+- Remaining before every registry entry is integrated or justified: 67
 
 The eleven sources added in this batch are Stereogum, Heavy Music HQ, Decibel,
 Dying Scene, Prog Report, Jazzfuel, Blues Blast, KLOF Mag, Saving Country
@@ -135,6 +135,13 @@ discovery. Its robots policy permits the endpoint, the official terms contain
 no automation restriction found in the review, and a bounded parse retained 16
 announcements with no errors. The current headline window yielded no release
 candidates or research items, so usefulness and public reuse remain unproven.
+
+Merge Records is now `manual_only`. Its current official terms expressly
+prohibit robots, spiders, scraping, data-gathering and extraction tools, AI
+agents, and automated or manual means used to access the service. The general
+crawl allowance and shopping-agent guidance in its robots file do not override
+that workflow-specific restriction. No Merge endpoint is configured or
+collected.
 
 ## Implementation state
 
@@ -309,7 +316,7 @@ records and 40 research items, with no publication or website mutation.
 
 ## Blockers and deferred work
 
-- 68 providers still need official endpoint, terms/feed, date-semantics and
+- 67 providers still need official endpoint, terms/feed, date-semantics and
   access qualification. Reachability and robots permission are not sufficient.
 - `SmoothJazz` has a parseable new-music feed but no established dated yield;
   its structurally unusable press feed remains documented under

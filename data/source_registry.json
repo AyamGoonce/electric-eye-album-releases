@@ -1022,12 +1022,25 @@
       "url": "https://mergerecords.com/",
       "genre": "rock",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "manual_only",
       "enabled": false,
+      "audit": {
+        "date": "2026-12-05",
+        "references": [
+          "https://mergerecords.com/policies/terms-of-service",
+          "https://mergerecords.com/robots.txt"
+        ]
+      },
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-05",
+        "status": "automation_restricted",
+        "references": [
+          "https://mergerecords.com/policies/terms-of-service",
+          "https://mergerecords.com/robots.txt"
+        ],
+        "notes": "The current official terms prohibit robots, spiders, scraping, data-gathering and extraction tools, AI agents, and automated or manual means used to access the service. The robots file's general crawl allowance and shopping-agent interface do not override that direct restriction for this research workflow."
+      },
+      "notes": "Manual reference only. Do not automate without express authorization."
     },
     {
       "name": "Partisan",

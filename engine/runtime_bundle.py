@@ -102,7 +102,7 @@ def restore(root, generation, destination):
     """Restore into a new directory, without overwriting existing state."""
     root, destination = Path(root), Path(destination)
     manifest = verify(root, generation)
-    if destination.exists():
+    if destination.exists() or destination.is_symlink():
         raise ValueError("Restore destination already exists")
     destination.parent.mkdir(parents=True, exist_ok=True)
     temporary = Path(tempfile.mkdtemp(prefix=".restore-", dir=destination.parent))
@@ -119,7 +119,7 @@ def restore(root, generation, destination):
         load_current(temporary / "checkpoint")
         for directory in (temporary / "cache", temporary / "checkpoint" / manifest["checkpoint_generation"], temporary / "checkpoint", temporary):
             _fsync_directory(directory)
-        if destination.exists():
+        if destination.exists() or destination.is_symlink():
             raise ValueError("Restore destination already exists")
         os.rename(temporary, destination)
         _fsync_directory(destination.parent)

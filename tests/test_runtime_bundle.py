@@ -55,3 +55,12 @@ class RuntimeBundleTests(unittest.TestCase):
             restore(bundles, generation, target)
         self.assertFalse(target.exists())
 
+    def test_restore_refuses_dangling_symlink_destination(self):
+        bundles = self.root / "bundles"
+        manifest = capture(bundles, self.checkpoint, self.aux)
+        target = self.root / "restored"
+        target.symlink_to(self.root / "missing")
+        with self.assertRaisesRegex(ValueError, "already exists"):
+            restore(bundles, manifest["generation"], target)
+        self.assertTrue(target.is_symlink())
+

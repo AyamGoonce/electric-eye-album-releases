@@ -8,6 +8,8 @@ on:
       - 'data/source_registry.json'
       - 'data/editorial_policy.json'
       - 'data/enrichment_evidence.json'
+      - 'data/label_mappings.json'
+      - 'data/release_metadata_cache.json'
       - '.github/workflows/**'
 permissions:
   contents: read

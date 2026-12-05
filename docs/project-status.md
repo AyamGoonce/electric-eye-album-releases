@@ -399,6 +399,16 @@ under an explicit automated-extraction prohibition. Registry state is now 54
 audit-pending, 58 adapter-tested, 6 shadow-validated, 17 manual-only and 3
 blocked (84 of 138 sources dispositioned; 64 automated adapters).
 
+Persistent lifecycle now marks a record `past` only when every current exact
+source date precedes the build date. The record and its evidence remain in the
+inventory and export, source disappearance has no lifecycle meaning, and an
+explicit later postponement reactivates the same stable ID. Export diagnostics
+report candidate/past totals. Exact structured genre aliases used by Wikidata
+(`rock music`, `pop music`, `heavy metal music`, and their controlled peers)
+now map without substring inference. Shadow artifacts must also match the
+registry's automated/gated state, preventing stale pre-qualification artifacts
+from advancing a checkpoint.
+
 ## Blockers and deferred work
 
 - 54 providers still need official endpoint, terms/feed, date-semantics and

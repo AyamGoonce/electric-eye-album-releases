@@ -93,4 +93,14 @@ def validate_shadow_coverage(sources, results):
     if missing or unexpected:
         raise ValueError("Shadow/registry source mismatch: missing=" +
                          repr(missing) + ", unexpected=" + repr(unexpected))
+    qualification_mismatch = []
+    for source in sources:
+        result = results[source["name"]]
+        status = result.get("status") if isinstance(result, dict) else None
+        automated = source["status"] in AUTOMATED_STATUSES
+        if automated == (status == "not_qualified"):
+            qualification_mismatch.append(source["name"])
+    if qualification_mismatch:
+        raise ValueError("Shadow/registry qualification mismatch: " +
+                         repr(sorted(qualification_mismatch)))
     return results

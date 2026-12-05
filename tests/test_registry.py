@@ -35,6 +35,24 @@ class RegistryTests(unittest.TestCase):
         results = {"Source": {"status": "complete", "rows": []}}
         self.assertEqual(validate_shadow_coverage([source], results), results)
 
+    def test_shadow_qualification_state_must_match_registry(self):
+        source = self.source()
+        with self.assertRaisesRegex(ValueError, "qualification mismatch"):
+            validate_shadow_coverage([source], {
+                "Source": {"status": "not_qualified", "rows": []},
+            })
+        gated = dict(source, status="audit_pending")
+        gated.pop("adapter")
+        gated.pop("audit")
+        gated.pop("feeds")
+        self.assertEqual(validate_shadow_coverage([gated], {
+            "Source": {"status": "not_qualified", "rows": []},
+        })["Source"]["status"], "not_qualified")
+        with self.assertRaisesRegex(ValueError, "qualification mismatch"):
+            validate_shadow_coverage([gated], {
+                "Source": {"status": "complete", "rows": []},
+            })
+
     def test_date_evidence_configuration_is_strict(self):
         source = self.source()
         source["date_evidence"] = {

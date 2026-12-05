@@ -44,6 +44,30 @@ class InventoryTests(unittest.TestCase):
                          self.observed)
         self.assertEqual(second["source_runs"]["Source A"]["status"], "failed")
 
+    def test_release_lifecycle_is_date_driven_and_postponement_reversible(self):
+        first_result = reconcile_all(empty_state(), {
+            "Source A": {"status": "complete", "rows": [
+                self.candidate(date="2026-12-05")
+            ]},
+        }, self.observed)
+        record = next(iter(first_result["state"]["records"].values()))
+        self.assertEqual(record["status"], "candidate")
+
+        second_result = reconcile_all(first_result["state"], {
+            "Source A": {"status": "failed", "rows": [], "error": "timeout"},
+        }, "2026-12-06T10:00:00+01:00")
+        record = next(iter(second_result["state"]["records"].values()))
+        self.assertEqual(record["status"], "past")
+        self.assertEqual(second_result["changes"]["status_changes"], 1)
+
+        postponed = self.candidate(date="2026-12-20")
+        third_result = reconcile_all(second_result["state"], {
+            "Source A": {"status": "complete", "rows": [postponed]},
+        }, "2026-12-06T11:00:00+01:00")
+        record = next(iter(third_result["state"]["records"].values()))
+        self.assertEqual(record["status"], "candidate")
+        self.assertEqual(third_result["changes"]["status_changes"], 1)
+
     def test_authoritative_release_group_merges_sources(self):
         group = "11111111-1111-4111-8111-111111111111"
         state = self.reconcile(empty_state(), {

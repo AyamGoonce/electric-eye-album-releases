@@ -173,6 +173,11 @@ unhealthy build therefore leaves the previous generation addressable. Loading
 and JSONL-to-JSON equality, and fails closed on tampering, cross-file drift or
 partial writes.
 
+Before reconciliation, the shadow artifact must cover the registry exactly and
+its qualification state must match every entry: automated sources may not be
+reported as `not_qualified`, and gated sources may not carry live results. This
+prevents an older artifact from silently bypassing a newly qualified adapter.
+
 If `CURRENT` itself points to a damaged generation, recovery is explicit:
 
 ```sh
@@ -220,6 +225,12 @@ integration consumers. A primary date claim for one territory is never silently
 promoted to a worldwide date. Date history classifies initial assignment,
 postponement, advancement and removal without treating a missing source as a
 release-state change.
+
+Inventory lifecycle is date-driven. A record becomes `past` only after every
+current exact source date is earlier than the build date; source disappearance
+does not cause expiry, cancellation or deletion. A later explicit postponement
+reactivates the same stable record as `candidate`. Both states remain in the
+complete export, with status totals reported in diagnostics.
 
 `releases.jsonl` contains the same complete release objects, one per line, for
 batch consumers. Downstream website integration should consume this documented

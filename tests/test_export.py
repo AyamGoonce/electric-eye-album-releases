@@ -104,6 +104,8 @@ class ExportTests(unittest.TestCase):
         }]
         payload = build_export(state, generated_at=self.observed)
         self.assertEqual(payload["diagnostics"]["date_changes"]["postponed"], 1)
+        self.assertEqual(payload["diagnostics"]["inventory_status"],
+                         {"candidate": 1, "past": 0})
         self.assertEqual(payload["releases"][0]["territorial_dates"],
                          [{"territory": "GB", "date": "2027-02-01"}])
 

@@ -148,6 +148,10 @@ def build_export(state, *, generated_at):
         item.get("change_type") == kind
         for row in releases for item in row["date_history"])
                     for kind in ("postponed", "advanced", "date_removed")}
+    inventory_status = {
+        status: sum(row["status"] == status for row in releases)
+        for status in ("candidate", "past")
+    }
     payload = {
         "schema_version": SCHEMA_VERSION,
         "generated_at": generated_at,
@@ -166,6 +170,7 @@ def build_export(state, *, generated_at):
             "artwork_coverage": {"records": illustrated,
                                  "percent": round(100 * illustrated / len(releases), 2) if releases else 0.0},
             "date_changes": date_changes,
+            "inventory_status": inventory_status,
         },
         "releases": releases,
         "research_queue": research,
@@ -287,6 +292,10 @@ def validate_export(payload):
             item.get("change_type") == kind
             for row in payload["releases"] for item in row["date_history"])
                          for kind in ("postponed", "advanced", "date_removed")},
+        "inventory_status": {
+            status: sum(row["status"] == status for row in payload["releases"])
+            for status in ("candidate", "past")
+        },
     }
     if payload["diagnostics"] != expected_diagnostics:
         raise ValueError("Invalid export diagnostics")

@@ -218,7 +218,7 @@ def reconcile_all(previous, source_results, observed_at):
     queue = state["research_queue"]
     groups = _group_index(records)
     changes = {"new_records": 0, "updated_records": 0, "new_observations": 0,
-               "research_touches": 0}
+               "research_touches": 0, "status_changes": 0}
 
     for source_name in sorted(source_results):
         result = source_results[source_name]
@@ -369,6 +369,18 @@ def reconcile_all(previous, source_results, observed_at):
                                  "matching_dates": matching_dates})
             changes["research_touches"] += 1
 
+    # Lifecycle is date-driven, never disappearance-driven. Records remain in
+    # inventory after release and can return to candidate if a source later
+    # supplies an explicit postponement into the future.
+    as_of = datetime.fromisoformat(observed_at).date()
+    for record in records.values():
+        dates = [date.fromisoformat(row["date"])
+                 for row in record["observations"].values() if row.get("date")]
+        status = "past" if dates and max(dates) < as_of else "candidate"
+        if record.get("status") != status:
+            record["status"] = status
+            changes["status_changes"] += 1
+
     state["updated_at"] = observed_at
     validate_state(state)
     return {"state": state, "changes": changes}
@@ -396,6 +408,8 @@ def validate_state(state):
     for record_id, record in state["records"].items():
         if record.get("id") != record_id or not isinstance(record.get("observations"), dict):
             raise ValueError("Invalid inventory record")
+        if record.get("status") not in {"candidate", "past"}:
+            raise ValueError("Invalid inventory record status")
         if not record.get("identity", {}).get("artist") or not record["identity"].get("title"):
             raise ValueError("Invalid inventory identity")
         first_seen = _timestamp(record.get("first_seen"))

@@ -20,6 +20,15 @@ class GenreTests(unittest.TestCase):
     def test_all_families(self):
         for genre in ("rock","metal","punk","pop","jazz","blues","folk","country","soul","funk","roots"):
             self.assertIn(genre,classify([self.evidence(genre)])["genres"])
+    def test_exact_structured_metadata_music_aliases(self):
+        expected = {
+            "rock music": "rock", "heavy metal music": "metal",
+            "punk music": "punk", "pop music": "pop", "jazz music": "jazz",
+            "blues music": "blues", "folk music": "folk",
+            "soul music": "soul", "funk music": "funk",
+        }
+        for label, genre in expected.items():
+            self.assertEqual(classify([self.evidence(label)])["genres"], [genre])
 
 class StructuredTests(unittest.TestCase):
     def parse(self,node):

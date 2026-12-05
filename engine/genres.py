@@ -11,16 +11,16 @@ def normalize(value):
     return " ".join(re.sub(r"[-‐‑–—_/]+"," ",value).split())
 
 FAMILIES = {
-"rock":"rock|classic rock|hard rock|alternative rock|indie rock|progressive rock|psychedelic rock|garage rock|stoner rock|art rock|noise rock|post rock|southern rock|blues rock|folk rock|country rock|pop rock|gothic rock|grunge|rockabilly",
-"metal":"metal|heavy metal|thrash metal|death metal|black metal|doom metal|power metal|progressive metal|sludge metal|symphonic metal|folk metal|industrial metal|alternative metal|nu metal|metalcore|deathcore|grindcore",
-"punk":"punk|punk rock|hardcore punk|post punk|pop punk|anarcho punk|garage punk|ska punk|crust punk|street punk|emo punk",
-"pop":"pop|indie pop|art pop|power pop|synth pop|dream pop|electropop|chamber pop|pop rock|pop punk|sophisti pop|dance pop|k pop|j pop",
-"jazz":"jazz|bebop|hard bop|post bop|cool jazz|free jazz|avant garde jazz|modal jazz|contemporary jazz|smooth jazz|vocal jazz|jazz fusion|jazz rock|jazz funk|spiritual jazz|latin jazz|nu jazz|gypsy jazz",
-"blues":"blues|electric blues|acoustic blues|delta blues|chicago blues|country blues|contemporary blues|blues rock|soul blues|piedmont blues|texas blues|jump blues",
-"folk":"folk|traditional folk|contemporary folk|folk rock|indie folk|folk pop|folk metal|freak folk|psychedelic folk|celtic folk|acoustic folk",
+"rock":"rock|rock music|classic rock|hard rock|alternative rock|indie rock|progressive rock|psychedelic rock|garage rock|stoner rock|art rock|noise rock|post rock|southern rock|blues rock|folk rock|country rock|pop rock|gothic rock|grunge|rockabilly",
+"metal":"metal|heavy metal|heavy metal music|thrash metal|death metal|black metal|doom metal|power metal|progressive metal|sludge metal|symphonic metal|folk metal|industrial metal|alternative metal|nu metal|metalcore|deathcore|grindcore",
+"punk":"punk|punk music|punk rock|hardcore punk|post punk|pop punk|anarcho punk|garage punk|ska punk|crust punk|street punk|emo punk",
+"pop":"pop|pop music|indie pop|art pop|power pop|synth pop|dream pop|electropop|chamber pop|pop rock|pop punk|sophisti pop|dance pop|k pop|j pop",
+"jazz":"jazz|jazz music|bebop|hard bop|post bop|cool jazz|free jazz|avant garde jazz|modal jazz|contemporary jazz|smooth jazz|vocal jazz|jazz fusion|jazz rock|jazz funk|spiritual jazz|latin jazz|nu jazz|gypsy jazz",
+"blues":"blues|blues music|electric blues|acoustic blues|delta blues|chicago blues|country blues|contemporary blues|blues rock|soul blues|piedmont blues|texas blues|jump blues",
+"folk":"folk|folk music|traditional folk|contemporary folk|folk rock|indie folk|folk pop|folk metal|freak folk|psychedelic folk|celtic folk|acoustic folk",
 "country":"country|country music|traditional country|outlaw country|alternative country|alt country|country rock|country pop|honky tonk|western swing|bluegrass",
-"soul":"soul|neo soul|deep soul|southern soul|northern soul|psychedelic soul|modern soul|soul blues|rhythm and blues|r&b|contemporary r&b|gospel soul",
-"funk":"funk|jazz funk|funk rock|psychedelic funk|deep funk|p funk|boogie funk",
+"soul":"soul|soul music|neo soul|deep soul|southern soul|northern soul|psychedelic soul|modern soul|soul blues|rhythm and blues|r&b|contemporary r&b|gospel soul",
+"funk":"funk|funk music|jazz funk|funk rock|psychedelic funk|deep funk|p funk|boogie funk",
 "roots":"roots|roots music|roots rock|americana|bluegrass|cajun|zydeco|old time|appalachian folk|alt country|alternative country|rockabilly"}
 STYLE_MAP={}
 for family, styles in FAMILIES.items():

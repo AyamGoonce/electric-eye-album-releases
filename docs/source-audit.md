@@ -19,3 +19,14 @@ One runner, sequential source requests, bounded timeouts and retry counts, cache
 ## Source state
 audit_pending -> permitted -> adapter_tested -> shadow_validated -> enabled
 manual_only and blocked cannot be enabled. Document evidence and reviewer decision for each transition.
+
+## Direct catalogue decisions — 2026-12-05
+
+- ECM: adapter-tested against the official public shop. The bounded adapter
+  retains catalogue metadata and follows at most 40 eligible current/future
+  product links for exact dates, one request per second. Dates remain German
+  territorial claims. A valid empty current/future result is not a failure.
+- Matador and 4AD: blocked. Their official shops contain valuable structured
+  release metadata in an interactive browser, but bounded non-browser access
+  receives an AWS WAF challenge. No challenge bypass or browser scraping is
+  implemented; revisit only with documented permission or an official feed/API.

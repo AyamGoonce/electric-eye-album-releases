@@ -35,6 +35,16 @@ class RegistryTests(unittest.TestCase):
         results = {"Source": {"status": "complete", "rows": []}}
         self.assertEqual(validate_shadow_coverage([source], results), results)
 
+    def test_date_evidence_configuration_is_strict(self):
+        source = self.source()
+        source["date_evidence"] = {
+            "kind": "official_release", "authority": "primary", "territory": "US",
+        }
+        self.assertEqual(validate_registry([source]), [source])
+        source["date_evidence"]["authority"] = "retailer"
+        with self.assertRaises(ValueError):
+            validate_registry([source])
+
 
 if __name__ == "__main__":
     unittest.main()

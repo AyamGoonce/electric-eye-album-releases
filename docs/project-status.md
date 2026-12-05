@@ -361,7 +361,7 @@ official-label sources, source-native metadata, MusicBrainz release-level
 label-info and Wikidata metadata converge through an identifier-keyed cache.
 The schema preserves multiple labels, territories, imprints and catalogue
 numbers with exact alias normalization and claim-level provenance; non-label
-commercial entities are rejected. Export schema version 3 exposes flattened
+commercial entities are rejected. Export schema version 4 exposes flattened
 integration fields and structured assignments, while diagnostics report label,
 verified-label, catalogue-number and artwork coverage. Missing metadata does
 not affect discovery, assessment or retention, and the normal build never
@@ -373,10 +373,34 @@ one identifier remains retryable after a provider-side 503. MusicBrainz's
 special-purpose `[no label]` entity is explicitly rejected and is not counted
 as label coverage.
 
+The current backend batch adds source-owned typed date and album-genre
+evidence, territorial date projections and classified date history for
+postponements, advancements and removals. Exact artist/title/type/date matches
+between a provisional record and one authoritative release-group record now
+enter a durable review queue; only an explicit reviewed resolution can merge
+them, preserving redirects and stable downstream identity. JSON-LD and
+Wikidata album genres can therefore classify records when their structured
+claim maps unambiguously to the controlled taxonomy, while unknown or
+multi-bucket styles remain visible for research.
+
+ECM is the first dedicated direct label-catalogue adapter. Its official shop is
+parsed for artist, title, catalogue number, product link, release month and
+label-hosted artwork; exact dates come from a bounded set of product pages and
+are retained as German territorial claims. The 2026-12-05 bounded inspection
+found 37 catalogue cards but no December-or-later listing, so a zero-current
+result is valid. Matador and 4AD were moved from pending to blocked because
+their otherwise useful official shops return an AWS WAF challenge to bounded
+non-browser requests; the backend does not bypass that control. Registry state
+is now 57 audit-pending, 57 adapter-tested, 6 shadow-validated, 15 manual-only
+and 3 blocked (81 of 138 sources dispositioned; 63 automated adapters).
+
 ## Blockers and deferred work
 
-- 60 providers still need official endpoint, terms/feed, date-semantics and
+- 57 providers still need official endpoint, terms/feed, date-semantics and
   access qualification. Reachability and robots permission are not sufficient.
+- Matador and 4AD have rich direct catalogues but are blocked by an AWS WAF
+  challenge for bounded machine access. They require documented permission or
+  an official API/feed, not an access-control workaround.
 - `SmoothJazz` has a parseable new-music feed but no established dated yield;
   its structurally unusable press feed remains documented under
   `deferred_feeds` and must not be reactivated without an identity-safe parser.

@@ -12,6 +12,9 @@ from engine.announcements import summarize_announcements
 from engine.calendar_feed import parse_calendar
 from engine.feeds import parse_feed
 from engine.listenbrainz import parse_fresh_releases
+from engine.ecm_catalogue import candidate as ecm_candidate
+from engine.ecm_catalogue import parse_catalogue as parse_ecm_catalogue
+from engine.ecm_catalogue import parse_product_date as parse_ecm_product_date
 from engine.musicrow import parse_monthly
 from engine.structured import parse_albums
 from engine.wikidata import discover as discover_wikidata
@@ -280,6 +283,32 @@ def build_adapters(*, read, pause, expired=lambda: False,
                 "errors": failures,"initial_error":result.get("error"),
                 **({"error":"; ".join(failures)} if failures else {})}
 
+    def ecm_catalogue(source):
+        endpoint = source["audit"]["endpoint"]
+        products = parse_ecm_catalogue(read(endpoint), today=today)
+        maximum = source.get("max_detail_requests", 40)
+        if isinstance(maximum, bool) or not isinstance(maximum, int) or not 1 <= maximum <= 40:
+            raise ValueError("Invalid ECM detail request budget")
+        selected = products[:maximum]
+        rows = []
+        failures = []
+        for item in selected:
+            if expired():
+                failures.append(item["source_url"] + ": deferred")
+                continue
+            try:
+                release_date = parse_ecm_product_date(read(item["source_url"]))
+                rows.append(ecm_candidate(item, release_date))
+            except Exception as exc:
+                failures.append(item["source_url"] + ": " + type(exc).__name__)
+            pause(1)
+        incomplete = len(products) > maximum or bool(failures)
+        return {"status": "partial" if incomplete else "complete",
+                "rows": normalized(rows, source, "official_catalogue"),
+                "catalogue_count": len(products), "detail_failures": failures,
+                **({"error": "ECM catalogue detail coverage incomplete"}
+                   if incomplete else {})}
+
     return {"rss": rss, "ical": ical, "jsonld": jsonld,
             "musicrow": musicrow, "listenbrainz": listenbrainz,
-            "wikidata": wikidata}
+            "wikidata": wikidata, "ecm_catalogue": ecm_catalogue}

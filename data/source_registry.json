@@ -986,24 +986,40 @@
       "url": "https://matadorrecords.com/",
       "genre": "rock",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "blocked",
       "enabled": false,
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-05",
+        "status": "access_controlled",
+        "url": "https://shop.matadorrecords.com/label/27699-matador",
+        "references": [
+          "https://matadorrecords.com/",
+          "https://shop.matadorrecords.com/label/27699-matador",
+          "https://shop.matadorrecords.com/robots.txt"
+        ],
+        "notes": "The official catalogue exposes useful artist, title, date, catalogue and artwork metadata in an interactive browser, but bounded non-browser requests receive an AWS WAF challenge (HTTP 202). Do not automate or bypass the access control."
+      },
+      "notes": "Direct official catalogue is structurally valuable but machine access is blocked by an anti-bot challenge. Retain for later permission or documented API review."
     },
     {
       "name": "4AD",
       "url": "https://4ad.com/",
       "genre": "rock",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "blocked",
       "enabled": false,
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-05",
+        "status": "access_controlled",
+        "url": "https://shop.4ad.com/new-releases",
+        "references": [
+          "https://4ad.com/",
+          "https://shop.4ad.com/new-releases",
+          "https://shop.4ad.com/robots.txt"
+        ],
+        "notes": "The official catalogue exposes useful artist, title, date, catalogue and artwork metadata in an interactive browser, but bounded non-browser requests receive an AWS WAF challenge (HTTP 202). Do not automate or bypass the access control."
+      },
+      "notes": "Direct official catalogue is structurally valuable but machine access is blocked by an anti-bot challenge. Retain for later permission or documented API review."
     },
     {
       "name": "Domino",
@@ -1466,12 +1482,50 @@
       "url": "https://ecmrecords.com/",
       "genre": "jazz",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "adapter_tested",
       "enabled": false,
+      "adapter": "ecm_catalogue",
+      "max_detail_requests": 40,
+      "label_identity": {
+        "name": "ECM Records",
+        "official_label_url": "https://ecmrecords.com/",
+        "catalogue_url": "https://ecmrecords.com/Shop/"
+      },
+      "date_evidence": {
+        "kind": "official_release",
+        "authority": "primary",
+        "territory": "DE"
+      },
+      "audit": {
+        "date": "2026-12-05",
+        "permission_confirmed": true,
+        "cost": 0,
+        "endpoint": "https://ecmrecords.com/Shop/",
+        "references": [
+          "https://ecmrecords.com/Shop/",
+          "https://ecmrecords.com/robots.txt",
+          "https://ecmrecords.com/terms/"
+        ],
+        "role": "official public label catalogue with bounded product-detail date verification",
+        "shadow": {
+          "status": "complete",
+          "catalogue_cards": 37,
+          "candidates": 0,
+          "validation": "bounded live parse on 2026-12-05; no December-or-later cards were listed"
+        }
+      },
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-05",
+        "status": "catalogue_validated",
+        "url": "https://ecmrecords.com/Shop/",
+        "references": [
+          "https://ecmrecords.com/Shop/",
+          "https://ecmrecords.com/robots.txt",
+          "https://ecmrecords.com/terms/"
+        ],
+        "notes": "The official shop exposes artist, title, catalogue number, month, product URL and label-hosted cover URL. Product pages expose exact release dates. Robots permits the shop and product paths; purchase terms contain no automated-access prohibition. The adapter limits detail requests and treats conflicting or missing exact dates as unresolved."
+      },
+      "notes": "Direct official catalogue integration. Empty current/future yield is valid when the catalogue has no card in the current or a later month. Territory is retained as DE and is not promoted to a worldwide date."
     },
     {
       "name": "ACT",

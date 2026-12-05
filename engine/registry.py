@@ -67,6 +67,18 @@ def validate_registry(sources):
             _url(label.get("official_label_url"), "official label URL for " + name)
             if label.get("catalogue_url"):
                 _url(label["catalogue_url"], "label catalogue URL for " + name)
+        date_evidence = source.get("date_evidence")
+        if date_evidence is not None:
+            if (not isinstance(date_evidence, dict) or
+                    set(date_evidence) - {"kind", "authority", "territory",
+                                          "origin_id"} or
+                    date_evidence.get("kind") != "official_release" or
+                    date_evidence.get("authority") not in {"primary", "editorial"}):
+                raise ValueError("Invalid date evidence configuration for " + name)
+            for field in ("territory", "origin_id"):
+                if field in date_evidence and (not isinstance(date_evidence[field], str)
+                                               or not date_evidence[field].strip()):
+                    raise ValueError("Invalid date evidence configuration for " + name)
     return sources
 
 

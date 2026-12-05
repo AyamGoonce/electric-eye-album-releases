@@ -61,7 +61,8 @@ def snapshot(repo, source_ref, index_ref):
         artists.append({"name": name, "slug": slug, "aliases": row.get("aliases") or [],
                         "alternate_spellings": row.get("alternateSpellings") or [],
                         "musicbrainz_id": row.get("musicBrainzId"),
-                        "ambiguity": row.get("ambiguityClass"), "evidence": evidence, "review": review})
+                        "ambiguity": row.get("ambiguityClass"), "evidence": evidence, "review": review,
+                        "has_direct_articles": bool(row.get("directSubjectArticleCount") or row.get("reviewedArticleIds"))})
     return {"schema_version": 1, "source_revision": source_sha, "index_revision": index_sha, "artists": artists}
 
 
@@ -86,7 +87,7 @@ def match(record, cache):
     if len(matches) != 1:
         return None
     row, id_match = matches[0]
-    return {"artist_url": "https://archive.electriceyerock.com/artist/" + quote(row["slug"], safe="") + "/" if row["slug"] else None,
+    return {"artist_url": "https://archive.electriceyerock.com/artist/" + quote(row["slug"], safe="") + "/" if row["slug"] and id_match and row.get("has_direct_articles") else None,
             "match_status": "identifier_confirmed" if id_match else "provisional_name",
             "evidence": row["evidence"]}
 

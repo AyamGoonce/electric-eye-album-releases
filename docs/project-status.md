@@ -1,5 +1,18 @@
 # Project status
 
+## Artist link safety (2026-12-06)
+
+Electric Eye artist URLs now require a matching MusicBrainz identifier and an
+indexed direct or reviewed article association. Prior name-only URL matches
+were provisional and must not be used as live artist links. Re-enriching the
+197-record shadow inventory retains 12 provisional matches but exports zero
+verified Electric Eye artist URLs. The refreshed snapshot contains 418
+identities with usable style evidence after the taxonomy expansion.
+On 2026-12-06 in Paris, the same shadow inventory contains 174 dated
+upcoming records, of which 62 have classified genres (35.63%); the lower
+upcoming total reflects dates passing, not deletion. A local publication
+rehearsal passed with the corrected link gate.
+
 ## Explicit subscription genres (2026-12-05)
 
 HeavyMusicGuide's publisher-advertised calendar subscription supplies an
@@ -91,19 +104,17 @@ not production-ready or editorially verified.
 Current registry state:
 
 - Total registered: 138
-- Access-approved: 63 (62 feed/API/calendar sources plus the resource-deferred MusicBrainz JSON dataset)
-- Adapter assigned and tested against live transport: 62
-- Additional offline importer format-tested but resource-deferred: 1
-- Successfully shadow-validated: 6
-- Adapter-tested: 56
-- Latest unified-shadow result: 62 complete, 76 gated, 0 partial, 0 failed
+- Automated adapter sources: 63
+- Successfully shadow-validated: 5
+- Adapter-tested: 58
+- Last successful unified-shadow result: 63 complete, 75 gated, 0 partial, 0 failed
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
-- Resource-blocked: 1 (`MusicBrainz core data dumps`)
+- Blocked: 3 (`Matador`, `4AD`, `MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
-- Manual-only: 15 (`Bandcamp Daily`, `AllMusic`, `Uncut`, `NME`, `Sputnikmusic`, `Album of the Year`, `International Anthem`, `New West`, `Merge`, `Partisan`, `Epitaph`, `Relapse`, `Fat Wreck Chords`, `Season of Mist`, `Acid Jazz`)
-- Audit/qualification pending: 60
-- Registry entries with a final automated, manual or blocked disposition: 78
-- Remaining before every registry entry is integrated or justified: 60
+- Manual-only: 18
+- Audit/qualification pending: 54
+- Registry entries with an automated, manual or blocked disposition: 84
+- Remaining before every registry entry is integrated or justified: 54
 
 The eleven sources added in this batch are Stereogum, Heavy Music HQ, Decibel,
 Dying Scene, Prog Report, Jazzfuel, Blues Blast, KLOF Mag, Saving Country

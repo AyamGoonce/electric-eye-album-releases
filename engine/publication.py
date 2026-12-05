@@ -58,6 +58,12 @@ def _upcoming(export, as_of):
                for row in export["releases"])
 
 
+def _validate_public_links(export):
+    for row in export["releases"]:
+        if row.get("electric_eye_artist_url") and (row.get("electric_eye_artist_match") or {}).get("match_status") != "identifier_confirmed":
+            raise ValueError("Publication contains an unverified Electric Eye artist link")
+
+
 def verify(root, generation):
     root = Path(root)
     if not isinstance(generation, str) or not ID.fullmatch(generation):
@@ -71,6 +77,7 @@ def verify(root, generation):
     if len(payload) != manifest["bytes"] or sha256(payload).hexdigest() != generation:
         raise ValueError("Publication checksum mismatch")
     export = validate_export(json.loads(payload))
+    _validate_public_links(export)
     if export["schema_version"] != manifest["export_schema"] or export["generated_at"] != manifest["generated_at"]:
         raise ValueError("Publication manifest does not match export")
     return {"manifest": manifest, "export": export}
@@ -103,6 +110,7 @@ def publish(checkpoint_root, publication_root):
         if checkpoint is None:
             raise ValueError("No valid checkpoint to publish")
         export = checkpoint["export"]
+        _validate_public_links(export)
         previous = current(root)
         as_of = datetime.fromisoformat(export["generated_at"]).astimezone(ZoneInfo("Europe/Paris")).date().isoformat()
         count = _upcoming(export, as_of)

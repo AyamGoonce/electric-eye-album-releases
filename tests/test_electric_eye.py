@@ -10,6 +10,7 @@ class ElectricEyeTests(unittest.TestCase):
     def setUp(self):
         self.row = {"name": "The Example", "slug": "the-example", "aliases": ["Example"],
                     "alternate_spellings": [], "musicbrainz_id": "artist-id",
+                    "has_direct_articles": True,
                     "ambiguity": "distinctive", "evidence": [{"label": "jazz",
                     "scope": "artist", "audited": True, "source_url": "https://example.org/evidence"}]}
         self.cache = {"schema_version": 1, "artists": [self.row]}
@@ -17,10 +18,14 @@ class ElectricEyeTests(unittest.TestCase):
     def test_exact_alias_and_identifier_conflicts(self):
         record = {"identity": {"artist": "Example", "artist_ids": []}}
         self.assertEqual(match(record, self.cache)["match_status"], "provisional_name")
+        self.assertIsNone(match(record, self.cache)["artist_url"])
         record["identity"]["artist_ids"] = ["different"]
         self.assertIsNone(match(record, self.cache))
         record["identity"]["artist_ids"] = ["artist-id"]
         self.assertEqual(match(record, self.cache)["match_status"], "identifier_confirmed")
+        self.assertEqual(match(record, self.cache)["artist_url"], "https://archive.electriceyerock.com/artist/the-example/")
+        self.row["has_direct_articles"] = False
+        self.assertIsNone(match(record, self.cache)["artist_url"])
         self.cache["artists"].append(dict(self.row, slug="another"))
         self.assertIsNone(match(record, self.cache))
 

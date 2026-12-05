@@ -95,3 +95,14 @@ class PublicationTests(unittest.TestCase):
             publish(self.checkpoint, self.publication)
         self.assertEqual(current(self.publication)["manifest"]["generation"], first)
 
+    def test_provisional_artist_url_cannot_be_published(self):
+        from engine.checkpoint import load_current
+        self.make_checkpoint(5)
+        state = load_current(self.checkpoint)["state"]
+        record = next(iter(state["records"].values()))
+        url = "https://archive.electriceyerock.com/artist/example/"
+        record["enrichment"] = {"electric_eye_artist_url": url, "electric_eye_artist_match": {"artist_url": url, "match_status": "provisional_name", "evidence": []}}
+        create_checkpoint(self.checkpoint, state, build_export(state, generated_at="2026-12-06T10:00:00+01:00"))
+        with self.assertRaisesRegex(ValueError, "unverified Electric Eye"):
+            publish(self.checkpoint, self.publication)
+

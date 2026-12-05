@@ -189,6 +189,8 @@ The cache records both commit hashes and reviewed evidence. Exact names and
 index aliases require a unique match; conflicting MusicBrainz IDs and ambiguous
 identities are rejected. Name-only matches and their styles are provisional
 hints, while matching MusicBrainz IDs can support an artist classification.
+An Electric Eye artist URL is exported only when that identifier is confirmed
+and the published index records a direct or reviewed article association.
 Combined concert-display genre buckets are not split into invented genres.
 Schema 6 exports the Electric Eye artist URL when present, match details and
 genre classifications with album/artist scope, source and confidence level.

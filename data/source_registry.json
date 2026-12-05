@@ -1182,12 +1182,23 @@
       "url": "https://relapse.com/",
       "genre": "metal",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "manual_only",
       "enabled": false,
+      "audit": {
+        "date": "2026-12-05",
+        "references": [
+          "https://www.relapse.com/policies/terms-of-service"
+        ]
+      },
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-05",
+        "status": "automation_restricted",
+        "references": [
+          "https://www.relapse.com/policies/terms-of-service"
+        ],
+        "notes": "The current official terms expressly prohibit spidering, crawling or scraping the site or its content. No automated endpoint is configured."
+      },
+      "notes": "Manual reference only. Do not automate without express authorization."
     },
     {
       "name": "Season of Mist",
@@ -1313,12 +1324,27 @@
       "url": "https://fatwreck.com/",
       "genre": "punk",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "manual_only",
       "enabled": false,
+      "audit": {
+        "date": "2026-12-05",
+        "references": [
+          "https://fatwreck.com/policies/terms-of-service",
+          "https://fatwreck.com/robots.txt"
+        ]
+      },
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-05",
+        "status": "automation_restricted",
+        "url": "https://fatwreck.com/blogs/news.atom",
+        "references": [
+          "https://fatwreck.com/policies/terms-of-service",
+          "https://fatwreck.com/robots.txt",
+          "https://fatwreck.com/blogs/news.atom"
+        ],
+        "notes": "The publisher-hosted Atom feed is reachable, but the current official terms expressly prohibit spidering, crawling or scraping the site or its content. Reachability and robots allowance do not override the terms."
+      },
+      "notes": "Manual reference only. Do not automate without express authorization."
     },
     {
       "name": "Pure Noise",

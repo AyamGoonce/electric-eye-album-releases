@@ -1,5 +1,17 @@
 # Project status
 
+## Explicit subscription genres (2026-12-05)
+
+HeavyMusicGuide's publisher-advertised calendar subscription supplies an
+explicit `CATEGORIES` value per release. The qualified adapter now retains
+these as source-supplied album-level evidence; generic calendars do not gain
+this behavior. An isolated live refresh returned 59 records, all with usable
+categories. Against a copy of the validated 197-record inventory, 59 records
+were newly classified: total coverage is 62/197 (31.47%), or 62/186 (33.33%)
+among dated upcoming records. Source identity and existing records remained
+stable. This source is qualified for shadow subscription use only; public
+redistribution rights remain unresolved. Further coverage is required.
+
 ## Genre scheduling and coverage diagnostics (2026-12-05)
 
 The incremental MusicBrainz queue seeds existing positive and negative cache

@@ -11,8 +11,8 @@ def normalize(value):
     return " ".join(re.sub(r"[-‐‑–—_/]+"," ",value).split())
 
 FAMILIES = {
-"rock":"rock|rock music|classic rock|hard rock|alternative rock|indie rock|progressive rock|psychedelic rock|garage rock|stoner rock|art rock|noise rock|post rock|southern rock|blues rock|folk rock|country rock|pop rock|gothic rock|grunge|rockabilly",
-"metal":"metal|heavy metal|heavy metal music|thrash metal|death metal|black metal|melodic black metal|doom metal|power metal|progressive metal|sludge metal|symphonic metal|folk metal|industrial metal|alternative metal|nu metal|metalcore|deathcore|grindcore",
+"rock":"rock|rock music|classic rock|hard rock|alternative rock|indie rock|progressive rock|psychedelic rock|garage rock|stoner rock|stoner rock / metal|art rock|noise rock|post rock|southern rock|blues rock|folk rock|country rock|pop rock|gothic rock|grunge|rockabilly",
+"metal":"metal|heavy metal|heavy metal music|thrash metal|death metal|black metal|melodic black metal|doom metal|power metal|progressive metal|sludge metal|gothic metal|post metal|stoner rock / metal|symphonic metal|folk metal|industrial metal|alternative metal|nu metal|metalcore|deathcore|grindcore",
 "punk":"punk|punk music|punk rock|hardcore punk|post punk|pop punk|anarcho punk|garage punk|ska punk|crust punk|street punk|emo punk",
 "pop":"pop|pop music|indie pop|art pop|power pop|synth pop|dream pop|electropop|chamber pop|pop rock|pop punk|sophisti pop|dance pop|k pop|j pop",
 "jazz":"jazz|jazz music|bebop|hard bop|post bop|cool jazz|free jazz|avant garde jazz|modal jazz|contemporary jazz|smooth jazz|vocal jazz|jazz fusion|jazz rock|jazz funk|spiritual jazz|latin jazz|nu jazz|gypsy jazz",

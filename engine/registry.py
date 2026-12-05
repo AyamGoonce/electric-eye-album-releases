@@ -56,6 +56,8 @@ def validate_registry(sources):
                 for feed in feeds:
                     _url(feed.get("url") if isinstance(feed, dict) else None,
                          "feed URL for " + name)
+        if source.get("calendar_categories") is not None and (source.get("adapter") != "ical" or source.get("calendar_categories") != "album_genre" or (source.get("audit") or {}).get("permission_confirmed") is not True):
+            raise ValueError("Invalid calendar genre qualification for " + name)
         label = source.get("label_identity")
         if label is not None:
             if (source.get("kind") != "label" or not isinstance(label, dict)

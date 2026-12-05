@@ -1,5 +1,12 @@
 # Source qualification
 
+HeavyMusicGuide's advertised upcoming calendar explicitly supplies a genre in
+each release event's `CATEGORIES` field. On 2026-12-05 a single bounded live
+subscription returned 59 records and all 59 categories mapped to the genre
+taxonomy. This qualifies the field as source-supplied release evidence for
+shadow research; it does not extend the existing subscription permission to
+public redistribution or other site pages.
+
 All registry entries start disabled. Discovery, verification, and editorial evidence are distinct roles.
 
 ## Qualification gate

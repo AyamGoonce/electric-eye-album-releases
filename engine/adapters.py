@@ -200,7 +200,8 @@ def build_adapters(*, read, pause, expired=lambda: False,
         endpoint = source["audit"]["endpoint"]
         genre = source.get("genre")
         result = parse_calendar(read(endpoint), endpoint, provider=source["name"],
-                                genre_hints=(() if genre in {None, "general"} else (genre,)))
+                                genre_hints=(() if genre in {None, "general"} else (genre,)),
+                                categories_are_album_genres=source.get("calendar_categories") == "album_genre")
         result["rows"] = normalized(result["rows"], source, "calendar_subscription")
         pause(2)
         return result

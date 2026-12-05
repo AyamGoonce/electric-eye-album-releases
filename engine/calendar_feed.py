@@ -2,7 +2,7 @@
 from datetime import datetime
 import re
 
-def parse_calendar(text, source_url, *, provider="HeavyMusicGuide", genre_hints=("metal",)):
+def parse_calendar(text, source_url, *, provider="HeavyMusicGuide", genre_hints=("metal",), categories_are_album_genres=False):
     if len(text)>5_000_000 or "BEGIN:VCALENDAR" not in text or "END:VCALENDAR" not in text:
         raise ValueError("Invalid calendar")
     lines=re.sub(r"\r?\n[ \t]","",text).splitlines()
@@ -28,7 +28,12 @@ def parse_calendar(text, source_url, *, provider="HeavyMusicGuide", genre_hints=
                     raise ValueError("Missing UID")
                 if uid not in seen:
                     seen.add(uid)
-                    rows.append({"source":provider,"source_id":uid,"artist":parts[0].strip(),"title":parts[1].strip(),"date":day,"source_url":source_url,"verification":"candidate","genre_hints":list(genre_hints)})
+                    row={"source":provider,"source_id":uid,"artist":parts[0].strip(),"title":parts[1].strip(),"date":day,"source_url":source_url,"verification":"candidate","genre_hints":list(genre_hints)}
+                    if categories_are_album_genres and event.get("CATEGORIES"):
+                        categories = re.split(r"(?<!\\),", event["CATEGORIES"])
+                        row["genre_evidence"] = [{"label": value.replace(r"\,", ",").replace(r"\;", ";").strip(), "scope": "album", "audited": True, "source_url": source_url}
+                                                 for value in categories if value.strip()]
+                    rows.append(row)
             except (KeyError,ValueError):
                 errors+=1
             event=None

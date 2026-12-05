@@ -2757,6 +2757,7 @@
       "status": "shadow_validated",
       "enabled": false,
       "adapter": "ical",
+      "calendar_categories": "album_genre",
       "audit": {
         "date": "2026-12-04",
         "permission_confirmed": true,

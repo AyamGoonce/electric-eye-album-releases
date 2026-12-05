@@ -1,5 +1,15 @@
 # Project status
 
+## Portable state snapshot (2026-12-06)
+
+An immutable local runtime bundle now captures a verified checkpoint with the
+genre queue, genre cache, label/artwork cache and Electric Eye snapshot.
+Checksums and checkpoint cross-file consistency are verified on capture and
+restore; restore refuses to overwrite an existing destination. An isolated
+204-record state and 241 queue jobs were captured and restored successfully.
+The bundle is local only: durable remote transport, workflow integration,
+Apple caches and independent backup retention remain outstanding.
+
 ## ListenBrainz release-tag retention (2026-12-06)
 
 The fresh-release response exposes `release_tags`, previously discarded.

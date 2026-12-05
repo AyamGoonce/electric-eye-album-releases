@@ -63,6 +63,18 @@ future remote publisher must separately implement serialized writes, durable
 storage, conditional/atomic pointer promotion and post-upload verification.
 The inactive workflow does not yet provide those guarantees.
 
+`python -m engine.runtime_bundle capture --bundle-root <directory>
+--checkpoint-root <checkpoint-root> --genre-queue <queue.json>` snapshots the
+verified current checkpoint together with genre queue/cache, release metadata
+cache and Electric Eye snapshot into a checksummed immutable local bundle.
+`verify --bundle-root <directory> --generation <sha256>` validates every
+file and the checkpoint's cross-file consistency. `restore --bundle-root
+<directory> --generation <sha256> --destination <new-directory>` restores
+the bundle without overwriting existing state. The restored checkpoint and
+caches live in `checkpoint/` and `cache/` respectively; subsequent commands
+must point to those paths explicitly. Bundle transport, remote retention and
+the production workflow's backup/restore integration remain unfinished.
+
 ## Persistent inventory
 
 Inventory schema version 1 stores:

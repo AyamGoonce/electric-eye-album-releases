@@ -18,19 +18,19 @@ not production-ready or editorially verified.
 Current registry state:
 
 - Total registered: 138
-- Access-approved: 62 (61 feed/API/calendar sources plus the resource-deferred MusicBrainz JSON dataset)
-- Adapter assigned and tested against live transport: 61
+- Access-approved: 63 (62 feed/API/calendar sources plus the resource-deferred MusicBrainz JSON dataset)
+- Adapter assigned and tested against live transport: 62
 - Additional offline importer format-tested but resource-deferred: 1
 - Successfully shadow-validated: 6
-- Adapter-tested: 55
+- Adapter-tested: 56
 - Latest unified-shadow result: 61 complete, 77 gated, 0 partial, 0 failed
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
 - Resource-blocked: 1 (`MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
 - Manual-only: 14 (`Bandcamp Daily`, `AllMusic`, `Uncut`, `NME`, `Sputnikmusic`, `Album of the Year`, `International Anthem`, `New West`, `Merge`, `Partisan`, `Epitaph`, `Relapse`, `Fat Wreck Chords`, `Season of Mist`)
-- Audit/qualification pending: 62
-- Registry entries with a final automated, manual or blocked disposition: 76
-- Remaining before every registry entry is integrated or justified: 62
+- Audit/qualification pending: 61
+- Registry entries with a final automated, manual or blocked disposition: 77
+- Remaining before every registry entry is integrated or justified: 61
 
 The eleven sources added in this batch are Stereogum, Heavy Music HQ, Decibel,
 Dying Scene, Prog Report, Jazzfuel, Blues Blast, KLOF Mag, Saving Country
@@ -158,6 +158,13 @@ Season of Mist is also `manual_only`. Its international terms permit only
 personal, noncommercial use and prohibit reproduction of its catalogue or
 database; its North American store terms additionally prohibit automated
 extraction and agentic-AI access. The identified catalogue is not collected.
+
+Metal Blade is now adapter-tested through the RSS feed explicitly advertised
+by its official homepage. A bounded 50-item parse completed with no malformed
+entries. The expanded conservative label-headline grammar extracted seven
+album candidates, five with explicit 2027 dates, while four incomplete album
+announcements remained in research. This validates discovery only; dates are
+still unverified and the source is not production-enabled.
 
 ## Implementation state
 
@@ -332,7 +339,7 @@ records and 40 research items, with no publication or website mutation.
 
 ## Blockers and deferred work
 
-- 62 providers still need official endpoint, terms/feed, date-semantics and
+- 61 providers still need official endpoint, terms/feed, date-semantics and
   access qualification. Reachability and robots permission are not sufficient.
 - `SmoothJazz` has a parseable new-music feed but no established dated yield;
   its structurally unusable press feed remains documented under

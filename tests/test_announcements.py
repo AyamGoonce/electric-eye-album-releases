@@ -40,3 +40,25 @@ class AnnouncementTests(unittest.TestCase):
         self.assertIsNone(triage("Artist announces album ‘Example’ out January 15, 2027; available February 5, 2027")["date"])
     def test_date_in_title_not_release_date(self):
         self.assertIsNone(triage("Artist announces album ‘Out January 15, 2027’")["date"])
+
+    def test_label_to_release_full_length_construction(self):
+        cases = (
+            ("Tanith: New York Hard Rock Act to Release “Worldview” Full-Length "
+             "February 19th, 2027 on Metal Blade Records", "Tanith", "Worldview",
+             "2027-02-19"),
+            ("Lifesick to Release ‘When Brutality Becomes the Language’ Full-Length "
+             "January 22nd, 2027", "Lifesick",
+             "When Brutality Becomes the Language", "2027-01-22"),
+        )
+        for headline, artist, title, release_date in cases:
+            with self.subTest(headline=headline):
+                result = triage(headline)
+                self.assertEqual(result["status"], "album_candidate")
+                self.assertEqual((result["artist"], result["title"], result["date"]),
+                                 (artist, title, release_date))
+
+    def test_label_to_release_conflicting_dates_remains_undated(self):
+        result = triage("Artist to release ‘Album’ full-length January 15, 2027 "
+                        "or February 5, 2027")
+        self.assertEqual(result["status"], "album_candidate")
+        self.assertIsNone(result["date"])

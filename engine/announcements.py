@@ -8,6 +8,10 @@ ALBUM = re.compile(r"\b(?:album|full[- ]length|long[- ]player|lp|box set|reissue
 FUTURE = re.compile(r"\b(?:announces?|announced|forthcoming|upcoming|to release|due out|out on|set for|pre[- ]?order|unveils?)\b", re.I)
 OTHER = re.compile(r"\b(?:single|music video|tour|festival|concert|gig|remix)\b", re.I)
 PATTERN = re.compile(r"^(?P<artist>.+?)\s+(?:announces?|unveils?|reveals?)\s+(?:(?:their|his|her|a|the|new|forthcoming|upcoming|debut|studio)\s+)*(?:album|full[- ]length|lp)\s*[:–—]?\s*(?P<quote>[\"“‘'])(?P<title>.+?)[\"”’'](?=\s|$|[.,;:])",re.I)
+TO_RELEASE_PATTERN = re.compile(
+    r"^(?P<artist>[^:]+?)(?::.*?)?\s+to release\s+"
+    r"(?P<quote>[\"“‘'])(?P<title>.+?)[\"”’']\s+"
+    r"(?:album|full[- ]length|lp)\s*,?\s*(?P<tail>.*)$", re.I)
 
 def triage(headline):
     text = unicodedata.normalize("NFKC", headline).strip()
@@ -15,6 +19,14 @@ def triage(headline):
         return {"status":"other" if OTHER.search(text) else "unclear"}
     if not FUTURE.search(text):
         return {"status":"review"}
+    direct=TO_RELEASE_PATTERN.search(text)
+    if direct:
+        artist=direct.group("artist").strip()
+        title=direct.group("title").strip()
+        if artist and title:
+            return {"status":"album_candidate","artist":artist,"title":title,
+                    "date":explicit_date_text(direct.group("tail")),
+                    "verification":"candidate"}
     m=PATTERN.search(text)
     if not m:
         return {"status":"album_research"}
@@ -55,6 +67,23 @@ MONTHS.update({k[:3]:v for k,v in list(MONTHS.items())})
 DATE_MARKER = re.compile(r"\b(?:due(?:\s+out)?|out|released|arrives|available|release\s+date\s*:)\s*(?:on\s+)?",re.I)
 DATE_FORMAT = re.compile(r"(?:(\d{4}-\d{2}-\d{2})|(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\.?\s+(\d{4})|([A-Za-z]+)\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4}))\b",re.I)
 
+def _parsed_date(match):
+    if match[1]:
+        return date.fromisoformat(match[1])
+    if match[2]:
+        return date(int(match[4]),MONTHS[match[3].casefold()],int(match[2]))
+    return date(int(match[7]),MONTHS[match[5].casefold()],int(match[6]))
+
+def explicit_date_text(text):
+    """Parse one explicit full date from an already release-scoped suffix."""
+    dates=set()
+    for match in DATE_FORMAT.finditer(text):
+        try:
+            dates.add(_parsed_date(match).isoformat())
+        except (ValueError,KeyError):
+            continue
+    return next(iter(dates)) if len(dates)==1 else None
+
 def explicit_release_date(text):
     dates=set()
     for marker in DATE_MARKER.finditer(text):
@@ -62,13 +91,7 @@ def explicit_release_date(text):
         if not m:
             continue
         try:
-            if m[1]:
-                d=date.fromisoformat(m[1])
-            elif m[2]:
-                d=date(int(m[4]),MONTHS[m[3].casefold()],int(m[2]))
-            else:
-                d=date(int(m[7]),MONTHS[m[5].casefold()],int(m[6]))
-            dates.add(d.isoformat())
+            dates.add(_parsed_date(m).isoformat())
         except (ValueError,KeyError):
             continue
     return next(iter(dates)) if len(dates)==1 else None

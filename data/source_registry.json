@@ -1047,12 +1047,25 @@
       "url": "https://partisanrecords.com/",
       "genre": "rock",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "manual_only",
       "enabled": false,
+      "audit": {
+        "date": "2026-12-05",
+        "references": [
+          "https://partisanrecords.com/",
+          "https://partisanrecords.com/robots.txt"
+        ]
+      },
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-05",
+        "status": "reuse_restricted",
+        "references": [
+          "https://partisanrecords.com/",
+          "https://partisanrecords.com/robots.txt"
+        ],
+        "notes": "The official website terms limit access and use of site materials to personal use and prohibit reproduction, distribution, public display, modification or derivative works for commercial gain without authorization. The robots file contains no rules granting broader reuse rights."
+      },
+      "notes": "Manual reference only. Do not automate or reuse catalogue content without express authorization."
     },
     {
       "name": "Bella Union",
@@ -1275,12 +1288,25 @@
       "url": "https://epitaph.com/",
       "genre": "punk",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "manual_only",
       "enabled": false,
+      "audit": {
+        "date": "2026-12-05",
+        "references": [
+          "https://www.epitaph.com/policies/terms-of-service",
+          "https://www.privacy.epitaph.com/terms"
+        ]
+      },
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-05",
+        "status": "automation_restricted",
+        "references": [
+          "https://www.epitaph.com/policies/terms-of-service",
+          "https://www.privacy.epitaph.com/terms"
+        ],
+        "notes": "Both current official terms surfaces prohibit scraping: the store terms expressly prohibit spidering, crawling and scraping, while the label-wide terms prohibit screen scraping any part of the website."
+      },
+      "notes": "Manual reference only. Do not automate without express authorization."
     },
     {
       "name": "Fat Wreck Chords",

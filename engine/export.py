@@ -1,6 +1,6 @@
 """Deterministic backend export; never filters or publishes editorial choices."""
 from copy import deepcopy
-from datetime import datetime
+from datetime import date, datetime
 import json
 import os
 from pathlib import Path
@@ -10,6 +10,15 @@ from engine.inventory import validate_state
 
 
 SCHEMA_VERSION = 2
+RELEASE_FIELDS = frozenset({
+    "id", "artist", "title", "release_type", "edition", "release_group_id",
+    "artist_ids", "candidate_dates", "verified_date", "verification", "genres",
+    "genre_hints", "unknown_styles", "research_reasons", "assessment", "status",
+    "first_seen", "last_seen", "evidence", "date_history",
+})
+ASSESSMENT_STATUSES = frozenset({
+    "unassessed", "high", "review", "low", "research", "excluded",
+})
 
 
 def _timestamp(value):
@@ -108,6 +117,8 @@ def validate_export(payload):
     if payload["schema_version"] != SCHEMA_VERSION:
         raise ValueError("Unsupported export schema")
     _timestamp(payload["generated_at"])
+    if payload["inventory_updated_at"] is not None:
+        _timestamp(payload["inventory_updated_at"])
     if not isinstance(payload["releases"], list) or not isinstance(
             payload["research_queue"], list) or not isinstance(
             payload["source_health"], dict) or not isinstance(
@@ -120,8 +131,56 @@ def validate_export(payload):
         raise ValueError("Invalid export release count")
     if payload["counts"].get("research_items") != len(payload["research_queue"]):
         raise ValueError("Invalid export research count")
+    if payload["counts"].get("open_research_items") != sum(
+            item.get("status") == "open" for item in payload["research_queue"]):
+        raise ValueError("Invalid export open research count")
+    if payload["counts"].get("sources") != len(payload["source_health"]):
+        raise ValueError("Invalid export source count")
+    for row in payload["releases"]:
+        if set(row) != RELEASE_FIELDS:
+            raise ValueError("Invalid export release fields")
+        if any(not isinstance(row[field], str) or not row[field]
+               for field in ("id", "artist", "title", "release_type", "edition",
+                             "verification", "status", "first_seen", "last_seen")):
+            raise ValueError("Invalid export release")
+        _timestamp(row["first_seen"])
+        _timestamp(row["last_seen"])
+        if datetime.fromisoformat(row["first_seen"]) > datetime.fromisoformat(row["last_seen"]):
+            raise ValueError("Invalid export release chronology")
+        for field in ("artist_ids", "candidate_dates", "genres", "genre_hints",
+                      "unknown_styles", "research_reasons", "evidence", "date_history"):
+            if not isinstance(row[field], list):
+                raise ValueError("Invalid export release collection")
+        for value in row["candidate_dates"]:
+            try:
+                if date.fromisoformat(value).isoformat() != value:
+                    raise ValueError
+            except (TypeError, ValueError) as exc:
+                raise ValueError("Invalid export candidate date") from exc
+        if row["verified_date"] is not None:
+            try:
+                if date.fromisoformat(row["verified_date"]).isoformat() != row["verified_date"]:
+                    raise ValueError
+            except (TypeError, ValueError) as exc:
+                raise ValueError("Invalid export verified date") from exc
+        assessment = row["assessment"]
+        if (not isinstance(assessment, dict) or
+                assessment.get("status") not in ASSESSMENT_STATUSES):
+            raise ValueError("Invalid export assessment")
+    research_ids = [item.get("id") for item in payload["research_queue"]
+                    if isinstance(item, dict)]
+    if (len(research_ids) != len(payload["research_queue"]) or
+            any(not value for value in research_ids) or
+            len(research_ids) != len(set(research_ids))):
+        raise ValueError("Invalid export research identity")
+    if any(not isinstance(run, dict) or run.get("status") not in {
+            "complete", "partial", "failed", "deferred", "not_qualified"}
+           for run in payload["source_health"].values()):
+        raise ValueError("Invalid export source health")
     if set(payload["record_redirects"].values()) - set(ids):
         raise ValueError("Export redirect references missing release")
+    if set(payload["record_redirects"]) & set(ids):
+        raise ValueError("Live export release cannot be a redirect")
     return payload
 
 

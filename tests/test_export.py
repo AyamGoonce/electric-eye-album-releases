@@ -1,3 +1,4 @@
+from copy import deepcopy
 from pathlib import Path
 import tempfile
 import unittest
@@ -70,6 +71,22 @@ class ExportTests(unittest.TestCase):
             write_jsonl(jsonl_path, payload)
             self.assertIn('"schema_version": 2', json_path.read_text())
             self.assertEqual(len(jsonl_path.read_text().splitlines()), 1)
+
+    def test_malformed_contract_fails_validation_before_write(self):
+        payload = build_export(self.state(), generated_at=self.observed)
+        payload["counts"]["sources"] = 99
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "export.json"
+            with self.assertRaisesRegex(ValueError, "source count"):
+                write_json(path, payload)
+            self.assertFalse(path.exists())
+
+        payload = build_export(self.state(), generated_at=self.observed)
+        invalid = deepcopy(payload)
+        invalid["releases"][0].pop("research_reasons")
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(ValueError, "release fields"):
+                write_json(Path(directory) / "export.json", invalid)
 
 
 if __name__ == "__main__":

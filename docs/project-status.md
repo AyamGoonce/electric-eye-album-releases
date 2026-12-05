@@ -1,5 +1,21 @@
 # Project status
 
+## Discovery date boundary (2026-12-06)
+
+Discovery adapters and enrichment-queue release-date prioritization now use
+Europe/Paris rather than the runner's local date. The issue appeared when a
+UTC-hosted shadow ran after midnight in Paris; tests cover that boundary.
+The second retained-data replay preserved all prior IDs with 208 total records
+and 179 dated upcoming records, while Metal Blade remained unavailable.
+
+## Source-shadow retry (2026-12-06)
+
+Unified shadow retry 47582040071 again failed its strict gate because Metal
+Blade was unavailable from the hosted runner. A separate manual HeavyMusicGuide
+diagnostic, run 47582461799, succeeded. The earlier isolated retained-data
+rehearsal demonstrates recovery from a Metal Blade outage, but a healthy full
+run after these changes has not yet been established.
+
 ## Source-specific diagnostics (2026-12-06)
 
 A read-only single-source diagnostic now checks qualification, candidate and

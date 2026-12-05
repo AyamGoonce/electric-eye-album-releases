@@ -49,3 +49,8 @@ class EnrichmentQueueTests(unittest.TestCase):
         self.assertEqual(queue["jobs"]["release_groups:" + self.one]["next_attempt"], "2026-12-12T10:00:00+00:00")
         self.assertEqual(checkpoints, [(2, 1)])
 
+    def test_upcoming_date_uses_paris_at_utc_midnight_boundary(self):
+        export = {"releases": [{"release_group_id": self.one, "artist_ids": [], "candidate_dates": ["2026-12-05"]}]}
+        queue = sync(export, empty_queue(), "2026-12-05T23:30:00+00:00")
+        self.assertIsNone(queue["jobs"]["release_groups:" + self.one]["earliest_date"])
+

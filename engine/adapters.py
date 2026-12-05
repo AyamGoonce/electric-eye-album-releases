@@ -7,6 +7,7 @@ from datetime import date, datetime, timedelta, timezone
 import json
 from urllib.parse import urlencode, urlsplit
 from uuid import NAMESPACE_URL, uuid5
+from zoneinfo import ZoneInfo
 
 from engine.announcements import summarize_announcements
 from engine.calendar_feed import parse_calendar
@@ -149,12 +150,19 @@ def _dedupe_research(items):
     return unique
 
 
+def paris_today(now=None):
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        raise ValueError("Discovery time must be timezone-aware")
+    return now.astimezone(ZoneInfo("Europe/Paris")).date()
+
+
 def build_adapters(*, read, pause, expired=lambda: False,
                    observed_at=None, today=None,
                    wikidata_discover=discover_wikidata):
     """Build adapters with injected I/O so shadow tests stay deterministic."""
     observed_at = observed_at or datetime.now(timezone.utc).isoformat()
-    today = today or date.today()
+    today = today or paris_today()
 
     def normalized(rows, source, evidence_type):
         return _dedupe([normalize_candidate(row, source,

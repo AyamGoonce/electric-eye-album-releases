@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 from time import sleep
+from zoneinfo import ZoneInfo
 
 from engine.genre_cache import VARIOUS_ARTISTS, refresh, validate_cache
 from engine.metadata_refresh import _atomic_json
@@ -23,7 +24,7 @@ def empty_queue():
 
 def sync(export, queue, now, *, cache=None):
     """Add identifiers once and retain their retry history across runs."""
-    _time(now)
+    paris_date = _time(now).astimezone(ZoneInfo("Europe/Paris")).date()
     if not isinstance(queue, dict) or set(queue) != {"schema_version", "jobs"} or queue["schema_version"] != 1 or not isinstance(queue["jobs"], dict):
         raise ValueError("Invalid enrichment queue")
     result = deepcopy(queue)
@@ -39,7 +40,7 @@ def sync(export, queue, now, *, cache=None):
         artist_ids = row.get("artist_ids") or []
         if len(artist_ids) == 1 and artist_ids[0] != VARIOUS_ARTISTS:
             identifiers.append(("artists", artist_ids[0]))
-        dates = [d for d in row.get("candidate_dates", []) if d >= now[:10]]
+        dates = [d for d in row.get("candidate_dates", []) if d >= paris_date.isoformat()]
         for kind, identifier in identifiers:
             key = kind + ":" + identifier
             job = result["jobs"].setdefault(key, {"kind": kind, "identifier": identifier,
@@ -58,7 +59,7 @@ def sync(export, queue, now, *, cache=None):
     if cache is not None:
         for job in result["jobs"].values():
             if job["active"] and job["status"] == "negative" and job["attempts"] == 0 and job["earliest_date"]:
-                days_until = (datetime.fromisoformat(job["earliest_date"]).date() - _time(now).date()).days
+                days_until = (datetime.fromisoformat(job["earliest_date"]).date() - paris_date).days
                 if 0 <= days_until <= 30:
                     cached = cache[job["kind"]][job["identifier"]]
                     job["next_attempt"] = (_time(cached["retrieved_at"]) + timedelta(days=7)).isoformat(timespec="seconds")
@@ -124,7 +125,7 @@ def process(queue, cache, *, now, budget=25, fetch=None, pause=sleep, persist=No
             job["last_error"] = None
             job["status"] = "resolved" if entry["genres"] else "negative"
             report[job["status"]] += 1
-            days_until = (datetime.fromisoformat(job["earliest_date"]).date() - current_time.date()).days if job["earliest_date"] else 999
+            days_until = (datetime.fromisoformat(job["earliest_date"]).date() - current_time.astimezone(ZoneInfo("Europe/Paris")).date()).days if job["earliest_date"] else 999
             delay = timedelta(days=90 if entry["genres"] else 7 if 0 <= days_until <= 30 else 30)
         job["next_attempt"] = (current_time + delay).isoformat(timespec="seconds")
         if persist:

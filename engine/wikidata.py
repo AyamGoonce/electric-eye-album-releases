@@ -11,7 +11,7 @@ def query(start, end, limit=500):
     start, end = date.fromisoformat(start), date.fromisoformat(end)
     if start > end or not 1 <= limit <= 500:
         raise ValueError("Invalid query bounds")
-    return f'''SELECT DISTINCT ?album ?albumLabel ?artist ?artistLabel ?date ?precision ?recordLabel ?recordLabelLabel ?recordLabelWebsite ?albumWebsite ?image WHERE {{
+    return f'''SELECT DISTINCT ?album ?albumLabel ?artist ?artistLabel ?date ?precision ?recordLabel ?recordLabelLabel ?recordLabelWebsite ?albumWebsite ?genre ?genreLabel ?image WHERE {{
       ?album wdt:P577 ?day.
       FILTER(?day >= "{start}T00:00:00Z"^^xsd:dateTime && ?day <= "{end}T23:59:59Z"^^xsd:dateTime)
       hint:Prior hint:rangeSafe true.
@@ -23,6 +23,7 @@ def query(start, end, limit=500):
       OPTIONAL {{ ?album wdt:P264 ?recordLabel. }}
       OPTIONAL {{ ?recordLabel wdt:P856 ?recordLabelWebsite. }}
       OPTIONAL {{ ?album wdt:P856 ?albumWebsite. }}
+      OPTIONAL {{ ?album wdt:P136 ?genre. }}
       OPTIONAL {{ ?album wdt:P18 ?image. }}
       SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }}
     }} LIMIT {limit}'''
@@ -45,7 +46,7 @@ def parse(payload):
         row = rows.setdefault(album, {"source":"Wikidata","source_id":album,"title":title,
                     "source_url":"https://www.wikidata.org/wiki/"+album,"release_type":"album",
                     "verification":"candidate","artist_ids":[],"artists":[],"candidate_dates":[],
-                    "label_assignments": [], "artwork": []})
+                    "label_assignments": [], "artwork": [], "genre_evidence": []})
         if artist not in row["artist_ids"]:
             row["artist_ids"].append(artist)
             row["artists"].append(name)
@@ -71,6 +72,15 @@ def parse(payload):
             artwork = {"url": image, "usage_rights": "link_only"}
             if artwork not in row["artwork"]:
                 row["artwork"].append(artwork)
+        genre_uri = b.get("genre", {}).get("value")
+        genre_name = b.get("genreLabel", {}).get("value")
+        if genre_uri and genre_name:
+            genre_id = genre_uri.rsplit("/", 1)[-1]
+            if re.fullmatch(r"Q[1-9][0-9]*", genre_id) and genre_name != genre_id:
+                evidence = {"label": genre_name, "scope": "album", "audited": True,
+                            "source_url": "https://www.wikidata.org/wiki/" + album}
+                if evidence not in row["genre_evidence"]:
+                    row["genre_evidence"].append(evidence)
     for row in rows.values():
         row["artist"] = " & ".join(row["artists"])
         row["date"] = row["candidate_dates"][0] if len(row["candidate_dates"]) == 1 else None

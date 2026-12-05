@@ -186,7 +186,7 @@ partial generations and never deletes or rewrites checkpoint history.
 
 ## Export format
 
-`export.json` schema version 3 contains:
+`export.json` schema version 4 contains:
 
 - `generated_at` and `inventory_updated_at`;
 - record, research and source counts;
@@ -196,6 +196,7 @@ partial generations and never deletes or rewrites checkpoint history.
 - `record_redirects`, mapping retired provisional IDs to live canonical IDs.
 - label and artwork coverage diagnostics, including verified-label and
   catalogue-number coverage.
+- classified postponement, advancement and date-removal diagnostics.
 
 Every release includes stable identity, release type and edition,
 authoritative IDs, candidate dates, verification state, confirmed genres,
@@ -212,6 +213,13 @@ The label contract exposes `label_assignments` plus the integration-friendly
 `artwork_provenance`; structured `artwork` entries retain their usage mode.
 Fields remain empty, with status `missing`, when no
 legitimate evidence is available.
+
+Typed `date_evidence` retains the source, authority and territory of each date
+claim. `territorial_dates` is the deterministic, de-duplicated projection for
+integration consumers. A primary date claim for one territory is never silently
+promoted to a worldwide date. Date history classifies initial assignment,
+postponement, advancement and removal without treating a missing source as a
+release-state change.
 
 `releases.jsonl` contains the same complete release objects, one per line, for
 batch consumers. Downstream website integration should consume this documented

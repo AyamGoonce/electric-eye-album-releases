@@ -28,6 +28,7 @@ class StructuredTests(unittest.TestCase):
         r=self.parse({"@graph":[{"@type":"MusicAlbum","name":"Example","byArtist":{"name":"Artist"},"datePublished":"2027-01-15","genre":"Jazz"}]})
         self.assertEqual(r["rows"][0]["date"],"2027-01-15")
         self.assertEqual(r["rows"][0]["verification"],"candidate")
+        self.assertEqual(r["rows"][0]["genre_evidence"][0]["scope"], "album")
     def test_product_not_album(self):
         self.assertEqual(self.parse({"@type":"Product","name":"Example"})["rows"],[])
     def test_partial_date(self):

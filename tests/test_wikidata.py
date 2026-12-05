@@ -26,6 +26,8 @@ class WikidataTests(unittest.TestCase):
             "recordLabelWebsite": {"value": "https://records.example/"},
             "albumWebsite": {"value": "https://records.example/album"},
             "image": {"value": "https://upload.wikimedia.org/example.jpg"},
+            "genre": {"value": "http://www.wikidata.org/entity/Q10"},
+            "genreLabel": {"value": "Jazz"},
         })
         row, = parse({"results": {"bindings": [binding]}})
         self.assertEqual(row["label_assignments"][0]["name"], "Example Records")
@@ -34,3 +36,4 @@ class WikidataTests(unittest.TestCase):
         self.assertEqual(row["label_assignments"][0]["catalogue_url"],
                          "https://records.example/album")
         self.assertEqual(row["artwork"][0]["usage_rights"], "link_only")
+        self.assertEqual(row["genre_evidence"][0]["label"], "Jazz")

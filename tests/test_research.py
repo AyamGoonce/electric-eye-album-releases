@@ -60,6 +60,35 @@ class ResearchResolutionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "document"):
             validate_resolutions(extra)
 
+    def test_reviewed_authoritative_match_merges_and_redirects(self):
+        group = "11111111-1111-4111-8111-111111111111"
+        def candidate(provider, source_id, release_group_id=None):
+            return {"provider": provider, "source": provider, "source_id": source_id,
+                    "artist": "Artist", "title": "Album", "release_type": "album",
+                    "release_group_id": release_group_id,
+                    "date": "2027-01-15", "date_precision": "day",
+                    "territory": "worldwide", "source_url": "https://example.org/" + source_id,
+                    "observed_at": self.observed, "evidence_type": "open_metadata",
+                    "verification": "candidate"}
+        state = reconcile_all(empty_state(), {
+            "Metadata": {"status": "complete", "rows": [candidate("Metadata", "one", group)]},
+            "Official": {"status": "complete", "rows": [candidate("Official", "two")]},
+        }, self.observed)["state"]
+        queue_id, item = next((key, value) for key, value in state["research_queue"].items()
+                              if value["reason"] == "possible_authoritative_match")
+        target = item["details"]["target_record_id"]
+        retired = next(value for value in item["details"]["record_ids"] if value != target)
+        payload = {"schema_version": 1, "resolutions": {queue_id: {
+            "status": "resolved", "resolution": {
+                "type": "authoritative_identity_merge", "record_id": target,
+                "reviewed_at": "2026-12-06T09:30:00+01:00",
+                "notes": "Exact identity and release date reviewed.",
+            }}}}
+        updated = apply_resolutions(state, payload)
+        self.assertEqual(len(updated["records"]), 1)
+        self.assertEqual(updated["record_redirects"][retired], target)
+        self.assertEqual(len(updated["records"][target]["observations"]), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

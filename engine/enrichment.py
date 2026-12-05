@@ -99,6 +99,39 @@ def _reviewed_for(record_id, state, evidence):
     return merged
 
 
+def _source_date_evidence(observation, source):
+    if not observation.get("date"):
+        return None
+    configured = source.get("date_evidence") or {}
+    if source.get("kind") == "label":
+        configured = {"kind": "official_release", "authority": "primary",
+                      **configured}
+    if configured.get("kind") != "official_release" or configured.get(
+            "authority") not in {"primary", "editorial"}:
+        return None
+    return {
+        "kind": "official_release",
+        "date": observation["date"],
+        "origin_id": configured.get("origin_id") or observation["provider"],
+        "source_url": observation["source_url"],
+        "territory": configured.get("territory") or observation["territory"],
+        "authority": configured["authority"],
+    }
+
+
+def _source_style_evidence(observation):
+    styles = []
+    for item in observation.get("genre_evidence") or []:
+        if (not isinstance(item, dict) or set(item) != {
+                "label", "scope", "audited", "source_url"} or
+                not isinstance(item["label"], str) or not item["label"].strip() or
+                item["scope"] not in {"album", "artist"} or
+                item["audited"] is not True or not _source_url(item["source_url"])):
+            raise ValueError("Invalid source genre evidence")
+        styles.append(deepcopy(item))
+    return styles
+
+
 def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
                  label_mappings=None):
     """Return a copy enriched from explicit evidence plus nonbinding source hints."""
@@ -110,8 +143,13 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
     for record_id, record in result["records"].items():
         reviewed = _reviewed_for(record_id, result, evidence)
         styles = deepcopy(reviewed.get("styles") or [])
+        dates = deepcopy(reviewed.get("dates") or [])
         for observation in record["observations"].values():
             source = by_name.get(observation["provider"], {})
+            date_evidence = _source_date_evidence(observation, source)
+            if date_evidence:
+                dates.append(date_evidence)
+            styles.extend(_source_style_evidence(observation))
             for label in SOURCE_GENRE_HINTS.get(source.get("genre"), ()):
                 styles.append({
                     "label": label,
@@ -123,7 +161,7 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
         if reviewed.get("override"):
             candidate["override"] = reviewed["override"]
         assessed = evaluate(candidate,
-                            dates=deepcopy(reviewed.get("dates") or []),
+                            dates=dates,
                             styles=styles,
                             editorial=deepcopy(reviewed.get("editorial") or []),
                             policy=policy)
@@ -134,6 +172,7 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
             "genre_hints": assessed["genre_hints"],
             "unknown_styles": assessed["unknown_styles"],
             "research_reasons": research_reasons(assessed),
+            "date_evidence": dates,
         }
         record["editorial_assessment"] = assessed["editorial_assessment"]
     result = enrich_release_metadata(result, registry,

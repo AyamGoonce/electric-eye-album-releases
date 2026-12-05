@@ -9,7 +9,7 @@ import tempfile
 from engine.inventory import validate_state
 
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 RELEASE_FIELDS = frozenset({
     "id", "artist", "title", "release_type", "edition", "release_group_id",
     "artist_ids", "candidate_dates", "verified_date", "verification", "genres",
@@ -19,6 +19,7 @@ RELEASE_FIELDS = frozenset({
     "label_catalogue_urls", "catalogue_numbers", "label_metadata_provenance",
     "label_verification_status", "artwork_urls", "artwork_provenance",
     "artwork",
+    "date_evidence", "territorial_dates",
 })
 ASSESSMENT_STATUSES = frozenset({
     "unassessed", "high", "review", "low", "research", "excluded",
@@ -74,6 +75,7 @@ def _release(record):
     artwork_provenance = []
     for item in artwork:
         artwork_provenance.extend(deepcopy(item["provenance"]))
+    date_evidence = deepcopy(enrichment.get("date_evidence") or [])
     return {
         "id": record["id"],
         "artist": identity["artist"],
@@ -108,6 +110,13 @@ def _release(record):
         "artwork_urls": [item["url"] for item in artwork],
         "artwork_provenance": _dedupe_objects(artwork_provenance),
         "artwork": artwork,
+        "date_evidence": date_evidence,
+        "territorial_dates": [
+            {"territory": territory, "date": value}
+            for territory, value in sorted({
+                (item["territory"], item["date"]) for item in date_evidence
+            })
+        ],
     }
 
 
@@ -135,6 +144,10 @@ def build_export(state, *, generated_at):
         "official_source", "verified_metadata"} for row in releases)
     catalogued = sum(bool(row["catalogue_numbers"]) for row in releases)
     illustrated = sum(bool(row["artwork_urls"]) for row in releases)
+    date_changes = {kind: sum(
+        item.get("change_type") == kind
+        for row in releases for item in row["date_history"])
+                    for kind in ("postponed", "advanced", "date_removed")}
     payload = {
         "schema_version": SCHEMA_VERSION,
         "generated_at": generated_at,
@@ -152,6 +165,7 @@ def build_export(state, *, generated_at):
                                "percent": round(100 * labelled / len(releases), 2) if releases else 0.0},
             "artwork_coverage": {"records": illustrated,
                                  "percent": round(100 * illustrated / len(releases), 2) if releases else 0.0},
+            "date_changes": date_changes,
         },
         "releases": releases,
         "research_queue": research,
@@ -208,6 +222,31 @@ def validate_export(payload):
                       "artwork"):
             if not isinstance(row[field], list):
                 raise ValueError("Invalid export release collection")
+        if not isinstance(row["date_evidence"], list) or not isinstance(
+                row["territorial_dates"], list):
+            raise ValueError("Invalid export date evidence")
+        for item in row["date_evidence"]:
+            if (not isinstance(item, dict) or
+                    not isinstance(item.get("kind"), str) or not item["kind"] or
+                    not isinstance(item.get("origin_id"), str) or not item["origin_id"] or
+                    not isinstance(item.get("source_url"), str) or
+                    not item["source_url"].startswith(("https://", "http://")) or
+                    not isinstance(item.get("territory"), str) or not item["territory"] or
+                    item.get("authority") not in {"primary", "editorial"}):
+                raise ValueError("Invalid export date evidence")
+            try:
+                if date.fromisoformat(item.get("date", "")).isoformat() != item["date"]:
+                    raise ValueError
+            except (TypeError, ValueError) as exc:
+                raise ValueError("Invalid export date evidence") from exc
+        expected_territorial_dates = [
+            {"territory": territory, "date": value}
+            for territory, value in sorted({
+                (item["territory"], item["date"]) for item in row["date_evidence"]
+            })
+        ]
+        if row["territorial_dates"] != expected_territorial_dates:
+            raise ValueError("Invalid export territorial dates")
         for value in row["candidate_dates"]:
             try:
                 if date.fromisoformat(value).isoformat() != value:
@@ -244,6 +283,10 @@ def validate_export(payload):
                                        for row in payload["releases"]) /
                              len(payload["releases"]), 2) if payload["releases"] else 0.0,
         },
+        "date_changes": {kind: sum(
+            item.get("change_type") == kind
+            for row in payload["releases"] for item in row["date_history"])
+                         for kind in ("postponed", "advanced", "date_removed")},
     }
     if payload["diagnostics"] != expected_diagnostics:
         raise ValueError("Invalid export diagnostics")

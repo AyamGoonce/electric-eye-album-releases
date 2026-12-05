@@ -84,6 +84,26 @@ class EnrichmentTests(unittest.TestCase):
             enrich_state(state, [{"name": "Jazz Source", "genre": "jazz"}],
                          evidence=invalid, policy=deepcopy(DEFAULT_POLICY))
 
+    def test_typed_source_evidence_can_verify_date_and_genre(self):
+        state = self.state()
+        observation = next(iter(next(iter(state["records"].values()))
+                                ["observations"].values()))
+        observation["genre_evidence"] = [{
+            "label": "Jazz-funk", "scope": "album", "audited": True,
+            "source_url": observation["source_url"],
+        }]
+        registry = [{"name": "Jazz Source", "kind": "label", "genre": "jazz",
+                     "date_evidence": {"kind": "official_release",
+                                       "authority": "primary",
+                                       "territory": "worldwide"}}]
+        enriched = enrich_state(state, registry, evidence={},
+                                policy=deepcopy(DEFAULT_POLICY))
+        record = next(iter(enriched["records"].values()))
+        self.assertEqual(record["enrichment"]["verification"], "verified")
+        self.assertEqual(record["enrichment"]["genres"], ["funk", "jazz"])
+        self.assertEqual(record["enrichment"]["date_evidence"][0]["authority"],
+                         "primary")
+
 
 if __name__ == "__main__":
     unittest.main()

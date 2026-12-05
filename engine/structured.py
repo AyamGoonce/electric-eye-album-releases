@@ -81,5 +81,9 @@ def parse_albums(html, source_url):
                          "date":release_date,"date_semantics":"unverified_datePublished",
                          "source_url":source_url,"album_url":url,
                          "genre_hints":[g for g in genres if isinstance(g,str)],
+                         "genre_evidence":[{"label":g, "scope":"album",
+                                            "audited":True, "source_url":url}
+                                           for g in genres
+                                           if isinstance(g,str) and g.strip()],
                          "verification":"candidate"})
     return {"rows":rows,"errors":errors,"status":"partial" if errors else "parsed"}

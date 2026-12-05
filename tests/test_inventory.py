@@ -120,6 +120,23 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual([entry["date"] for entry in history],
                          ["2027-01-15", "2027-02-01"])
         self.assertEqual(history[-1]["previous_date"], "2027-01-15")
+        self.assertEqual(history[-1]["change_type"], "postponed")
+
+    def test_exact_dated_group_match_enters_review_instead_of_merging(self):
+        group = "11111111-1111-4111-8111-111111111111"
+        state = self.reconcile(empty_state(), {
+            "Source A": {"status": "complete", "rows": [
+                self.candidate(release_group_id=group)]},
+            "Source B": {"status": "complete", "rows": [
+                self.candidate("Source B", "two",
+                               source_url="https://example.net/two")]},
+        })
+        self.assertEqual(len(state["records"]), 2)
+        matches = [item for item in state["research_queue"].values()
+                   if item["reason"] == "possible_authoritative_match"]
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]["details"]["release_group_id"], group)
+        self.assertEqual(matches[0]["details"]["matching_dates"], ["2027-01-15"])
 
     def test_research_queue_is_durable_and_counted(self):
         item = {

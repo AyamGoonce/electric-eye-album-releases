@@ -20,7 +20,7 @@ not performed by this repository's backend build.
 
 Run `python -m engine.backend --shadow shadow-all.json --checkpoint-root
 backend-checkpoints` to reconcile a healthy full-registry shadow into an
-immutable checkpoint. The documented schema-version-3 integration contract and
+immutable checkpoint. The documented schema-version-4 integration contract and
 explicit recovery procedure are in `docs/backend.md`.
  
 ## Editorial scope

@@ -69,7 +69,7 @@ class ExportTests(unittest.TestCase):
             jsonl_path = Path(directory) / "inventory.jsonl"
             write_json(json_path, payload)
             write_jsonl(jsonl_path, payload)
-            self.assertIn('"schema_version": 3', json_path.read_text())
+            self.assertIn('"schema_version": 4', json_path.read_text())
             self.assertEqual(len(jsonl_path.read_text().splitlines()), 1)
 
     def test_malformed_contract_fails_validation_before_write(self):
@@ -87,6 +87,25 @@ class ExportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaisesRegex(ValueError, "release fields"):
                 write_json(Path(directory) / "export.json", invalid)
+
+    def test_postponement_diagnostics_and_territorial_date_evidence(self):
+        state = self.state()
+        record = next(iter(state["records"].values()))
+        record["date_history"].append({
+            "observation_id": next(iter(record["observations"])),
+            "observed_at": "2026-12-06T10:00:00+01:00",
+            "date": "2027-02-01", "previous_date": "2027-01-15",
+            "change_type": "postponed",
+        })
+        record["enrichment"]["date_evidence"] = [{
+            "kind": "official_release", "date": "2027-02-01",
+            "origin_id": "label", "source_url": "https://example.org/one",
+            "territory": "GB", "authority": "primary",
+        }]
+        payload = build_export(state, generated_at=self.observed)
+        self.assertEqual(payload["diagnostics"]["date_changes"]["postponed"], 1)
+        self.assertEqual(payload["releases"][0]["territorial_dates"],
+                         [{"territory": "GB", "date": "2027-02-01"}])
 
 
 if __name__ == "__main__":

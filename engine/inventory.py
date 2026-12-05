@@ -112,6 +112,20 @@ def _ordered_timestamp(values, operation):
     return operation(values, key=lambda value: datetime.fromisoformat(value))
 
 
+def _date_change_type(previous, current, *, initial=False):
+    if initial:
+        return "initial"
+    if previous is None:
+        return "dated"
+    if current is None:
+        return "date_removed"
+    if current > previous:
+        return "postponed"
+    if current < previous:
+        return "advanced"
+    return "unchanged"
+
+
 def _redirect_research(queue, old_id, target_id, observed_at):
     for item in queue.values():
         details = item.get("details") or {}
@@ -160,6 +174,32 @@ def _merge_records(state, old_id, target_id, observed_at):
             redirects[alias] = target_id
     redirects[old_id] = target_id
     _redirect_research(state["research_queue"], old_id, target_id, observed_at)
+    return target_id
+
+
+def merge_reviewed_authoritative_match(state, queue_id, target_id, observed_at):
+    """Apply one reviewed exact-match queue item to an authoritative record."""
+    _timestamp(observed_at)
+    item = state["research_queue"].get(queue_id)
+    if not item or item.get("reason") != "possible_authoritative_match":
+        raise ValueError("Reviewed merge requires an authoritative-match queue item")
+    record_ids = item.get("details", {}).get("record_ids") or []
+    if target_id not in record_ids or target_id not in state["records"]:
+        raise ValueError("Reviewed merge target is not in the queue item")
+    target = state["records"][target_id]
+    if not target["identity"].get("release_group_id"):
+        raise ValueError("Reviewed merge target lacks authoritative identity")
+    for old_id in list(record_ids):
+        if old_id == target_id:
+            continue
+        if old_id not in state["records"]:
+            raise ValueError("Reviewed merge source is missing")
+        old = state["records"][old_id]
+        if (_similarity_key(old["identity"]) != _similarity_key(target["identity"]) or
+                old["identity"].get("release_group_id") not in {
+                    None, target["identity"]["release_group_id"]}):
+            raise ValueError("Reviewed merge identity mismatch")
+        _merge_records(state, old_id, target_id, observed_at)
     return target_id
 
 
@@ -256,6 +296,8 @@ def reconcile_all(previous, source_results, observed_at):
                     "observed_at": observed_at,
                     "date": new_date,
                     "previous_date": prior_date,
+                    "change_type": _date_change_type(
+                        prior_date, new_date, initial=prior_observation is None),
                 })
             observation = deepcopy(row)
             observation["first_seen"] = (prior_observation or {}).get(
@@ -292,6 +334,39 @@ def reconcile_all(previous, source_results, observed_at):
                         reason=item["reason"],
                         observed_at=observed_at,
                         details={"source": source_name, **deepcopy(item)})
+            changes["research_touches"] += 1
+
+    # A unique exact identity and shared date is strong corroboration, but it
+    # remains a reviewed merge candidate until an authoritative identifier is
+    # explicitly assigned.
+    by_similarity = {}
+    for record_id, record in records.items():
+        by_similarity.setdefault(_similarity_key(record["identity"]), []).append(
+            (record_id, record))
+    for candidates in by_similarity.values():
+        authoritative = [(record_id, record) for record_id, record in candidates
+                         if record["identity"].get("release_group_id")]
+        provisional = [(record_id, record) for record_id, record in candidates
+                       if not record["identity"].get("release_group_id")]
+        if len(authoritative) != 1:
+            continue
+        target_id, target = authoritative[0]
+        target_dates = {row.get("date") for row in target["observations"].values()
+                        if row.get("date")}
+        for candidate_id, candidate in provisional:
+            candidate_dates = {row.get("date") for row in candidate["observations"].values()
+                               if row.get("date")}
+            matching_dates = sorted(target_dates & candidate_dates)
+            if not matching_dates:
+                continue
+            ids = sorted([target_id, candidate_id])
+            queue_id = str(uuid5(NAMESPACE_URL, "possible-authoritative-match:" +
+                                 ":".join(ids)))
+            _queue_item(queue, queue_id, reason="possible_authoritative_match",
+                        observed_at=observed_at,
+                        details={"record_ids": ids, "target_record_id": target_id,
+                                 "release_group_id": target["identity"]["release_group_id"],
+                                 "matching_dates": matching_dates})
             changes["research_touches"] += 1
 
     state["updated_at"] = observed_at
@@ -345,6 +420,10 @@ def validate_state(state):
             if (not isinstance(item, dict) or
                     item.get("observation_id") not in record["observations"]):
                 raise ValueError("Invalid inventory date history")
+            if item.get("change_type") is not None and item["change_type"] not in {
+                    "initial", "dated", "date_removed", "postponed", "advanced",
+                    "unchanged"}:
+                raise ValueError("Invalid inventory date history")
             _timestamp(item.get("observed_at"))
             for field in ("date", "previous_date"):
                 value = item.get(field)
@@ -373,7 +452,8 @@ def validate_state(state):
     for queue_id, item in state["research_queue"].items():
         if (not isinstance(item, dict) or item.get("id") != queue_id or
                 item.get("reason") not in {
-                    "possible_duplicate", "album_identity_or_date_incomplete"} or
+                    "possible_duplicate", "possible_authoritative_match",
+                    "album_identity_or_date_incomplete"} or
                 item.get("status") not in {"open", "resolved", "dismissed"} or
                 not isinstance(item.get("details"), dict) or
                 not isinstance(item.get("sources"), list) or

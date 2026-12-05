@@ -2,7 +2,7 @@
 from copy import deepcopy
 from datetime import datetime
 
-from engine.inventory import validate_state
+from engine.inventory import merge_reviewed_authoritative_match, validate_state
 
 
 SCHEMA_VERSION = 1
@@ -63,6 +63,12 @@ def apply_resolutions(state, payload):
         if (resolution.get("record_id") is not None and
                 resolution["record_id"] not in valid_records):
             raise ValueError("Research resolution references unknown record")
+        if resolution.get("type") == "authoritative_identity_merge":
+            if decision["status"] != "resolved" or not resolution.get("record_id"):
+                raise ValueError("Authoritative merge requires a resolved target")
+            merge_reviewed_authoritative_match(
+                updated, queue_id, resolution["record_id"],
+                resolution["reviewed_at"])
         queue[queue_id]["status"] = decision["status"]
         queue[queue_id]["resolution"] = resolution
     validate_state(updated)

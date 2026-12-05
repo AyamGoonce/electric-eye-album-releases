@@ -184,6 +184,12 @@ the future production workflow. The inactive template carries the queue and cach
 its remote retention and publication behavior still require deployment design
 and isolated workflow validation.
 
+`.github/workflows/shadow-runtime.yml` is a manually dispatched, non-publishing
+rehearsal. It can bootstrap from a healthy `unified-shadow` artifact or resume a
+previous `runtime-state-shadow` artifact, process three bounded enrichment
+requests, verify a local publication and upload a three-day state artifact.
+It does not activate the daily production template or establish durable backup.
+
 `engine.apple_match` contains an offline conservative matcher for future
 Apple Search API work. It requires a separately verified Apple artist ID,
 matching artist and album names, a matching exact date and storefront, and a

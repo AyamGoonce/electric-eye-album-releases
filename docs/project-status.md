@@ -1,5 +1,16 @@
 # Project status
 
+## Independent runtime shadow runs (2026-12-06)
+
+Manual-only GitHub rehearsal 47581860670 bootstrapped from an earlier healthy
+unified-shadow artifact, processed three bounded enrichment jobs, verified a
+local publication and uploaded a runtime bundle. Rehearsal 47581907649 restored
+that bundle in a separate runner, processed three more jobs and uploaded a new
+bundle. Downloaded artifacts verified successfully: both retained the same 197
+release IDs and 228 queue jobs; cumulative attempts increased from three to six.
+These are shadow runs seeded from an older discovery artifact, not proof of a
+live scheduled run, remote publication or durable production retention.
+
 ## Metadata provenance preservation (2026-12-06)
 
 Duplicate label assignments and artwork URLs now combine distinct provenance

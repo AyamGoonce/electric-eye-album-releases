@@ -189,6 +189,10 @@ rehearsal. It can bootstrap from a healthy `unified-shadow` artifact or resume a
 previous `runtime-state-shadow` artifact, process three bounded enrichment
 requests, verify a local publication and upload a three-day state artifact.
 It does not activate the daily production template or establish durable backup.
+`python -m engine.source_diagnostic --source <exact-name>` runs one qualified
+source without changing inventory and reports its strict health result. The
+manual `shadow-source.yml` workflow exposes the same diagnostic in GitHub and
+shares the full-shadow concurrency group.
 
 `engine.apple_match` contains an offline conservative matcher for future
 Apple Search API work. It requires a separately verified Apple artist ID,

@@ -1,5 +1,13 @@
 # Project status
 
+## Source-specific diagnostics (2026-12-06)
+
+A read-only single-source diagnostic now checks qualification, candidate and
+genre-evidence counts, and the strict expected-yield health gate. It is also
+available through a manual-only GitHub shadow workflow. A local ACT diagnostic
+completed after the earlier runner network failure, but returned an empty feed;
+its useful release yield remains unresolved.
+
 ## CDCat source qualification (2026-12-06)
 
 CDCat offers a documented free API with CC BY-SA catalogue metadata; artwork

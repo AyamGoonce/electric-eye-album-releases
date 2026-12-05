@@ -1,0 +1,27 @@
+name: Single source diagnostic
+on:
+  workflow_dispatch:
+    inputs:
+      source_name:
+        description: 'Exact qualified source name'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: album-release-shadow
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m unittest tests.test_source_diagnostic -v
+      - name: Run read-only source diagnostic
+        env:
+          SOURCE_NAME: ${{ inputs.source_name }}
+        run: python -m engine.source_diagnostic --source "$SOURCE_NAME"

@@ -54,12 +54,13 @@ def match_album(release, results, *, verified_apple_artist_id, storefront):
         raise ValueError("Invalid Apple result collection")
     if release.get("release_type") != "album" or release.get("edition", "original") != "original" or len(release.get("artist_ids") or []) > 1:
         return {"status": "unsupported_edition_or_type"}
-    dates = set(release.get("candidate_dates") or [])
-    if release.get("verified_date"):
-        dates.add(release["verified_date"])
+    verified_date = release.get("verified_date")
+    dates = {verified_date} if verified_date else set(release.get("candidate_dates") or [])
+    if len(dates) != 1:
+        return {"status": "date_unresolved"}
     matches = {}
     for row in results:
-        if not isinstance(row, dict) or row.get("artistId") != verified_apple_artist_id or not _positive_id(row.get("collectionId")):
+        if not isinstance(row, dict) or not _positive_id(row.get("artistId")) or row["artistId"] != verified_apple_artist_id or not _positive_id(row.get("collectionId")):
             continue
         if (row.get("collectionType") != "Album" or not isinstance(row.get("trackCount"), int) or isinstance(row["trackCount"], bool) or row["trackCount"] < 7 or
                 not isinstance(row.get("artistName"), str) or not isinstance(row.get("collectionName"), str) or

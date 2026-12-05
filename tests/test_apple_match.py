@@ -26,6 +26,12 @@ class AppleMatchTests(unittest.TestCase):
         self.release["edition"] = "reissue"
         self.assertEqual(self.match([self.row])["status"], "unsupported_edition_or_type")
 
+    def test_conflicting_dates_do_not_use_a_convenient_match(self):
+        self.release["candidate_dates"].append("2027-01-22")
+        self.assertEqual(self.match([self.row])["status"], "date_unresolved")
+        self.release["verified_date"] = "2027-01-22"
+        self.assertEqual(self.match([self.row])["status"], "not_found")
+
     def test_rejects_ambiguous_results_and_bad_urls(self):
         other = deepcopy(self.row)
         other["collectionId"] = 21

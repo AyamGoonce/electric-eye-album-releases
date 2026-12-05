@@ -2083,12 +2083,23 @@
       "url": "https://acidjazz.co.uk/",
       "genre": "soul_funk",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "manual_only",
       "enabled": false,
+      "audit": {
+        "date": "2026-12-05",
+        "references": [
+          "https://acidjazz.co.uk/policies/terms-of-service"
+        ]
+      },
       "endpoint_review": {
-        "status": "candidate_unverified",
-        "notes": "Provisional official homepage; confirm identity, canonical release listing and access conditions before collection."
-      }
+        "date": "2026-12-05",
+        "status": "reuse_restricted",
+        "references": [
+          "https://acidjazz.co.uk/policies/terms-of-service"
+        ],
+        "notes": "The current official terms permit supplied site content only for personal, non-commercial use and prohibit copying, distributing, selling or transmitting content without prior permission."
+      },
+      "notes": "Manual reference only. Do not automate or reuse catalogue content without express authorization."
     },
     {
       "name": "Jalapeno",

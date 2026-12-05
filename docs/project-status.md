@@ -27,10 +27,10 @@ Current registry state:
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
 - Resource-blocked: 1 (`MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
-- Manual-only: 14 (`Bandcamp Daily`, `AllMusic`, `Uncut`, `NME`, `Sputnikmusic`, `Album of the Year`, `International Anthem`, `New West`, `Merge`, `Partisan`, `Epitaph`, `Relapse`, `Fat Wreck Chords`, `Season of Mist`)
-- Audit/qualification pending: 61
-- Registry entries with a final automated, manual or blocked disposition: 77
-- Remaining before every registry entry is integrated or justified: 61
+- Manual-only: 15 (`Bandcamp Daily`, `AllMusic`, `Uncut`, `NME`, `Sputnikmusic`, `Album of the Year`, `International Anthem`, `New West`, `Merge`, `Partisan`, `Epitaph`, `Relapse`, `Fat Wreck Chords`, `Season of Mist`, `Acid Jazz`)
+- Audit/qualification pending: 60
+- Registry entries with a final automated, manual or blocked disposition: 78
+- Remaining before every registry entry is integrated or justified: 60
 
 The eleven sources added in this batch are Stereogum, Heavy Music HQ, Decibel,
 Dying Scene, Prog Report, Jazzfuel, Blues Blast, KLOF Mag, Saving Country
@@ -165,6 +165,11 @@ entries. The expanded conservative label-headline grammar extracted seven
 album candidates, five with explicit 2027 dates, while four incomplete album
 announcements remained in research. This validates discovery only; dates are
 still unverified and the source is not production-enabled.
+
+Acid Jazz is finalized as `manual_only`. Its official terms limit supplied
+site content to personal, noncommercial use and prohibit copying,
+distribution, sale or transmission without permission. No automated endpoint
+is configured.
 
 ## Implementation state
 
@@ -339,7 +344,7 @@ records and 40 research items, with no publication or website mutation.
 
 ## Blockers and deferred work
 
-- 61 providers still need official endpoint, terms/feed, date-semantics and
+- 60 providers still need official endpoint, terms/feed, date-semantics and
   access qualification. Reachability and robots permission are not sufficient.
 - `SmoothJazz` has a parseable new-music feed but no established dated yield;
   its structurally unusable press feed remains documented under

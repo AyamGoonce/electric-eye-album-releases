@@ -10,7 +10,7 @@ from time import sleep
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from engine.release_metadata import NON_LABEL_NAMES, validate_metadata_cache
+from engine.release_metadata import NON_LABEL_NAMES, _merge_provenance, validate_metadata_cache
 
 
 ENDPOINT = "https://musicbrainz.org/ws/2/release"
@@ -22,7 +22,7 @@ def parse_musicbrainz_release_metadata(payload, *, release_group_id, retrieved_a
     if not isinstance(releases, list):
         raise ValueError("Missing MusicBrainz releases")
     labels, artwork = [], []
-    seen_labels, seen_artwork = set(), set()
+    seen_labels, seen_artwork = {}, set()
     for release in releases:
         release_id = release.get("id")
         if not isinstance(release_id, str) or not release_id:
@@ -45,9 +45,9 @@ def parse_musicbrainz_release_metadata(payload, *, release_group_id, retrieved_a
             catalogue_number = info.get("catalog-number") or None
             key = (name.casefold(), territory, catalogue_number or "")
             if key in seen_labels:
+                seen_labels[key]["provenance"] = _merge_provenance(seen_labels[key]["provenance"], provenance)
                 continue
-            seen_labels.add(key)
-            labels.append({
+            assignment = {
                 "name": name.strip(),
                 "imprint": name.strip() if label_type == "imprint" else None,
                 "territory": territory,
@@ -56,7 +56,9 @@ def parse_musicbrainz_release_metadata(payload, *, release_group_id, retrieved_a
                 "entity_type": "record_label",
                 "verification_status": "verified_metadata",
                 "provenance": provenance,
-            })
+            }
+            seen_labels[key] = assignment
+            labels.append(assignment)
         cover = release.get("cover-art-archive") or {}
         if cover.get("front") is True:
             url = "https://coverartarchive.org/release/" + release_id + "/front-500"

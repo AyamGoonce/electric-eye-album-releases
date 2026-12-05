@@ -249,6 +249,9 @@ Every assignment is typed as `record_label`, carries provenance and has an
 retailer and publication entities are rejected. Artwork carries provenance and
 an explicit `link_only`, `licensed` or `public_domain` usage mode; a URL does
 not imply permission to copy an image.
+When duplicate assignments or artwork URLs are combined, all distinct source
+provenance is retained. Conflicting artwork usage modes reduce to `link_only`
+until rights are independently resolved.
 
 MusicBrainz enrichment is a bounded, cache-first maintenance operation:
 

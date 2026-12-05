@@ -1,5 +1,12 @@
 # Project status
 
+## Metadata provenance preservation (2026-12-06)
+
+Duplicate label assignments and artwork URLs now combine distinct provenance
+instead of discarding later sources. Conflicting artwork usage-rights claims
+are conservatively reduced to link-only. Territorial label and catalogue-number
+differences remain separate.
+
 ## Alligator source qualification (2026-12-06)
 
 Alligator Records has a relevant upcoming blues announcement and permits its

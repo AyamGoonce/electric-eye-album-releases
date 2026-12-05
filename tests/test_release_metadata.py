@@ -88,6 +88,24 @@ class ReleaseMetadataTests(unittest.TestCase):
         self.assertEqual(release["label_verification_status"], "missing")
         self.assertEqual(release["status"], "candidate")
 
+    def test_duplicate_metadata_combines_provenance_conservatively(self):
+        prov1 = [{"provider": "First", "source_url": "https://example.org/one", "retrieved_at": self.observed}]
+        prov2 = [{"provider": "Second", "source_url": "https://example.org/two", "retrieved_at": self.observed}]
+        label = {"name": "Label", "entity_type": "record_label", "verification_status": "unverified", "provenance": prov1}
+        second_label = {**label, "verification_status": "verified_metadata", "provenance": prov2}
+        cache = {"schema_version": 1, "release_groups": {self.group_id: {
+            "labels": [label, second_label], "artwork": [
+                {"url": "https://example.org/cover", "usage_rights": "public_domain", "provenance": prov1},
+                {"url": "https://example.org/cover", "usage_rights": "link_only", "provenance": prov2}]}}, "wikidata": {}, "records": {}}
+        enriched = enrich_state(self.state("Metadata Source"), [{"name": "Metadata Source"}],
+                                policy=deepcopy(DEFAULT_POLICY), metadata_cache=cache)
+        metadata = next(iter(enriched["records"].values()))["release_metadata"]
+        self.assertEqual(len(metadata["label_assignments"]), 1)
+        self.assertEqual(metadata["label_assignments"][0]["verification_status"], "verified_metadata")
+        self.assertEqual(len(metadata["label_assignments"][0]["provenance"]), 2)
+        self.assertEqual(metadata["artwork"][0]["usage_rights"], "link_only")
+        self.assertEqual(len(metadata["artwork"][0]["provenance"]), 2)
+
     def test_musicbrainz_refresh_is_bounded_cached_and_keeps_catalogue_pairing(self):
         export = {"releases": [{"release_group_id": self.group_id},
                                {"release_group_id": "other"}]}
@@ -124,6 +142,17 @@ class ReleaseMetadataTests(unittest.TestCase):
         self.assertEqual(diagnostics["fetched"], 0)
         self.assertEqual(diagnostics["remaining"], 1)
         self.assertEqual(diagnostics["failed"][0]["release_group_id"], self.group_id)
+
+    def test_musicbrainz_duplicate_label_keeps_each_release_source(self):
+        export = {"releases": [{"release_group_id": self.group_id}]}
+        empty = {"schema_version": 1, "release_groups": {}, "wikidata": {}, "records": {}}
+        release = {"id": "one", "country": "US", "label-info": [{"catalog-number": "A1", "label": {"name": "Label"}}]}
+        updated, _ = refresh(export, empty, max_requests=1,
+                             fetch=lambda _: {"releases": [release, {**release, "id": "two"}]},
+                             pause=lambda _: None, retrieved_at=self.observed)
+        labels = updated["release_groups"][self.group_id]["labels"]
+        self.assertEqual(len(labels), 1)
+        self.assertEqual(len(labels[0]["provenance"]), 2)
 
     def test_musicbrainz_pseudo_label_is_not_a_record_label(self):
         export = {"releases": [{"release_group_id": self.group_id}]}

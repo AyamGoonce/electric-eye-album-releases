@@ -202,6 +202,12 @@ def _cache_entries(record_id, record, cache):
     return entries
 
 
+def _merge_provenance(left, right):
+    values = {(item["provider"], item["source_url"], item["retrieved_at"]): item
+              for item in [*left, *right]}
+    return [values[key] for key in sorted(values)]
+
+
 def enrich_release_metadata(state, registry, *, metadata_cache=None, label_mappings=None):
     """Attach source and cached label/artwork facts without affecting selection."""
     cache = validate_metadata_cache(metadata_cache)
@@ -224,22 +230,33 @@ def enrich_release_metadata(state, registry, *, metadata_cache=None, label_mappi
             artwork.extend(entry.get("artwork", []))
 
         normalized_labels = []
-        seen_labels = set()
+        seen_labels = {}
         for item in labels:
             value = _canonicalize(item, mappings)
             key = tuple(value.get(field) or "" for field in (
                 "name", "imprint", "territory", "catalogue_number",
                 "official_label_url", "catalogue_url"))
             if key not in seen_labels:
-                seen_labels.add(key)
+                seen_labels[key] = value
                 normalized_labels.append(value)
+            else:
+                existing = seen_labels[key]
+                existing["provenance"] = _merge_provenance(existing["provenance"], value["provenance"])
+                rank = {"unverified": 0, "verified_metadata": 1, "official_source": 2}
+                if rank[value["verification_status"]] > rank[existing["verification_status"]]:
+                    existing["verification_status"] = value["verification_status"]
         normalized_artwork = []
-        seen_artwork = set()
+        seen_artwork = {}
         for item in artwork:
             value = _artwork(item)
             if value["url"] not in seen_artwork:
-                seen_artwork.add(value["url"])
+                seen_artwork[value["url"]] = value
                 normalized_artwork.append(value)
+            else:
+                existing = seen_artwork[value["url"]]
+                existing["provenance"] = _merge_provenance(existing["provenance"], value["provenance"])
+                if existing["usage_rights"] != value["usage_rights"]:
+                    existing["usage_rights"] = "link_only"
         record["release_metadata"] = {
             "label_assignments": sorted(normalized_labels, key=lambda value: (
                 value["name"].casefold(), value.get("territory") or "",

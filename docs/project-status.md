@@ -1,5 +1,13 @@
 # Project status
 
+## CDCat source qualification (2026-12-06)
+
+CDCat offers a documented free API with CC BY-SA catalogue metadata; artwork
+and lyrics are excluded. One five-record sample showed no upcoming release,
+and included publisher rather than performing-artist bylines. It is manual-only
+pending demonstrated relevant future yield, safe artist extraction and a
+reviewed attribution/share-alike plan; a five-record sample is not a census.
+
 ## Independent runtime shadow runs (2026-12-06)
 
 Manual-only GitHub rehearsal 47581860670 bootstrapped from an earlier healthy
@@ -206,10 +214,10 @@ Current registry state:
 - Unexpected-empty feeds still requiring usefulness review: 4 (`Stax`, `Rise Above`, `ACT`, `Smoke Sessions`)
 - Blocked: 3 (`Matador`, `4AD`, `MusicBrainz core data dumps`)
 - Production-ready/enabled: 0
-- Manual-only: 19
-- Audit/qualification pending: 53
-- Registry entries with an automated, manual or blocked disposition: 85
-- Remaining before every registry entry is integrated or justified: 53
+- Manual-only: 20
+- Audit/qualification pending: 52
+- Registry entries with an automated, manual or blocked disposition: 86
+- Remaining before every registry entry is integrated or justified: 52
 
 The eleven sources added in this batch are Stereogum, Heavy Music HQ, Decibel,
 Dying Scene, Prog Report, Jazzfuel, Blues Blast, KLOF Mag, Saving Country

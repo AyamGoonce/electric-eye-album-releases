@@ -1,5 +1,14 @@
 # Source qualification
 
+CDCat's documented keyless API permits catalogue metadata reuse under CC BY-SA
+4.0 with attribution, but excludes artwork and lyrics. One five-record album
+response on 2026-12-06 reported 153 total records; the sample was dated before
+the audit and all five were tagged `doujin`, with some bylines representing
+publishers rather than performing artists. It remains manual-only pending
+demonstrated upcoming in-scope yield, identity handling and a reviewed
+share-alike/attribution plan. The sample does not prove that the entire
+catalogue is out of scope.
+
 Alligator Records was reviewed on 2026-12-06. Its official news page carries
 an upcoming blues release and its robots file allows that path, but the review
 did not locate a publisher-advertised subscription or automated collection and

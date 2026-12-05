@@ -2706,9 +2706,16 @@
       "url": "https://cdcat.net/docs/api?lang=en",
       "genre": "general",
       "kind": "metadata_api",
-      "status": "audit_pending",
+      "status": "manual_only",
       "enabled": false,
-      "notes": "Public API permits reuse subject to attribution and CC BY-SA; catalog scope and license compatibility require evaluation."
+      "endpoint_review": {
+        "date": "2026-12-06",
+        "status": "limited_sample_and_sharealike_review",
+        "url": "https://api.cdcat.net/v1/albums?per_page=5",
+        "references": ["https://cdcat.net/docs/api?lang=en", "https://api.cdcat.net/v1/albums?per_page=5"],
+        "notes": "The documented keyless API permits catalogue-data reuse under CC BY-SA 4.0 with attribution; cover art and lyrics are excluded. One five-record response reported 153 total records, all sampled releases were dated before the audit and all carried the doujin category. Some bylines identify a publisher, not a performing artist. This small sample does not establish zero future or in-scope releases."
+      },
+      "notes": "Manual research pending a demonstrated in-scope upcoming yield, reliable performing-artist extraction, and a reviewed attribution/share-alike plan for the export. No automation or artwork reuse is enabled."
     },
     {
       "name": "SmoothJazz",

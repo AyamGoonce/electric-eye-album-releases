@@ -36,6 +36,30 @@ class ShadowHealthTests(unittest.TestCase):
             path.write_text(json.dumps({"source": {"status": "failed"}}))
             self.assertEqual(main(path), 1)
 
+    def test_reviewed_nonempty_baseline_detects_empty_regression(self):
+        registry = [{
+            "name": "Feed", "adapter": "rss",
+            "audit": {"shadow": {"announcements": 10}},
+        }, {
+            "name": "Metadata", "adapter": "wikidata",
+            "audit": {"shadow": {"candidates": 14}},
+        }, {
+            "name": "Known Empty", "adapter": "rss",
+            "audit": {"shadow": {"status": "unexpected_empty",
+                                  "announcements": 0}},
+        }]
+        results = {
+            "Feed": {"status": "complete", "rows": [],
+                     "feeds": [{"status": "parsed", "announcements": 0}]},
+            "Metadata": {"status": "complete", "rows": []},
+            "Known Empty": {"status": "complete", "rows": [],
+                            "feeds": [{"status": "parsed", "announcements": 0}]},
+        }
+        self.assertEqual(unhealthy_sources(results, registry), {
+            "Feed": "unexpected_empty_announcements",
+            "Metadata": "unexpected_empty_candidates",
+        })
+
 
 if __name__ == "__main__":
     unittest.main()

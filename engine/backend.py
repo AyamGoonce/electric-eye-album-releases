@@ -17,7 +17,7 @@ from engine.shadow_health import unhealthy_sources
 def build(*, shadow, registry, policy, evidence, checkpoint_root,
           generated_at=None):
     validate_shadow_coverage(registry, shadow)
-    unhealthy = unhealthy_sources(shadow)
+    unhealthy = unhealthy_sources(shadow, registry)
     if unhealthy:
         raise ValueError("Unhealthy shadow cannot advance state: " +
                          json.dumps(unhealthy, sort_keys=True))

@@ -24,4 +24,4 @@ jobs:
           path: shadow-all.json
           retention-days: 3
       - name: Require healthy qualified sources
-        run: python -m engine.shadow_health shadow-all.json
+        run: python -m engine.shadow_health shadow-all.json data/source_registry.json

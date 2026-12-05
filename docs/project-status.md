@@ -173,6 +173,10 @@ candidates or research items, so usefulness and public reuse remain unproven.
 - The unified workflow uploads its diagnostic artifact and then fails the job
   if any qualified source is partial, failed, deferred, missing an adapter or
   reports an unknown state. A green run therefore cannot conceal source loss.
+- The strict health gate also fails when a source with a reviewed populated
+  baseline unexpectedly returns zero announcements or structured candidates;
+  the four explicitly reviewed empty feeds remain exempt until they establish
+  a nonempty baseline.
 - A failed Wikidata fallback slice is subdivided once under a ten-request cap;
   unrecovered coverage remains explicitly partial instead of being reported as
   complete. The post-push live shadow recovered all fallback slices.

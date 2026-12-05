@@ -18,6 +18,8 @@ python -m engine.backend \
 Optional arguments select the registry, assessment policy and reviewed
 enrichment evidence files. The command refuses to advance state if any active
 source is partial, failed, deferred, missing an adapter or otherwise unhealthy.
+It also rejects an unexpected zero-yield regression when a reviewed live
+baseline previously established a populated feed or structured candidate set.
 `not_qualified` registry entries are retained in source-health output but are
 not collected.
 

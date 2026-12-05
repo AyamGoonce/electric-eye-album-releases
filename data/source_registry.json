@@ -1205,16 +1205,29 @@
       "url": "https://season-of-mist.com/",
       "genre": "metal",
       "kind": "label",
-      "status": "audit_pending",
+      "status": "manual_only",
       "enabled": false,
+      "audit": {
+        "date": "2026-12-05",
+        "references": [
+          "https://www.season-of-mist.com/terms-and-conditions/",
+          "https://shop.season-of-mist.com/policies/terms-of-service",
+          "https://shopusa.season-of-mist.com/policies/terms-of-service"
+        ]
+      },
       "endpoint_review": {
-        "status": "catalogue_identified",
+        "date": "2026-12-05",
+        "status": "automation_restricted",
         "url": "https://www.season-of-mist.com/catalog/",
         "references": [
           "https://www.season-of-mist.com/catalog/",
-          "https://www.season-of-mist.com/news/?sort=none"
-        ]
-      }
+          "https://www.season-of-mist.com/terms-and-conditions/",
+          "https://shop.season-of-mist.com/policies/terms-of-service",
+          "https://shopusa.season-of-mist.com/policies/terms-of-service"
+        ],
+        "notes": "The international terms permit only personal, never commercial, use and expressly prohibit reproducing the catalogue or database. The North American store terms additionally prohibit robots, spiders, scraping, extraction tools and agentic AI access."
+      },
+      "notes": "Manual reference only. Do not automate or reproduce catalogue data without express authorization."
     },
     {
       "name": "Napalm",

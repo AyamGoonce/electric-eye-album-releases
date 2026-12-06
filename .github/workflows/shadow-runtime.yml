@@ -68,6 +68,7 @@ jobs:
           --genre-cache restored-state/cache/genre-cache.json
           --metadata-cache restored-state/cache/release-metadata-cache.json
           --electric-eye-cache restored-state/cache/electric-eye-cache.json
+          --wikidata-cache restored-state/cache/wikidata-genre-cache.json
       - run: python -m engine.diagnostics --checkpoint-root restored-state/checkpoint
       - name: Rehearse local publication
         run: python -m engine.publication publish --checkpoint-root restored-state/checkpoint --publication-root publication-shadow

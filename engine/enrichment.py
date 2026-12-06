@@ -135,7 +135,8 @@ def _source_style_evidence(observation):
 
 
 def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
-                 label_mappings=None, genre_cache=None, electric_eye_cache=None):
+                 label_mappings=None, genre_cache=None, electric_eye_cache=None,
+                 wikidata_cache=None):
     """Return a copy enriched from explicit evidence plus nonbinding source hints."""
     validate_state(state)
     validate_policy(policy)
@@ -147,6 +148,13 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
         reviewed = _reviewed_for(record_id, result, evidence)
         styles = deepcopy(reviewed.get("styles") or [])
         styles.extend(styles_for(record, genre_cache))
+        from engine.wikidata_evidence import artist_styles
+        artist_ids = record["identity"].get("artist_ids") or []
+        previous = record.get("enrichment") or {}
+        if wikidata_cache is None and previous.get("wikidata_artist_ids") == artist_ids:
+            styles.extend(deepcopy(previous.get("wikidata_styles") or []))
+        else:
+            styles.extend(artist_styles(artist_ids, wikidata_cache))
         electric_eye = match_electric_eye(record, electric_eye_cache) if electric_eye_cache is not None else None
         if electric_eye:
             for item in deepcopy(electric_eye["evidence"]):
@@ -182,7 +190,7 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
                             editorial=deepcopy(reviewed.get("editorial") or []),
                             policy=policy)
         classifications = [{"label": item["label"], "scope": item["scope"],
-                            "status": ("strongly_supported" if item["source_url"].startswith("https://musicbrainz.org/") else "confirmed"),
+                            "status": ("strongly_supported" if item["source_url"].startswith(("https://musicbrainz.org/", "https://www.wikidata.org/entity/")) else "confirmed"),
                             "source_url": item["source_url"]}
                            for item in styles if item.get("scope") in {"album", "artist"} and item.get("audited") is True]
         if electric_eye and electric_eye["match_status"] == "provisional_name":
@@ -202,6 +210,10 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
             "electric_eye_artist_url": electric_eye["artist_url"] if electric_eye else None,
             "electric_eye_artist_match": electric_eye,
             "genre_classifications": classifications,
+            "wikidata_artist_ids": deepcopy(artist_ids),
+            "wikidata_styles": [deepcopy(item) for item in styles
+                                if item.get("scope") == "artist" and
+                                item.get("source_url", "").startswith("https://www.wikidata.org/entity/")],
         }
         record["editorial_assessment"] = assessed["editorial_assessment"]
     result = enrich_release_metadata(result, registry,

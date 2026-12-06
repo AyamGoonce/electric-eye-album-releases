@@ -1,5 +1,17 @@
 # Project status
 
+## Standard export Wikidata evidence (2026-12-06)
+
+Cached Wikidata artist styles now enter the normal inventory assessment,
+genre evidence and classifications through the same identity-bound helper used
+by the preview. They are artist-level, strongly supported evidence, not
+album-level confirmation. An offline rebuild of the restored schema-2 bundle
+produced 83 genre-classified records out of 212 inventory records (39.15%;
+this is not the public-preview coverage). A subsequent rebuild without a
+cache retains the evidence only while the artist identifier is unchanged.
+Apple evidence is still not integrated into the standard export. Runtime
+artifacts still expire and durable remote state remains unimplemented.
+
 ## Verified preview and runtime-cache rehearsal (2026-12-06)
 
 Hosted preview run 47646744928 published 119 upcoming releases: 67 with

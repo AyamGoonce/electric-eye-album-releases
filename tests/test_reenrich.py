@@ -10,6 +10,29 @@ from tests import test_checkpoint
 
 
 class ReenrichTests(unittest.TestCase):
+    def test_wikidata_cache_is_exported_and_survives_offline_rebuild(self):
+        helper = test_checkpoint.CheckpointTests()
+        state, _ = helper.state_and_export()
+        identifier = "7d7017cd-96bd-4b13-bddc-58fcb7e1ce15"
+        next(iter(state["records"].values()))["identity"]["artist_ids"] = [identifier]
+        from engine.export import build_export
+        export = build_export(state, generated_at=helper.observed)
+        cache = {"schema_version": 1, "artists": {identifier: {
+            "status": "matched", "entity": "https://www.wikidata.org/entity/Q42",
+            "labels": ["jazz"], "checked_at": helper.observed}}}
+        with tempfile.TemporaryDirectory() as root:
+            create_checkpoint(root, state, export)
+            kwargs = dict(registry=helper.registry(), policy=deepcopy(DEFAULT_POLICY), evidence={},
+                          metadata_cache=None, label_mappings=None, genre_cache=None,
+                          electric_eye_cache=None, generated_at="2026-12-06T10:00:00+01:00")
+            rebuild(root, wikidata_cache=cache, **kwargs)
+            row = load_current(root)["export"]["releases"][0]
+            self.assertEqual(row["genres"], ["jazz"])
+            self.assertEqual(row["genre_classifications"][0]["status"], "strongly_supported")
+            self.assertEqual(row["genre_evidence"][0]["scope"], "artist")
+            rebuild(root, **kwargs)
+            self.assertEqual(load_current(root)["export"]["releases"][0]["genres"], ["jazz"])
+
     def test_existing_observations_and_first_seen_survive(self):
         helper = test_checkpoint.CheckpointTests()
         state, export = helper.state_and_export()

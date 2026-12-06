@@ -18,10 +18,10 @@ if __package__ in (None, ""):
 
 from engine.apple_match import APPLE_STOREFRONT, _apple_url, affiliate_url
 from engine.genres import STYLE_MAP, normalize as normalize_genre
-from engine.genre_cache import VARIOUS_ARTISTS
 from engine.identity import normalize as normalize_identity
 from engine.release_metadata import validate_label_mappings
 from engine.runtime_bundle import verify as verify_bundle
+from engine.wikidata_evidence import artist_styles
 
 
 def _safe_url(value):
@@ -100,14 +100,8 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
                 artwork_provenance = result["artwork_provenance"]
                 artwork_usage = result["artwork_usage"]
     genres = set()
-    if len(ids) == 1 and ids[0] != VARIOUS_ARTISTS:
-        genre_entry = (wikidata_cache or {}).get("artists", {}).get(ids[0], {})
-        if (genre_entry.get("status") == "matched" and
-                re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", genre_entry.get("entity") or "") and
-                isinstance(genre_entry.get("labels"), list)):
-            for label in genre_entry["labels"]:
-                if isinstance(label, str):
-                    genres.update(STYLE_MAP.get(normalize_genre(label), set()))
+    for item in artist_styles(ids, wikidata_cache):
+        genres.update(STYLE_MAP.get(normalize_genre(item["label"]), set()))
     return {"labels": [labels[n] for n in sorted(labels)], "artwork_url": artwork,
             "artist_url": artist_url, "album_url": album_url,
             "artwork_provenance": artwork_provenance, "artwork_usage": artwork_usage,

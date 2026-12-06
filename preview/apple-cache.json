@@ -44,6 +44,10 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:27:12.139970+00:00"
     },
+    "81084478-5b8b-4d8e-a205-9cba8c33ec2a": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:28:42.764749+00:00"
+    },
     "93389500-cad4-4b8c-ae16-d3068eba74da": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:19:42.042640+00:00"
@@ -52,6 +56,10 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:24:16.464249+00:00"
     },
+    "aec6909c-e85c-437c-8657-8bc0ce9a6dc9": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:28:42.764749+00:00"
+    },
     "b285ad35-97bf-4302-ad3e-e6466e36ea80": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:27:12.139970+00:00"
@@ -59,6 +67,14 @@
     "b877e8b9-26ac-4197-8818-55d1ebbca200": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:20:56.690416+00:00"
+    },
+    "b9585df2-bb26-4523-83fa-53d18b754d5b": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:28:42.764749+00:00"
+    },
+    "ba286b2f-88dc-4c9e-bb9f-8b78ab6a84bb": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:28:42.764749+00:00"
     },
     "c40feefb-33eb-4ce3-a6b9-5c72d5bc9035": {
       "artist_id": null,
@@ -235,6 +251,54 @@
         "edition": "original",
         "release_type": "album",
         "title": "19-26 (mixtape)",
+        "verified_date": null
+      }
+    },
+    "956d539b-5227-52d5-b3a2-567c32c1f473": {
+      "checked_at": "2026-12-06T11:28:42.764749+00:00",
+      "identity": {
+        "artist": "AMG",
+        "artist_ids": [
+          "a70a2830-84d4-40b9-8963-dafff51d9695"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "The Meeting",
+        "verified_date": null
+      }
+    },
+    "97201abf-9c66-51b0-9840-d9cb62685e21": {
+      "checked_at": "2026-12-06T11:28:42.764749+00:00",
+      "identity": {
+        "artist": "Code Eternal",
+        "artist_ids": [
+          "aec6909c-e85c-437c-8657-8bc0ce9a6dc9"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Unframed",
+        "verified_date": null
+      }
+    },
+    "9ef54629-3cfb-57b7-8ddb-f138b385f405": {
+      "checked_at": "2026-12-06T11:28:42.764749+00:00",
+      "identity": {
+        "artist": "Adri",
+        "artist_ids": [
+          "81084478-5b8b-4d8e-a205-9cba8c33ec2a"
+        ],
+        "candidate_dates": [
+          "2026-12-07"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Forse",
         "verified_date": null
       }
     }
@@ -1118,6 +1182,46 @@
       },
       "result": {
         "release_group_checked": "3829152e-a0d2-4a5d-aade-3418545accf9",
+        "status": "artist_unresolved"
+      }
+    },
+    "9707e169-7ca0-5608-9de4-69e00f47e8eb": {
+      "checked_at": "2026-12-06T11:28:42.764749+00:00",
+      "identity": {
+        "artist": "Pete Tong + Friends",
+        "artist_ids": [
+          "b9585df2-bb26-4523-83fa-53d18b754d5b"
+        ],
+        "candidate_dates": [
+          "2026-12-18"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Ibiza Classics: 5 Year Anniversary Edition",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "3fb1672e-d3b4-4548-b10d-72ad1098fc34",
+        "status": "artist_unresolved"
+      }
+    },
+    "9bd6cbe7-684d-5bcd-97d4-7b3acc9686d8": {
+      "checked_at": "2026-12-06T11:28:42.764749+00:00",
+      "identity": {
+        "artist": "TC75",
+        "artist_ids": [
+          "ba286b2f-88dc-4c9e-bb9f-8b78ab6a84bb"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "DuratIIIon",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "700d3bf3-45b2-4cf7-bf1f-25b1e6414f0f",
         "status": "artist_unresolved"
       }
     }

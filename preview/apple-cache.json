@@ -92,9 +92,17 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:28:42.764749+00:00"
     },
+    "874c4e3b-6282-4b2b-8fe2-cfdcae3e4ae8": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:44:30.021822+00:00"
+    },
     "89ad4ac3-39f7-470e-963a-56509c546377": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:34:22.187364+00:00"
+    },
+    "8c03462f-49a9-4a20-ba95-0030c1abfad9": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:44:30.021822+00:00"
     },
     "93389500-cad4-4b8c-ae16-d3068eba74da": {
       "artist_id": null,
@@ -155,6 +163,10 @@
     "c6c132bb-6bdd-4151-b5b5-bc542d96463b": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:34:22.187364+00:00"
+    },
+    "c8b2be8e-9579-4e11-9f91-a00a9416e562": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:44:30.021822+00:00"
     },
     "d48d7e8d-79ef-4b6f-b1a7-01675ca7b966": {
       "artist_id": null,
@@ -475,6 +487,54 @@
         "edition": "original",
         "release_type": "album",
         "title": "Dark Tales",
+        "verified_date": null
+      }
+    },
+    "cc5ba6dc-d5f8-5d43-95f3-714c2a3e8fe6": {
+      "checked_at": "2026-12-06T11:44:30.021822+00:00",
+      "identity": {
+        "artist": "ICE NINE KILLERS",
+        "artist_ids": [
+          "eac76b32-fe0a-4d9a-8a14-d908bb83b6f5"
+        ],
+        "candidate_dates": [
+          "2027-01-05"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Dead Man Walking The Earth",
+        "verified_date": null
+      }
+    },
+    "d06b615a-37ad-5f5c-bed8-9a399367eadc": {
+      "checked_at": "2026-12-06T11:44:30.021822+00:00",
+      "identity": {
+        "artist": "Heilung",
+        "artist_ids": [
+          "e52c3c7a-1ded-49e0-91d3-f627658b3d8a"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Sagas",
+        "verified_date": null
+      }
+    },
+    "d3f64f81-0c91-5229-9cc3-8468826ad804": {
+      "checked_at": "2026-12-06T11:44:30.021822+00:00",
+      "identity": {
+        "artist": "Collin Snow",
+        "artist_ids": [
+          "0f906212-a9cd-4837-b5cb-519819e66e87"
+        ],
+        "candidate_dates": [
+          "2027-01-01"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Old Souvenir",
         "verified_date": null
       }
     }
@@ -1781,6 +1841,69 @@
       "result": {
         "relation_parser_version": 2,
         "release_group_checked": "6a255b05-3ff1-46c0-aa8f-2552cb2f48a0",
+        "status": "artist_unresolved"
+      }
+    },
+    "cdac7c14-5842-5b15-946c-20ac0e37e101": {
+      "checked_at": "2026-12-06T11:44:30.021822+00:00",
+      "identity": {
+        "artist": "Adeem the Artist",
+        "artist_ids": [
+          "8c03462f-49a9-4a20-ba95-0030c1abfad9"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Christians for Goliath",
+        "verified_date": null
+      },
+      "result": {
+        "relation_parser_version": 2,
+        "release_group_checked": "cc0c5388-ddd8-4c23-bf74-a06746e4b8a9",
+        "status": "artist_unresolved"
+      }
+    },
+    "d3a28af1-1dba-50e6-8ad6-5b8cc4e237ba": {
+      "checked_at": "2026-12-06T11:44:30.021822+00:00",
+      "identity": {
+        "artist": "Schrott-Hammer",
+        "artist_ids": [
+          "874c4e3b-6282-4b2b-8fe2-cfdcae3e4ae8"
+        ],
+        "candidate_dates": [
+          "2026-12-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Eisenfaust",
+        "verified_date": null
+      },
+      "result": {
+        "relation_parser_version": 2,
+        "release_group_checked": "02fc68d7-8303-4d4d-92e3-dc1a25b3c722",
+        "status": "artist_unresolved"
+      }
+    },
+    "d3d97211-ade8-5b56-aacb-9326dddd1fcc": {
+      "checked_at": "2026-12-06T11:44:30.021822+00:00",
+      "identity": {
+        "artist": "Robbie Bennett",
+        "artist_ids": [
+          "c8b2be8e-9579-4e11-9f91-a00a9416e562"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Steloken",
+        "verified_date": null
+      },
+      "result": {
+        "relation_parser_version": 2,
+        "release_group_checked": "bcd85265-7a60-4bb6-b249-dca8af33359c",
         "status": "artist_unresolved"
       }
     }

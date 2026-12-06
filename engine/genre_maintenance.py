@@ -13,6 +13,8 @@ from engine.wikidata_genre import refresh
 
 
 def maintain(releases, cache, *, budget=20, now=None, fetch=None):
+    from engine.runtime_bundle import validate_wikidata_cache
+    validate_wikidata_cache(cache)
     if not isinstance(budget, int) or isinstance(budget, bool) or not 1 <= budget <= 50:
         raise ValueError("Invalid artist budget")
     now = now or datetime.now(timezone.utc)

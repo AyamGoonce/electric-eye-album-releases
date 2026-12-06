@@ -25,6 +25,8 @@ jobs:
     if: inputs.retention_permission_confirmed
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    outputs:
+      generation: ${{ steps.promotion.outputs.generation }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -41,6 +43,7 @@ jobs:
           generation="$(tr -d '\n' < "$RUNNER_TEMP/runtime-state/CURRENT")"
           python -m engine.runtime_bundle verify --bundle-root "$RUNNER_TEMP/runtime-state" --generation "$generation"
       - name: Publish verified private generation
+        id: promotion
         env:
           EE_STATE_TOKEN: ${{ secrets.EE_PRIVATE_STATE_TOKEN }}
           EE_STATE_RETENTION_APPROVED: '1'
@@ -49,6 +52,7 @@ jobs:
           generation="$(tr -d '\n' < "$RUNNER_TEMP/runtime-state/CURRENT")"
           version="$(python -m engine.github_state status --repository "$STATE_REPOSITORY" | jq -r '.version // "absent"')"
           python -m engine.github_state publish --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/runtime-state" --generation "$generation" --expected-version "$version"
+          printf 'generation=%s\n' "$generation" >> "$GITHUB_OUTPUT"
   fresh_runner_recovery:
     needs: upload
     runs-on: ubuntu-latest
@@ -63,8 +67,9 @@ jobs:
           EE_STATE_TOKEN: ${{ secrets.EE_PRIVATE_STATE_TOKEN }}
           EE_STATE_RETENTION_APPROVED: '1'
           STATE_REPOSITORY: ${{ inputs.state_repository }}
+          EXPECTED_GENERATION: ${{ needs.upload.outputs.generation }}
         run: |
-          python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/recovered-bundles" > "$RUNNER_TEMP/recovered-manifest.json"
+          python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/recovered-bundles" --generation "$EXPECTED_GENERATION" > "$RUNNER_TEMP/recovered-manifest.json"
           generation="$(jq -er .generation "$RUNNER_TEMP/recovered-manifest.json")"
           python -m engine.runtime_bundle restore --bundle-root "$RUNNER_TEMP/recovered-bundles" --generation "$generation" --destination "$RUNNER_TEMP/recovered-state"
           python -m engine.diagnostics --checkpoint-root "$RUNNER_TEMP/recovered-state/checkpoint"

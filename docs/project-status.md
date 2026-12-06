@@ -1,5 +1,24 @@
 # Project status
 
+## Latest renderer and editorial checkpoint (2026-12-06)
+
+Isolated preview run 47651643289 succeeded and its pointer checksum was
+verified: 418 releases, 42 artist-level genres (10.05%), no album-level
+genres, 67 label names, four official label links, 12 Apple album links,
+12 artwork URLs, 11 Apple artist links and one Electric Eye artist link.
+The unmodified test page still drops all those optional URLs; the exact
+unapplied patch and responsive-cover adjustment are in
+`docs/test-page-renderer-patch.md`. Eleven earlier artwork URLs returned
+image/jpeg HTTP 200; one was displayed independently in a browser, while
+zero were verified visible within the existing upcoming calendar.
+
+`engine.editorial_diagnostic --checkpoint-root PATH --today YYYY-MM-DD` is a
+read-only audit of existing assessment/type/edition values and exact
+artist/title/date collision groups; it never merges records or selects
+releases. The offline 485-upcoming-record checkpoint had all 485 in research
+and 12 collision groups. These groups are leads, not proven duplicates.
+Durable remote recovery and frontend application remain outstanding.
+
 ## Verified internal link in isolated preview (2026-12-06)
 
 Hosted runtime run 47651450776 and preview run 47651526986 succeeded. The

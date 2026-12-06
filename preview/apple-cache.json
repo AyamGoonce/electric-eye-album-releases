@@ -337,6 +337,74 @@
       },
       "status": "rejected"
     },
+    "ae8e1398-5865-584c-8f61-c4a724662359": {
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "identity": {
+        "artist": "Keaton Henson",
+        "artist_ids": [
+          "f58e17e6-3c99-4a17-969e-fcbb9ee2720e"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Versions",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
+    "b63ed0ca-a334-5bde-9ed8-9e0e67a7db47": {
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "identity": {
+        "artist": "Kaan Kansu Toprak",
+        "artist_ids": [
+          "330cfb88-41a8-4a8f-8680-0dc67af3301b"
+        ],
+        "candidate_dates": [
+          "2026-12-28"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Aşk-ı Serâp",
+        "verified_date": null
+      },
+      "status": "rejected"
+    },
+    "b7ab07a2-28a7-5f4a-b82d-06d72b4cddd7": {
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "identity": {
+        "artist": "Callejon",
+        "artist_ids": [
+          "97501ef9-b868-4d05-89d8-6161ccdf8d3f"
+        ],
+        "candidate_dates": [
+          "2027-01-01"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Das Herz ist schwer",
+        "verified_date": null
+      },
+      "status": "rejected"
+    },
+    "c16da2a6-7c18-5150-a938-0762b08f306e": {
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "identity": {
+        "artist": "Hollow Front",
+        "artist_ids": [
+          "6bb86e57-5e85-4669-9d64-210a755a8900"
+        ],
+        "candidate_dates": [
+          "2026-12-12"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "No Love Without Despair",
+        "verified_date": null
+      },
+      "status": "rejected"
+    },
     "e50db0fe-aba9-5622-82e9-21cc2e87371e": {
       "checked_at": "2026-12-06T11:58:44.241171+00:00",
       "identity": {
@@ -353,6 +421,23 @@
         "verified_date": null
       },
       "status": "verified"
+    },
+    "e64ac4aa-fda8-5e6a-bd70-8b3572886d4b": {
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "identity": {
+        "artist": "Slayyyter",
+        "artist_ids": [
+          "9058d01e-8afc-47a4-8664-621fb5f159c0"
+        ],
+        "candidate_dates": [
+          "2026-12-16"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "wor$t man in america",
+        "verified_date": null
+      },
+      "status": "rejected"
     }
   },
   "failures": {
@@ -1865,7 +1950,7 @@
       }
     },
     "ae8e1398-5865-584c-8f61-c4a724662359": {
-      "checked_at": "2026-12-06T11:31:52.744126+00:00",
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
       "identity": {
         "artist": "Keaton Henson",
         "artist_ids": [
@@ -1880,8 +1965,16 @@
         "verified_date": null
       },
       "result": {
-        "release_group_checked": "b4d04cf8-f4d2-4211-a008-db1b66c6e2a2",
-        "status": "artist_unresolved"
+        "album_id": 6817305284,
+        "album_url": "https://music.apple.com/fr/album/versions/6817305284?uo=4&l=en&at=1010lScn",
+        "artist_id": 318147460,
+        "artist_url": "https://music.apple.com/fr/artist/keaton-henson/318147460?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/59/11/5d/59115ddc-ee2b-217c-16ef-d486e1302099/5400863219291_cover.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q13712277"
       }
     },
     "af414e1c-7570-5623-8216-e9cbd4292292": {
@@ -2224,6 +2317,11 @@
   },
   "schema_version": 1,
   "wikidata_artists": {
+    "094825f4-824e-4ab9-9739-75b3d2328509": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "entity": "Q5432821"
+    },
     "14462bd2-b852-454f-a193-2ddb471dffe7": {
       "artist_id": 1353777585,
       "checked_at": "2026-12-06T11:58:44.241171+00:00",
@@ -2239,10 +2337,20 @@
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q139969648"
     },
+    "330cfb88-41a8-4a8f-8680-0dc67af3301b": {
+      "artist_id": 1639395554,
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "entity": "Q140528116"
+    },
     "40a08a96-b269-4677-b0ee-5ba7cb1bc4c1": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q2923959"
+    },
+    "416a8fc2-076b-4d9f-b972-a067e6b80e04": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "entity": "Q122227507"
     },
     "480ef047-d73a-466c-bac3-c55b42b7f9c7": {
       "artist_id": null,
@@ -2254,10 +2362,20 @@
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q139411262"
     },
+    "5b9d784c-33eb-4a78-a976-c97b672370fa": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "entity": "Q1573910"
+    },
     "5c73e423-e132-40c5-9688-4c6ee9f28ce4": {
       "artist_id": 540912947,
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q141520719"
+    },
+    "6bb86e57-5e85-4669-9d64-210a755a8900": {
+      "artist_id": 1204962688,
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "entity": "Q88331478"
     },
     "6e802495-4381-4e6a-bdb0-cfe9ccb80873": {
       "artist_id": null,
@@ -2269,15 +2387,35 @@
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q12808654"
     },
+    "744d43a5-3cbf-4b43-acfc-045cc0062af2": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "entity": "Q84359995"
+    },
     "7d209631-ccb8-4a87-8516-64abe4c22dba": {
       "artist_id": 429949476,
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q780588"
     },
+    "8c03462f-49a9-4a20-ba95-0030c1abfad9": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "entity": "Q109700264"
+    },
+    "9058d01e-8afc-47a4-8664-621fb5f159c0": {
+      "artist_id": 1424342162,
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "entity": "Q61732169"
+    },
     "93389500-cad4-4b8c-ae16-d3068eba74da": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q25492818"
+    },
+    "97501ef9-b868-4d05-89d8-6161ccdf8d3f": {
+      "artist_id": 28174275,
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "entity": "Q834502"
     },
     "9e48b931-4fdb-4233-88dd-f7c7d15c7eab": {
       "artist_id": null,
@@ -2304,6 +2442,16 @@
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q2617377"
     },
+    "c8b2be8e-9579-4e11-9f91-a00a9416e562": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "entity": "Q99705783"
+    },
+    "ca5f0d86-7056-4222-a6cb-f8ea87dabf74": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "entity": "Q696209"
+    },
     "dc8c5f24-84fd-4aa7-9ff2-3bf0cda8b62d": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
@@ -2313,6 +2461,16 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q64391963"
+    },
+    "e3bb7d7b-fb0a-45ef-a8e2-530f354ef94e": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "entity": "Q11883685"
+    },
+    "e52c3c7a-1ded-49e0-91d3-f627658b3d8a": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "entity": "Q50179341"
     },
     "e903df20-47a9-40b4-b5f0-4696e580c82e": {
       "artist_id": 106222369,
@@ -2324,10 +2482,25 @@
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q12636170"
     },
+    "f3e5d65a-0510-4dd2-8bfb-0d06e86b6035": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "entity": "Q1864849"
+    },
+    "f58e17e6-3c99-4a17-969e-fcbb9ee2720e": {
+      "artist_id": 318147460,
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "entity": "Q13712277"
+    },
     "f7a53251-08cd-48da-9cf3-0132b3d8ad7f": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q10338146"
+    },
+    "fcb6b8af-028a-415c-a4d6-01ddb47dbaff": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:18:28.600186+00:00",
+      "entity": "Q5317407"
     }
   }
 }

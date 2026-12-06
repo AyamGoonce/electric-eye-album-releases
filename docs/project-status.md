@@ -1,5 +1,17 @@
 # Project status
 
+## Hosted schema-7 checkpoint (2026-12-06)
+
+Run 47649210261 restored and merged caches, rebuilt and captured a schema-7
+checkpoint, and passed publication rehearsal; the downloaded bundle verified
+independently. Its 511 records include four Apple matches and 86 classified
+records. A later preview run 47649201732 retained 418 public releases and
+raised coverage to 27 artist-level genres (6.46%) and seven each of verified
+Apple album links, artist links and artwork; 67 have label names, four have
+official label links and zero have verified Electric Eye artist links. The
+preview caches have advanced beyond that checkpoint and will be merged into
+the next runtime rebuild. The pointer and immutable asset checksum verified.
+
 ## 90-day hosted inventory and preview (2026-12-06)
 
 Retained-source run 47648611604 succeeded with 511 inventory records, 485

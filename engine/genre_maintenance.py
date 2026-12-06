@@ -1,0 +1,160 @@
+"""Persistent, bounded artist-genre maintenance independent of discovery."""
+import argparse
+from copy import deepcopy
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+from uuid import UUID
+
+from engine.genre_cache import VARIOUS_ARTISTS
+from engine.genres import STYLE_MAP, normalize
+from engine.metadata_refresh import _atomic_json
+from engine.wikidata_genre import refresh
+
+
+def maintain(releases, cache, *, budget=20, now=None, fetch=None):
+    if not isinstance(budget, int) or isinstance(budget, bool) or not 1 <= budget <= 50:
+        raise ValueError("Invalid artist budget")
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        raise ValueError("Timestamp must be timezone-aware")
+    result = deepcopy(cache)
+    queue = result.setdefault("maintenance", {"schema_version": 1, "artists": {}})
+    validate_queue(queue)
+    jobs = queue["artists"]
+    current = {}
+    for row in releases:
+        ids = row.get("artist_ids") or []
+        if len(ids) != 1 or ids[0] == VARIOUS_ARTISTS:
+            continue
+        try:
+            if str(UUID(ids[0])) != ids[0]:
+                continue
+        except (ValueError, TypeError, AttributeError):
+            continue
+        current.setdefault(ids[0], []).append(row)
+    for identifier, rows in current.items():
+        dates = [d for row in rows for d in (row.get("candidate_dates") or []) if isinstance(d, str)]
+        if identifier not in jobs:
+            initial = {"state": "pending", "due_at": now.isoformat(), "attempts": 0, "updated_at": now.isoformat()}
+            cached = result.get("artists", {}).get(identifier)
+            if cached and not (cached.get("status") == "matched" and not cached.get("labels") and not cached.get("labels_complete")):
+                try:
+                    checked = datetime.fromisoformat(cached["checked_at"])
+                    if checked.tzinfo is None or checked > now:
+                        raise ValueError
+                    initial["state"] = "resolved" if cached.get("status") == "matched" and any(normalize(x) in STYLE_MAP for x in cached.get("labels", [])) else "unresolved"
+                    initial["checked_at"] = checked.isoformat()
+                    initial["due_at"] = (checked + timedelta(days=30)).isoformat()
+                except (KeyError, ValueError, TypeError):
+                    pass
+            jobs[identifier] = initial
+        entry = jobs[identifier]
+        earliest = min(dates, default="9999-12-31")
+        if entry.get("release_date") != earliest:
+            entry["release_date"] = earliest
+            entry["updated_at"] = now.isoformat()
+    due = []
+    for identifier in current:
+        entry = jobs[identifier]
+        try:
+            when = datetime.fromisoformat(entry["due_at"])
+            if when.tzinfo is None or entry["state"] not in {"pending", "resolved", "unresolved", "error"}:
+                raise ValueError
+        except (KeyError, ValueError, TypeError) as exc:
+            raise ValueError("Invalid genre maintenance entry") from exc
+        if when <= now:
+            due.append(identifier)
+    # Oldest due work goes first. Dates break ties without allowing an endless
+    # stream of newly discovered artists to starve previously deferred work.
+    due.sort(key=lambda i: (jobs[i]["due_at"], jobs[i]["release_date"], i))
+    selected = due[:budget]
+    if not selected:
+        return result, {"requested": 0, "pending": len(due), "states": _states(jobs, current)}
+    # Existing successful cache entries are accounted for without a request;
+    # refresh's own freshness check is the authoritative retrieval policy.
+    rows = [current[i][0] for i in selected]
+    failure = None
+    try:
+        updated, report = refresh(rows, result, batch_size=budget, now=now, fetch=fetch)
+        result = updated
+        jobs = result["maintenance"]["artists"]
+        for identifier in selected:
+            artist = result["artists"].get(identifier, {})
+            labels = artist.get("labels") or []
+            state = "resolved" if artist.get("status") == "matched" and any(normalize(x) in STYLE_MAP for x in labels) else "unresolved"
+            jobs[identifier].update(state=state, checked_at=now.isoformat(), attempts=0,
+                                    updated_at=now.isoformat(), due_at=(now + timedelta(days=30)).isoformat())
+        requested = report["requested_artists"]
+    except Exception as exc:
+        # Provider outages do not overwrite known evidence or lose queue state.
+        requested = len(selected)
+        failure = type(exc).__name__
+        for identifier in selected:
+            entry = jobs[identifier]
+            attempts = min(entry.get("attempts", 0) + 1, 8)
+            entry.update(state="error", attempts=attempts, checked_at=now.isoformat(),
+                         updated_at=now.isoformat(), due_at=(now + timedelta(minutes=min(60 * 2 ** (attempts - 1), 1440))).isoformat())
+    return result, {"requested": requested, "pending": max(0, len(due) - len(selected)), "states": _states(jobs, current), "failure": failure}
+
+
+def _states(jobs, current):
+    from collections import Counter
+    return dict(sorted(Counter(jobs[i]["state"] for i in current).items()))
+
+
+def validate_queue(queue):
+    if not isinstance(queue, dict) or set(queue) != {"schema_version", "artists"} or queue["schema_version"] != 1 or not isinstance(queue["artists"], dict):
+        raise ValueError("Invalid genre maintenance queue")
+    for identifier, entry in queue["artists"].items():
+        try:
+            if str(UUID(identifier)) != identifier or not isinstance(entry, dict):
+                raise ValueError
+            if entry.get("state") not in {"pending", "resolved", "unresolved", "error"}:
+                raise ValueError
+            if isinstance(entry.get("attempts"), bool) or not isinstance(entry.get("attempts"), int) or not 0 <= entry["attempts"] <= 8:
+                raise ValueError
+            for field in ("due_at", "updated_at"):
+                if datetime.fromisoformat(entry[field]).tzinfo is None:
+                    raise ValueError
+            if entry.get("checked_at") and datetime.fromisoformat(entry["checked_at"]).tzinfo is None:
+                raise ValueError
+            if not isinstance(entry.get("release_date"), str):
+                raise ValueError
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
+            raise ValueError("Invalid genre maintenance entry") from exc
+    return queue
+
+
+def main():
+    from engine.export import validate_export
+    from hashlib import sha256
+    import re
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--export", required=True)
+    parser.add_argument("--cache", required=True)
+    parser.add_argument("--eligible-preview")
+    parser.add_argument("--budget", type=int, default=20)
+    args = parser.parse_args()
+    export = validate_export(json.loads(Path(args.export).read_text()))
+    if args.eligible_preview:
+        root = Path(args.eligible_preview)
+        pointer = json.loads((root / "current.json").read_text())
+        asset = pointer.get("asset", "")
+        if not re.fullmatch(r"releases-[0-9a-f]{64}\.json", asset):
+            raise ValueError("Invalid preview asset")
+        data = (root / asset).read_bytes()
+        if sha256(data).hexdigest() != pointer.get("sha256"):
+            raise ValueError("Preview checksum mismatch")
+        eligible = {row["id"] for row in json.loads(data)["releases"]}
+    else:
+        eligible = {row["id"] for row in export["releases"] if row.get("status") == "candidate"}
+    path = Path(args.cache)
+    cache = json.loads(path.read_text()) if path.exists() else {"schema_version": 1, "artists": {}}
+    updated, report = maintain([row for row in export["releases"] if row["id"] in eligible], cache, budget=args.budget)
+    _atomic_json(path, updated)
+    print(json.dumps(report, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

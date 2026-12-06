@@ -1,5 +1,18 @@
 # Project status
 
+## Persistent genre maintenance (2026-12-06)
+
+`engine.genre_maintenance` adds a versioned per-artist queue within the
+Wikidata cache: pending/resolved/unresolved/error states, bounded batches,
+oldest-due fairness with date tie-breaking, persisted exponential outage
+backoff and reuse of existing artist evidence. It is called by preview refresh
+and the shadow runtime, and its state survives cache merging and runtime bundle
+validation. It is still Wikidata-only and runs only when those workflows run;
+there is no reliable unattended schedule until a durable seed is available.
+Focused tests cover reuse, outage/recovery and cache merging; the full local
+suite passes 242 tests. Hosted validation and preview publication are pending.
+Manual entry and private remote storage remain unimplemented.
+
 ## Latest verified isolated payload (2026-12-06)
 
 Run 47676002701 published and checksum-verified 417 presentations, with 119

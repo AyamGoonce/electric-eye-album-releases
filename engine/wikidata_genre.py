@@ -86,7 +86,7 @@ def refresh(releases, cache, *, batch_size=5, now=None, fetch=None):
                 raise ValueError("Wikidata response too large")
             return json.loads(data)
     parsed = parse((fetch or network)(url), jobs)
-    result = {"schema_version": 1, "artists": dict(cache["artists"])}
+    result = {**cache, "artists": dict(cache["artists"])}
     for identifier, entry in parsed.items():
         result["artists"][identifier] = {**entry, "checked_at": now.isoformat()}
     return result, {"requested_artists": len(jobs), "matched_genres": sum(any(normalize(label) in STYLE_MAP for label in entry["labels"]) for entry in parsed.values()),

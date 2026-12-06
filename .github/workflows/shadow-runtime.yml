@@ -64,6 +64,7 @@ jobs:
           python -m engine.merge_evidence_cache wikidata --base restored-state/cache/wikidata-genre-cache.json --incoming preview/wikidata-genre-cache.json
           python -m engine.merge_evidence_cache electric-eye --base restored-state/cache/electric-eye-cache.json --incoming data/electric_eye_cache.json
           generation="$(tr -d '\n' < restored-state/checkpoint/CURRENT)"
+          python -m engine.genre_maintenance --export "restored-state/checkpoint/$generation/export.json" --cache restored-state/cache/wikidata-genre-cache.json --budget 20
           python -m engine.enrichment_queue --export "restored-state/checkpoint/$generation/export.json" --queue restored-state/cache/genre-queue.json --cache restored-state/cache/genre-cache.json --budget 3
       - name: Rebuild without discovery
         run: >-

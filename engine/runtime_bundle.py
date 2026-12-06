@@ -71,6 +71,9 @@ def validate_wikidata_cache(value):
                 raise ValueError("Invalid Wikidata entity")
         elif entry.get("entity") is not None or entry["labels"]:
             raise ValueError("Invalid unresolved Wikidata entry")
+    if "maintenance" in value:
+        from engine.genre_maintenance import validate_queue
+        validate_queue(value["maintenance"])
     return value
 
 

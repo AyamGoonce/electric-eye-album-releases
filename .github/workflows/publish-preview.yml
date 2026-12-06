@@ -57,7 +57,10 @@ jobs:
           bundle_id="$(tr -d '\n' < "$RUNNER_TEMP/preview-runtime/CURRENT")"
           python -m engine.runtime_bundle verify --bundle-root "$RUNNER_TEMP/preview-runtime" --generation "$bundle_id"
           checkpoint_id="$(jq -er .checkpoint_generation "$RUNNER_TEMP/preview-runtime/$bundle_id/manifest.json")"
-          python -m engine.wikidata_genre --export "$RUNNER_TEMP/preview-runtime/$bundle_id/checkpoint/$checkpoint_id/export.json" --cache preview/wikidata-genre-cache.json --eligible-preview preview/public --batch-size 20 --batches 3
+          for batch in 1 2 3; do
+            python -m engine.genre_maintenance --export "$RUNNER_TEMP/preview-runtime/$bundle_id/checkpoint/$checkpoint_id/export.json" --cache preview/wikidata-genre-cache.json --eligible-preview preview/public --budget 20
+            if [ "$batch" != 3 ]; then sleep 2; fi
+          done
           python -m engine.apple_wikidata --export "$RUNNER_TEMP/preview-runtime/$bundle_id/checkpoint/$checkpoint_id/export.json" --cache preview/apple-cache.json --wikidata-cache preview/wikidata-genre-cache.json --eligible-preview preview/public --budget 10
           python -m engine.artist_crosswalk --export "$RUNNER_TEMP/preview-runtime/$bundle_id/checkpoint/$checkpoint_id/export.json" --cache data/electric_eye_cache.json --max-artists 3
           python -m preview.build_preview --bundle "$RUNNER_TEMP/preview-runtime" --output preview/public --apple-cache preview/apple-cache.json --wikidata-cache preview/wikidata-genre-cache.json

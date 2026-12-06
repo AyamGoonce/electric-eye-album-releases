@@ -45,7 +45,8 @@ def merge(base, incoming, kind):
         raise ValueError("Unknown evidence cache")
     validator(base)
     validator(incoming)
-    if (set(base) | set(incoming)) - ({"schema_version"} | set(collections)):
+    extra = {"maintenance"} if kind == "wikidata" else set()
+    if (set(base) | set(incoming)) - ({"schema_version"} | set(collections) | extra):
         raise ValueError("Unknown cache field")
     result = deepcopy(base)
     for collection in collections:
@@ -68,6 +69,14 @@ def merge(base, incoming, kind):
                     continue
             if incoming_time > previous_time:
                 target[key] = deepcopy(candidate)
+    if kind == "wikidata" and "maintenance" in incoming:
+        target = result.setdefault("maintenance", {"schema_version": 1, "artists": {}})["artists"]
+        for key, candidate in incoming["maintenance"]["artists"].items():
+            old = target.get(key)
+            if old is None or datetime.fromisoformat(candidate["updated_at"]) > datetime.fromisoformat(old["updated_at"]):
+                target[key] = deepcopy(candidate)
+            elif candidate["updated_at"] == old["updated_at"] and candidate != old:
+                raise ValueError("Conflicting genre maintenance entries")
     validator(result)
     return result
 

@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta, timezone
 import unittest
 
-from engine.apple_enrichment import artist_id_from_relations, refresh
+from engine.apple_enrichment import _retry_after, artist_id_from_relations, refresh
 
 
 class AppleEnrichmentTests(unittest.TestCase):
@@ -42,3 +42,9 @@ class AppleEnrichmentTests(unittest.TestCase):
         self.assertEqual(len(report["failures"]), 1)
         _, second = refresh([self.release], cache, budget=2, now=self.now + timedelta(minutes=5), fetch=failed, pause=lambda _: None)
         self.assertEqual(second["requests"], 0)
+
+    def test_negative_retries_accelerate_near_release(self):
+        self.assertEqual(_retry_after(self.release, "not_found", self.now), timedelta(days=3))
+        self.assertEqual(_retry_after(self.release, "not_found", self.now + timedelta(days=33)), timedelta(days=1))
+        self.assertEqual(_retry_after(self.release, "not_found", self.now + timedelta(days=39)), timedelta(hours=6))
+        self.assertEqual(_retry_after(self.release, "verified", self.now + timedelta(days=39)), timedelta(days=30))

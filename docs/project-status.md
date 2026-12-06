@@ -1,5 +1,17 @@
 # Project status
 
+## Apple-enabled preview rehearsal (2026-12-06)
+
+Hosted preview run 47642453228 completed successfully. Its first bounded batch
+stored seven unresolved artist crosswalks and two temporary failures; it found
+no verified Apple links. The public payload remains at 107 releases. The cache
+is retained on the isolated test branch, and new/unattempted records are
+prioritized ahead of old attempts. Negative matches retry faster as release
+dates approach; transient errors have a one-hour cooldown. This is not yet a
+runtime-bundle cache or a complete Apple integration. Apple promotional art
+remains withheld pending compliance with the badge conditions in
+https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/.
+
 ## Isolated preview and Apple work (2026-12-06)
 
 The active preview is on the separate `test-publication` branch, not main.
@@ -29,7 +41,7 @@ strict album matching. The isolated preview workflow now stores its separate
 Apple cache on the test branch and projects eligible matches, with internal
 artist links taking precedence; it is not yet part of the backend runtime
 bundle or standard export. A five-request local live attempt produced three unresolved artist links
-and two HTTP 503 errors, not a verified album. Queue rotation, durable cache,
+and two HTTP 503 errors, not a verified album. Runtime-bundle cache durability,
 artwork rights, standard-export integration, independent hosted live testing
 and actual link coverage remain outstanding. Failures are retried after one
 hour and do not replace prior positive matches. Apple Search API artwork is

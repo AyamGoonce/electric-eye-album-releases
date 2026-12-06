@@ -4,13 +4,14 @@ This is an explicit maintenance operation, not a discovery or publication step.
 Only a unique MusicBrainz-to-Apple artist relationship permits album matching.
 """
 from copy import deepcopy
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 import json
 import re
 from time import sleep
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 from uuid import UUID
+from zoneinfo import ZoneInfo
 
 from engine.apple_match import APPLE_STOREFRONT, affiliate_url, match_album
 from engine.metadata_refresh import USER_AGENT
@@ -27,11 +28,32 @@ def artist_id_from_relations(payload, expected_id):
         resource = url_object.get("resource", "") if isinstance(url_object, dict) else ""
         if not isinstance(resource, str):
             continue
-        parsed = urlsplit(resource)
-        match = re.fullmatch(r"/[a-z]{2}/artist/(?:[^/]+/)?(?:id)?([0-9]+)", parsed.path)
-        if parsed.scheme == "https" and parsed.hostname == "music.apple.com" and parsed.username is None and parsed.password is None and match:
-            ids.add(int(match.group(1)))
+        try:
+            parsed = urlsplit(resource)
+            match = re.fullmatch(r"/[a-z]{2}/artist/(?:[^/]+/)?(?:id)?([0-9]+)", parsed.path)
+            if (parsed.scheme == "https" and parsed.hostname == "music.apple.com" and
+                    parsed.username is None and parsed.password is None and parsed.port in (None, 443) and
+                    match and int(match.group(1)) > 0):
+                ids.add(int(match.group(1)))
+        except ValueError:
+            continue
     return next(iter(ids)) if len(ids) == 1 else None
+
+
+def _retry_after(release, status, now):
+    if status == "verified":
+        return timedelta(days=30)
+    dates = [release["verified_date"]] if release.get("verified_date") else (release.get("candidate_dates") or [])
+    if len(dates) == 1:
+        try:
+            remaining = (date.fromisoformat(dates[0]) - now.astimezone(ZoneInfo("Europe/Paris")).date()).days
+            if 0 <= remaining <= 3:
+                return timedelta(hours=6)
+            if 0 <= remaining <= 14:
+                return timedelta(days=1)
+        except (TypeError, ValueError):
+            pass
+    return timedelta(days=3)
 
 
 def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
@@ -90,7 +112,7 @@ def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
         if previous and previous.get("identity") == key:
             try:
                 age = now - datetime.fromisoformat(previous["checked_at"])
-                if timedelta(0) <= age < timedelta(days=30 if previous["result"]["status"] == "verified" else 3):
+                if timedelta(0) <= age < _retry_after(release, previous["result"]["status"], now):
                     continue
             except (KeyError, ValueError, TypeError):
                 pass

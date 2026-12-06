@@ -303,6 +303,23 @@
       },
       "status": "verified"
     },
+    "3028bf3c-b284-5c79-b32f-3ec4004ab3c8": {
+      "checked_at": "2026-12-06T12:50:47.041236+00:00",
+      "identity": {
+        "artist": "tAKiDA",
+        "artist_ids": [
+          "2bc20c29-8c70-49e1-a92a-0738cda521a9"
+        ],
+        "candidate_dates": [
+          "2027-01-08"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Numbers",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
     "3ca57a36-2344-5741-881a-effc8138bf33": {
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "identity": {
@@ -370,6 +387,23 @@
         "verified_date": null
       },
       "status": "verified"
+    },
+    "903a6abc-f043-5c3d-815d-f8b775a40d19": {
+      "checked_at": "2026-12-06T12:50:47.041236+00:00",
+      "identity": {
+        "artist": "Flower Face",
+        "artist_ids": [
+          "24db1f15-509d-48a4-a410-b33fe131878b"
+        ],
+        "candidate_dates": [
+          "2027-02-05"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Kill the Muse",
+        "verified_date": null
+      },
+      "status": "rejected"
     },
     "94293637-30a8-5864-95c2-b9cd25c07c31": {
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
@@ -523,6 +557,57 @@
         "verified_date": null
       },
       "status": "rejected"
+    },
+    "c5015db8-49e4-5570-b4c5-791028b96680": {
+      "checked_at": "2026-12-06T12:50:47.041236+00:00",
+      "identity": {
+        "artist": "Tangerine Dream",
+        "artist_ids": [
+          "23d8426c-18c7-46e6-a51d-7395bd43c641"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Level",
+        "verified_date": null
+      },
+      "status": "rejected"
+    },
+    "ca5ab28d-1339-5c81-8cc5-9df3017f4b37": {
+      "checked_at": "2026-12-06T12:50:47.041236+00:00",
+      "identity": {
+        "artist": "Marika Hackman",
+        "artist_ids": [
+          "2b4f0c59-bd42-4d5c-9f14-e2a86550b0a8"
+        ],
+        "candidate_dates": [
+          "2027-02-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "False Dogs",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
+    "d71187f7-3721-51c0-9ac8-c5abc7c01023": {
+      "checked_at": "2026-12-06T12:50:47.041236+00:00",
+      "identity": {
+        "artist": "Hans Luchs",
+        "artist_ids": [
+          "23a88ac7-e128-4ee3-bef4-17ffe8ac2a57"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Homage",
+        "verified_date": null
+      },
+      "status": "absent"
     },
     "de687c65-3dbb-56e3-898a-d86e02fcec5a": {
       "checked_at": "2026-12-06T12:26:00.633280+00:00",
@@ -2453,6 +2538,34 @@
         "status": "artist_unresolved"
       }
     },
+    "ca5ab28d-1339-5c81-8cc5-9df3017f4b37": {
+      "checked_at": "2026-12-06T12:50:47.041236+00:00",
+      "identity": {
+        "artist": "Marika Hackman",
+        "artist_ids": [
+          "2b4f0c59-bd42-4d5c-9f14-e2a86550b0a8"
+        ],
+        "candidate_dates": [
+          "2027-02-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "False Dogs",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6805549197,
+        "album_url": "https://music.apple.com/fr/album/false-dogs/6805549197?uo=4&l=en&at=1010lScn",
+        "artist_id": 552403829,
+        "artist_url": "https://music.apple.com/fr/artist/marika-hackman/552403829?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/12/4d/95/124d956a-59f7-4ebc-e1db-88d44e8e0fad/0840401726877.png/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q16203192"
+      }
+    },
     "cdac7c14-5842-5b15-946c-20ac0e37e101": {
       "checked_at": "2026-12-06T11:44:30.021822+00:00",
       "identity": {
@@ -2741,10 +2854,50 @@
       "checked_at": "2026-12-06T12:27:40.919214+00:00",
       "entity": "Q523184"
     },
+    "23a88ac7-e128-4ee3-bef4-17ffe8ac2a57": {
+      "artist_id": 1037626519,
+      "checked_at": "2026-12-06T12:50:47.041236+00:00",
+      "entity": "Q141760564"
+    },
+    "23d8426c-18c7-46e6-a51d-7395bd43c641": {
+      "artist_id": 10507,
+      "checked_at": "2026-12-06T12:50:47.041236+00:00",
+      "entity": "Q153616"
+    },
+    "24241a76-75dc-4620-acef-acf2de41e706": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:50:47.041236+00:00",
+      "entity": "Q123786384"
+    },
+    "24db1f15-509d-48a4-a410-b33fe131878b": {
+      "artist_id": 1092246665,
+      "checked_at": "2026-12-06T12:50:47.041236+00:00",
+      "entity": "Q137088593"
+    },
     "258bc482-9d02-4baa-885f-2968405d931e": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q142179748"
+    },
+    "29c91854-8c45-469b-b36d-a11fb650638b": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:50:47.041236+00:00",
+      "entity": "Q1102645"
+    },
+    "2a34bb08-a845-431e-ab8b-5914f589d83b": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:50:47.041236+00:00",
+      "entity": "Q3321143"
+    },
+    "2b4f0c59-bd42-4d5c-9f14-e2a86550b0a8": {
+      "artist_id": 552403829,
+      "checked_at": "2026-12-06T12:50:47.041236+00:00",
+      "entity": "Q16203192"
+    },
+    "2bc20c29-8c70-49e1-a92a-0738cda521a9": {
+      "artist_id": 128465509,
+      "checked_at": "2026-12-06T12:50:47.041236+00:00",
+      "entity": "Q370981"
     },
     "2c1bff04-cb95-4ea8-b20f-46311fe0a2af": {
       "artist_id": 1574107621,

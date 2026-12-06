@@ -48,6 +48,9 @@ def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
     if now.tzinfo is None:
         raise ValueError("Timestamp must be timezone-aware")
     output = deepcopy(cache)
+    output.setdefault("failures", {})
+    if not isinstance(output["failures"], dict):
+        raise ValueError("Invalid Apple failure cache")
     failures, requests = [], 0
     def network(url):
         with urlopen(Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"}), timeout=20) as response:
@@ -58,7 +61,11 @@ def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
             pause(3.1)
         requests += 1
         return (fetch or network)(url)
-    for release in sorted(releases, key=lambda row: row["id"]):
+    def priority(row):
+        failure = output["failures"].get(row["id"], {})
+        previous = output["records"].get(row["id"], {})
+        return (failure.get("checked_at") or previous.get("checked_at") or "", row["id"])
+    for release in sorted(releases, key=priority):
         if requests + 2 > budget:
             break
         ids = release.get("artist_ids") or []
@@ -71,6 +78,14 @@ def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
             continue
         # Identity/date changes invalidate both positive and negative results.
         key = {name: release.get(name) for name in ("artist", "title", "release_type", "edition", "artist_ids", "candidate_dates", "verified_date")}
+        failure = output["failures"].get(release["id"])
+        if failure and failure.get("identity") == key:
+            try:
+                age = now - datetime.fromisoformat(failure["checked_at"])
+                if timedelta(0) <= age < timedelta(hours=1):
+                    continue
+            except (KeyError, ValueError, TypeError):
+                pass
         previous = output["records"].get(release["id"])
         if previous and previous.get("identity") == key:
             try:
@@ -95,9 +110,13 @@ def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
                     if result.get("artist_url"):
                         result["artist_url"] = affiliate_url(result["artist_url"])
                     result["artist_identity_provenance"] = "https://musicbrainz.org/artist/" + ids[0]
+                # Provider-derived genre is not cleared for public reuse here.
+                result.pop("genre_evidence", None)
             output["records"][release["id"]] = {"identity": key, "checked_at": now.isoformat(), "result": result}
+            output["failures"].pop(release["id"], None)
         except Exception as exc:
             failures.append({"id": release["id"], "error": type(exc).__name__ + ": " + str(exc)})
+            output["failures"][release["id"]] = {"identity": key, "checked_at": now.isoformat()}
     return output, {"requests": requests, "failures": failures}
 
 
@@ -110,11 +129,25 @@ def main():
     parser.add_argument("--export", required=True)
     parser.add_argument("--cache", required=True)
     parser.add_argument("--budget", type=int, default=10)
+    parser.add_argument("--eligible-preview", help="Current public preview directory; enrich only its verified release IDs")
     args = parser.parse_args()
     export = validate_export(json.loads(Path(args.export).read_text()))
     path = Path(args.cache)
     cache = json.loads(path.read_text()) if path.exists() else {"schema_version": 1, "records": {}}
-    result, report = refresh(export["releases"], cache, budget=args.budget)
+    releases = export["releases"]
+    if args.eligible_preview:
+        from hashlib import sha256
+        preview = Path(args.eligible_preview)
+        pointer = json.loads((preview / "current.json").read_text())
+        asset = pointer.get("asset", "")
+        if not re.fullmatch(r"releases-[0-9a-f]{64}\.json", asset):
+            raise ValueError("Invalid public preview asset")
+        data = (preview / asset).read_bytes()
+        if sha256(data).hexdigest() != pointer.get("sha256"):
+            raise ValueError("Public preview checksum mismatch")
+        eligible = {row["id"] for row in json.loads(data)["releases"]}
+        releases = [row for row in releases if row["id"] in eligible]
+    result, report = refresh(releases, cache, budget=args.budget)
     _atomic_json(path, result)
     print(json.dumps(report, indent=2, sort_keys=True))
 

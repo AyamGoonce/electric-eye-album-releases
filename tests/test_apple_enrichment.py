@@ -40,3 +40,5 @@ class AppleEnrichmentTests(unittest.TestCase):
         cache, report = refresh([self.release], {"schema_version": 1, "records": {}}, budget=2, now=self.now, fetch=failed, pause=lambda _: None)
         self.assertEqual(cache["records"], {})
         self.assertEqual(len(report["failures"]), 1)
+        _, second = refresh([self.release], cache, budget=2, now=self.now + timedelta(minutes=5), fetch=failed, pause=lambda _: None)
+        self.assertEqual(second["requests"], 0)

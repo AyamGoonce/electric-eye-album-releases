@@ -34,3 +34,17 @@ class PreviewProjectionTests(unittest.TestCase):
                    {"name": "Other", "entity_type": "record_label", "verification_status": "unverified",
                     "provenance": [{"provider": "MusicBrainz"}]}]}
         self.assertEqual(public_metadata(release)["labels"], [{"name": "Label", "url": "https://label.example/"}])
+
+    def test_apple_match_requires_unchanged_identity_and_internal_link_wins(self):
+        mbid = "01234567-89ab-cdef-0123-456789abcdef"
+        release = {"id": "one", "artist": "Example", "title": "Album", "release_type": "album", "edition": "original", "artist_ids": [mbid], "candidate_dates": ["2027-01-15"], "verified_date": None}
+        identity = {name: release.get(name) for name in ("artist", "title", "release_type", "edition", "artist_ids", "candidate_dates", "verified_date")}
+        cache = {"records": {"one": {"identity": identity, "result": {"status": "verified", "storefront": "fr", "artist_identity_provenance": "https://musicbrainz.org/artist/" + mbid, "album_id": 20, "artist_id": 10, "album_url": "https://music.apple.com/fr/album/album/20", "artist_url": "https://music.apple.com/fr/artist/example/10"}}}}
+        result = public_metadata(release, cache)
+        self.assertIn("l=en&at=1010lScn", result["album_url"])
+        self.assertIn("l=en&at=1010lScn", result["artist_url"])
+        release["electric_eye_artist_match"] = {"match_status": "identifier_confirmed"}
+        release["electric_eye_artist_url"] = "https://archive.electriceyerock.com/artist/example/"
+        self.assertEqual(public_metadata(release, cache)["artist_url"], release["electric_eye_artist_url"])
+        release["candidate_dates"] = ["2027-01-22"]
+        self.assertIsNone(public_metadata(release, cache)["album_url"])

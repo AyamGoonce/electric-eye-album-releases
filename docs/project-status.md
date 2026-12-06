@@ -25,12 +25,16 @@ fields is not established by this backend test.
 Apple affiliate URL formatting now centralizes token `1010lScn`, `l=en`, and
 the French storefront default. A separate bounded, cache-first maintenance
 prototype requires a unique MusicBrainz artist-to-Apple URL relationship and
-strict album matching; it is not connected to runtime bundles, export or the
-preview. A five-request live attempt produced three unresolved artist links
+strict album matching. The isolated preview workflow now stores its separate
+Apple cache on the test branch and projects eligible matches, with internal
+artist links taking precedence; it is not yet part of the backend runtime
+bundle or standard export. A five-request local live attempt produced three unresolved artist links
 and two HTTP 503 errors, not a verified album. Queue rotation, durable cache,
-artwork rights, export/preview integration, independent hosted live testing
-and actual link coverage remain outstanding. Do not treat this as completed
-Apple integration.
+artwork rights, standard-export integration, independent hosted live testing
+and actual link coverage remain outstanding. Failures are retried after one
+hour and do not replace prior positive matches. Apple Search API artwork is
+not exposed until the presentation satisfies Apple's applicable promotional
+badge requirements. Do not treat this as completed Apple integration.
 
 ## Discovery date boundary (2026-12-06)
 

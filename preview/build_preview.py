@@ -12,6 +12,8 @@ import re
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
+from engine.apple_match import APPLE_STOREFRONT, _apple_url, affiliate_url
+
 
 def _safe_url(value):
     if not isinstance(value, str):
@@ -25,7 +27,7 @@ def _safe_url(value):
         return None
 
 
-def public_metadata(release):
+def public_metadata(release, apple_cache=None):
     """Project only independently cleared metadata; never expose provenance."""
     labels = {}
     for item in release.get("label_assignments", []):
@@ -48,8 +50,24 @@ def public_metadata(release):
     if (match.get("match_status") != "identifier_confirmed" or not artist_url or
             urlsplit(artist_url).hostname != "archive.electriceyerock.com"):
         artist_url = None
+    album_url = None
+    entry = (apple_cache or {}).get("records", {}).get(release.get("id"), {})
+    identity = {name: release.get(name) for name in ("artist", "title", "release_type", "edition", "artist_ids", "candidate_dates", "verified_date")}
+    result = entry.get("result") or {}
+    ids = release.get("artist_ids") or []
+    if (entry.get("identity") == identity and len(ids) == 1 and
+            result.get("status") == "verified" and result.get("storefront") == APPLE_STOREFRONT and
+            result.get("artist_identity_provenance") == "https://musicbrainz.org/artist/" + ids[0]):
+        album_id, apple_artist_id = result.get("album_id"), result.get("artist_id")
+        if (isinstance(album_id, int) and not isinstance(album_id, bool) and album_id > 0 and
+                isinstance(apple_artist_id, int) and not isinstance(apple_artist_id, bool) and apple_artist_id > 0 and
+                _apple_url(result.get("album_url"), "album", album_id) and
+                urlsplit(result["album_url"]).path.split("/")[1] == APPLE_STOREFRONT):
+            album_url = affiliate_url(result["album_url"])
+            if not artist_url and _apple_url(result.get("artist_url"), "artist", apple_artist_id) and urlsplit(result["artist_url"]).path.split("/")[1] == APPLE_STOREFRONT:
+                artist_url = affiliate_url(result["artist_url"])
     return {"labels": [labels[n] for n in sorted(labels)], "artwork_url": artwork,
-            "artist_url": artist_url}
+            "artist_url": artist_url, "album_url": album_url}
 
 
 def reject_metadata_loss(rows, previous_rows):
@@ -66,7 +84,7 @@ def reject_metadata_loss(rows, previous_rows):
             raise ValueError("Preview label loss: " + row["id"])
 
 
-def build(bundle, output):
+def build(bundle, output, apple_cache=None):
     bundle = Path(bundle)
     generation = (bundle / "CURRENT").read_text().strip()
     if not re.fullmatch(r"[a-f0-9]{64}", generation):
@@ -110,7 +128,7 @@ def build(bundle, output):
         if date < today or not r["artist"].strip() or not r["title"].strip():
             continue
         rows.append({"id": r["id"], "artist": r["artist"], "title": r["title"],
-                     "date": date, "genres": [], **public_metadata(r),
+                     "date": date, "genres": [], **public_metadata(r, apple_cache),
                      "source": "", "source_url": "",
                      "date_verified": False})
     rows.sort(key=lambda r: (r["date"], r["artist"].casefold(), r["title"].casefold(), r["id"]))
@@ -161,5 +179,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--bundle", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--apple-cache")
     args = parser.parse_args()
-    build(args.bundle, args.output)
+    cache = json.loads(Path(args.apple_cache).read_text()) if args.apple_cache else None
+    build(args.bundle, args.output, cache)

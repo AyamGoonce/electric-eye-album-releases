@@ -14,8 +14,9 @@ Hosted run 47644699598 left 119 upcoming public releases, 67 with label names,
 four with verified official label URLs, and 22 with strongly supported
 artist-level Wikidata genres (18.49% of the complete public inventory).
 Artwork and verified Apple/internal artist links remain at zero. The Apple
-cache contains 60 unresolved artist cases; the group-link fallback has not yet
-yielded a match. Wikidata has processed 108 artist IDs. A five-release-group
+cache contains 67 unresolved artist cases after hosted run 47645185160; the
+group-link fallback has not yet yielded a match. Wikidata has processed 108
+artist IDs. A five-release-group
 sample for Wikidata album-level genres returned no matches after about 25
 seconds; defer broader probing until a higher-yield route is identified.
 

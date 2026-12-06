@@ -217,6 +217,101 @@
         "art rock"
       ],
       "status": "matched"
+    },
+    "5bcf61e6-2f17-41fa-a266-323cb2bfb775": {
+      "checked_at": "2026-12-06T11:25:01.567473+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "5c73e423-e132-40c5-9688-4c6ee9f28ce4": {
+      "checked_at": "2026-12-06T11:25:01.567473+00:00",
+      "entity": "https://www.wikidata.org/entity/Q141520719",
+      "labels": [],
+      "status": "matched"
+    },
+    "5f9c2812-d547-47d2-bcf4-f3b38452d1fe": {
+      "checked_at": "2026-12-06T11:25:01.567473+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "67c72e4e-8940-4b6c-bb44-74fbbffc7a01": {
+      "checked_at": "2026-12-06T11:25:01.567473+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "6bb86e57-5e85-4669-9d64-210a755a8900": {
+      "checked_at": "2026-12-06T11:25:01.567473+00:00",
+      "entity": "https://www.wikidata.org/entity/Q88331478",
+      "labels": [
+        "metalcore"
+      ],
+      "status": "matched"
+    },
+    "6e802495-4381-4e6a-bdb0-cfe9ccb80873": {
+      "checked_at": "2026-12-06T11:25:03.749808+00:00",
+      "entity": "https://www.wikidata.org/entity/Q29654664",
+      "labels": [],
+      "status": "matched"
+    },
+    "70913556-e3d3-456c-b1e4-5a08493c6871": {
+      "checked_at": "2026-12-06T11:25:03.749808+00:00",
+      "entity": "https://www.wikidata.org/entity/Q12808654",
+      "labels": [],
+      "status": "matched"
+    },
+    "744d43a5-3cbf-4b43-acfc-045cc0062af2": {
+      "checked_at": "2026-12-06T11:25:03.749808+00:00",
+      "entity": "https://www.wikidata.org/entity/Q84359995",
+      "labels": [],
+      "status": "matched"
+    },
+    "7598f546-01c8-4c84-94a8-2b0b9b62b912": {
+      "checked_at": "2026-12-06T11:25:03.749808+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "763d6d7f-41f4-432f-b804-6611ee7dce6b": {
+      "checked_at": "2026-12-06T11:25:03.749808+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "77066ca7-58f2-4c86-b6b5-e01c760d81f6": {
+      "checked_at": "2026-12-06T11:25:05.986612+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "78d04917-6330-45a8-8051-3401359b20e9": {
+      "checked_at": "2026-12-06T11:25:05.986612+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "7d209631-ccb8-4a87-8516-64abe4c22dba": {
+      "checked_at": "2026-12-06T11:25:05.986612+00:00",
+      "entity": "https://www.wikidata.org/entity/Q780588",
+      "labels": [
+        "black metal",
+        "synth-pop"
+      ],
+      "status": "matched"
+    },
+    "81084478-5b8b-4d8e-a205-9cba8c33ec2a": {
+      "checked_at": "2026-12-06T11:25:05.986612+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "874c4e3b-6282-4b2b-8fe2-cfdcae3e4ae8": {
+      "checked_at": "2026-12-06T11:25:05.986612+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
     }
   },
   "schema_version": 1

@@ -20,6 +20,10 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:19:42.042640+00:00"
     },
+    "4d771e79-f29f-46c2-a29c-2624567f5900": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:24:16.464249+00:00"
+    },
     "5f9c2812-d547-47d2-bcf4-f3b38452d1fe": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:19:42.042640+00:00"
@@ -28,9 +32,17 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:20:56.690416+00:00"
     },
+    "70913556-e3d3-456c-b1e4-5a08493c6871": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:24:16.464249+00:00"
+    },
     "93389500-cad4-4b8c-ae16-d3068eba74da": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:19:42.042640+00:00"
+    },
+    "9e48b931-4fdb-4233-88dd-f7c7d15c7eab": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:24:16.464249+00:00"
     },
     "b877e8b9-26ac-4197-8818-55d1ebbca200": {
       "artist_id": null,
@@ -47,6 +59,10 @@
     "daf0a68a-fbdd-4a5a-9e7c-fab30cdbd6b6": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:19:42.042640+00:00"
+    },
+    "e182c07b-8e99-48f2-8f97-8c6ba629716e": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:24:16.464249+00:00"
     },
     "f10c2fe9-e89e-4178-bc49-b7dc598503d7": {
       "artist_id": null,
@@ -155,6 +171,22 @@
         "edition": "original",
         "release_type": "album",
         "title": "Heroes Never Die",
+        "verified_date": null
+      }
+    },
+    "7fcf8526-7cd2-5668-a08f-362df6d600bb": {
+      "checked_at": "2026-12-06T11:24:16.464249+00:00",
+      "identity": {
+        "artist": "Louis O'Hara",
+        "artist_ids": [
+          "e0ee4f3a-1d1b-4a70-93e9-b43958a37f1d"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "How Could I Hate You?",
         "verified_date": null
       }
     }
@@ -898,6 +930,86 @@
         "verified_date": null
       },
       "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "713b714f-738c-50c2-be0a-a7a5ac1107c9": {
+      "checked_at": "2026-12-06T11:24:16.464249+00:00",
+      "identity": {
+        "artist": "STAHLWERK",
+        "artist_ids": [
+          "e182c07b-8e99-48f2-8f97-8c6ba629716e"
+        ],
+        "candidate_dates": [
+          "2026-12-18"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Konstruktion Beginnt",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "929a126d-d5fb-4a0c-8d4f-3afb2500a79a",
+        "status": "artist_unresolved"
+      }
+    },
+    "79f467cb-2001-573a-a817-6e45a7db4a8c": {
+      "checked_at": "2026-12-06T11:24:16.464249+00:00",
+      "identity": {
+        "artist": "microchance",
+        "artist_ids": [
+          "4d771e79-f29f-46c2-a29c-2624567f5900"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Any Given Point in Time",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "80b3d1b5-eebb-437d-a54a-bd0b959362d2",
+        "status": "artist_unresolved"
+      }
+    },
+    "7bb50c62-bb79-5155-859d-1f228df5c4cf": {
+      "checked_at": "2026-12-06T11:24:16.464249+00:00",
+      "identity": {
+        "artist": "Arcangel Legrand - Brotherswagg",
+        "artist_ids": [
+          "9e48b931-4fdb-4233-88dd-f7c7d15c7eab"
+        ],
+        "candidate_dates": [
+          "2026-12-12"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Free Instrumental Beats Series S4",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "48c3fe2d-f3c1-454d-afcd-47bee16cf218",
+        "status": "artist_unresolved"
+      }
+    },
+    "7c0792ae-1078-51ca-928d-342f5b8eded6": {
+      "checked_at": "2026-12-06T11:24:16.464249+00:00",
+      "identity": {
+        "artist": "Ayyuka",
+        "artist_ids": [
+          "70913556-e3d3-456c-b1e4-5a08493c6871"
+        ],
+        "candidate_dates": [
+          "2026-12-18"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Anason Radyo",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "b1ff9e39-388a-4604-9544-6e907ffb7104",
         "status": "artist_unresolved"
       }
     }

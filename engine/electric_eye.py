@@ -66,7 +66,7 @@ def snapshot(repo, source_ref, index_ref):
     return {"schema_version": 1, "source_revision": source_sha, "index_revision": index_sha, "artists": artists}
 
 
-def match(record, cache):
+def match(record, cache, wikidata_cache=None):
     if not isinstance(cache, dict) or cache.get("schema_version") != 1 or not isinstance(cache.get("artists"), list):
         raise ValueError("Invalid Electric Eye cache")
     identity = record["identity"]
@@ -81,15 +81,26 @@ def match(record, cache):
             continue
         id_match = bool(ids and known_id and ids[0] == known_id)
         names = [row["name"], *row.get("aliases", []), *row.get("alternate_spellings", [])]
+        review = row.get("review") or {}
+        review_url = review.get("evidence_url") or ""
+        review_entity = re.fullmatch(r"https://www\.wikidata\.org/(?:wiki|entity)/(Q[1-9][0-9]*)", review_url)
+        cached = (wikidata_cache or {}).get("artists", {}).get(ids[0], {}) if len(ids) == 1 else {}
+        wikidata_match = bool(review_entity and name in {normalize(x) for x in names} and
+                              cached.get("status") == "matched" and
+                              cached.get("entity") == "https://www.wikidata.org/entity/" + review_entity.group(1))
+        id_match = id_match or wikidata_match
         if not id_match and (row.get("ambiguity") not in {None, "distinctive"} or name not in {normalize(x) for x in names}):
             continue
-        matches.append((row, id_match))
+        matches.append((row, id_match, review_url if wikidata_match else None))
     if len(matches) != 1:
         return None
-    row, id_match = matches[0]
-    return {"artist_url": "https://archive.electriceyerock.com/artist/" + quote(row["slug"], safe="") + "/" if row["slug"] and id_match and row.get("has_direct_articles") else None,
+    row, id_match, identity_provenance = matches[0]
+    result = {"artist_url": "https://archive.electriceyerock.com/artist/" + quote(row["slug"], safe="") + "/" if row["slug"] and id_match and row.get("has_direct_articles") else None,
             "match_status": "identifier_confirmed" if id_match else "provisional_name",
             "evidence": row["evidence"]}
+    if identity_provenance:
+        result["identity_provenance"] = identity_provenance
+    return result
 
 
 def main():

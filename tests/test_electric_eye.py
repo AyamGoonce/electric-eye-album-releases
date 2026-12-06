@@ -42,3 +42,14 @@ class ElectricEyeTests(unittest.TestCase):
         result = enrich_state(state, [{"name": "Jazz Source", "genre": "general"}], policy=DEFAULT_POLICY, electric_eye_cache=self.cache)
         self.assertEqual(next(iter(result["records"].values()))["enrichment"]["genres"], ["jazz"])
 
+    def test_reviewed_wikidata_identity_corroborates_exact_name(self):
+        self.row["musicbrainz_id"] = None
+        self.row["review"] = {"evidence_url": "https://www.wikidata.org/wiki/Q42"}
+        record = {"identity": {"artist": "The Example", "artist_ids": ["id"]}}
+        cache = {"artists": {"id": {"status": "matched", "entity": "https://www.wikidata.org/entity/Q42"}}}
+        self.assertEqual(match(record, self.cache, cache)["artist_url"], "https://archive.electriceyerock.com/artist/the-example/")
+        cache["artists"]["id"]["entity"] = "https://www.wikidata.org/entity/Q43"
+        self.assertIsNone(match(record, self.cache, cache)["artist_url"])
+        record["identity"]["artist"] = "Unrelated"
+        self.assertIsNone(match(record, self.cache, cache))
+

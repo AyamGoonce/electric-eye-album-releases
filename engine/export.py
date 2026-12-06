@@ -3,6 +3,7 @@ from copy import deepcopy
 from datetime import date, datetime
 import json
 import os
+import re
 from pathlib import Path
 import tempfile
 
@@ -258,7 +259,7 @@ def validate_export(payload):
             raise ValueError("Invalid Electric Eye artist URL")
         if payload["schema_version"] >= 6 and row["electric_eye_artist_match"] is not None:
             match = row["electric_eye_artist_match"]
-            if not isinstance(match, dict) or set(match) != {"artist_url", "match_status", "evidence"} or match["artist_url"] != row["electric_eye_artist_url"] or match["match_status"] not in {"identifier_confirmed", "provisional_name"} or not isinstance(match["evidence"], list):
+            if not isinstance(match, dict) or set(match) not in ({"artist_url", "match_status", "evidence"}, {"artist_url", "match_status", "evidence", "identity_provenance"}) or match["artist_url"] != row["electric_eye_artist_url"] or match["match_status"] not in {"identifier_confirmed", "provisional_name"} or not isinstance(match["evidence"], list) or ("identity_provenance" in match and (not isinstance(match["identity_provenance"], str) or not re.fullmatch(r"https://www\.wikidata\.org/(?:wiki|entity)/Q[1-9][0-9]*", match["identity_provenance"]))):
                 raise ValueError("Invalid Electric Eye artist match")
         if payload["schema_version"] >= 6 and (not isinstance(row["genre_classifications"], list) or any(not isinstance(item, dict) or set(item) != {"label", "scope", "status", "source_url"} or item["scope"] not in {"album", "artist"} or item["status"] not in {"confirmed", "strongly_supported", "provisional"} or not isinstance(item["label"], str) or not item["label"].strip() or not isinstance(item["source_url"], str) or not item["source_url"].startswith(("https://", "http://")) for item in row["genre_classifications"])):
             raise ValueError("Invalid genre classifications")

@@ -1,5 +1,24 @@
 # Project status
 
+## Renderer and Electric Eye identity audit (2026-12-06)
+
+The actual isolated Blogger test page loads 418 records but its `normalizeRow`
+discards `artwork_url`, `album_url`, `artist_url` and label URLs; its cover
+renderer expects `r.cover`. Thus no upcoming covers or artist/album links can
+appear even though the payload contains them. All 11 current artwork URLs
+returned HTTP 200 `image/jpeg`; one was independently displayed in a browser.
+That does not mean they are visible in the unmodified calendar. An exact
+unapplied frontend patch is in `docs/test-page-renderer-patch.md`.
+
+Offline index comparison found 25 exact-name candidate releases, most without
+an independently corroborated index identity. One (Floor Jansen) uniquely
+matched a reviewed index Wikidata entity and the release artist's cached
+MusicBrainz-to-Wikidata entity; the indexed artist page returned HTTP 200.
+The matcher now supports this exact reviewed-entity crosswalk, rejects
+conflicts and records identity provenance. An offline 511-record rebuild yielded
+one verified internal link. Hosted publication has yet to confirm it. No
+name-only match was promoted.
+
 ## Latest verified isolated preview (2026-12-06)
 
 Run 47649354318 used the schema-7 runtime seed and published 418 releases.

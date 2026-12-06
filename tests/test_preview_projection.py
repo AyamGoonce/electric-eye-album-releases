@@ -17,10 +17,10 @@ class PreviewProjectionTests(unittest.TestCase):
             self.assertFalse((path / "output").exists())
 
     def test_existing_metadata_cannot_silently_disappear(self):
-        old = [{"id": "one", "labels": [{"name": "Label"}], "genres": ["rock"], "artwork_url": "https://example.test/a"}]
-        row = {"id": "one", "labels": [{"name": "Label"}], "genres": ["rock"], "artwork_url": "https://example.test/b"}
+        old = [{"id": "one", "labels": [{"name": "Label", "url": "https://label.example/"}], "genres": ["rock"], "artwork_url": "https://example.test/a"}]
+        row = {"id": "one", "labels": [{"name": "Label", "url": "https://label.example/"}], "genres": ["rock"], "artwork_url": "https://example.test/b"}
         reject_metadata_loss([row], old)
-        for field, value in (("artwork_url", None), ("genres", []), ("labels", [])):
+        for field, value in (("artwork_url", None), ("genres", []), ("labels", []), ("labels", [{"name": "Label"}])):
             altered = dict(row, **{field: value})
             with self.assertRaises(ValueError):
                 reject_metadata_loss([altered], old)

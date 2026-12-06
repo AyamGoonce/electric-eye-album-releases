@@ -1,5 +1,26 @@
 # Project status
 
+## Latest isolated-preview checkpoint (2026-12-06)
+
+Hosted run 47644699598 left 119 upcoming public releases, 67 with label names,
+four with verified official label URLs, and 22 with strongly supported
+artist-level Wikidata genres (18.49% of the complete public inventory).
+Artwork and verified Apple/internal artist links remain at zero. The Apple
+cache contains 60 unresolved artist cases; the group-link fallback has not yet
+yielded a match. Wikidata has processed 108 artist IDs. A five-release-group
+sample for Wikidata album-level genres returned no matches after about 25
+seconds; defer broader probing until a higher-yield route is identified.
+
+Hosted run 47644648473 successfully exercised the guarded rollback workflow
+against the already-current asset; the displayed generation did not change.
+The preview's per-record regression guard also protects existing official
+label links. Runtime-state artifacts still expire and are not durable production
+storage; Apple and Wikidata caches remain test-branch state rather than part
+of the standard backend export or runtime bundle. The existing Blogger
+renderer has not been inspected for support of the new optional link fields.
+Main production deployment, broader source rights, artwork, genre targets,
+artist matching and durable remote backend state remain unfinished.
+
 ## Published isolated preview and rollback (2026-12-06)
 
 Hosted preview run 47644286015 published the newer checkpoint: 119 releases,

@@ -111,6 +111,10 @@ def reject_metadata_loss(rows, previous_rows):
         old_labels = {item["name"] for item in old.get("labels", [])}
         if not old_labels <= {item["name"] for item in row["labels"]}:
             raise ValueError("Preview label loss: " + row["id"])
+        new_labels = {item["name"]: item for item in row["labels"]}
+        if any(item.get("url") and not new_labels[item["name"]].get("url")
+               for item in old.get("labels", [])):
+            raise ValueError("Preview label link loss: " + row["id"])
 
 
 def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None):

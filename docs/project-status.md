@@ -1,5 +1,24 @@
 # Project status
 
+## Published three verified artist links (2026-12-06)
+
+Run 47673817985 published a checksum-verified isolated payload of 417
+presentations: 60 artist-level genres (14.39%), no album-level genres,
+67 label names, six official label URLs, 21 Apple album/artwork links,
+42 Apple artist links and three Electric Eye artist links (Doro, Floor
+Jansen and Clutch). Helpers Street Boys appears once, with its two backend
+IDs preserved via a presentation alias. An offline runtime-cache merge and
+checkpoint rebuild retained all three Electric Eye links. This is not a
+production release, and the extra classifications/album matches are from
+existing bounded preview enrichment rather than a new genre source.
+
+Portable runtime archive packing and installation now have a local CLI and
+tests for inner-file tampering, traversal and interrupted installation.
+Archives contain plaintext source evidence and must not be uploaded publicly.
+Private remote transport, bounded remote retention and fresh-runner recovery
+are still unimplemented. Manual editorial entries and a broader genre
+orchestrator remain outstanding.
+
 ## Doro crosswalk and portable runtime archives (2026-12-06)
 
 After the transient-provider cooldown, the same member-corroboration resolver

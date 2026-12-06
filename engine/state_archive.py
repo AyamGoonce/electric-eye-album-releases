@@ -10,6 +10,7 @@ import re
 import shutil
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+import argparse
 
 from engine.checkpoint import _fsync_directory, _write
 from engine.publication import _lock
@@ -81,3 +82,28 @@ def install_archive(payload, root, generation, expected_sha256):
             return manifest
         finally:
             shutil.rmtree(temporary, ignore_errors=True)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("operation", choices=("pack", "install"))
+    parser.add_argument("--root", required=True)
+    parser.add_argument("--generation", required=True)
+    parser.add_argument("--archive", required=True)
+    parser.add_argument("--sha256")
+    args = parser.parse_args(argv)
+    if args.operation == "pack":
+        payload = archive_bytes(args.root, args.generation)
+        descriptor = os.open(args.archive, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        with os.fdopen(descriptor, "wb") as handle:
+            handle.write(payload); handle.flush(); os.fsync(handle.fileno())
+        print(sha256(payload).hexdigest())
+    else:
+        if not args.sha256: parser.error("install requires --sha256")
+        with Path(args.archive).open("rb") as handle:
+            payload = handle.read(MAX_ARCHIVE + 1)
+        manifest = install_archive(payload, args.root, args.generation, args.sha256)
+        print(manifest["generation"])
+
+
+if __name__ == "__main__": main()

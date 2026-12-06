@@ -41,3 +41,20 @@ class StateArchiveTests(RuntimeBundleTests):
             with self.assertRaises(OSError):
                 install_archive(payload, dest, generation, sha256(payload).hexdigest())
         self.assertFalse((dest / generation).exists())
+
+    def test_tampered_inner_file_rejected_even_with_new_outer_checksum(self):
+        root = self.root / "bundles"
+        generation = capture(root, self.checkpoint, self.aux)["generation"]
+        payload = archive_bytes(root, generation)
+        buffer = BytesIO()
+        with ZipFile(BytesIO(payload)) as source, ZipFile(buffer, "w") as target:
+            for item in source.infolist():
+                data = source.read(item)
+                if item.filename.endswith("cache/genre-cache.json"):
+                    data = b"{}"
+                target.writestr(item, data)
+        altered = buffer.getvalue()
+        dest = self.root / "tampered"
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            install_archive(altered, dest, generation, sha256(altered).hexdigest())
+        self.assertFalse((dest / generation).exists())

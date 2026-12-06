@@ -11,6 +11,12 @@ on:
         required: true
         type: choice
         options: [discovery, runtime]
+      collection_mode:
+        description: 'Optional fresh discovery with guarded source retention'
+        required: true
+        default: enrichment
+        type: choice
+        options: [enrichment, retained]
 permissions:
   actions: read
   contents: read
@@ -20,7 +26,7 @@ concurrency:
 jobs:
   rehearse:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -45,6 +51,11 @@ jobs:
             cp data/electric_eye_cache.json restored-state/cache/electric-eye-cache.json
             python -m engine.backend --shadow discovery-seed/shadow-all.json --checkpoint-root restored-state/checkpoint
           fi
+      - name: Collect and reconcile with guarded retention
+        if: inputs.collection_mode == 'retained'
+        run: |
+          python -m engine.shadow_all
+          python -m engine.backend --shadow shadow-all.json --checkpoint-root restored-state/checkpoint --mode retained --genre-cache restored-state/cache/genre-cache.json --metadata-cache restored-state/cache/release-metadata-cache.json --electric-eye-cache restored-state/cache/electric-eye-cache.json
       - name: Process a small bounded enrichment batch
         run: |
           generation="$(tr -d '\n' < restored-state/checkpoint/CURRENT)"

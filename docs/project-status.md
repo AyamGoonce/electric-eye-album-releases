@@ -1,5 +1,17 @@
 # Project status
 
+## Guarded live-discovery rehearsal (2026-12-06)
+
+The manual runtime shadow workflow has an optional `retained` mode: it
+restores a validated bundle, collects qualified sources, and invokes the
+existing guarded retained-source reconciliation before checkpointing. The
+strict qualification workflow remains unchanged. This mode is isolated from
+production and requires hosted validation before it can be considered proven.
+The latest preview run 47643604595 published 107 releases, 67 with labels and
+six with Wikidata-backed artist-level genres; no Apple links or artwork were
+published. The cache had examined 50 Wikidata artist IDs and 43 Apple artist
+relationships; the new release-group fallback has not yet yielded a match.
+
 ## Preview enrichment progress (2026-12-06)
 
 Hosted run 47643314173 published 107 upcoming releases, 67 with label names,

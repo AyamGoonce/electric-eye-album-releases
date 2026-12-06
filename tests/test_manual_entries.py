@@ -1,6 +1,8 @@
 import unittest
 import json
 import tempfile
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
@@ -8,7 +10,7 @@ from engine.editorial import DEFAULT_POLICY
 from engine.enrichment import enrich_state
 from engine.export import build_export
 from engine.inventory import empty_state, reconcile_all
-from engine.manual_entries import upsert, _guard_existing_metadata
+from engine.manual_entries import upsert, _guard_existing_metadata, main
 from engine.research import apply_resolutions
 from preview.build_preview import public_metadata, build
 
@@ -76,3 +78,27 @@ class ManualEntryTests(unittest.TestCase):
         new = {"releases": [{"id": "other", "genres": [], "artwork": [], "label_assignments": [], "genre_evidence": []}]}
         with self.assertRaisesRegex(ValueError, "lost unrelated genres"):
             _guard_existing_metadata(old, new, "manual")
+
+    def test_cli_writes_and_verifies_a_real_checkpoint(self):
+        from engine.checkpoint import create_checkpoint, load_current
+        from tests.test_checkpoint import CheckpointTests
+        state, exported = CheckpointTests().state_and_export()
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root); checkpoint = path / "checkpoint"
+            create_checkpoint(checkpoint, state, exported)
+            entry = path / "entry.json"
+            entry.write_text(json.dumps({"schema_version": 1, "artist": "Small Band", "title": "Album", "date": "2099-01-01"}))
+            files = {"metadata": {"schema_version": 1, "records": {}, "release_groups": {}, "wikidata": {}},
+                     "genre": {"schema_version": 1, "artists": {}, "release_groups": {}},
+                     "eye": {"schema_version": 1, "artists": []}, "wiki": {"schema_version": 1, "artists": {}},
+                     "apple": {"schema_version": 1, "records": {}}}
+            for name, value in files.items(): (path / (name + ".json")).write_text(json.dumps(value))
+            args = ["--checkpoint-root", str(checkpoint), "--entry", str(entry)]
+            for option, name in (("--metadata-cache", "metadata"), ("--genre-cache", "genre"), ("--electric-eye-cache", "eye"), ("--wikidata-cache", "wiki"), ("--apple-cache", "apple")):
+                args.extend([option, str(path / (name + ".json"))])
+            output = StringIO()
+            with redirect_stdout(output): main(args)
+            result = json.loads(output.getvalue())
+            current = load_current(checkpoint)
+            self.assertEqual(current["generation"], result["generation"])
+            self.assertIn(result["record_id"], current["state"]["records"])

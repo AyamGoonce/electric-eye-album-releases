@@ -1,5 +1,15 @@
 # Project status
 
+## Latest validation (2026-12-06)
+
+Manual entry now has a real local checkpoint CLI round-trip test in addition
+to lifecycle and preview-projection tests. Full local suite: 262 tests.
+Hosted preview run 47678989931 and validation runs 47678989880 / 47678989742
+passed for reviewed grouping; the public pointer remains the previously
+verified 417-row generation. No private GitHub state or production publication
+has been activated. Private repository credentials, explicit source-retention
+rights and an independent hosted recovery remain necessary before scheduling.
+
 ## Reviewed presentation groups (2026-12-06)
 
 Explicit presentation groups now support manually reviewed duplicates without

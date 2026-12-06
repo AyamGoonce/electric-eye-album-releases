@@ -1,5 +1,13 @@
 # Project status
 
+## Collision review sample (2026-12-06)
+
+Two MusicBrainz release groups in the Helpers Street Boys exact-name/date
+collision each describe an official album and each contains a different
+release ID dated 2026-12-06. The sampled response did not establish that the
+releases are the same edition, so neither record was merged or suppressed.
+The other collision groups remain for authoritative review.
+
 ## Latest isolated preview (2026-12-06)
 
 Run 47652675457 succeeded; its immutable asset and pointer checksum verified.

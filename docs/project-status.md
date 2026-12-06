@@ -1,5 +1,16 @@
 # Project status
 
+## Standard export Apple evidence (2026-12-06)
+
+Schema 7 retains verified, identity-bound Apple album/artist links, artwork,
+provenance and display conditions in the normal inventory and export. The
+shared matcher is also used by the preview; schema 6 checkpoints remain
+readable. An offline rebuild of the restored 212-record checkpoint with the
+persisted caches produced four verified Apple album matches and four artwork
+URLs, without provider requests. Evidence survives cache-free rebuilding only
+while the complete release identity and dates remain unchanged. The owner
+handles frontend presentation. Durable remote state remains unfinished.
+
 ## ListenBrainz 90-day comparative probe (2026-12-06)
 
 A single 90-day request took 0.94 seconds and returned 306,729 bytes: 708 raw

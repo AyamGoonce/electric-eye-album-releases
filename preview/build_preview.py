@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from engine.apple_match import APPLE_STOREFRONT, _apple_url, affiliate_url
+from engine.apple_evidence import valid_stored_match, verified_match
 from engine.genres import STYLE_MAP, normalize as normalize_genre
 from engine.identity import normalize as normalize_identity
 from engine.release_metadata import validate_label_mappings
@@ -66,42 +66,26 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
             urlsplit(artist_url).hostname != "archive.electriceyerock.com"):
         artist_url = None
     album_url = None
-    entry = (apple_cache or {}).get("records", {}).get(release.get("id"), {})
-    identity = {name: release.get(name) for name in ("artist", "title", "release_type", "edition", "artist_ids", "candidate_dates", "verified_date")}
-    result = entry.get("result") or {}
     ids = release.get("artist_ids") or []
-    artist_proof = len(ids) == 1 and result.get("artist_identity_provenance") == "https://musicbrainz.org/artist/" + ids[0]
-    group_id = release.get("release_group_id")
-    group_proof = bool(group_id and result.get("release_identity_provenance") == "https://musicbrainz.org/release-group/" + group_id)
-    wd_entry = (wikidata_cache or {}).get("artists", {}).get(ids[0], {}) if len(ids) == 1 else {}
-    wd_apple = (apple_cache or {}).get("wikidata_artists", {}).get(ids[0], {}) if len(ids) == 1 else {}
-    qid = wd_apple.get("entity")
-    wikidata_proof = bool(isinstance(qid, str) and re.fullmatch(r"Q[1-9][0-9]*", qid) and
-                           wd_entry.get("status") == "matched" and
-                           wd_entry.get("entity") == "https://www.wikidata.org/entity/" + qid and
-                           wd_apple.get("artist_id") == result.get("artist_id") and
-                           result.get("wikidata_identity_provenance") == "https://www.wikidata.org/wiki/" + qid)
     artwork_provenance = artwork_usage = None
-    if (entry.get("identity") == identity and len(ids) == 1 and
-            result.get("status") == "verified" and result.get("storefront") == APPLE_STOREFRONT and
-            (artist_proof or group_proof or wikidata_proof)):
-        album_id, apple_artist_id = result.get("album_id"), result.get("artist_id")
-        if (isinstance(album_id, int) and not isinstance(album_id, bool) and album_id > 0 and
-                isinstance(apple_artist_id, int) and not isinstance(apple_artist_id, bool) and apple_artist_id > 0 and
-                _apple_url(result.get("album_url"), "album", album_id) and
-                urlsplit(result["album_url"]).path.split("/")[1] == APPLE_STOREFRONT):
-            album_url = affiliate_url(result["album_url"])
-            if not artist_url and _apple_url(result.get("artist_url"), "artist", apple_artist_id) and urlsplit(result["artist_url"]).path.split("/")[1] == APPLE_STOREFRONT:
-                artist_url = affiliate_url(result["artist_url"])
-            from engine.apple_match import _artwork_url
-            apple_artwork = _artwork_url(result.get("artwork_url"))
-            if apple_artwork and result.get("artwork_usage") == "apple_promotional_badge_required" and result.get("artwork_provenance") == "Apple Search API":
-                artwork = apple_artwork
-                artwork_provenance = result["artwork_provenance"]
-                artwork_usage = result["artwork_usage"]
+    apple = verified_match(release, apple_cache, wikidata_cache)
+    if not apple and valid_stored_match(release, release.get("apple_music")):
+        apple = release["apple_music"]
+    if apple:
+        album_url = apple["album_url"]
+        if not artist_url:
+            artist_url = apple["artist_url"]
+        if apple["artwork_url"]:
+            artwork = apple["artwork_url"]
+            artwork_provenance = apple["artwork_provenance"]
+            artwork_usage = apple["artwork_usage"]
     genres = set()
     for item in artist_styles(ids, wikidata_cache):
         genres.update(STYLE_MAP.get(normalize_genre(item["label"]), set()))
+    for item in release.get("genre_classifications", []):
+        if (item.get("scope") == "artist" and item.get("status") == "strongly_supported" and
+                re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", item.get("source_url") or "")):
+            genres.update(STYLE_MAP.get(normalize_genre(item.get("label", "")), set()))
     return {"labels": [labels[n] for n in sorted(labels)], "artwork_url": artwork,
             "artist_url": artist_url, "album_url": album_url,
             "artwork_provenance": artwork_provenance, "artwork_usage": artwork_usage,
@@ -155,7 +139,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
     if export_path not in manifest["files"]:
         raise ValueError("Export is not covered by manifest")
     export = json.loads((base / export_path).read_text())
-    if export["schema_version"] != 6 or export["counts"]["releases"] != len(export["releases"]):
+    if export["schema_version"] not in {6, 7} or export["counts"]["releases"] != len(export["releases"]):
         raise ValueError("Unexpected export schema or count")
     ids = [r["id"] for r in export["releases"]]
     if len(set(ids)) != len(ids):

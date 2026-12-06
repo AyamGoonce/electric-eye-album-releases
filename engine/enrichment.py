@@ -136,7 +136,7 @@ def _source_style_evidence(observation):
 
 def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
                  label_mappings=None, genre_cache=None, electric_eye_cache=None,
-                 wikidata_cache=None):
+                 wikidata_cache=None, apple_cache=None):
     """Return a copy enriched from explicit evidence plus nonbinding source hints."""
     validate_state(state)
     validate_policy(policy)
@@ -214,10 +214,21 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
             "wikidata_styles": [deepcopy(item) for item in styles
                                 if item.get("scope") == "artist" and
                                 item.get("source_url", "").startswith("https://www.wikidata.org/entity/")],
+            "apple_music": deepcopy(previous.get("apple_music")),
         }
         record["editorial_assessment"] = assessed["editorial_assessment"]
     result = enrich_release_metadata(result, registry,
                                      metadata_cache=metadata_cache,
                                      label_mappings=label_mappings)
+    from engine.apple_evidence import valid_stored_match, verified_match
+    from engine.export import _release
+    for record in result["records"].values():
+        row = _release(record, result["source_runs"])
+        existing = record["enrichment"].get("apple_music")
+        if apple_cache is not None:
+            found = verified_match(row, apple_cache, wikidata_cache)
+            record["enrichment"]["apple_music"] = found or (existing if valid_stored_match(row, existing) else None)
+        elif not valid_stored_match(row, existing):
+            record["enrichment"]["apple_music"] = None
     validate_state(result)
     return result

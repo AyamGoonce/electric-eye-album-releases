@@ -671,17 +671,124 @@
       "labels": [],
       "status": "not_found"
     },
+    "4753d607-8b0c-47e6-af55-f1719598d919": {
+      "checked_at": "2026-12-06T16:26:11.965304+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "47766183-f038-4876-8a0c-6c8c9b57e1ca": {
+      "checked_at": "2026-12-06T16:26:11.965304+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "47b63ff9-7c33-4747-921b-7410f92adbb2": {
+      "checked_at": "2026-12-06T16:26:11.965304+00:00",
+      "entity": "https://www.wikidata.org/entity/Q85766218",
+      "labels": [
+        "psychedelic funk"
+      ],
+      "status": "matched"
+    },
     "480ef047-d73a-466c-bac3-c55b42b7f9c7": {
       "checked_at": "2026-12-06T11:21:30.480394+00:00",
       "entity": "https://www.wikidata.org/entity/Q2859515",
       "labels": [],
       "status": "matched"
     },
+    "48390dfc-0b93-4b8c-99a1-839181300ca0": {
+      "checked_at": "2026-12-06T16:26:11.965304+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "48997692-a1de-4878-9074-bb41264aca94": {
+      "checked_at": "2026-12-06T16:26:11.965304+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "49018fd2-95ef-4f7e-92bb-813159909314": {
+      "checked_at": "2026-12-06T16:26:14.346536+00:00",
+      "entity": "https://www.wikidata.org/entity/Q237548",
+      "labels": [
+        "pop music"
+      ],
+      "status": "matched"
+    },
+    "4a52bf10-cd01-464d-9040-35f2da35eb87": {
+      "checked_at": "2026-12-06T16:26:14.346536+00:00",
+      "entity": "https://www.wikidata.org/entity/Q56232155",
+      "labels": [
+        "alternative metal",
+        "symphonic metal"
+      ],
+      "status": "matched"
+    },
+    "4b2d6a23-034d-4a29-9bb9-d2462796da4e": {
+      "checked_at": "2026-12-06T16:26:14.346536+00:00",
+      "entity": "https://www.wikidata.org/entity/Q684537",
+      "labels": [
+        "indie rock"
+      ],
+      "status": "matched"
+    },
+    "4bd31567-70a8-4007-9ac6-3c68c7fc3d45": {
+      "checked_at": "2026-12-06T16:26:14.346536+00:00",
+      "entity": "https://www.wikidata.org/entity/Q5039695",
+      "labels": [
+        "indie rock"
+      ],
+      "status": "matched"
+    },
+    "4c07b732-f782-4824-9e98-8dfc24e8e3c4": {
+      "checked_at": "2026-12-06T16:26:14.346536+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "4c824aba-82a0-419d-a177-2d72f83596d6": {
+      "checked_at": "2026-12-06T16:26:17.292261+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "4d2956d1-a3f7-44bb-9a41-67563e1a0c94": {
+      "checked_at": "2026-12-06T16:26:17.292261+00:00",
+      "entity": "https://www.wikidata.org/entity/Q202741",
+      "labels": [
+        "post-punk",
+        "power pop",
+        "rock music"
+      ],
+      "status": "matched"
+    },
+    "4d60a679-0156-43c2-8bcd-fc19fb99060c": {
+      "checked_at": "2026-12-06T16:26:17.292261+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "4d771e79-f29f-46c2-a29c-2624567f5900": {
       "checked_at": "2026-12-06T11:21:30.480394+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"
+    },
+    "4d802853-4a6e-47d6-b574-11f8e5b0c53e": {
+      "checked_at": "2026-12-06T16:26:17.292261+00:00",
+      "entity": "https://www.wikidata.org/entity/Q119056086",
+      "labels": [],
+      "status": "matched"
+    },
+    "4d8650ba-b4ed-4307-a6c8-368eb646210b": {
+      "checked_at": "2026-12-06T16:26:17.292261+00:00",
+      "entity": "https://www.wikidata.org/entity/Q2277663",
+      "labels": [
+        "indie rock"
+      ],
+      "status": "matched"
     },
     "532ab2fc-7b25-49a2-8b74-6cf32dc28e6a": {
       "checked_at": "2026-12-06T11:34:52.891084+00:00",

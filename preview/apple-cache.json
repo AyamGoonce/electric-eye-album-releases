@@ -218,6 +218,23 @@
     }
   },
   "direct_attempts": {
+    "006524ed-d2d8-5315-9d26-665aecb41edc": {
+      "checked_at": "2026-12-06T16:26:17.678312+00:00",
+      "identity": {
+        "artist": "Clap Your Hands Say Yeah",
+        "artist_ids": [
+          "4b2d6a23-034d-4a29-9bb9-d2462796da4e"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Burned",
+        "verified_date": null
+      },
+      "status": "rejected"
+    },
     "05d0d9c6-c0e7-5fdf-9263-5dd244c472f9": {
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "identity": {
@@ -282,6 +299,23 @@
         "edition": "original",
         "release_type": "album",
         "title": "Berlin, Berlin",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
+    "182d3295-b2a2-5d07-8c21-f257945fcc41": {
+      "checked_at": "2026-12-06T16:26:17.678312+00:00",
+      "identity": {
+        "artist": "Shed Seven",
+        "artist_ids": [
+          "4d8650ba-b4ed-4307-a6c8-368eb646210b"
+        ],
+        "candidate_dates": [
+          "2027-01-08"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Shed Seven",
         "verified_date": null
       },
       "status": "verified"
@@ -367,6 +401,23 @@
         "edition": "original",
         "release_type": "album",
         "title": "Living in the Chaos",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
+    "557d58dd-e14c-508e-ab7e-c46a817c02e9": {
+      "checked_at": "2026-12-06T16:26:17.678312+00:00",
+      "identity": {
+        "artist": "Blondie",
+        "artist_ids": [
+          "4d2956d1-a3f7-44bb-9a41-67563e1a0c94"
+        ],
+        "candidate_dates": [
+          "2027-02-26"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "High Noon",
         "verified_date": null
       },
       "status": "verified"
@@ -507,6 +558,23 @@
       },
       "status": "verified"
     },
+    "b1133a7f-0565-5e47-ba0f-e10e2da89389": {
+      "checked_at": "2026-12-06T16:26:17.678312+00:00",
+      "identity": {
+        "artist": "Brimheim",
+        "artist_ids": [
+          "4d802853-4a6e-47d6-b574-11f8e5b0c53e"
+        ],
+        "candidate_dates": [
+          "2027-02-05"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Fables",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
     "b63ed0ca-a334-5bde-9ed8-9e0e67a7db47": {
       "checked_at": "2026-12-06T12:18:28.600186+00:00",
       "identity": {
@@ -557,6 +625,23 @@
         "verified_date": null
       },
       "status": "verified"
+    },
+    "bde2ade4-ae1f-53e4-8bd8-a68bf868b89e": {
+      "checked_at": "2026-12-06T16:26:17.678312+00:00",
+      "identity": {
+        "artist": "Kate Nash",
+        "artist_ids": [
+          "49018fd2-95ef-4f7e-92bb-813159909314"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Cailín",
+        "verified_date": null
+      },
+      "status": "absent"
     },
     "bf711683-a497-56ea-85d1-6379b305c56e": {
       "checked_at": "2026-12-06T12:27:40.919214+00:00",
@@ -1301,6 +1386,34 @@
         "status": "artist_unresolved"
       }
     },
+    "182d3295-b2a2-5d07-8c21-f257945fcc41": {
+      "checked_at": "2026-12-06T16:26:17.678312+00:00",
+      "identity": {
+        "artist": "Shed Seven",
+        "artist_ids": [
+          "4d8650ba-b4ed-4307-a6c8-368eb646210b"
+        ],
+        "candidate_dates": [
+          "2027-01-08"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Shed Seven",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6812900436,
+        "album_url": "https://music.apple.com/fr/album/shed-seven/6812900436?uo=4&l=en&at=1010lScn",
+        "artist_id": 13129550,
+        "artist_url": "https://music.apple.com/fr/artist/shed-seven/13129550?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cc/d9/58/ccd95868-a7f7-127a-b340-2e106c456884/129940.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q2277663"
+      }
+    },
     "1ccecc34-1451-5b4a-b942-a91d0b34aa32": {
       "checked_at": "2026-12-06T11:34:22.187364+00:00",
       "identity": {
@@ -1890,6 +2003,34 @@
       },
       "result": {
         "status": "artist_unresolved"
+      }
+    },
+    "557d58dd-e14c-508e-ab7e-c46a817c02e9": {
+      "checked_at": "2026-12-06T16:26:17.678312+00:00",
+      "identity": {
+        "artist": "Blondie",
+        "artist_ids": [
+          "4d2956d1-a3f7-44bb-9a41-67563e1a0c94"
+        ],
+        "candidate_dates": [
+          "2027-02-26"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "High Noon",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6810256113,
+        "album_url": "https://music.apple.com/fr/album/high-noon/6810256113?uo=4&l=en&at=1010lScn",
+        "artist_id": 1012882,
+        "artist_url": "https://music.apple.com/fr/artist/blondie/1012882?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5f/67/30/5f6730af-50fe-e6f6-52aa-c5a65effefe1/4099964176322.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q202741"
       }
     },
     "5726016a-8f24-543f-9710-c772116a4568": {
@@ -3051,10 +3192,50 @@
       "checked_at": "2026-12-06T13:03:13.234524+00:00",
       "entity": "Q136593114"
     },
+    "47b63ff9-7c33-4747-921b-7410f92adbb2": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:26:17.678312+00:00",
+      "entity": "Q85766218"
+    },
     "480ef047-d73a-466c-bac3-c55b42b7f9c7": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q2859515"
+    },
+    "49018fd2-95ef-4f7e-92bb-813159909314": {
+      "artist_id": 213167944,
+      "checked_at": "2026-12-06T16:26:17.678312+00:00",
+      "entity": "Q237548"
+    },
+    "4a52bf10-cd01-464d-9040-35f2da35eb87": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:26:17.678312+00:00",
+      "entity": "Q56232155"
+    },
+    "4b2d6a23-034d-4a29-9bb9-d2462796da4e": {
+      "artist_id": 81899300,
+      "checked_at": "2026-12-06T16:26:17.678312+00:00",
+      "entity": "Q684537"
+    },
+    "4bd31567-70a8-4007-9ac6-3c68c7fc3d45": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:26:17.678312+00:00",
+      "entity": "Q5039695"
+    },
+    "4d2956d1-a3f7-44bb-9a41-67563e1a0c94": {
+      "artist_id": 1012882,
+      "checked_at": "2026-12-06T16:26:17.678312+00:00",
+      "entity": "Q202741"
+    },
+    "4d802853-4a6e-47d6-b574-11f8e5b0c53e": {
+      "artist_id": 1398011957,
+      "checked_at": "2026-12-06T16:26:17.678312+00:00",
+      "entity": "Q119056086"
+    },
+    "4d8650ba-b4ed-4307-a6c8-368eb646210b": {
+      "artist_id": 13129550,
+      "checked_at": "2026-12-06T16:26:17.678312+00:00",
+      "entity": "Q2277663"
     },
     "58183098-12ed-4624-87c3-6974db326416": {
       "artist_id": 1597634192,

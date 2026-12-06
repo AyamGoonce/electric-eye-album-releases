@@ -354,6 +354,23 @@
       },
       "status": "verified"
     },
+    "452cfa84-b570-5cf5-9d5a-73c6eb30d775": {
+      "checked_at": "2026-12-06T13:03:13.234524+00:00",
+      "identity": {
+        "artist": "MxPx",
+        "artist_ids": [
+          "3b221a54-54b9-435c-a7f3-5cf8e2ce9fb2"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Living in the Chaos",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
     "712da3f7-c6eb-53f3-a5bd-524fcf7b3510": {
       "checked_at": "2026-12-06T12:26:00.633280+00:00",
       "identity": {
@@ -367,6 +384,23 @@
         "edition": "original",
         "release_type": "album",
         "title": "The War: The Definitive Chronology",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
+    "80bbc62a-df0a-5e93-a012-6c45b066a26f": {
+      "checked_at": "2026-12-06T13:03:13.234524+00:00",
+      "identity": {
+        "artist": "Helena Deland",
+        "artist_ids": [
+          "3bfbe43b-dfb7-4e6a-bdee-1a554f168f1c"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Eternity Shrugs",
         "verified_date": null
       },
       "status": "absent"
@@ -1676,6 +1710,34 @@
         "status": "artist_unresolved"
       }
     },
+    "452cfa84-b570-5cf5-9d5a-73c6eb30d775": {
+      "checked_at": "2026-12-06T13:03:13.234524+00:00",
+      "identity": {
+        "artist": "MxPx",
+        "artist_ids": [
+          "3b221a54-54b9-435c-a7f3-5cf8e2ce9fb2"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Living in the Chaos",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6817889751,
+        "album_url": "https://music.apple.com/fr/album/living-in-the-chaos/6817889751?uo=4&l=en&at=1010lScn",
+        "artist_id": 133120,
+        "artist_url": "https://music.apple.com/fr/artist/mxpx/133120?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/07/1f/29/071f29fa-8160-9030-9946-abc3aef0836e/8721639139597.png/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q221101"
+      }
+    },
     "458dd481-a694-514c-a003-734325d6dd74": {
       "checked_at": "2026-12-06T11:19:42.042640+00:00",
       "identity": {
@@ -2944,15 +3006,50 @@
       "checked_at": "2026-12-06T12:52:41.870575+00:00",
       "entity": "Q26856928"
     },
+    "3b221a54-54b9-435c-a7f3-5cf8e2ce9fb2": {
+      "artist_id": 133120,
+      "checked_at": "2026-12-06T13:03:13.234524+00:00",
+      "entity": "Q221101"
+    },
+    "3bfbe43b-dfb7-4e6a-bdee-1a554f168f1c": {
+      "artist_id": 961746386,
+      "checked_at": "2026-12-06T13:03:13.234524+00:00",
+      "entity": "Q26758113"
+    },
+    "3e1f2ee4-16be-4406-bf18-6173840cf2b1": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T13:03:13.234524+00:00",
+      "entity": "Q14544318"
+    },
     "40a08a96-b269-4677-b0ee-5ba7cb1bc4c1": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q2923959"
     },
+    "40bc5461-eefe-4eb8-be6b-7011ff2bd28e": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T13:03:13.234524+00:00",
+      "entity": "Q121793155"
+    },
     "416a8fc2-076b-4d9f-b972-a067e6b80e04": {
       "artist_id": null,
       "checked_at": "2026-12-06T12:18:28.600186+00:00",
       "entity": "Q122227507"
+    },
+    "436ef7cb-ffeb-4516-99df-b160f9b8323c": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T13:03:13.234524+00:00",
+      "entity": "Q1323653"
+    },
+    "451da3af-6af1-4445-aeca-499707ddcaa6": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T13:03:13.234524+00:00",
+      "entity": "Q18163405"
+    },
+    "4522440b-d42a-4102-8a69-a2ee3f1c4243": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T13:03:13.234524+00:00",
+      "entity": "Q136593114"
     },
     "480ef047-d73a-466c-bac3-c55b42b7f9c7": {
       "artist_id": null,

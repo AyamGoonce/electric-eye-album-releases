@@ -1,5 +1,14 @@
 # Project status
 
+## Hosted crosswalk retention (2026-12-06)
+
+Run 47673973631 restored runtime state, merged the Electric Eye bridge cache,
+rebuilt and captured a new checkpoint. The downloaded bundle was independently
+checksum-verified and its standard export retains Doro, Clutch and Floor
+Jansen artist URLs. The isolated preview seed now references this newer
+checkpoint. This remains a three-day Actions artifact, not durable remote
+storage; independent private-repository recovery is still required.
+
 ## Published three verified artist links (2026-12-06)
 
 Run 47673817985 published a checksum-verified isolated payload of 417

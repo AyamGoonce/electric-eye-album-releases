@@ -23,13 +23,15 @@ def parse(payload, identifiers):
             raise ValueError("Invalid Wikidata artist result")
         labels = groups[identifier].setdefault(entity, set())
         genre = row.get("genreLabel", {}).get("value")
-        if isinstance(genre, str) and normalize(genre) in STYLE_MAP:
-            labels.add(genre)
+        # Preserve unknown styles: taxonomy evolves independently of retrieval.
+        # Only exact mapped labels are eligible for public classification.
+        if isinstance(genre, str) and genre.strip() and len(genre) <= 200:
+            labels.add(genre.strip())
     result = {}
     for identifier, entities in groups.items():
         if len(entities) == 1:
             entity, labels = next(iter(entities.items()))
-            result[identifier] = {"status": "matched", "entity": entity.replace("http://", "https://"), "labels": sorted(labels)}
+            result[identifier] = {"status": "matched", "entity": entity.replace("http://", "https://"), "labels": sorted(labels), "labels_complete": True}
         else:
             result[identifier] = {"status": "ambiguous" if entities else "not_found", "entity": None, "labels": []}
     return result
@@ -44,22 +46,32 @@ def refresh(releases, cache, *, batch_size=5, now=None, fetch=None):
     if now.tzinfo is None:
         raise ValueError("Timestamp must be timezone-aware")
     ids = set()
+    dates = {}
     for row in releases:
         artists = row.get("artist_ids") or []
         if len(artists) == 1:
             try:
                 if str(UUID(artists[0])) == artists[0] and artists[0] != VARIOUS_ARTISTS:
                     ids.add(artists[0])
+                    candidates = [value for value in (row.get("verified_date"), *(row.get("candidate_dates") or []))
+                                  if isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value)]
+                    if candidates:
+                        dates[artists[0]] = min(dates.get(artists[0], "9999-99-99"), *candidates)
             except (ValueError, TypeError, AttributeError):
                 pass
     def due(identifier):
         try:
+            entry = cache["artists"][identifier]
+            # Old versions discarded unmapped labels. Revisit only empty
+            # matched entries once; preserve all successful existing evidence.
+            if entry.get("status") == "matched" and not entry.get("labels") and not entry.get("labels_complete"):
+                return True
             age = now - datetime.fromisoformat(cache["artists"][identifier]["checked_at"])
             return age < timedelta(0) or age >= timedelta(days=30)
         except (KeyError, ValueError, TypeError):
             return True
     jobs = sorted((identifier for identifier in ids if due(identifier)),
-                  key=lambda identifier: (cache["artists"].get(identifier, {}).get("checked_at", ""), identifier))[:batch_size]
+                  key=lambda identifier: (cache["artists"].get(identifier, {}).get("checked_at", ""), dates.get(identifier, "9999-99-99"), identifier))[:batch_size]
     if not jobs:
         return cache, {"requested_artists": 0, "matched_genres": 0}
     values = " ".join('"' + identifier + '"' for identifier in jobs)
@@ -77,7 +89,8 @@ def refresh(releases, cache, *, batch_size=5, now=None, fetch=None):
     result = {"schema_version": 1, "artists": dict(cache["artists"])}
     for identifier, entry in parsed.items():
         result["artists"][identifier] = {**entry, "checked_at": now.isoformat()}
-    return result, {"requested_artists": len(jobs), "matched_genres": sum(bool(entry["labels"]) for entry in parsed.values())}
+    return result, {"requested_artists": len(jobs), "matched_genres": sum(any(normalize(label) in STYLE_MAP for label in entry["labels"]) for entry in parsed.values()),
+                    "unmapped_styles": sorted({label for entry in parsed.values() for label in entry["labels"] if normalize(label) not in STYLE_MAP})}
 
 
 def main():

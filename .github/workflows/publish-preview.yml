@@ -57,7 +57,7 @@ jobs:
           bundle_id="$(tr -d '\n' < "$RUNNER_TEMP/preview-runtime/CURRENT")"
           python -m engine.runtime_bundle verify --bundle-root "$RUNNER_TEMP/preview-runtime" --generation "$bundle_id"
           checkpoint_id="$(jq -er .checkpoint_generation "$RUNNER_TEMP/preview-runtime/$bundle_id/manifest.json")"
-          python -m engine.wikidata_genre --export "$RUNNER_TEMP/preview-runtime/$bundle_id/checkpoint/$checkpoint_id/export.json" --cache preview/wikidata-genre-cache.json --eligible-preview preview/public --batch-size 5 --batches 3
+          python -m engine.wikidata_genre --export "$RUNNER_TEMP/preview-runtime/$bundle_id/checkpoint/$checkpoint_id/export.json" --cache preview/wikidata-genre-cache.json --eligible-preview preview/public --batch-size 20 --batches 3
           python -m engine.apple_wikidata --export "$RUNNER_TEMP/preview-runtime/$bundle_id/checkpoint/$checkpoint_id/export.json" --cache preview/apple-cache.json --wikidata-cache preview/wikidata-genre-cache.json --eligible-preview preview/public --budget 10
           python -m preview.build_preview --bundle "$RUNNER_TEMP/preview-runtime" --output preview/public --apple-cache preview/apple-cache.json --wikidata-cache preview/wikidata-genre-cache.json
       - name: Roll back to a validated immutable preview

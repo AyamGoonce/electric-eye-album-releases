@@ -2,6 +2,7 @@ from datetime import datetime, timedelta, timezone
 import unittest
 
 from engine.wikidata_genre import parse, refresh
+from engine.wikidata_genre_diagnostic import diagnose
 from preview.build_preview import public_metadata
 
 
@@ -29,9 +30,33 @@ class WikidataGenreTests(unittest.TestCase):
         self.assertEqual(data[self.mbid]["status"], "ambiguous")
         self.assertEqual(public_metadata(self.release, wikidata_cache={"artists": data})["genres"], [])
 
+    def test_unmapped_evidence_is_retained_and_old_empty_entries_reassessed(self):
+        unknown = dict(self.row, genreLabel={"value": "unmapped experimental style"})
+        old = {"schema_version": 1, "artists": {self.mbid: {
+            "status": "matched", "entity": "https://www.wikidata.org/entity/Q123",
+            "labels": [], "checked_at": self.now.isoformat()}}}
+        updated, report = refresh([self.release], old, now=self.now,
+                                  fetch=lambda _: {"results": {"bindings": [unknown]}})
+        self.assertEqual(report["unmapped_styles"], ["unmapped experimental style"])
+        self.assertEqual(updated["artists"][self.mbid]["labels"], ["unmapped experimental style"])
+        self.assertEqual(public_metadata(self.release, wikidata_cache=updated)["genres"], [])
+        _, report = refresh([self.release], updated, now=self.now + timedelta(days=1),
+                            fetch=lambda _: self.fail("complete result should be cached"))
+        self.assertEqual(report["requested_artists"], 0)
+
     def test_rejects_unsolicited_ids_and_collaborations(self):
         with self.assertRaises(ValueError):
             parse({"results": {"bindings": [self.row]}}, ["someone-else"])
         self.release["artist_ids"].append("another")
         _, report = refresh([self.release], {"schema_version": 1, "artists": {}}, now=self.now, fetch=lambda _: self.fail("must not query"))
         self.assertEqual(report["requested_artists"], 0)
+
+    def test_diagnostic_counts_entities_not_releases_and_preserves_unknowns(self):
+        rows = [self.release, dict(self.release, id="two"), {"id": "three", "artist_ids": []}]
+        cache = {"artists": {self.mbid: {"status": "matched", "labels": ["unmapped style"], "labels_complete": True}}}
+        report = diagnose(rows, cache)
+        self.assertEqual(report["unique_artists"], 1)
+        self.assertEqual(report["releases_without_single_artist_id"], 1)
+        self.assertEqual(report["categories"]["unmapped_only"], 1)
+        self.assertEqual(report["categories"]["unmapped_only_releases"], 2)
+        self.assertEqual(report["unmapped_styles"], {"unmapped style": 1})

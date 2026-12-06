@@ -1,5 +1,22 @@
 # Project status
 
+## Genre cache audit (2026-12-06)
+
+An offline audit of the 511-record checkpoint found 407 distinct single-ID
+artists: 64 with mapped Wikidata styles, 169 never retrieved, 134 without a
+Wikidata entity and 40 legacy matched entries whose discarded unknown styles
+need rechecking. Another 95 records have no single artist ID. These categories
+are diagnostics, not mutually exclusive release-eligibility decisions. The
+new offline `engine.wikidata_genre_diagnostic` reports them without network
+requests. New Wikidata results preserve unmapped labels for later exact
+taxonomy review, and legacy empty matched entries become eligible for one
+recheck. Preview retrieval now batches up to 20 identities per request, three
+requests per refresh, with cached evidence and existing outage safeguards.
+A bounded sample of 50 release groups produced only one Wikidata album-genre
+match; this path was not scaled. A second artist-style probe returned HTTP 502
+and was deferred. Full local suite: 238 tests. These mechanisms do not yet
+constitute automatic backlog completion or substantial coverage improvement.
+
 ## Validation concurrency (2026-12-06)
 
 Validation previously used one global concurrency key, so a simultaneous

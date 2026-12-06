@@ -1,5 +1,13 @@
 # Project status
 
+## Validation concurrency (2026-12-06)
+
+Validation previously used one global concurrency key, so a simultaneous
+test-publication push could cancel the main-branch validation run. The key is
+now scoped by Git ref; each branch still cancels its own superseded runs.
+The latest local full suite passed 236 tests. Hosted validation of this
+workflow change remains to be verified.
+
 ## Latest verified isolated payload (2026-12-06)
 
 Run 47674154190 published and checksum-verified 417 presentations from the

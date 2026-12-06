@@ -16,7 +16,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: album-release-validation
+  group: album-release-validation-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   test:

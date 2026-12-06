@@ -48827,8 +48827,12 @@
       "status": "verified"
     },
     "8c5755b4-2de6-4158-bca9-e354cbf07437": {
-      "checked_at": "2026-12-06T17:13:48.078003+00:00",
-      "status": "error"
+      "checked_at": "2026-12-06T17:25:20.175997+00:00",
+      "status": "insufficient_evidence"
+    },
+    "9419548f-7322-41e1-813e-8ff8114a2eab": {
+      "checked_at": "2026-12-06T17:25:20.175997+00:00",
+      "status": "insufficient_evidence"
     },
     "b41b38d4-ef3e-4f37-8c75-cfe9af999696": {
       "checked_at": "2026-12-06T16:56:36.279718+00:00",

@@ -1,5 +1,18 @@
 # Project status
 
+## Identifier-backed Wikidata genre batch (2026-12-06)
+
+A separate, cached preview enrichment matches a single MusicBrainz artist ID
+to a unique Wikidata P434 entity and classifies recognized P136 labels as
+strongly supported **artist-level**, not album-level, genres. Ambiguous IDs,
+collaborations and unknown labels remain unclassified. Wikidata structured
+data is CC0; no provider links or provenance are emitted in public rows.
+One live five-artist batch produced one usable classification, and an isolated
+preview build showed one classified release out of 107. A 25-artist query timed
+out, so the workflow uses five IDs per run and leaves the existing cache and
+preview intact if the provider fails. Coverage targets and durable integration
+with the main backend remain open.
+
 ## Apple-enabled preview rehearsal (2026-12-06)
 
 Hosted preview run 47642453228 completed successfully. Its first bounded batch

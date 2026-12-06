@@ -9,10 +9,16 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from engine.apple_match import APPLE_STOREFRONT, _apple_url, affiliate_url
+from engine.genres import STYLE_MAP, normalize as normalize_genre
+from engine.genre_cache import VARIOUS_ARTISTS
 
 
 def _safe_url(value):
@@ -27,7 +33,7 @@ def _safe_url(value):
         return None
 
 
-def public_metadata(release, apple_cache=None):
+def public_metadata(release, apple_cache=None, wikidata_cache=None):
     """Project only independently cleared metadata; never expose provenance."""
     labels = {}
     for item in release.get("label_assignments", []):
@@ -66,8 +72,19 @@ def public_metadata(release, apple_cache=None):
             album_url = affiliate_url(result["album_url"])
             if not artist_url and _apple_url(result.get("artist_url"), "artist", apple_artist_id) and urlsplit(result["artist_url"]).path.split("/")[1] == APPLE_STOREFRONT:
                 artist_url = affiliate_url(result["artist_url"])
+    genres = set()
+    if len(ids) == 1 and ids[0] != VARIOUS_ARTISTS:
+        genre_entry = (wikidata_cache or {}).get("artists", {}).get(ids[0], {})
+        if (genre_entry.get("status") == "matched" and
+                re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", genre_entry.get("entity") or "") and
+                isinstance(genre_entry.get("labels"), list)):
+            for label in genre_entry["labels"]:
+                if isinstance(label, str):
+                    genres.update(STYLE_MAP.get(normalize_genre(label), set()))
     return {"labels": [labels[n] for n in sorted(labels)], "artwork_url": artwork,
-            "artist_url": artist_url, "album_url": album_url}
+            "artist_url": artist_url, "album_url": album_url, "genres": sorted(genres),
+            "genre_scope": "artist" if genres else None,
+            "genre_status": "strongly_supported" if genres else None}
 
 
 def reject_metadata_loss(rows, previous_rows):
@@ -84,7 +101,7 @@ def reject_metadata_loss(rows, previous_rows):
             raise ValueError("Preview label loss: " + row["id"])
 
 
-def build(bundle, output, apple_cache=None):
+def build(bundle, output, apple_cache=None, wikidata_cache=None):
     bundle = Path(bundle)
     generation = (bundle / "CURRENT").read_text().strip()
     if not re.fullmatch(r"[a-f0-9]{64}", generation):
@@ -128,7 +145,7 @@ def build(bundle, output, apple_cache=None):
         if date < today or not r["artist"].strip() or not r["title"].strip():
             continue
         rows.append({"id": r["id"], "artist": r["artist"], "title": r["title"],
-                     "date": date, "genres": [], **public_metadata(r, apple_cache),
+                     "date": date, **public_metadata(r, apple_cache, wikidata_cache),
                      "source": "", "source_url": "",
                      "date_verified": False})
     rows.sort(key=lambda r: (r["date"], r["artist"].casefold(), r["title"].casefold(), r["id"]))
@@ -180,6 +197,8 @@ if __name__ == "__main__":
     parser.add_argument("--bundle", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--apple-cache")
+    parser.add_argument("--wikidata-cache")
     args = parser.parse_args()
     cache = json.loads(Path(args.apple_cache).read_text()) if args.apple_cache else None
-    build(args.bundle, args.output, cache)
+    genre_cache = json.loads(Path(args.wikidata_cache).read_text()) if args.wikidata_cache else None
+    build(args.bundle, args.output, cache, genre_cache)

@@ -138,8 +138,56 @@
       "labels": [],
       "status": "matched"
     },
+    "0fd6c99a-5e17-4c66-8cfb-82a4011d0900": {
+      "checked_at": "2026-12-06T12:27:34.553279+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "10e8f0df-90f9-4957-aedd-c4e0d187e3a8": {
+      "checked_at": "2026-12-06T12:27:34.553279+00:00",
+      "entity": "https://www.wikidata.org/entity/Q28855240",
+      "labels": [
+        "electronic music"
+      ],
+      "status": "matched"
+    },
     "112227ba-6b00-4886-815c-ffdbae24b6a2": {
       "checked_at": "2026-12-06T11:20:12.666549+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "1174419f-7eb7-4fe3-8489-3309eb767029": {
+      "checked_at": "2026-12-06T12:27:34.553279+00:00",
+      "entity": "https://www.wikidata.org/entity/Q142243176",
+      "labels": [],
+      "status": "matched"
+    },
+    "11d94660-1963-4020-8762-4c5907e2ea48": {
+      "checked_at": "2026-12-06T12:27:34.553279+00:00",
+      "entity": "https://www.wikidata.org/entity/Q70341504",
+      "labels": [
+        "psychedelic rock"
+      ],
+      "status": "matched"
+    },
+    "12d67362-3c55-467d-8977-6cdd389ecfb6": {
+      "checked_at": "2026-12-06T12:27:34.553279+00:00",
+      "entity": "https://www.wikidata.org/entity/Q55698493",
+      "labels": [
+        "death metal"
+      ],
+      "status": "matched"
+    },
+    "12e93d72-49ce-4308-b98c-cfbbc0e27a17": {
+      "checked_at": "2026-12-06T12:27:37.288669+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "12ec18d2-db1b-4bf5-9ba8-6462cf948191": {
+      "checked_at": "2026-12-06T12:27:37.288669+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"
@@ -150,8 +198,20 @@
       "labels": [],
       "status": "matched"
     },
+    "173a516d-1e17-46b6-81a3-90cec79705be": {
+      "checked_at": "2026-12-06T12:27:37.288669+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "18bd263c-c93f-42ef-acf0-a37f4367a68e": {
       "checked_at": "2026-12-06T11:20:12.666549+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "190d3a29-11c7-42ae-8932-2f04097a463c": {
+      "checked_at": "2026-12-06T12:27:37.288669+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"
@@ -168,6 +228,12 @@
       "labels": [],
       "status": "not_found"
     },
+    "1a74972b-82b9-49ba-9dcf-ca7cdaee4fa5": {
+      "checked_at": "2026-12-06T12:27:37.288669+00:00",
+      "entity": "https://www.wikidata.org/entity/Q24828",
+      "labels": [],
+      "status": "matched"
+    },
     "1a9698b0-618a-4164-87cc-d80331539cac": {
       "checked_at": "2026-12-06T11:20:15.091718+00:00",
       "entity": null,
@@ -176,6 +242,40 @@
     },
     "1b6768a9-c6ee-4db0-93c2-14195b3cc50f": {
       "checked_at": "2026-12-06T11:20:15.091718+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "1be9cf9d-d70d-4159-a347-b589d51a4216": {
+      "checked_at": "2026-12-06T12:27:40.608807+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "1dc9f1ab-3748-46c5-ac64-4a1311680da5": {
+      "checked_at": "2026-12-06T12:27:40.608807+00:00",
+      "entity": "https://www.wikidata.org/entity/Q253259",
+      "labels": [
+        "symphonic metal"
+      ],
+      "status": "matched"
+    },
+    "1f16f132-d52d-4f1b-9e87-2905b9bb0f27": {
+      "checked_at": "2026-12-06T12:27:40.608807+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "1f43d76f-8edf-44f6-aaf1-b65f05ad9402": {
+      "checked_at": "2026-12-06T12:27:40.608807+00:00",
+      "entity": "https://www.wikidata.org/entity/Q523184",
+      "labels": [
+        "alternative rock"
+      ],
+      "status": "matched"
+    },
+    "2076da9a-2437-4694-815a-f58057628115": {
+      "checked_at": "2026-12-06T12:27:40.608807+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"

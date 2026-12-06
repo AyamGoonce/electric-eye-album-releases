@@ -269,6 +269,23 @@
       },
       "status": "rejected"
     },
+    "0d828a79-fc7e-5472-944b-470385d1c8d9": {
+      "checked_at": "2026-12-06T12:27:40.919214+00:00",
+      "identity": {
+        "artist": "Fionn Regan",
+        "artist_ids": [
+          "1a74972b-82b9-49ba-9dcf-ca7cdaee4fa5"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Berlin, Berlin",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
     "2b07235d-c8bc-5e94-9faf-1c0de3669672": {
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "identity": {
@@ -299,6 +316,23 @@
         "edition": "original",
         "release_type": "album",
         "title": "Neverland II",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
+    "3e1e5876-77b8-5bfc-8951-d4cf673e1cf6": {
+      "checked_at": "2026-12-06T12:27:40.919214+00:00",
+      "identity": {
+        "artist": "Floor Jansen",
+        "artist_ids": [
+          "1dc9f1ab-3748-46c5-ac64-4a1311680da5"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Hytress",
         "verified_date": null
       },
       "status": "verified"
@@ -456,6 +490,23 @@
       },
       "status": "verified"
     },
+    "bf711683-a497-56ea-85d1-6379b305c56e": {
+      "checked_at": "2026-12-06T12:27:40.919214+00:00",
+      "identity": {
+        "artist": "Bicep",
+        "artist_ids": [
+          "10e8f0df-90f9-4957-aedd-c4e0d187e3a8"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "SLUG",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
     "c16da2a6-7c18-5150-a938-0762b08f306e": {
       "checked_at": "2026-12-06T12:18:28.600186+00:00",
       "identity": {
@@ -523,6 +574,23 @@
         "verified_date": null
       },
       "status": "rejected"
+    },
+    "fd541b8f-82c7-550a-970f-c48d91ee512a": {
+      "checked_at": "2026-12-06T12:27:40.919214+00:00",
+      "identity": {
+        "artist": "The Flaming Lips",
+        "artist_ids": [
+          "1f43d76f-8edf-44f6-aaf1-b65f05ad9402"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "The Teardrop Throbs",
+        "verified_date": null
+      },
+      "status": "verified"
     }
   },
   "failures": {
@@ -1048,6 +1116,34 @@
         "status": "artist_unresolved"
       }
     },
+    "0d828a79-fc7e-5472-944b-470385d1c8d9": {
+      "checked_at": "2026-12-06T12:27:40.919214+00:00",
+      "identity": {
+        "artist": "Fionn Regan",
+        "artist_ids": [
+          "1a74972b-82b9-49ba-9dcf-ca7cdaee4fa5"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Berlin, Berlin",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6812442257,
+        "album_url": "https://music.apple.com/fr/album/berlin-berlin/6812442257?uo=4&l=en&at=1010lScn",
+        "artist_id": 172845474,
+        "artist_url": "https://music.apple.com/fr/artist/fionn-regan/172845474?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/16/01/2c1601bd-6394-8773-b037-07b764974e6c/68912.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q24828"
+      }
+    },
     "1438c798-2883-5594-950a-c648d6084a62": {
       "checked_at": "2026-12-06T11:13:12.489565+00:00",
       "identity": {
@@ -1446,6 +1542,34 @@
       },
       "result": {
         "status": "artist_unresolved"
+      }
+    },
+    "3e1e5876-77b8-5bfc-8951-d4cf673e1cf6": {
+      "checked_at": "2026-12-06T12:27:40.919214+00:00",
+      "identity": {
+        "artist": "Floor Jansen",
+        "artist_ids": [
+          "1dc9f1ab-3748-46c5-ac64-4a1311680da5"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Hytress",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6800381142,
+        "album_url": "https://music.apple.com/fr/album/hytress/6800381142?uo=4&l=en&at=1010lScn",
+        "artist_id": 193998422,
+        "artist_url": "https://music.apple.com/fr/artist/floor-jansen/193998422?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/69/28/49/6928497d-16a6-d96b-10e7-56da6b10392b/1200214815929.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q253259"
       }
     },
     "439afa28-9789-5c1d-9a62-1d1a61e9082f": {
@@ -2238,6 +2362,34 @@
         "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q500492"
       }
     },
+    "bf711683-a497-56ea-85d1-6379b305c56e": {
+      "checked_at": "2026-12-06T12:27:40.919214+00:00",
+      "identity": {
+        "artist": "Bicep",
+        "artist_ids": [
+          "10e8f0df-90f9-4957-aedd-c4e0d187e3a8"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "SLUG",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6818494722,
+        "album_url": "https://music.apple.com/fr/album/slug/6818494722?uo=4&l=en&at=1010lScn",
+        "artist_id": 406148755,
+        "artist_url": "https://music.apple.com/fr/artist/bicep/406148755?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e0/a4/99/e0a499af-8d3e-40a7-01fc-a810e164e03e/888072847927.png/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q28855240"
+      }
+    },
     "c16da2a6-7c18-5150-a938-0762b08f306e": {
       "checked_at": "2026-12-06T11:42:12.008719+00:00",
       "identity": {
@@ -2482,6 +2634,34 @@
         "storefront": "fr",
         "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q97610006"
       }
+    },
+    "fd541b8f-82c7-550a-970f-c48d91ee512a": {
+      "checked_at": "2026-12-06T12:27:40.919214+00:00",
+      "identity": {
+        "artist": "The Flaming Lips",
+        "artist_ids": [
+          "1f43d76f-8edf-44f6-aaf1-b65f05ad9402"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "The Teardrop Throbs",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6821151744,
+        "album_url": "https://music.apple.com/fr/album/the-teardrop-throbs/6821151744?uo=4&l=en&at=1010lScn",
+        "artist_id": 156604,
+        "artist_url": "https://music.apple.com/fr/artist/the-flaming-lips/156604?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e7/fd/8c/e7fd8c0a-fe82-a2c4-9b25-2df033001d3e/69583.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q523184"
+      }
     }
   },
   "schema_version": 1,
@@ -2521,10 +2701,45 @@
       "checked_at": "2026-12-06T12:26:00.633280+00:00",
       "entity": "Q21013339"
     },
+    "10e8f0df-90f9-4957-aedd-c4e0d187e3a8": {
+      "artist_id": 406148755,
+      "checked_at": "2026-12-06T12:27:40.919214+00:00",
+      "entity": "Q28855240"
+    },
+    "1174419f-7eb7-4fe3-8489-3309eb767029": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:27:40.919214+00:00",
+      "entity": "Q142243176"
+    },
+    "11d94660-1963-4020-8762-4c5907e2ea48": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:27:40.919214+00:00",
+      "entity": "Q70341504"
+    },
+    "12d67362-3c55-467d-8977-6cdd389ecfb6": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:27:40.919214+00:00",
+      "entity": "Q55698493"
+    },
     "14462bd2-b852-454f-a193-2ddb471dffe7": {
       "artist_id": 1353777585,
       "checked_at": "2026-12-06T11:58:44.241171+00:00",
       "entity": "Q97610006"
+    },
+    "1a74972b-82b9-49ba-9dcf-ca7cdaee4fa5": {
+      "artist_id": 172845474,
+      "checked_at": "2026-12-06T12:27:40.919214+00:00",
+      "entity": "Q24828"
+    },
+    "1dc9f1ab-3748-46c5-ac64-4a1311680da5": {
+      "artist_id": 193998422,
+      "checked_at": "2026-12-06T12:27:40.919214+00:00",
+      "entity": "Q253259"
+    },
+    "1f43d76f-8edf-44f6-aaf1-b65f05ad9402": {
+      "artist_id": 156604,
+      "checked_at": "2026-12-06T12:27:40.919214+00:00",
+      "entity": "Q523184"
     },
     "258bc482-9d02-4baa-885f-2968405d931e": {
       "artist_id": null,

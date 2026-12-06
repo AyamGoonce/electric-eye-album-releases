@@ -334,6 +334,177 @@
       "result": {
         "status": "artist_unresolved"
       }
+    },
+    "2663e047-e5c5-591b-a3cd-cb71b45cd3e4": {
+      "checked_at": "2026-12-06T11:17:51.670047+00:00",
+      "identity": {
+        "artist": "Mark Moshayev",
+        "artist_ids": [
+          "f3fd92ca-4c67-462a-a98b-ffa1644cc0f7"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Voice Within Silence",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "2777aca7-f326-513f-9f5a-d6bd675e4662": {
+      "checked_at": "2026-12-06T11:17:51.670047+00:00",
+      "identity": {
+        "artist": "Driftwood",
+        "artist_ids": [
+          "dd97c15d-046f-4143-ab08-c8260ee4747d"
+        ],
+        "candidate_dates": [
+          "2026-12-06"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Maps",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "278f719b-1d17-5c5c-a2d5-db47ca818ef6": {
+      "checked_at": "2026-12-06T11:17:51.670047+00:00",
+      "identity": {
+        "artist": "ANDAMA",
+        "artist_ids": [
+          "194229eb-eac8-462b-a723-5f3141dbc3b7"
+        ],
+        "candidate_dates": [
+          "2026-12-30"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "DEVOTION (Set 1)",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "2b612622-c3e8-559e-8e58-a701e2a5e4c5": {
+      "checked_at": "2026-12-06T11:17:51.670047+00:00",
+      "identity": {
+        "artist": "ねぎ塩豚丼",
+        "artist_ids": [
+          "77066ca7-58f2-4c86-b6b5-e01c760d81f6"
+        ],
+        "candidate_dates": [
+          "2026-12-09"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "kiRoku",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "32260e42-f3b2-590c-ab6d-83916da34609": {
+      "checked_at": "2026-12-06T11:17:51.670047+00:00",
+      "identity": {
+        "artist": "Arandel",
+        "artist_ids": [
+          "480ef047-d73a-466c-bac3-c55b42b7f9c7"
+        ],
+        "candidate_dates": [
+          "2027-01-02"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Cosmogonies du Silence",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "325322f2-e742-5220-a6d0-c925541782f2": {
+      "checked_at": "2026-12-06T11:17:51.670047+00:00",
+      "identity": {
+        "artist": "Richard Cook",
+        "artist_ids": [
+          "c17f84fd-31d4-4688-8319-ec8a8f01349c"
+        ],
+        "candidate_dates": [
+          "2026-12-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Misanthropology",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "33f2b41e-f5ee-550f-b6de-629696149ee2": {
+      "checked_at": "2026-12-06T11:17:51.670047+00:00",
+      "identity": {
+        "artist": "MADIE",
+        "artist_ids": [
+          "b28d86a4-faff-481e-83eb-56973f748b76"
+        ],
+        "candidate_dates": [
+          "2026-12-10"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "candy shop + Greatest Hits",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "3583d573-83b3-5d2a-bc49-832d6f839f80": {
+      "checked_at": "2026-12-06T11:17:51.670047+00:00",
+      "identity": {
+        "artist": "Funkool Orchestra",
+        "artist_ids": [
+          "e3d820d1-5c44-43df-b6b2-53767ac81ef6"
+        ],
+        "candidate_dates": [
+          "2026-12-18"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Wizard of the Dancefloor",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "3ca57a36-2344-5741-881a-effc8138bf33": {
+      "checked_at": "2026-12-06T11:17:51.670047+00:00",
+      "identity": {
+        "artist": "Ulver",
+        "artist_ids": [
+          "7d209631-ccb8-4a87-8516-64abe4c22dba"
+        ],
+        "candidate_dates": [
+          "2026-12-31"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Neverland II",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
     }
   },
   "schema_version": 1

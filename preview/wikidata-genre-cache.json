@@ -1,4 +1,37 @@
 {
-  "schema_version": 1,
-  "artists": {}
+  "artists": {
+    "01ffb2fb-566e-400e-91fb-905b3d86ba4b": {
+      "checked_at": "2026-12-06T11:18:24.140270+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "094825f4-824e-4ab9-9739-75b3d2328509": {
+      "checked_at": "2026-12-06T11:18:24.140270+00:00",
+      "entity": "https://www.wikidata.org/entity/Q5432821",
+      "labels": [
+        "electronica"
+      ],
+      "status": "matched"
+    },
+    "0ab56946-db56-4458-a882-af77d19cbc45": {
+      "checked_at": "2026-12-06T11:18:24.140270+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "0cedb1b8-9c7e-45d5-8836-52550daf07ab": {
+      "checked_at": "2026-12-06T11:18:24.140270+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "0f906212-a9cd-4837-b5cb-519819e66e87": {
+      "checked_at": "2026-12-06T11:18:24.140270+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    }
+  },
+  "schema_version": 1
 }

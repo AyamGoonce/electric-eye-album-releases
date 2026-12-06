@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta, timezone
 import unittest
+from unittest.mock import patch
 
 from engine.apple_enrichment import _retry_after, album_id_from_relations, artist_id_from_relations, refresh
 
@@ -42,6 +43,19 @@ class AppleEnrichmentTests(unittest.TestCase):
         self.assertEqual(len(report["failures"]), 1)
         _, second = refresh([self.release], cache, budget=2, now=self.now + timedelta(minutes=5), fetch=failed, pause=lambda _: None)
         self.assertEqual(second["requests"], 0)
+
+    def test_oversized_provider_response_is_not_cached_as_negative(self):
+        class Response:
+            def __enter__(self):
+                return self
+            def __exit__(self, *_):
+                return False
+            def read(self, size):
+                return b"x" * size
+        with patch("engine.apple_enrichment.urlopen", return_value=Response()):
+            cache, report = refresh([self.release], {"schema_version": 1, "records": {}}, budget=2, now=self.now, pause=lambda _: None)
+        self.assertEqual(cache["records"], {})
+        self.assertIn("too large", report["failures"][0]["error"])
 
     def test_negative_retries_accelerate_near_release(self):
         self.assertEqual(_retry_after(self.release, "not_found", self.now), timedelta(days=3))

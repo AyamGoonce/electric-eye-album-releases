@@ -101,7 +101,10 @@ def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
     failures, requests = [], 0
     def network(url):
         with urlopen(Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"}), timeout=20) as response:
-            return json.load(response)
+            data = response.read(2_000_001)
+            if len(data) > 2_000_000:
+                raise ValueError("Apple enrichment response too large")
+            return json.loads(data)
     def get(url):
         nonlocal requests
         if requests:

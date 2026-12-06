@@ -73,9 +73,18 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
     artist_proof = len(ids) == 1 and result.get("artist_identity_provenance") == "https://musicbrainz.org/artist/" + ids[0]
     group_id = release.get("release_group_id")
     group_proof = bool(group_id and result.get("release_identity_provenance") == "https://musicbrainz.org/release-group/" + group_id)
+    wd_entry = (wikidata_cache or {}).get("artists", {}).get(ids[0], {}) if len(ids) == 1 else {}
+    wd_apple = (apple_cache or {}).get("wikidata_artists", {}).get(ids[0], {}) if len(ids) == 1 else {}
+    qid = wd_apple.get("entity")
+    wikidata_proof = bool(isinstance(qid, str) and re.fullmatch(r"Q[1-9][0-9]*", qid) and
+                           wd_entry.get("status") == "matched" and
+                           wd_entry.get("entity") == "https://www.wikidata.org/entity/" + qid and
+                           wd_apple.get("artist_id") == result.get("artist_id") and
+                           result.get("wikidata_identity_provenance") == "https://www.wikidata.org/wiki/" + qid)
+    artwork_provenance = artwork_usage = None
     if (entry.get("identity") == identity and len(ids) == 1 and
             result.get("status") == "verified" and result.get("storefront") == APPLE_STOREFRONT and
-            (artist_proof or group_proof)):
+            (artist_proof or group_proof or wikidata_proof)):
         album_id, apple_artist_id = result.get("album_id"), result.get("artist_id")
         if (isinstance(album_id, int) and not isinstance(album_id, bool) and album_id > 0 and
                 isinstance(apple_artist_id, int) and not isinstance(apple_artist_id, bool) and apple_artist_id > 0 and
@@ -84,6 +93,12 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
             album_url = affiliate_url(result["album_url"])
             if not artist_url and _apple_url(result.get("artist_url"), "artist", apple_artist_id) and urlsplit(result["artist_url"]).path.split("/")[1] == APPLE_STOREFRONT:
                 artist_url = affiliate_url(result["artist_url"])
+            from engine.apple_match import _artwork_url
+            apple_artwork = _artwork_url(result.get("artwork_url"))
+            if apple_artwork and result.get("artwork_usage") == "apple_promotional_badge_required" and result.get("artwork_provenance") == "Apple Search API":
+                artwork = apple_artwork
+                artwork_provenance = result["artwork_provenance"]
+                artwork_usage = result["artwork_usage"]
     genres = set()
     if len(ids) == 1 and ids[0] != VARIOUS_ARTISTS:
         genre_entry = (wikidata_cache or {}).get("artists", {}).get(ids[0], {})
@@ -94,7 +109,9 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
                 if isinstance(label, str):
                     genres.update(STYLE_MAP.get(normalize_genre(label), set()))
     return {"labels": [labels[n] for n in sorted(labels)], "artwork_url": artwork,
-            "artist_url": artist_url, "album_url": album_url, "genres": sorted(genres),
+            "artist_url": artist_url, "album_url": album_url,
+            "artwork_provenance": artwork_provenance, "artwork_usage": artwork_usage,
+            "genres": sorted(genres),
             "genre_scope": "artist" if genres else None,
             "genre_status": "strongly_supported" if genres else None}
 

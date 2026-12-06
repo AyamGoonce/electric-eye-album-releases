@@ -217,6 +217,25 @@
       "checked_at": "2026-12-06T11:36:25.178356+00:00"
     }
   },
+  "direct_attempts": {
+    "e50db0fe-aba9-5622-82e9-21cc2e87371e": {
+      "checked_at": "2026-12-06T11:58:44.241171+00:00",
+      "identity": {
+        "artist": "Patty Gurdy",
+        "artist_ids": [
+          "14462bd2-b852-454f-a193-2ddb471dffe7"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Greatest Melodies of a Decade",
+        "verified_date": null
+      },
+      "status": "verified"
+    }
+  },
   "failures": {
     "05d0d9c6-c0e7-5fdf-9263-5dd244c472f9": {
       "checked_at": "2026-12-06T11:11:30.516542+00:00",
@@ -2017,7 +2036,42 @@
         "release_group_checked": "5a70a533-8952-4c9b-93a7-78b7820b54a5",
         "status": "artist_unresolved"
       }
+    },
+    "e50db0fe-aba9-5622-82e9-21cc2e87371e": {
+      "checked_at": "2026-12-06T11:58:44.241171+00:00",
+      "identity": {
+        "artist": "Patty Gurdy",
+        "artist_ids": [
+          "14462bd2-b852-454f-a193-2ddb471dffe7"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Greatest Melodies of a Decade",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6825727375,
+        "album_url": "https://music.apple.com/fr/album/greatest-melodies-of-a-decade/6825727375?uo=4&l=en&at=1010lScn",
+        "artist_id": 1353777585,
+        "artist_url": "https://music.apple.com/fr/artist/patty-gurdy/1353777585?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cd/31/4c/cd314cae-d780-9a7e-2957-b61140d9f767/885288305609.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q97610006"
+      }
     }
   },
-  "schema_version": 1
+  "schema_version": 1,
+  "wikidata_artists": {
+    "14462bd2-b852-454f-a193-2ddb471dffe7": {
+      "artist_id": 1353777585,
+      "checked_at": "2026-12-06T11:58:44.241171+00:00",
+      "entity": "Q97610006"
+    }
+  }
 }

@@ -1,5 +1,20 @@
 # Project status
 
+## Direct Apple search with independent artist crosswalk (2026-12-06)
+
+A bounded sample checked three upcoming releases plus a known released-album
+control. Wikidata's independently verified P434/P2850 artist crosswalk and the
+French Apple Search API produced one exact upcoming match: Patty Gurdy,
+*Greatest Melodies of a Decade*, including the album and artist links and
+Apple artwork URL. One search returned no results; one returned only other
+releases. The known Radiohead album was also present. The verified match was
+persisted with its source and badge-condition metadata; the local projection
+contains 119 releases, 67 labeled, 22 artist-level genres, one Apple album
+link, one Apple artist link and one artwork URL. Hosted publication is still
+to be verified. No MusicBrainz-to-Apple URL relationship is required for this
+path. Missing crosswalks, absent results, rejected results and transient
+errors remain distinct and cached; conflicting identity evidence is rejected.
+
 ## Apple artwork URL retention (2026-12-06)
 
 When a verified Apple album match supplies an HTTPS Apple CDN artwork URL, the

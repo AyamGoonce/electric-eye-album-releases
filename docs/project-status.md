@@ -1,5 +1,21 @@
 # Project status
 
+## Latest verified isolated payload (2026-12-06)
+
+Run 47676002701 published and checksum-verified 417 presentations, with 119
+artist-level genre rows, 34 Apple album/artwork rows, 75 artist links (five
+Electric Eye: Doro, Floor Jansen, Clutch, Simple Minds and Cage the Elephant),
+67 label-name rows and one Helpers Street Boys presentation. The previous
+baseline was 417 / 66 / 22 / 48 / three / 67 respectively. Genre gains combine
+batched Wikidata retrieval and exact taxonomy mappings; this is not album-level
+classification or a completed enrichment backlog. Artwork is present in the
+payload; this run did not independently test browser rendering or image rights.
+Full suite passed 239 tests; hosted validation runs 47676002792 and 47676002778
+passed. The complete runtime remains in an expiring Actions artifact, not
+private durable storage. Manual ingestion, remote transport and recovery,
+unattended backlog processing, further source qualification and final
+production gates remain unfinished. Production is inactive.
+
 ## Preview crosswalk run (2026-12-06)
 
 Hosted run 47675846995 completed the automated resolver and published a

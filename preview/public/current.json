@@ -1,7 +1,7 @@
 {
-  "schema_version": 1,
   "asset": "releases-fa630254e6cb6d2ae111d9c00357dc7f46386d930862de836d8c38a5d5e0646e.json",
-  "sha256": "fa630254e6cb6d2ae111d9c00357dc7f46386d930862de836d8c38a5d5e0646e",
   "count": 119,
-  "generated_at": "2026-12-06T12:29:58+01:00"
+  "generated_at": "2026-12-06T12:29:58+01:00",
+  "schema_version": 1,
+  "sha256": "fa630254e6cb6d2ae111d9c00357dc7f46386d930862de836d8c38a5d5e0646e"
 }

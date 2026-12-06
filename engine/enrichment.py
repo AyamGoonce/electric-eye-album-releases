@@ -146,6 +146,15 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
     result = deepcopy(state)
     for record_id, record in result["records"].items():
         reviewed = _reviewed_for(record_id, result, evidence)
+        manual_overrides = {row.get("manual_override") for row in record["observations"].values()
+                            if row.get("provider") == "Electric Eye Editorial" and row.get("evidence_type") == "manual_editorial"
+                            and row.get("manual_override") in {"include", "exclude"}}
+        if reviewed.get("override"):
+            manual_overrides.add(reviewed["override"])
+        if len(manual_overrides) > 1:
+            raise ValueError("Conflicting editorial overrides")
+        if manual_overrides:
+            reviewed["override"] = next(iter(manual_overrides))
         styles = deepcopy(reviewed.get("styles") or [])
         styles.extend(styles_for(record, genre_cache))
         from engine.wikidata_evidence import artist_styles
@@ -184,6 +193,7 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
         candidate = deepcopy(record["identity"])
         if reviewed.get("override"):
             candidate["override"] = reviewed["override"]
+        candidate["manual_include"] = any(row.get("provider") == "Electric Eye Editorial" and row.get("evidence_type") == "manual_editorial" and row.get("manual_override") == "include" for row in record["observations"].values())
         assessed = evaluate(candidate,
                             dates=dates,
                             styles=styles,

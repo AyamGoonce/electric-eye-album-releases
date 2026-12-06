@@ -44,7 +44,7 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
     for item in release.get("label_assignments", []):
         if (item.get("verification_status") != "verified_metadata" or
                 item.get("entity_type") != "record_label" or not item.get("provenance") or
-                not all(p.get("provider") == "MusicBrainz" for p in item["provenance"])):
+                not all(p.get("provider") in {"MusicBrainz", "Electric Eye Editorial"} for p in item["provenance"])):
             continue
         name = item.get("name")
         if not isinstance(name, str) or not name.strip():
@@ -88,18 +88,26 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
     if not artist_url:
         artist_url = verified_artist(release, apple_cache, wikidata_cache)
     genres = set()
+    manual_urls = {item.get("source_url") for item in release.get("evidence", [])
+                   if item.get("provider") == "Electric Eye Editorial" and item.get("evidence_type") == "manual_editorial"}
+    album_genres = set()
     for item in artist_styles(ids, wikidata_cache):
         genres.update(STYLE_MAP.get(normalize_genre(item["label"]), set()))
     for item in release.get("genre_classifications", []):
+        if (item.get("scope") == "album" and item.get("status") == "confirmed" and
+                item.get("source_url") in manual_urls):
+            album_genres.update(STYLE_MAP.get(normalize_genre(item.get("label", "")), set()))
         if (item.get("scope") == "artist" and item.get("status") == "strongly_supported" and
                 re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", item.get("source_url") or "")):
             genres.update(STYLE_MAP.get(normalize_genre(item.get("label", "")), set()))
+    artist_genres = set(genres)
+    genres.update(album_genres)
     return {"labels": [labels[n] for n in sorted(labels)], "artwork_url": artwork,
             "artist_url": artist_url, "album_url": album_url,
             "artwork_provenance": artwork_provenance, "artwork_usage": artwork_usage,
             "genres": sorted(genres),
-            "genre_scope": "artist" if genres else None,
-            "genre_status": "strongly_supported" if genres else None}
+            "genre_scope": ("album_and_artist" if album_genres and artist_genres else "album" if album_genres else "artist" if artist_genres else None),
+            "genre_status": ("confirmed" if album_genres and not artist_genres else "strongly_supported" if genres else None)}
 
 
 def reject_metadata_loss(rows, previous_rows):
@@ -134,6 +142,10 @@ def reject_upcoming_identity_loss(rows, previous_rows, export, today, presentati
         if (presentation_aliases or {}).get(identifier) in current_ids:
             continue
         if identifier in backend and backend[identifier].get("status") == "past":
+            continue
+        if (identifier in backend and backend[identifier].get("assessment", {}).get("status") == "excluded" and
+                any(e.get("provider") == "Electric Eye Editorial" and e.get("evidence_type") == "manual_editorial"
+                    for e in backend[identifier].get("evidence", []))):
             continue
         raise ValueError("Preview lost an upcoming release identity: " + identifier)
 
@@ -186,10 +198,13 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
     for r in export["releases"]:
         if r["release_type"] != "album" or r["status"] not in ("candidate", "confirmed"):
             continue
-        if not r["release_group_id"]:
+        manual = [e for e in r["evidence"] if e["provider"] == "Electric Eye Editorial" and
+                  e["evidence_type"] == "manual_editorial" and e["date_precision"] == "day" and e["date"]]
+        if manual and r.get("assessment", {}).get("status") == "excluded":
             continue
-        observations = [e for e in r["evidence"]
+        observations = manual or [e for e in r["evidence"]
                         if e["provider"] == "ListenBrainz fresh releases"
+                        and r["release_group_id"]
                         and e["evidence_type"] == "open_metadata"
                         and e["source_id"] == r["release_group_id"]
                         and e["date_precision"] == "day" and e["date"]]

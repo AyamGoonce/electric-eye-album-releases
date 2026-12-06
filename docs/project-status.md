@@ -1,5 +1,22 @@
 # Project status
 
+## Manual release entry and hosted queue (2026-12-06)
+
+Run 47677762467 published a checksum-verified 417-row isolated preview with
+120 artist-genre rows, 39 artwork rows and six Electric Eye artist links.
+Its persisted queue reports 118 resolved and 279 processed-but-unresolved
+artists; its initial backlog is consumed for that preview snapshot. Local
+manual-entry code now creates/revises versioned owner records in standard
+checkpoints, accepts explicit genres, labels and rights-qualified artwork,
+and supports owner inclusion/exclusion and return to automatic assessment.
+Tests cover a record without external IDs, a later reviewed identity merge,
+postponement, expiry, an isolated projection and unrelated-metadata loss.
+The interface does not yet support manually verified provider URLs, automatic
+identity enrichment without an ID, generic grouping/separation controls or
+full protected field-level conflict handling. The full local suite passes 246
+tests; hosted validation of manual entry is pending. Private remote storage,
+fresh-runner recovery and unattended scheduling remain outstanding.
+
 ## Persistent genre maintenance (2026-12-06)
 
 `engine.genre_maintenance` adds a versioned per-artist queue within the

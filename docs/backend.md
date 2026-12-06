@@ -243,6 +243,41 @@ reached limit returns partial status; the CLI then exits nonzero and leaves its
 previous output untouched. It has only been tested with synthetic archives and
 is not an enabled source or a substitute for provisioning the upstream dump.
 
+## Owner-authored releases
+
+`python -m engine.manual_entries --checkpoint-root <checkpoint> --entry <entry.json>
+--metadata-cache <runtime>/cache/release-metadata-cache.json --genre-cache
+<runtime>/cache/genre-cache.json --electric-eye-cache <runtime>/cache/electric-eye-cache.json
+--wikidata-cache <runtime>/cache/wikidata-genre-cache.json --apple-cache
+<runtime>/cache/apple-cache.json` creates a verified, atomic checkpoint using
+the existing runtime caches. The JSON is a complete replacement record, not a
+patch: `schema_version` is 1; `artist`, `title` and ISO day-precision `date`
+are required. The printed `manual_id` must be included as `id` on revisions.
+Optional fields are `release_type`, `source_url`, `genres` (album styles),
+`override` (`auto`, `include`, `exclude`), `labels`, and `artwork`. Each
+label accepts `name`, optional `imprint`, `territory`, `catalogue_number`,
+`catalogue_url`, `official_label_url` and `verified` (boolean). A verified
+label requires an explicit evidence URL. Artwork entries contain `url` and
+`usage_rights` (`link_only`, `licensed`, `public_domain`); reusable artwork
+requires an explicit evidence URL. The owner is responsible for those rights
+and verification assertions. Missing source URLs use the Electric Eye site
+solely as the location of the owner's editorial assertion, not as third-party
+corroboration. Input files are private administration data and are not
+credentials; do not commit them to the public repository.
+
+Records retain stable manual observation IDs and enter ordinary inventory,
+export, enrichment, expiry and checkpoint recovery. Exact later discoveries
+create a review queue item, not an automatic name-only merge. Apply the existing
+reviewed authoritative-identity merge to consolidate them. `auto` restores
+normal editorial assessment; `include` and `exclude` are explicit owner
+decisions and do not claim independent date verification. The isolated preview
+accepts owner-authored albums without MusicBrainz IDs, and excludes explicit
+manual exclusions. Provider URLs and provider identity verification, general
+duplicate-group controls and protected field-level conflict resolution are
+not yet implemented in this interface. The standard runtime caches supplied
+to the command must be the current ones; a guard refuses promotion if unrelated
+genres, genre evidence, labels, artwork, Apple data or artist links disappear.
+
 ## Record-label and artwork metadata
 
 Label and artwork enrichment is additive and never an eligibility gate. The

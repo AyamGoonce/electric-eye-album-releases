@@ -69,6 +69,8 @@ def assess(record, evidence, *, policy=None):
     thresholds = policy["thresholds"]
     if record.get("override") == "exclude" or record.get("release_type") not in release_types:
         status = "excluded"
+    elif record.get("override") == "include" and record.get("manual_include") is True:
+        status = "high"
     elif record.get("verification") != "verified":
         status = "research"
     elif not genres.intersection(record.get("genres",[])):

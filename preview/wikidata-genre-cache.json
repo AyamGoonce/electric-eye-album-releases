@@ -1178,6 +1178,25 @@
       "labels": [],
       "status": "not_found"
     },
+    "734e5ba9-f148-4d93-9e3d-526bf172ceb6": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "73b8bacb-a128-4544-915a-7ba88183b2d5": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "7436b312-01d5-43e8-9bca-c2d1bbdf6be0": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
+      "entity": "https://www.wikidata.org/entity/Q126720598",
+      "labels": [],
+      "labels_complete": true,
+      "status": "matched"
+    },
     "744d43a5-3cbf-4b43-acfc-045cc0062af2": {
       "checked_at": "2026-12-06T11:25:03.749808+00:00",
       "entity": "https://www.wikidata.org/entity/Q84359995",
@@ -1196,8 +1215,20 @@
       "labels": [],
       "status": "not_found"
     },
+    "7670001b-1929-4c5c-b181-c8976caf510e": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "77066ca7-58f2-4c86-b6b5-e01c760d81f6": {
       "checked_at": "2026-12-06T11:25:05.986612+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "771f9ebc-46e5-44cc-a094-33c37fc830c5": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"
@@ -1207,6 +1238,15 @@
       "entity": null,
       "labels": [],
       "status": "not_found"
+    },
+    "7a1d28be-3e8c-4abd-a53d-deffb81750d9": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
+      "entity": "https://www.wikidata.org/entity/Q6390261",
+      "labels": [
+        "techno"
+      ],
+      "labels_complete": true,
+      "status": "matched"
     },
     "7d209631-ccb8-4a87-8516-64abe4c22dba": {
       "checked_at": "2026-12-06T11:25:05.986612+00:00",
@@ -1223,8 +1263,57 @@
       "labels": [],
       "status": "not_found"
     },
+    "823cea05-6c21-4ea8-bcc7-b1650ede4669": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "82d1ee2e-9c13-4404-9750-4b00736b0f9f": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "83d40c8f-6940-4510-864e-6126644a44f3": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
+      "entity": "https://www.wikidata.org/entity/Q138542395",
+      "labels": [
+        "folk music",
+        "traditional folk music"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
+    "850b3847-db11-4f65-a3a3-15cb7ec05ed9": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "86da1981-9d9a-49d5-b2f2-f968132e2a46": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "874c4e3b-6282-4b2b-8fe2-cfdcae3e4ae8": {
       "checked_at": "2026-12-06T11:25:05.986612+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "8a7a4e72-a099-425f-8238-80706fc1c746": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
+      "entity": "https://www.wikidata.org/entity/Q829725",
+      "labels": [
+        "techno"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
+    "8a9dbd8b-bfb6-43f8-ac08-e438f8fc45c9": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"
@@ -1239,6 +1328,12 @@
     },
     "8f1d474b-866e-496d-847c-8f8401c53708": {
       "checked_at": "2026-12-06T11:27:40.926866+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "8faf5994-6e68-4c13-833b-108eb20295e6": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"
@@ -1289,6 +1384,18 @@
       "labels": [],
       "status": "not_found"
     },
+    "a7971d7e-5d25-4924-b910-1c43c160f134": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "ab926775-85a9-4b30-a712-87a8818ba2c6": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "aec6909c-e85c-437c-8657-8bc0ce9a6dc9": {
       "checked_at": "2026-12-06T11:27:43.311325+00:00",
       "entity": null,
@@ -1300,6 +1407,13 @@
       "entity": null,
       "labels": [],
       "status": "not_found"
+    },
+    "afe148c6-63ed-43c7-9db1-36fb7c87a44f": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
+      "entity": "https://www.wikidata.org/entity/Q105758249",
+      "labels": [],
+      "labels_complete": true,
+      "status": "matched"
     },
     "b285ad35-97bf-4302-ad3e-e6466e36ea80": {
       "checked_at": "2026-12-06T11:27:45.915670+00:00",
@@ -1322,8 +1436,23 @@
       ],
       "status": "matched"
     },
+    "b7a65497-9fba-46b5-8c4e-0311cf6943b0": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
+      "entity": "https://www.wikidata.org/entity/Q36064650",
+      "labels": [
+        "indie folk"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
     "b877e8b9-26ac-4197-8818-55d1ebbca200": {
       "checked_at": "2026-12-06T11:27:45.915670+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "b8b3d675-a685-4709-8219-4052435f770b": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"
@@ -1342,11 +1471,32 @@
       "labels": [],
       "status": "not_found"
     },
+    "ba934f3d-4e53-482a-a632-6848935de50c": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "bad4eb8c-3ff9-42b9-9c16-3b6197954810": {
       "checked_at": "2026-12-06T11:29:11.661296+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"
+    },
+    "bb9ff3dc-a337-4789-ba65-a52953ed0ba4": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "bbd80354-597e-4d53-94e4-92b3a7cb8f2c": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
+      "entity": "https://www.wikidata.org/entity/Q504090",
+      "labels": [
+        "heavy metal music"
+      ],
+      "labels_complete": true,
+      "status": "matched"
     },
     "bfb1fa82-09f9-4336-ad2a-9a055b5cf1eb": {
       "checked_at": "2026-12-06T11:29:11.661296+00:00",
@@ -1362,6 +1512,12 @@
     },
     "c1c170b5-65d7-4655-82b9-8f6371c29337": {
       "checked_at": "2026-12-06T11:29:11.661296+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "c21ddb38-90e1-40cd-97fc-a04ab586b504": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"
@@ -1386,6 +1542,16 @@
       ],
       "status": "matched"
     },
+    "c5981482-72cb-4760-9744-b64d9653d01b": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
+      "entity": "https://www.wikidata.org/entity/Q105085574",
+      "labels": [
+        "indie rock",
+        "rock music"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
     "c6c132bb-6bdd-4151-b5b5-bc542d96463b": {
       "checked_at": "2026-12-06T11:34:55.159735+00:00",
       "entity": "https://www.wikidata.org/entity/Q2617377",
@@ -1403,10 +1569,28 @@
       "labels": [],
       "status": "not_found"
     },
+    "c7a4dcf7-61f8-4126-bec8-3bfa3b18284a": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
+      "entity": "https://www.wikidata.org/entity/Q15044932",
+      "labels": [
+        "alternative rock"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
     "c8b2be8e-9579-4e11-9f91-a00a9416e562": {
       "checked_at": "2026-12-06T11:29:13.852375+00:00",
       "entity": "https://www.wikidata.org/entity/Q99705783",
       "labels": [],
+      "status": "matched"
+    },
+    "c9aee98e-b409-4197-b671-e959d2640e63": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
+      "entity": "https://www.wikidata.org/entity/Q3979550",
+      "labels": [
+        "rock music"
+      ],
+      "labels_complete": true,
       "status": "matched"
     },
     "ca5f0d86-7056-4222-a6cb-f8ea87dabf74": {
@@ -1417,11 +1601,73 @@
       ],
       "status": "matched"
     },
+    "cc1338de-250a-4f62-ac40-85eac256ea49": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "ce4da5b1-5ee3-4e65-883b-09db55026f63": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
+      "entity": "https://www.wikidata.org/entity/Q17512993",
+      "labels": [
+        "chiptune"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
     "cedbe9ce-d072-480a-9d37-cda3c27c15a3": {
       "checked_at": "2026-12-06T11:29:13.852375+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"
+    },
+    "d109fccb-7894-4de2-a0d9-4bdc11dd5caf": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "d10d6441-dcc1-4202-93bf-0c0acf72913a": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
+      "entity": "https://www.wikidata.org/entity/Q113714552",
+      "labels": [
+        "hardcore punk"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
+    "d1393ecb-431b-4fde-a6ea-d769f2f040cb": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
+      "entity": "https://www.wikidata.org/entity/Q2783855",
+      "labels": [
+        "country music",
+        "folk music"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
+    "d264a026-7485-4d3a-b4f1-f13fea5c76e2": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
+      "entity": "https://www.wikidata.org/entity/Q15059510",
+      "labels": [
+        "country music"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
+    "d322bf03-ae70-47ee-b9c8-17febaef7ab0": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "d393c207-0e06-4496-a663-1cea48c91176": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
+      "entity": "https://www.wikidata.org/entity/Q41256249",
+      "labels": [],
+      "labels_complete": true,
+      "status": "matched"
     },
     "d407ae0a-d53b-4f69-98ba-bbe9ed04d000": {
       "checked_at": "2026-12-06T11:29:16.006933+00:00",
@@ -1435,11 +1681,43 @@
       "labels": [],
       "status": "not_found"
     },
+    "d8915e13-d67a-4aa0-9c0b-1f126af951af": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
+      "entity": "https://www.wikidata.org/entity/Q877512",
+      "labels": [
+        "synth-pop"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
+    "d9fccd7c-a14c-4c1a-8a3b-17d05b2f549c": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
+      "entity": "https://www.wikidata.org/entity/Q33093645",
+      "labels": [],
+      "labels_complete": true,
+      "status": "matched"
+    },
+    "da125be6-5931-4af4-8d77-c776417b86a0": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "daf0a68a-fbdd-4a5a-9e7c-fab30cdbd6b6": {
       "checked_at": "2026-12-06T11:29:16.006933+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"
+    },
+    "dbfff37c-146d-4415-b765-9a76d48c749c": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
+      "entity": "https://www.wikidata.org/entity/Q25095016",
+      "labels": [
+        "hip-hop",
+        "rapping"
+      ],
+      "labels_complete": true,
+      "status": "matched"
     },
     "dc8c5f24-84fd-4aa7-9ff2-3bf0cda8b62d": {
       "checked_at": "2026-12-06T11:29:16.006933+00:00",
@@ -1456,6 +1734,16 @@
       "labels": [],
       "status": "not_found"
     },
+    "de7ecc1f-487c-4ef9-8a0c-c18146c309c4": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
+      "entity": "https://www.wikidata.org/entity/Q64518397",
+      "labels": [
+        "blues rock",
+        "hard rock"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
     "e0ee4f3a-1d1b-4a70-93e9-b43958a37f1d": {
       "checked_at": "2026-12-06T11:32:23.317804+00:00",
       "entity": null,
@@ -1468,11 +1756,23 @@
       "labels": [],
       "status": "not_found"
     },
+    "e1b56463-5540-4663-82cd-4fa4e02e66f4": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "e321ee5c-c712-4533-abb0-f83b50679106": {
       "checked_at": "2026-12-06T11:32:23.317804+00:00",
       "entity": "https://www.wikidata.org/entity/Q64391963",
       "labels": [],
       "status": "matched"
+    },
+    "e34848d3-83cd-427a-976d-4c40ed6f18f5": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
     },
     "e3bb7d7b-fb0a-45ef-a8e2-530f354ef94e": {
       "checked_at": "2026-12-06T11:32:23.317804+00:00",
@@ -1486,17 +1786,44 @@
       "labels": [],
       "status": "not_found"
     },
+    "e4896526-ceb6-4c51-9e3f-b710620e9acb": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "e52c3c7a-1ded-49e0-91d3-f627658b3d8a": {
       "checked_at": "2026-12-06T11:32:25.656803+00:00",
       "entity": "https://www.wikidata.org/entity/Q50179341",
       "labels": [],
       "status": "matched"
     },
+    "e538319d-a827-4bca-aefb-61f40ab74181": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "e903df20-47a9-40b4-b5f0-4696e580c82e": {
       "checked_at": "2026-12-06T11:32:25.656803+00:00",
       "entity": "https://www.wikidata.org/entity/Q124131161",
       "labels": [],
       "status": "matched"
+    },
+    "e9176878-2030-40f2-a854-7382ef6f191d": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
+      "entity": "https://www.wikidata.org/entity/Q5105802",
+      "labels": [
+        "alternative rock"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
+    "e96896f5-45c2-46a1-889c-8f5ffc701f46": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
     },
     "e979123e-5370-4f4c-9483-c04a8982bcd7": {
       "checked_at": "2026-12-06T11:32:25.656803+00:00",
@@ -1506,14 +1833,94 @@
       ],
       "status": "matched"
     },
+    "ea57de56-4689-4957-8dbe-7794922b454e": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "eac76b32-fe0a-4d9a-8a14-d908bb83b6f5": {
       "checked_at": "2026-12-06T11:34:55.159735+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"
     },
+    "eb787615-da9d-4dd9-bc9f-feb3cb1092de": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
+      "entity": "https://www.wikidata.org/entity/Q114613242",
+      "labels": [
+        "metalcore"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
+    "ec4315c3-133d-448e-a61a-e93a723f3af6": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "ec871330-d2ce-4ae8-b0bc-55f4e4b2974b": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "ed114045-8462-4b49-89ae-527fa2544a2b": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
+      "entity": "https://www.wikidata.org/entity/Q571672",
+      "labels": [
+        "heavy metal music",
+        "power metal"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
+    "ee21da51-510a-4b6b-a91a-20cbe6970bef": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "ef656595-bbe8-4386-8953-be8df9f54472": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
+      "entity": "https://www.wikidata.org/entity/Q1464530",
+      "labels": [
+        "Q3071",
+        "indie rock"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
+    "ef954679-5ee7-4016-acef-7ac71f2fa3d8": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
+      "entity": "https://www.wikidata.org/entity/Q757508",
+      "labels": [
+        "alternative hip-hop"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
+    "f0cbc955-f737-4656-82f4-0d9281245772": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "f0dc3df7-2eae-43f9-8da7-f3c8d157e4f8": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "f10c2fe9-e89e-4178-bc49-b7dc598503d7": {
       "checked_at": "2026-12-06T11:32:25.656803+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "f158712b-00e8-4c1c-a5ac-3729cc2c8940": {
+      "checked_at": "2026-12-06T16:52:20.937055+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"
@@ -1532,6 +1939,12 @@
       ],
       "status": "matched"
     },
+    "f3ea24f5-4c32-4b9f-90d2-2711cabb901a": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "f3fd92ca-4c67-462a-a98b-ffa1644cc0f7": {
       "checked_at": "2026-12-06T11:32:27.836373+00:00",
       "entity": null,
@@ -1544,6 +1957,12 @@
       "labels": [],
       "status": "not_found"
     },
+    "f527fa3e-853a-4c1c-af34-df921d7bd324": {
+      "checked_at": "2026-12-06T16:52:18.673766+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "f58e17e6-3c99-4a17-969e-fcbb9ee2720e": {
       "checked_at": "2026-12-06T11:32:27.836373+00:00",
       "entity": "https://www.wikidata.org/entity/Q13712277",
@@ -1551,6 +1970,12 @@
         "folk rock"
       ],
       "status": "matched"
+    },
+    "f659488d-9fab-4851-aec8-6ebe78977985": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
     },
     "f693c708-c78e-45f5-bd5d-3e23824dfa92": {
       "checked_at": "2026-12-06T11:32:27.836373+00:00",
@@ -1585,6 +2010,18 @@
       "entity": null,
       "labels": [],
       "status": "not_found"
+    },
+    "fd36f43e-5bd1-488e-b844-0e059250ef78": {
+      "checked_at": "2026-12-06T16:52:23.433144+00:00",
+      "entity": "https://www.wikidata.org/entity/Q100978614",
+      "labels": [
+        "digicore",
+        "hyperpop",
+        "pop music",
+        "pop rap"
+      ],
+      "labels_complete": true,
+      "status": "matched"
     }
   },
   "schema_version": 1

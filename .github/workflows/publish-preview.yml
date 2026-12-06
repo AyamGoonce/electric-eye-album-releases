@@ -59,6 +59,7 @@ jobs:
           checkpoint_id="$(jq -er .checkpoint_generation "$RUNNER_TEMP/preview-runtime/$bundle_id/manifest.json")"
           python -m engine.wikidata_genre --export "$RUNNER_TEMP/preview-runtime/$bundle_id/checkpoint/$checkpoint_id/export.json" --cache preview/wikidata-genre-cache.json --eligible-preview preview/public --batch-size 20 --batches 3
           python -m engine.apple_wikidata --export "$RUNNER_TEMP/preview-runtime/$bundle_id/checkpoint/$checkpoint_id/export.json" --cache preview/apple-cache.json --wikidata-cache preview/wikidata-genre-cache.json --eligible-preview preview/public --budget 10
+          python -m engine.artist_crosswalk --export "$RUNNER_TEMP/preview-runtime/$bundle_id/checkpoint/$checkpoint_id/export.json" --cache data/electric_eye_cache.json --max-artists 3
           python -m preview.build_preview --bundle "$RUNNER_TEMP/preview-runtime" --output preview/public --apple-cache preview/apple-cache.json --wikidata-cache preview/wikidata-genre-cache.json
       - name: Roll back to a validated immutable preview
         if: inputs.operation == 'rollback'
@@ -68,7 +69,7 @@ jobs:
         run: python -m preview.rollback_preview --root preview/public --asset "$ROLLBACK_ASSET" --expected-current "$EXPECTED_CURRENT"
       - name: Commit immutable generation and pointer together
         run: |
-          git add preview/public preview/apple-cache.json preview/wikidata-genre-cache.json
+          git add preview/public preview/apple-cache.json preview/wikidata-genre-cache.json data/electric_eye_cache.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

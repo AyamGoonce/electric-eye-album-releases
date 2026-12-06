@@ -1,5 +1,22 @@
 # Project status
 
+## Preview enrichment and artist backlog (2026-12-06)
+
+Preview run 47675638562 verified its immutable asset and published 417
+presentations, including 85 artist-genre rows, 26 Apple album/artwork rows,
+55 artist links (three Electric Eye), and 67 rows with labels. Helpers Street
+Boys remains one presentation. The increase from 66 to 85 genre rows comes from
+larger bounded Wikidata batches, not a new rights-cleared source. Eight cached
+Wikidata misses were sampled for MusicBrainz reverse links: none of six
+successful responses had one; two requests failed. That approach was deferred.
+
+The preview workflow now runs the existing three-artist bounded corroboration
+resolver per refresh and commits its positive and negative retry cache together
+with the payload. This is automatic on refresh, not an independent scheduled
+backlog: the runtime seed remains an expiring Actions artifact, so reliable
+unattended operation still depends on durable private state. Hosted validation
+of this workflow addition is pending.
+
 ## Genre cache audit (2026-12-06)
 
 An offline audit of the 511-record checkpoint found 407 distinct single-ID

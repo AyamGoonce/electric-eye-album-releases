@@ -1,5 +1,17 @@
 # Project status
 
+## Verified internal link in isolated preview (2026-12-06)
+
+Hosted runtime run 47651450776 and preview run 47651526986 succeeded. The
+checksum-verified 418-record payload now contains one independently
+corroborated Electric Eye artist link (Floor Jansen), 12 Apple album links,
+11 Apple artist links, 12 Apple artwork URLs, 40 artist-level genres (9.57%),
+zero album-level genres, 67 label names and four official label links. The
+owner's current Blogger renderer drops these URLs, so the internal link and
+artwork are not yet visible there. See the unapplied exact renderer patch.
+The newer preview cache must be merged into the next runtime checkpoint.
+Durable restricted-data-safe remote state and production recovery remain open.
+
 ## Renderer and Electric Eye identity audit (2026-12-06)
 
 The actual isolated Blogger test page loads 418 records but its `normalizeRow`

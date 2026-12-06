@@ -66,3 +66,13 @@ This patch deliberately does not display discovery-provider names or links.
 It links the verified Apple album from both title and artwork, and uses the
 backend-selected artist URL, which prefers verified Electric Eye pages. The
 owner handles Apple-compliant presentation separately.
+
+Add this small CSS rule alongside the existing cover rules to keep the linked
+cover in the first column on narrow screens:
+
+```css
+#ee-album-app .ee-upcoming-cover-link { display:block; width:max-content; }
+@media(max-width:560px) {
+  #ee-album-app .ee-upcoming-cover-link { grid-row:span 3; }
+}
+```

@@ -235,6 +235,24 @@
       },
       "status": "rejected"
     },
+    "02868869-1f4d-527d-8611-752ce3d39e47": {
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "identity": {
+        "artist": "Palehound",
+        "artist_ids": [
+          "d0d25805-3446-49eb-bf6b-b4fa821c3a7f"
+        ],
+        "candidate_dates": [
+          "2027-02-05"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "You Sing Like You're Joking",
+        "verified_date": null
+      },
+      "rejection_counts": {},
+      "status": "absent"
+    },
     "05d0d9c6-c0e7-5fdf-9263-5dd244c472f9": {
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "identity": {
@@ -320,6 +338,51 @@
       },
       "status": "verified"
     },
+    "1105d1f1-622f-5200-851b-e12c5aa5a016": {
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "identity": {
+        "artist": "As I Lay Dying",
+        "artist_ids": [
+          "ba147ea0-60c4-4a40-9da6-0d5c2b2e7b03"
+        ],
+        "candidate_dates": [
+          "2027-02-05"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "As I Lay Dying",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "eligible": 1,
+        "incorrect_artist": 31,
+        "title_variation": 11,
+        "track_count": 7
+      },
+      "status": "verified"
+    },
+    "14cf6c3a-eb59-5ea0-8672-c85c2492d39a": {
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "identity": {
+        "artist": "Sugababes",
+        "artist_ids": [
+          "dfa715ac-b536-44df-af43-570d3ea3edec"
+        ],
+        "candidate_dates": [
+          "2027-02-12"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Sugababes",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "incorrect_artist": 5,
+        "title_variation": 14,
+        "track_count": 30
+      },
+      "status": "rejected"
+    },
     "182d3295-b2a2-5d07-8c21-f257945fcc41": {
       "checked_at": "2026-12-06T16:26:17.678312+00:00",
       "identity": {
@@ -372,6 +435,27 @@
       },
       "status": "verified"
     },
+    "2f7d44bb-acc0-5205-9706-89848ccf3f51": {
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "identity": {
+        "artist": "Death From Above 1979",
+        "artist_ids": [
+          "92dc699f-fcbc-4278-afbe-40b5ad060a55"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Private Lives",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "incorrect_artist": 47,
+        "track_count": 3
+      },
+      "status": "rejected"
+    },
     "3028bf3c-b284-5c79-b32f-3ec4004ab3c8": {
       "checked_at": "2026-12-06T12:50:47.041236+00:00",
       "identity": {
@@ -388,6 +472,49 @@
         "verified_date": null
       },
       "status": "absent"
+    },
+    "32f076d4-2577-578f-a822-a8c26e755297": {
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "identity": {
+        "artist": "Johanna Warren",
+        "artist_ids": [
+          "c645c6cf-08a5-4067-90a0-941e532c4ed2"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Frog in the Belly of a Snake",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "eligible": 1
+      },
+      "status": "verified"
+    },
+    "35dd93ac-5c9c-5e7e-b810-d82669f5a26a": {
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "identity": {
+        "artist": "Cage the Elephant",
+        "artist_ids": [
+          "b41b38d4-ef3e-4f37-8c75-cfe9af999696"
+        ],
+        "candidate_dates": [
+          "2027-02-05"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Dying in Reverse",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "eligible": 1,
+        "incorrect_artist": 10,
+        "title_variation": 6,
+        "track_count": 4
+      },
+      "status": "verified"
     },
     "3745d494-0313-502b-9bcd-3fabc15f7d41": {
       "checked_at": "2026-12-06T16:28:36.131867+00:00",
@@ -667,6 +794,27 @@
         "verified_date": null
       },
       "status": "absent"
+    },
+    "73b22433-2e0e-5a31-879e-6a8c87080736": {
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "identity": {
+        "artist": "Delta Goodrem",
+        "artist_ids": [
+          "8c5755b4-2de6-4158-bca9-e354cbf07437"
+        ],
+        "candidate_dates": [
+          "2027-02-05"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Pure",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "eligible": 1,
+        "incorrect_artist": 17
+      },
+      "status": "verified"
     },
     "7ac72a0a-4879-5086-ae76-3b256efedf3b": {
       "checked_at": "2026-12-06T16:37:36.469293+00:00",
@@ -1756,6 +1904,34 @@
         "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q24828"
       }
     },
+    "1105d1f1-622f-5200-851b-e12c5aa5a016": {
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "identity": {
+        "artist": "As I Lay Dying",
+        "artist_ids": [
+          "ba147ea0-60c4-4a40-9da6-0d5c2b2e7b03"
+        ],
+        "candidate_dates": [
+          "2027-02-05"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "As I Lay Dying",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6809840586,
+        "album_url": "https://music.apple.com/fr/album/as-i-lay-dying/6809840586?uo=4&l=en&at=1010lScn",
+        "artist_id": 54266496,
+        "artist_url": "https://music.apple.com/fr/artist/as-i-lay-dying/54266496?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b0/c3/04/b0c30441-b46b-7ab4-5377-22d72d958e4d/810226381001.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q693583"
+      }
+    },
     "1438c798-2883-5594-950a-c648d6084a62": {
       "checked_at": "2026-12-06T11:13:12.489565+00:00",
       "identity": {
@@ -2079,6 +2255,34 @@
         "status": "artist_unresolved"
       }
     },
+    "32f076d4-2577-578f-a822-a8c26e755297": {
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "identity": {
+        "artist": "Johanna Warren",
+        "artist_ids": [
+          "c645c6cf-08a5-4067-90a0-941e532c4ed2"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Frog in the Belly of a Snake",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6808354145,
+        "album_url": "https://music.apple.com/fr/album/frog-in-the-belly-of-a-snake/6808354145?uo=4&l=en&at=1010lScn",
+        "artist_id": 733153058,
+        "artist_url": "https://music.apple.com/fr/artist/johanna-warren/733153058?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/82/f5/d0/82f5d0b1-99fd-ada1-21d6-0e4b1333d15b/68706.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q57303582"
+      }
+    },
     "33f2b41e-f5ee-550f-b6de-629696149ee2": {
       "checked_at": "2026-12-06T11:17:51.670047+00:00",
       "identity": {
@@ -2135,6 +2339,34 @@
       },
       "result": {
         "status": "artist_unresolved"
+      }
+    },
+    "35dd93ac-5c9c-5e7e-b810-d82669f5a26a": {
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "identity": {
+        "artist": "Cage the Elephant",
+        "artist_ids": [
+          "b41b38d4-ef3e-4f37-8c75-cfe9af999696"
+        ],
+        "candidate_dates": [
+          "2027-02-05"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Dying in Reverse",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6826286794,
+        "album_url": "https://music.apple.com/fr/album/dying-in-reverse/6826286794?uo=4&l=en&at=1010lScn",
+        "artist_id": 267957933,
+        "artist_url": "https://music.apple.com/fr/artist/cage-the-elephant/267957933?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0e/e4/2e/0ee42e84-e723-473f-2212-dedf0f9b90f6/26UM1IM33874.rgb.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q68061"
       }
     },
     "39379150-ea0c-5bc2-af36-7410aa24841d": {
@@ -2732,6 +2964,34 @@
       "result": {
         "release_group_checked": "929a126d-d5fb-4a0c-8d4f-3afb2500a79a",
         "status": "artist_unresolved"
+      }
+    },
+    "73b22433-2e0e-5a31-879e-6a8c87080736": {
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "identity": {
+        "artist": "Delta Goodrem",
+        "artist_ids": [
+          "8c5755b4-2de6-4158-bca9-e354cbf07437"
+        ],
+        "candidate_dates": [
+          "2027-02-05"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Pure",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 1896454340,
+        "album_url": "https://music.apple.com/fr/album/pure/1896454340?uo=4&l=en&at=1010lScn",
+        "artist_id": 17262801,
+        "artist_url": "https://music.apple.com/fr/artist/delta-goodrem/17262801?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9c/ae/b1/9caeb152-6b98-a105-f837-d0ca8d9b3726/26UMGIM54105.rgb.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q228818"
       }
     },
     "79f467cb-2001-573a-a817-6e45a7db4a8c": {
@@ -4085,6 +4345,11 @@
       "checked_at": "2026-12-06T12:18:28.600186+00:00",
       "entity": "Q84359995"
     },
+    "74500d5a-2928-4f42-a0ad-20b4a48533e1": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q1675588"
+    },
     "7a1d28be-3e8c-4abd-a53d-deffb81750d9": {
       "artist_id": null,
       "checked_at": "2026-12-06T16:52:23.748488+00:00",
@@ -4095,20 +4360,45 @@
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q780588"
     },
+    "83ad497d-a191-4f68-b5a4-dd9ac046ac28": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q104879313"
+    },
     "83d40c8f-6940-4510-864e-6126644a44f3": {
       "artist_id": null,
       "checked_at": "2026-12-06T16:52:23.748488+00:00",
       "entity": "Q138542395"
+    },
+    "86a064f9-3ed4-4621-b29d-d05442c6b1ae": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q2631913"
     },
     "8c03462f-49a9-4a20-ba95-0030c1abfad9": {
       "artist_id": null,
       "checked_at": "2026-12-06T12:18:28.600186+00:00",
       "entity": "Q109700264"
     },
+    "8c529e79-0914-4883-9661-95d6e829a576": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q113039251"
+    },
+    "8c5755b4-2de6-4158-bca9-e354cbf07437": {
+      "artist_id": 17262801,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q228818"
+    },
     "9058d01e-8afc-47a4-8664-621fb5f159c0": {
       "artist_id": 1424342162,
       "checked_at": "2026-12-06T12:18:28.600186+00:00",
       "entity": "Q61732169"
+    },
+    "92dc699f-fcbc-4278-afbe-40b5ad060a55": {
+      "artist_id": 31683901,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q773953"
     },
     "93389500-cad4-4b8c-ae16-d3068eba74da": {
       "artist_id": null,
@@ -4120,10 +4410,25 @@
       "checked_at": "2026-12-06T12:18:28.600186+00:00",
       "entity": "Q834502"
     },
+    "98a4bfb0-178e-43ff-a72c-222bdfa6129b": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q2275141"
+    },
     "9e48b931-4fdb-4233-88dd-f7c7d15c7eab": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q142100923"
+    },
+    "a4db26ab-42e0-4015-9bd6-495637fbe5a7": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q9358375"
+    },
+    "b41b38d4-ef3e-4f37-8c75-cfe9af999696": {
+      "artist_id": 267957933,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q68061"
     },
     "b4246b6b-b1fd-4401-b438-d12f98e5e2a4": {
       "artist_id": 829841579,
@@ -4135,20 +4440,50 @@
       "checked_at": "2026-12-06T16:52:23.748488+00:00",
       "entity": "Q36064650"
     },
+    "b7e442b4-30cd-4bd2-9238-032e74f7807d": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q51029545"
+    },
     "b9585df2-bb26-4523-83fa-53d18b754d5b": {
       "artist_id": 364601381,
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q947180"
+    },
+    "ba147ea0-60c4-4a40-9da6-0d5c2b2e7b03": {
+      "artist_id": 54266496,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q693583"
     },
     "bbd80354-597e-4d53-94e4-92b3a7cb8f2c": {
       "artist_id": null,
       "checked_at": "2026-12-06T16:52:23.748488+00:00",
       "entity": "Q504090"
     },
+    "bbdc77fc-1ef2-4a91-b829-0f7047c62104": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q116312065"
+    },
+    "bf73a036-9ced-4de5-b686-aecc12ddf0fc": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q141727288"
+    },
     "c4cc7b51-df93-412c-bdb1-a96668ae856c": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q1586070"
+    },
+    "c62afc98-8596-4532-a1dd-bc1a595c927e": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q18712529"
+    },
+    "c645c6cf-08a5-4067-90a0-941e532c4ed2": {
+      "artist_id": 733153058,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q57303582"
     },
     "c6c132bb-6bdd-4151-b5b5-bc542d96463b": {
       "artist_id": null,
@@ -4174,6 +4509,11 @@
       "artist_id": 617198535,
       "checked_at": "2026-12-06T16:52:23.748488+00:00",
       "entity": "Q17512993"
+    },
+    "d0d25805-3446-49eb-bf6b-b4fa821c3a7f": {
+      "artist_id": 719548070,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q24060890"
     },
     "d10d6441-dcc1-4202-93bf-0c0acf72913a": {
       "artist_id": null,
@@ -4215,6 +4555,11 @@
       "checked_at": "2026-12-06T16:52:23.748488+00:00",
       "entity": "Q64518397"
     },
+    "dfa715ac-b536-44df-af43-570d3ea3edec": {
+      "artist_id": 5414192,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q193697"
+    },
     "e321ee5c-c712-4533-abb0-f83b50679106": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
@@ -4250,10 +4595,20 @@
       "checked_at": "2026-12-06T16:52:23.748488+00:00",
       "entity": "Q114613242"
     },
+    "ecaa324b-792a-4c9a-8b5e-1d4cf76bc45e": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q119724567"
+    },
     "ed114045-8462-4b49-89ae-527fa2544a2b": {
       "artist_id": 17270887,
       "checked_at": "2026-12-06T16:52:23.748488+00:00",
       "entity": "Q571672"
+    },
+    "eea85c38-427d-438a-8c59-6036e1c05d0e": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q403873"
     },
     "ef656595-bbe8-4386-8953-be8df9f54472": {
       "artist_id": 202207367,
@@ -4289,6 +4644,11 @@
       "artist_id": 1465672438,
       "checked_at": "2026-12-06T16:52:23.748488+00:00",
       "entity": "Q100978614"
+    },
+    "ffef6d94-63d8-4047-afed-e12e1a8ad441": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:54:29.951941+00:00",
+      "entity": "Q142104078"
     }
   }
 }

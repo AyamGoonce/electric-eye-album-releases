@@ -14121,11 +14121,22 @@
       ],
       "evidence": [],
       "has_direct_articles": true,
+      "identity_bridge": {
+        "checked_at": "2026-12-06T16:55:02.726487+00:00",
+        "members": [
+          "Charlie Burchill",
+          "Jim Kerr"
+        ],
+        "method": "member_corroboration",
+        "musicbrainz_id": "f41490ce-fe39-435d-86c0-ab5ce098b423",
+        "provider": "https://musicbrainz.org/artist/f41490ce-fe39-435d-86c0-ab5ce098b423",
+        "source": "indexed_members"
+      },
       "members": [
         "Jim Kerr",
         "Charlie Burchill"
       ],
-      "musicbrainz_id": null,
+      "musicbrainz_id": "f41490ce-fe39-435d-86c0-ab5ce098b423",
       "name": "Simple Minds",
       "review": null,
       "slug": "simple-minds"
@@ -48782,12 +48793,20 @@
       "checked_at": "2026-12-06T16:21:36.673318+00:00",
       "status": "insufficient_evidence"
     },
+    "58a53082-a629-4ff1-a44d-7492d6f6e8fb": {
+      "checked_at": "2026-12-06T16:54:55.866836+00:00",
+      "status": "error"
+    },
     "bbd80354-597e-4d53-94e4-92b3a7cb8f2c": {
-      "checked_at": "2026-12-06T16:31:17.469332+00:00",
+      "checked_at": "2026-12-06T16:54:55.866836+00:00",
       "status": "error"
     },
     "f3e5d65a-0510-4dd2-8bfb-0d06e86b6035": {
       "checked_at": "2026-12-06T16:32:53.183898+00:00",
+      "status": "verified"
+    },
+    "f41490ce-fe39-435d-86c0-ab5ce098b423": {
+      "checked_at": "2026-12-06T16:54:55.866836+00:00",
       "status": "verified"
     }
   },

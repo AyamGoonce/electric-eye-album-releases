@@ -60,3 +60,8 @@ class WikidataGenreTests(unittest.TestCase):
         self.assertEqual(report["categories"]["unmapped_only"], 1)
         self.assertEqual(report["categories"]["unmapped_only_releases"], 2)
         self.assertEqual(report["unmapped_styles"], {"unmapped style": 1})
+
+    def test_exact_taxonomy_reassesses_cached_styles_without_network(self):
+        cache = {"artists": {self.mbid: {"status": "matched", "entity": "https://www.wikidata.org/entity/Q123",
+                                         "labels": ["traditional folk music", "hyperpop"]}}}
+        self.assertEqual(public_metadata(self.release, wikidata_cache=cache)["genres"], ["electronic", "folk", "pop"])

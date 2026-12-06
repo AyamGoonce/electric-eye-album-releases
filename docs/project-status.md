@@ -1,5 +1,17 @@
 # Project status
 
+## Preview crosswalk run (2026-12-06)
+
+Hosted run 47675846995 completed the automated resolver and published a
+checksum-verified 417-row preview: 101 artist-genre rows, 30 Apple
+album/artwork links, 63 artist links including four Electric Eye links, and
+67 rows with labels. Simple Minds was newly corroborated; two attempts failed
+and remain retryable. Local taxonomy now recognizes the exact Wikidata styles
+traditional folk music, hyperpop, alternative hip-hop and pop rap; unknown
+labels remain unclassified. Preview push triggers include taxonomy changes.
+Full suite: 239 tests. Manual intake, durable private remote state and an
+independent unattended enrichment schedule remain outstanding.
+
 ## Preview enrichment and artist backlog (2026-12-06)
 
 Preview run 47675638562 verified its immutable asset and published 417

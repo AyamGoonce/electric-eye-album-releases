@@ -2,7 +2,7 @@ name: Publish isolated album release preview
 on:
   push:
     branches: [test-publication]
-    paths: ['.github/workflows/publish-preview.yml', 'preview/build_preview.py', 'preview/seed.json', 'data/electric_eye_cache.json']
+    paths: ['.github/workflows/publish-preview.yml', 'preview/build_preview.py', 'preview/seed.json', 'data/electric_eye_cache.json', 'engine/genres.py', 'engine/wikidata_genre.py']
   workflow_dispatch:
     inputs:
       seed_run_id:

@@ -24,6 +24,10 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:24:16.464249+00:00"
     },
+    "55c982fc-b8ea-4302-8957-323ca348310c": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:27:12.139970+00:00"
+    },
     "5f9c2812-d547-47d2-bcf4-f3b38452d1fe": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:19:42.042640+00:00"
@@ -36,6 +40,10 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:24:16.464249+00:00"
     },
+    "763d6d7f-41f4-432f-b804-6611ee7dce6b": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:27:12.139970+00:00"
+    },
     "93389500-cad4-4b8c-ae16-d3068eba74da": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:19:42.042640+00:00"
@@ -44,6 +52,10 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:24:16.464249+00:00"
     },
+    "b285ad35-97bf-4302-ad3e-e6466e36ea80": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:27:12.139970+00:00"
+    },
     "b877e8b9-26ac-4197-8818-55d1ebbca200": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:20:56.690416+00:00"
@@ -51,6 +63,10 @@
     "c40feefb-33eb-4ce3-a6b9-5c72d5bc9035": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:20:56.690416+00:00"
+    },
+    "c4cc7b51-df93-412c-bdb1-a96668ae856c": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:27:12.139970+00:00"
     },
     "d48d7e8d-79ef-4b6f-b1a7-01675ca7b966": {
       "artist_id": null,
@@ -187,6 +203,38 @@
         "edition": "original",
         "release_type": "album",
         "title": "How Could I Hate You?",
+        "verified_date": null
+      }
+    },
+    "9045aa11-63b0-5655-a69b-8461cb40354b": {
+      "checked_at": "2026-12-06T11:27:12.139970+00:00",
+      "identity": {
+        "artist": "John Franek",
+        "artist_ids": [
+          "b285ad35-97bf-4302-ad3e-e6466e36ea80"
+        ],
+        "candidate_dates": [
+          "2026-12-18"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Ein harmonisches Labyrinth",
+        "verified_date": null
+      }
+    },
+    "94293637-30a8-5864-95c2-b9cd25c07c31": {
+      "checked_at": "2026-12-06T11:27:12.139970+00:00",
+      "identity": {
+        "artist": "Thomas Bizien",
+        "artist_ids": [
+          "2c1bff04-cb95-4ea8-b20f-46311fe0a2af"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "19-26 (mixtape)",
         "verified_date": null
       }
     }
@@ -1010,6 +1058,66 @@
       },
       "result": {
         "release_group_checked": "b1ff9e39-388a-4604-9544-6e907ffb7104",
+        "status": "artist_unresolved"
+      }
+    },
+    "8a29f419-e21d-5b61-ab08-91bfa1356bfd": {
+      "checked_at": "2026-12-06T11:27:12.139970+00:00",
+      "identity": {
+        "artist": "yutaka hirasaka",
+        "artist_ids": [
+          "763d6d7f-41f4-432f-b804-6611ee7dce6b"
+        ],
+        "candidate_dates": [
+          "2026-12-21"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Kokoro",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "bedd9db9-cc5a-4b44-ae46-6cc7fb6fc0b9",
+        "status": "artist_unresolved"
+      }
+    },
+    "9405b62b-2f8c-5437-8e87-2f68095fea53": {
+      "checked_at": "2026-12-06T11:27:12.139970+00:00",
+      "identity": {
+        "artist": "Herzlied",
+        "artist_ids": [
+          "55c982fc-b8ea-4302-8957-323ca348310c"
+        ],
+        "candidate_dates": [
+          "2026-12-18"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Onward – Weitergehen",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "24b672d5-6e82-42ad-925a-4961a79481e8",
+        "status": "artist_unresolved"
+      }
+    },
+    "9540d975-cfd9-5282-967a-a637c4852c23": {
+      "checked_at": "2026-12-06T11:27:12.139970+00:00",
+      "identity": {
+        "artist": "Harpyie",
+        "artist_ids": [
+          "c4cc7b51-df93-412c-bdb1-a96668ae856c"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Nach uns die Sintflut",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "3829152e-a0d2-4a5d-aade-3418545accf9",
         "status": "artist_unresolved"
       }
     }

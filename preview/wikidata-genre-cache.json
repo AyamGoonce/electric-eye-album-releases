@@ -312,6 +312,110 @@
       "entity": null,
       "labels": [],
       "status": "not_found"
+    },
+    "8c03462f-49a9-4a20-ba95-0030c1abfad9": {
+      "checked_at": "2026-12-06T11:27:40.926866+00:00",
+      "entity": "https://www.wikidata.org/entity/Q109700264",
+      "labels": [
+        "country music"
+      ],
+      "status": "matched"
+    },
+    "8f1d474b-866e-496d-847c-8f8401c53708": {
+      "checked_at": "2026-12-06T11:27:40.926866+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "9058d01e-8afc-47a4-8664-621fb5f159c0": {
+      "checked_at": "2026-12-06T11:27:40.926866+00:00",
+      "entity": "https://www.wikidata.org/entity/Q61732169",
+      "labels": [
+        "pop music"
+      ],
+      "status": "matched"
+    },
+    "93389500-cad4-4b8c-ae16-d3068eba74da": {
+      "checked_at": "2026-12-06T11:27:40.926866+00:00",
+      "entity": "https://www.wikidata.org/entity/Q25492818",
+      "labels": [
+        "doom metal"
+      ],
+      "status": "matched"
+    },
+    "94bb51fa-d7bb-4f7c-ad5f-ee165775e267": {
+      "checked_at": "2026-12-06T11:27:40.926866+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "97501ef9-b868-4d05-89d8-6161ccdf8d3f": {
+      "checked_at": "2026-12-06T11:27:43.311325+00:00",
+      "entity": "https://www.wikidata.org/entity/Q834502",
+      "labels": [
+        "metalcore"
+      ],
+      "status": "matched"
+    },
+    "9e48b931-4fdb-4233-88dd-f7c7d15c7eab": {
+      "checked_at": "2026-12-06T11:27:43.311325+00:00",
+      "entity": "https://www.wikidata.org/entity/Q142100923",
+      "labels": [
+        "hip-hop",
+        "pop music",
+        "rhythm and blues"
+      ],
+      "status": "matched"
+    },
+    "a70a2830-84d4-40b9-8963-dafff51d9695": {
+      "checked_at": "2026-12-06T11:27:43.311325+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "aec6909c-e85c-437c-8657-8bc0ce9a6dc9": {
+      "checked_at": "2026-12-06T11:27:43.311325+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "af272a9e-211f-449a-b3f5-d043ef434715": {
+      "checked_at": "2026-12-06T11:27:43.311325+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "b285ad35-97bf-4302-ad3e-e6466e36ea80": {
+      "checked_at": "2026-12-06T11:27:45.915670+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "b28d86a4-faff-481e-83eb-56973f748b76": {
+      "checked_at": "2026-12-06T11:27:45.915670+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "b877e8b9-26ac-4197-8818-55d1ebbca200": {
+      "checked_at": "2026-12-06T11:27:45.915670+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "b9585df2-bb26-4523-83fa-53d18b754d5b": {
+      "checked_at": "2026-12-06T11:27:45.915670+00:00",
+      "entity": "https://www.wikidata.org/entity/Q947180",
+      "labels": [
+        "electronica"
+      ],
+      "status": "matched"
+    },
+    "ba286b2f-88dc-4c9e-bb9f-8b78ab6a84bb": {
+      "checked_at": "2026-12-06T11:27:45.915670+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
     }
   },
   "schema_version": 1

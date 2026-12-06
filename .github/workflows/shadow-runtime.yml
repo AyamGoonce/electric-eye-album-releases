@@ -58,6 +58,8 @@ jobs:
           python -m engine.backend --shadow shadow-all.json --checkpoint-root restored-state/checkpoint --mode retained --genre-cache restored-state/cache/genre-cache.json --metadata-cache restored-state/cache/release-metadata-cache.json --electric-eye-cache restored-state/cache/electric-eye-cache.json
       - name: Process a small bounded enrichment batch
         run: |
+          if [ ! -f restored-state/cache/apple-cache.json ]; then cp preview/apple-cache.json restored-state/cache/apple-cache.json; fi
+          if [ ! -f restored-state/cache/wikidata-genre-cache.json ]; then cp preview/wikidata-genre-cache.json restored-state/cache/wikidata-genre-cache.json; fi
           generation="$(tr -d '\n' < restored-state/checkpoint/CURRENT)"
           python -m engine.enrichment_queue --export "restored-state/checkpoint/$generation/export.json" --queue restored-state/cache/genre-queue.json --cache restored-state/cache/genre-cache.json --budget 3
       - name: Rebuild without discovery
@@ -77,6 +79,8 @@ jobs:
           --genre-cache restored-state/cache/genre-cache.json
           --release-metadata-cache restored-state/cache/release-metadata-cache.json
           --electric-eye-cache restored-state/cache/electric-eye-cache.json
+          --apple-cache restored-state/cache/apple-cache.json
+          --wikidata-genre-cache restored-state/cache/wikidata-genre-cache.json
       - uses: actions/upload-artifact@v6
         with:
           name: runtime-state-shadow

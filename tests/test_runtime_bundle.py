@@ -64,3 +64,20 @@ class RuntimeBundleTests(unittest.TestCase):
             restore(bundles, manifest["generation"], target)
         self.assertTrue(target.is_symlink())
 
+    def test_v2_preserves_both_enrichment_caches_and_rejects_bad_schema(self):
+        apple = self.root / "apple.json"
+        wiki = self.root / "wikidata.json"
+        apple.write_text(json.dumps({"schema_version": 1, "records": {}, "wikidata_artists": {}}))
+        wiki.write_text(json.dumps({"schema_version": 1, "artists": {}}))
+        aux = {**self.aux, "apple-cache.json": apple, "wikidata-genre-cache.json": wiki}
+        bundles = self.root / "bundles"
+        manifest = capture(bundles, self.checkpoint, aux)
+        self.assertEqual(manifest["schema_version"], 2)
+        target = self.root / "restored"
+        restore(bundles, manifest["generation"], target)
+        self.assertEqual(json.loads((target / "cache" / "apple-cache.json").read_text())["records"], {})
+        self.assertEqual(json.loads((target / "cache" / "wikidata-genre-cache.json").read_text())["artists"], {})
+        apple.write_text(json.dumps({"schema_version": 1, "records": {"bad": {}}}))
+        with self.assertRaises(ValueError):
+            capture(bundles, self.checkpoint, aux)
+

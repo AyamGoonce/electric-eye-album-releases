@@ -6,6 +6,9 @@ import os
 from pathlib import Path
 import shutil
 import tempfile
+from datetime import datetime
+import re
+from uuid import UUID
 
 from engine.checkpoint import FILES, _atomic_pointer, _encoded, _fsync_directory, _write, load_current, verify_checkpoint
 from engine.enrichment_queue import validate as validate_queue
@@ -19,9 +22,65 @@ AUXILIARY = {"genre-cache.json": validate_genre_cache,
              "electric-eye-cache.json": None}
 
 
+def _time(value):
+    try:
+        if datetime.fromisoformat(value).tzinfo is None:
+            raise ValueError
+    except (ValueError, TypeError) as exc:
+        raise ValueError("Invalid cache timestamp") from exc
+
+
+def validate_apple_cache(value):
+    if not isinstance(value, dict) or value.get("schema_version") != 1 or not isinstance(value.get("records"), dict):
+        raise ValueError("Invalid Apple cache")
+    for collection in ("records", "artists", "failures", "wikidata_artists", "direct_attempts"):
+        entries = value.get(collection, {})
+        if not isinstance(entries, dict):
+            raise ValueError("Invalid Apple cache collection")
+        for key, entry in entries.items():
+            if not isinstance(key, str) or not key or not isinstance(entry, dict):
+                raise ValueError("Invalid Apple cache entry")
+            _time(entry.get("checked_at"))
+            if collection == "records" and (not isinstance(entry.get("identity"), dict) or not isinstance(entry.get("result"), dict) or not isinstance(entry["result"].get("status"), str)):
+                raise ValueError("Invalid Apple cache result")
+            if collection in {"failures", "direct_attempts"} and not isinstance(entry.get("identity"), dict):
+                raise ValueError("Invalid Apple cache identity")
+            if collection == "direct_attempts" and not isinstance(entry.get("status"), str):
+                raise ValueError("Invalid Apple cache status")
+            if collection in {"artists", "wikidata_artists"} and (entry.get("artist_id") is not None and (isinstance(entry["artist_id"], bool) or not isinstance(entry["artist_id"], int) or entry["artist_id"] < 1)):
+                raise ValueError("Invalid Apple artist ID")
+            if collection == "wikidata_artists" and not re.fullmatch(r"Q[1-9][0-9]*", entry.get("entity") or ""):
+                raise ValueError("Invalid Apple Wikidata identity")
+    return value
+
+
+def validate_wikidata_cache(value):
+    if not isinstance(value, dict) or value.get("schema_version") != 1 or not isinstance(value.get("artists"), dict):
+        raise ValueError("Invalid Wikidata cache")
+    for identifier, entry in value["artists"].items():
+        try:
+            if str(UUID(identifier)) != identifier:
+                raise ValueError
+        except (ValueError, TypeError, AttributeError) as exc:
+            raise ValueError("Invalid Wikidata artist ID") from exc
+        if not isinstance(entry, dict) or entry.get("status") not in {"matched", "not_found", "ambiguous"} or not isinstance(entry.get("labels"), list) or any(not isinstance(x, str) or not x.strip() for x in entry["labels"]):
+            raise ValueError("Invalid Wikidata artist entry")
+        _time(entry.get("checked_at"))
+        if entry["status"] == "matched":
+            if not re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", entry.get("entity") or ""):
+                raise ValueError("Invalid Wikidata entity")
+        elif entry.get("entity") is not None or entry["labels"]:
+            raise ValueError("Invalid unresolved Wikidata entry")
+    return value
+
+
+AUXILIARY_V2 = {**AUXILIARY, "apple-cache.json": validate_apple_cache,
+                "wikidata-genre-cache.json": validate_wikidata_cache}
+
+
 def _validate_aux(name, payload):
     value = json.loads(payload)
-    validator = AUXILIARY[name]
+    validator = AUXILIARY_V2[name]
     if validator:
         validator(value)
     elif not isinstance(value, dict) or value.get("schema_version") != 1 or not isinstance(value.get("artists"), list):
@@ -34,13 +93,14 @@ def verify(root, generation):
         raise ValueError("Invalid runtime bundle generation")
     path = root / generation
     manifest = json.loads((path / "manifest.json").read_bytes())
-    if not isinstance(manifest, dict) or set(manifest) != {"schema_version", "generation", "checkpoint_generation", "files"} or manifest["schema_version"] != 1 or manifest["generation"] != generation:
+    if not isinstance(manifest, dict) or set(manifest) != {"schema_version", "generation", "checkpoint_generation", "files"} or manifest["schema_version"] not in {1, 2} or manifest["generation"] != generation:
         raise ValueError("Invalid runtime bundle manifest")
     checkpoint_generation = manifest["checkpoint_generation"]
     if not isinstance(checkpoint_generation, str) or not checkpoint_generation or "/" in checkpoint_generation or checkpoint_generation in {".", ".."}:
         raise ValueError("Invalid bundled checkpoint generation")
     checkpoint_files = ["checkpoint/" + checkpoint_generation + "/" + name for name in (*FILES, "manifest.json")]
-    expected_names = set(checkpoint_files) | {"cache/" + name for name in AUXILIARY}
+    auxiliary = AUXILIARY if manifest["schema_version"] == 1 else AUXILIARY_V2
+    expected_names = set(checkpoint_files) | {"cache/" + name for name in auxiliary}
     if not isinstance(manifest["files"], dict) or set(manifest["files"]) != expected_names:
         raise ValueError("Invalid runtime bundle file set")
     descriptor = {"checkpoint_generation": checkpoint_generation, "files": manifest["files"]}
@@ -59,8 +119,9 @@ def verify(root, generation):
 
 def capture(root, checkpoint_root, auxiliary):
     root = Path(root)
-    if set(auxiliary) != set(AUXILIARY):
+    if set(auxiliary) not in (set(AUXILIARY), set(AUXILIARY_V2)):
         raise ValueError("All runtime cache paths are required")
+    schema_version = 2 if set(auxiliary) == set(AUXILIARY_V2) else 1
     with _lock(root):
         checkpoint = load_current(checkpoint_root)
         if checkpoint is None:
@@ -74,7 +135,7 @@ def capture(root, checkpoint_root, auxiliary):
         file_meta = {name: {"sha256": sha256(payload).hexdigest(), "bytes": len(payload)} for name, payload in sorted(files.items())}
         descriptor = {"checkpoint_generation": cp_generation, "files": file_meta}
         generation = sha256(_encoded(descriptor)).hexdigest()
-        manifest = {"schema_version": 1, "generation": generation, **descriptor}
+        manifest = {"schema_version": schema_version, "generation": generation, **descriptor}
         destination = root / generation
         if destination.exists():
             verify(root, generation)
@@ -138,13 +199,20 @@ def main(argv=None):
     parser.add_argument("--genre-queue")
     parser.add_argument("--release-metadata-cache", default="data/release_metadata_cache.json")
     parser.add_argument("--electric-eye-cache", default="data/electric_eye_cache.json")
+    parser.add_argument("--apple-cache")
+    parser.add_argument("--wikidata-genre-cache")
     parser.add_argument("--generation")
     parser.add_argument("--destination")
     args = parser.parse_args(argv)
     if args.operation == "capture":
         if not args.checkpoint_root or not args.genre_queue:
             parser.error("capture requires --checkpoint-root and --genre-queue")
-        result = capture(args.bundle_root, args.checkpoint_root, {"genre-cache.json": args.genre_cache, "genre-queue.json": args.genre_queue, "release-metadata-cache.json": args.release_metadata_cache, "electric-eye-cache.json": args.electric_eye_cache})
+        auxiliary = {"genre-cache.json": args.genre_cache, "genre-queue.json": args.genre_queue, "release-metadata-cache.json": args.release_metadata_cache, "electric-eye-cache.json": args.electric_eye_cache}
+        if bool(args.apple_cache) != bool(args.wikidata_genre_cache):
+            parser.error("both --apple-cache and --wikidata-genre-cache are required together")
+        if args.apple_cache:
+            auxiliary.update({"apple-cache.json": args.apple_cache, "wikidata-genre-cache.json": args.wikidata_genre_cache})
+        result = capture(args.bundle_root, args.checkpoint_root, auxiliary)
     else:
         if not args.generation:
             parser.error("verify and restore require --generation")

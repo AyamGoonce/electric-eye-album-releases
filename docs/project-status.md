@@ -1,5 +1,25 @@
 # Project status
 
+## Verified preview and runtime-cache rehearsal (2026-12-06)
+
+Hosted preview run 47646744928 published 119 upcoming releases: 67 with
+label names, four with official label links, 22 with artist-level genres,
+and three each with verified Apple album links, artist links and artwork.
+The immutable public asset's checksum was verified against its pointer.
+Apple artwork carries its source and promotional-badge condition; the owner
+is responsible for frontend compliance. Matching uses a unique Wikidata
+MusicBrainz-to-Apple artist crosswalk and strict album identity checks.
+
+Runtime bundle schema 2 captures Apple and Wikidata caches with the existing
+validated checkpoint and enrichment caches; schema 1 remains restorable.
+Hosted shadow run 47647110200 exercised capture after restoration and a
+discovery-independent rebuild. This is not durable remote production storage:
+the Actions artifact expires, and cached Apple/Wikidata evidence is not yet
+incorporated into the standard backend export. Genre coverage remains 22/119
+(18.49%), well below the requested 85% target; broader eligible inventory,
+source qualification, identity corroboration and production recovery remain
+open. No production publication or Blogger changes were made.
+
 ## Direct Apple search with independent artist crosswalk (2026-12-06)
 
 A bounded sample checked three upcoming releases plus a known released-album
@@ -10,8 +30,8 @@ Apple artwork URL. One search returned no results; one returned only other
 releases. The known Radiohead album was also present. The verified match was
 persisted with its source and badge-condition metadata; the local projection
 contains 119 releases, 67 labeled, 22 artist-level genres, one Apple album
-link, one Apple artist link and one artwork URL. Hosted publication is still
-to be verified. No MusicBrainz-to-Apple URL relationship is required for this
+link, one Apple artist link and one artwork URL before the subsequent hosted
+run. No MusicBrainz-to-Apple URL relationship is required for this
 path. Missing crosswalks, absent results, rejected results and transient
 errors remain distinct and cached; conflicting identity evidence is rejected.
 
@@ -19,9 +39,8 @@ errors remain distinct and cached; conflicting identity evidence is rejected.
 
 When a verified Apple album match supplies an HTTPS Apple CDN artwork URL, the
 match cache now retains the URL, Apple Search API provenance and a conditional
-promotional-badge requirement. The preview does not embed it until the
-frontend meets those conditions. No actual Apple match or artwork coverage has
-yet been observed; this is a tested capability, not a coverage increase.
+promotional-badge requirement. At that earlier checkpoint artwork had not yet
+been projected; the later owner-authorized preview results are recorded above.
 
 ## Latest isolated-preview checkpoint (2026-12-06)
 
@@ -39,9 +58,10 @@ Hosted run 47644648473 successfully exercised the guarded rollback workflow
 against the already-current asset; the displayed generation did not change.
 The preview's per-record regression guard also protects existing official
 label links and rejects loss of an upcoming release unless the backend records
-expiry or a redirect to a published replacement. Runtime-state artifacts still expire and are not durable production
-storage; Apple and Wikidata caches remain test-branch state rather than part
-of the standard backend export or runtime bundle. The existing Blogger
+expiry or a redirect to a published replacement. At this checkpoint the
+runtime-state artifacts expired, and Apple and Wikidata caches were not yet
+included in the runtime bundle or standard backend export; see the newer
+rehearsal above. The existing Blogger
 renderer has not been inspected for support of the new optional link fields.
 Main production deployment, broader source rights, artwork, genre targets,
 artist matching and durable remote backend state remain unfinished.

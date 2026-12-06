@@ -1,10 +1,23 @@
 from copy import deepcopy
 import unittest
 
-from engine.apple_match import affiliate_url, match_album
+from engine.apple_match import affiliate_url, diagnose_album, match_album
 
 
 class AppleMatchTests(unittest.TestCase):
+    def test_rejection_diagnostics_share_match_stages(self):
+        rows = [dict(self.row, artistId=11), dict(self.row, collectionName="Album Deluxe"),
+                dict(self.row, releaseDate="2027-01-22T00:00:00Z"), self.row]
+        self.assertEqual(diagnose_album(self.release, rows, verified_apple_artist_id=10, storefront="us"),
+                         {"date_discrepancy": 1, "eligible": 1, "incorrect_artist": 1, "title_variation": 1})
+
+    def test_title_typography_is_normalized_without_dropping_editions(self):
+        self.release["title"] = "Artist’s Album – Volume 1"
+        self.row["collectionName"] = "Artist's Album - Volume 1"
+        self.assertEqual(self.match([self.row])["status"], "verified")
+        self.row["collectionName"] += " (Deluxe)"
+        self.assertEqual(self.match([self.row])["status"], "not_found")
+
     def setUp(self):
         self.release = {"artist": "Example", "title": "Album", "release_type": "album", "edition": "original", "candidate_dates": ["2027-01-15"]}
         self.row = {"artistId": 10, "collectionId": 20, "artistName": "Example", "collectionName": "Album", "collectionType": "Album", "trackCount": 10, "releaseDate": "2027-01-15T00:00:00Z", "collectionViewUrl": "https://music.apple.com/us/album/album/20?uo=4", "artistViewUrl": "https://music.apple.com/us/artist/example/10", "primaryGenreName": "Rock"}

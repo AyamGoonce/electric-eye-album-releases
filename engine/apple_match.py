@@ -15,6 +15,11 @@ def _positive_id(value):
     return isinstance(value, int) and not isinstance(value, bool) and value > 0
 
 
+def _title_key(value):
+    # Typographic punctuation only: retain all words and edition descriptors.
+    return normalize(value).translate(str.maketrans({"’": "'", "‘": "'", "ʼ": "'", "–": "-", "—": "-", "‐": "-", "‑": "-"}))
+
+
 def _apple_url(value, kind, identifier):
     if not isinstance(value, str):
         return False
@@ -60,6 +65,45 @@ def _artwork_url(value):
         return None
 
 
+def _rejection(row, release, artist_id, storefront, dates):
+    if not isinstance(row, dict) or not _positive_id(row.get("artistId")) or not _positive_id(row.get("collectionId")):
+        return "invalid_identity"
+    if row["artistId"] != artist_id:
+        return "incorrect_artist"
+    if row.get("collectionType") != "Album":
+        return "release_type"
+    count = row.get("trackCount")
+    if not isinstance(count, int) or isinstance(count, bool) or count < 7:
+        return "track_count"
+    if not isinstance(row.get("artistName"), str) or normalize(row["artistName"]) != normalize(release["artist"]):
+        return "artist_name"
+    if not isinstance(row.get("collectionName"), str) or _title_key(row["collectionName"]) != _title_key(release["title"]):
+        return "title_variation"
+    if re.search(r"\b(?:single|ep|deluxe|remaster(?:ed)?|anniversary|reissue|live)\b", row["collectionName"], re.I):
+        return "edition"
+    try:
+        released = datetime.fromisoformat(row["releaseDate"].replace("Z", "+00:00")).date().isoformat()
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return "invalid_date"
+    if released not in dates:
+        return "date_discrepancy"
+    if not _apple_url(row.get("collectionViewUrl"), "album", row["collectionId"]):
+        return "invalid_album_url"
+    if urlsplit(row["collectionViewUrl"]).path.strip("/").split("/")[0] != storefront:
+        return "storefront"
+    return None
+
+
+def diagnose_album(release, results, *, verified_apple_artist_id, storefront):
+    """Count rejection stages without treating an unverified candidate as a match."""
+    from collections import Counter
+    dates = {release["verified_date"]} if release.get("verified_date") else set(release.get("candidate_dates") or [])
+    if len(dates) != 1:
+        return {"date_unresolved": len(results)}
+    counts = Counter(_rejection(row, release, verified_apple_artist_id, storefront, dates) or "eligible" for row in results)
+    return dict(sorted(counts.items()))
+
+
 def match_album(release, results, *, verified_apple_artist_id, storefront):
     """Return a unique supported exact album match or an explicit no-match status."""
     if not _positive_id(verified_apple_artist_id):
@@ -76,21 +120,7 @@ def match_album(release, results, *, verified_apple_artist_id, storefront):
         return {"status": "date_unresolved"}
     matches = {}
     for row in results:
-        if not isinstance(row, dict) or not _positive_id(row.get("artistId")) or row["artistId"] != verified_apple_artist_id or not _positive_id(row.get("collectionId")):
-            continue
-        if (row.get("collectionType") != "Album" or not isinstance(row.get("trackCount"), int) or isinstance(row["trackCount"], bool) or row["trackCount"] < 7 or
-                not isinstance(row.get("artistName"), str) or not isinstance(row.get("collectionName"), str) or
-                normalize(row["artistName"]) != normalize(release["artist"]) or normalize(row["collectionName"]) != normalize(release["title"])):
-            continue
-        if re.search(r"\b(?:single|ep|deluxe|remaster(?:ed)?|anniversary|reissue|live)\b", row["collectionName"], re.I):
-            continue
-        try:
-            released = datetime.fromisoformat(row["releaseDate"].replace("Z", "+00:00")).date().isoformat()
-        except (ValueError, KeyError, TypeError, AttributeError):
-            continue
-        if released not in dates or not _apple_url(row.get("collectionViewUrl"), "album", row["collectionId"]):
-            continue
-        if urlsplit(row["collectionViewUrl"]).path.strip("/").split("/")[0] != storefront:
+        if _rejection(row, release, verified_apple_artist_id, storefront, dates):
             continue
         identifier = row["collectionId"]
         if identifier in matches and matches[identifier] != row:

@@ -10,7 +10,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from engine.apple_enrichment import _retry_after
-from engine.apple_match import APPLE_STOREFRONT, affiliate_url, match_album
+from engine.apple_match import APPLE_STOREFRONT, affiliate_url, diagnose_album, match_album
 from engine.export import validate_export
 from engine.metadata_refresh import USER_AGENT, _atomic_json
 
@@ -123,7 +123,8 @@ def refresh(releases, cache, wikidata_cache, *, budget=10, now=None, fetch=None,
             match = match_album(release, payload["results"], verified_apple_artist_id=artist_id, storefront=APPLE_STOREFRONT)
             match.pop("genre_evidence", None)
             outcome = ("absent" if not payload["results"] else "rejected") if match["status"] == "not_found" else match["status"]
-            attempts[release["id"]] = {"identity": identity, "checked_at": now.isoformat(), "status": outcome}
+            attempts[release["id"]] = {"identity": identity, "checked_at": now.isoformat(), "status": outcome,
+                                       "rejection_counts": diagnose_album(release, payload["results"], verified_apple_artist_id=artist_id, storefront=APPLE_STOREFRONT)}
             if match["status"] == "verified":
                 match["album_url"] = affiliate_url(match["album_url"])
                 if match.get("artist_url"):

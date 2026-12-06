@@ -1,5 +1,26 @@
 # Project status
 
+## Published artist fallback and Apple diagnostics (2026-12-06)
+
+Run 47673227345 published and checksum-verified 417 presentations from the
+418-release baseline; the single reduction is the reversible Helpers Street
+Boys grouping. It contains 55 artist-level genres, no album-level genres,
+67 label names, six official label URLs, 19 Apple album/artwork links,
+37 Apple artist links and two Electric Eye artist links (Clutch and Floor
+Jansen). The Apple artist fallback uses previously verified crosswalks even
+when no album is available, with no new request per release. Doro remains
+unresolved after a transient HTTP error and is in retry cooldown.
+
+Apple album matching now uses a shared stage-by-stage rejection classifier
+for diagnostics and matching, distinguishing incorrect artist, title, type,
+track count, edition, date, URL and storefront. Direct-attempt cache entries
+retain the counts. Typographic apostrophe/dash differences are normalized
+without stripping descriptors; artist, edition, date and storefront checks
+remain mandatory. These changes are tested; the resulting rejection
+distribution and further coverage improvement have not yet been measured.
+Manual entry, broad genre orchestration and durable remote recovery remain
+unfinished. The public renderer is owner-managed and production is inactive.
+
 ## Independent Apple artist fallback (2026-12-06)
 
 Hosted preview run 47673000827 published 417 presentations from the prior

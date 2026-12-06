@@ -1,5 +1,9 @@
 {
   "artists": {
+    "0af8e986-fd90-485e-9a78-7f987d74fc3f": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:38:55.658859+00:00"
+    },
     "112227ba-6b00-4886-815c-ffdbae24b6a2": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:19:42.042640+00:00"
@@ -23,6 +27,14 @@
     "2f5bb2c8-ef50-410c-89ce-67501b3bdb2b": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:34:22.187364+00:00"
+    },
+    "32615211-7b13-4dfd-97aa-4e9468834c06": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:38:55.658859+00:00"
+    },
+    "330cfb88-41a8-4a8f-8680-0dc67af3301b": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:38:55.658859+00:00"
     },
     "40a08a96-b269-4677-b0ee-5ba7cb1bc4c1": {
       "artist_id": null,
@@ -79,6 +91,10 @@
     "aec6909c-e85c-437c-8657-8bc0ce9a6dc9": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:28:42.764749+00:00"
+    },
+    "af272a9e-211f-449a-b3f5-d043ef434715": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:38:55.658859+00:00"
     },
     "b285ad35-97bf-4302-ad3e-e6466e36ea80": {
       "artist_id": null,
@@ -395,6 +411,22 @@
         "edition": "original",
         "release_type": "album",
         "title": "FLESH MANIFESTØ",
+        "verified_date": null
+      }
+    },
+    "b7ab07a2-28a7-5f4a-b82d-06d72b4cddd7": {
+      "checked_at": "2026-12-06T11:38:55.658859+00:00",
+      "identity": {
+        "artist": "Callejon",
+        "artist_ids": [
+          "97501ef9-b868-4d05-89d8-6161ccdf8d3f"
+        ],
+        "candidate_dates": [
+          "2027-01-01"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Das Herz ist schwer",
         "verified_date": null
       }
     }
@@ -1558,6 +1590,86 @@
       },
       "result": {
         "release_group_checked": "5a055b44-544f-4bdd-9111-dc48975b88b9",
+        "status": "artist_unresolved"
+      }
+    },
+    "b60e254a-32dc-534a-b148-add0e6b959dd": {
+      "checked_at": "2026-12-06T11:38:55.658859+00:00",
+      "identity": {
+        "artist": "The Vintage Wiggles",
+        "artist_ids": [
+          "0af8e986-fd90-485e-9a78-7f987d74fc3f"
+        ],
+        "candidate_dates": [
+          "2026-12-06"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "It's a Wiggly Wiggly World!",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "ee3a160c-1311-4fa3-b515-44a207a8468e",
+        "status": "artist_unresolved"
+      }
+    },
+    "b63ed0ca-a334-5bde-9ed8-9e0e67a7db47": {
+      "checked_at": "2026-12-06T11:38:55.658859+00:00",
+      "identity": {
+        "artist": "Kaan Kansu Toprak",
+        "artist_ids": [
+          "330cfb88-41a8-4a8f-8680-0dc67af3301b"
+        ],
+        "candidate_dates": [
+          "2026-12-28"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Aşk-ı Serâp",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "233b1d25-4fd6-4763-a462-ad30169fcfea",
+        "status": "artist_unresolved"
+      }
+    },
+    "b86b2fbf-3ae6-5950-bfbb-d9d48ff2f974": {
+      "checked_at": "2026-12-06T11:38:55.658859+00:00",
+      "identity": {
+        "artist": "raté",
+        "artist_ids": [
+          "af272a9e-211f-449a-b3f5-d043ef434715"
+        ],
+        "candidate_dates": [
+          "2026-12-13"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "jour de fête",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "6b4e10fd-4481-4c13-a6ad-f5aee965c516",
+        "status": "artist_unresolved"
+      }
+    },
+    "b87d246d-713d-5188-bf74-bb8698870610": {
+      "checked_at": "2026-12-06T11:38:55.658859+00:00",
+      "identity": {
+        "artist": "Grafvitnir",
+        "artist_ids": [
+          "32615211-7b13-4dfd-97aa-4e9468834c06"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Útgarðr",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "3603558b-e6a9-4f05-91ac-f460e4a18dee",
         "status": "artist_unresolved"
       }
     }

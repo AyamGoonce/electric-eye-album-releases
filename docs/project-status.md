@@ -1,5 +1,21 @@
 # Project status
 
+## Doro crosswalk and portable runtime archives (2026-12-06)
+
+After the transient-provider cooldown, the same member-corroboration resolver
+verified Doro: the artist's MusicBrainz band membership includes Doro Pesch,
+and the directly associated Electric Eye concert article identifies her by
+that full name. The proof and artist ID are persisted in the snapshot; an
+offline projection now resolves Doro and Clutch, while Floor Jansen continues
+through the reviewed Wikidata path. Hosted preview publication is pending.
+
+`engine.state_archive` adds deterministic, size-bounded portable bundle
+archives and safe verified installation, rejecting checksum mismatches,
+unsafe paths, duplicate entries and interrupted promotion. A local roundtrip
+of a real schema-2 bundle succeeded (529,657 compressed bytes). This is only
+a transport building block: there is no remote private repository transport,
+retention automation or independent hosted recovery demonstration yet.
+
 ## Published artist fallback and Apple diagnostics (2026-12-06)
 
 Run 47673227345 published and checksum-verified 417 presentations from the

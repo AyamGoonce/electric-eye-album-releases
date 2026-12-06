@@ -95,7 +95,8 @@ def refresh(releases, cache, *, max_artists=5, fetch=None, pause=sleep):
         old = attempts.get(ids[0], {})
         try:
             age = now - datetime.fromisoformat(old["checked_at"])
-            if timedelta(0) <= age < timedelta(hours=6 if old["status"] == "error" else 24 * 30): continue
+            retry = timedelta(minutes=10) if old["status"] == "error" else timedelta(days=30)
+            if timedelta(0) <= age < retry: continue
         except (KeyError, ValueError, TypeError): pass
         candidates.setdefault(ids[0], (release, row))
     ordered = sorted(candidates.values(), key=lambda item: (min(item[0].get("candidate_dates") or ["9999"]), item[0]["id"]))[:max_artists]

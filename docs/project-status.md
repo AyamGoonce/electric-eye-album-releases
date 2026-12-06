@@ -1,5 +1,23 @@
 # Project status
 
+## Independent Apple artist fallback (2026-12-06)
+
+Hosted preview run 47673000827 published 417 presentations from the prior
+418 records, grouping only the two identical Helpers Street Boys rows and
+recording a reversible presentation alias. It has 51 artist-level genres,
+15 Apple album/artwork links, 13 Apple artist links and two Electric Eye
+artist links (Clutch and Floor Jansen). Clutch's independently corroborated
+member identity is reused from the snapshot; Doro encountered a temporary
+HTTP error and remains in cooldown.
+
+Apple artist URLs are now independently resolvable from an existing unique
+MusicBrainz or Wikidata-to-Apple crosswalk, without requiring an album match.
+Conflicting crosswalks are rejected and Electric Eye remains preferred. An
+offline projection produced 29 total artist links versus 15 in the hosted
+baseline, without new provider requests. Hosted publication of this fallback
+remains to be verified. Manual entry, richer genre orchestration, Doro live
+resolution and durable private-state recovery remain unfinished.
+
 ## Artist crosswalk and presentation grouping (2026-12-06)
 
 The Electric Eye snapshot now retains indexed members and direct article

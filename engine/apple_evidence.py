@@ -5,6 +5,30 @@ from urllib.parse import urlsplit
 from engine.apple_match import APPLE_STOREFRONT, _apple_url, _artwork_url, affiliate_url
 
 
+def verified_artist(release, apple_cache, wikidata_cache):
+    """Resolve an artist independently of the presence of any album listing."""
+    ids = release.get("artist_ids") or []
+    if len(ids) != 1:
+        return None
+    mbid = ids[0]
+    cache = apple_cache or {}
+    candidates = set()
+    relation = (cache.get("artists") or {}).get(mbid, {})
+    relation_id = relation.get("artist_id")
+    if isinstance(relation_id, int) and not isinstance(relation_id, bool) and relation_id > 0:
+        candidates.add(relation_id)
+    cross = (cache.get("wikidata_artists") or {}).get(mbid, {})
+    wiki = (wikidata_cache or {}).get("artists", {}).get(mbid, {})
+    qid, artist_id = cross.get("entity"), cross.get("artist_id")
+    if (isinstance(qid, str) and re.fullmatch(r"Q[1-9][0-9]*", qid) and
+            wiki.get("status") == "matched" and wiki.get("entity") == "https://www.wikidata.org/entity/" + qid and
+            isinstance(artist_id, int) and not isinstance(artist_id, bool) and artist_id > 0):
+        candidates.add(artist_id)
+    if len(candidates) != 1:
+        return None
+    return affiliate_url("https://music.apple.com/fr/artist/id" + str(next(iter(candidates))))
+
+
 def verified_match(release, apple_cache, wikidata_cache):
     entry = (apple_cache or {}).get("records", {}).get(release.get("id"), {})
     identity = {name: release.get(name) for name in ("artist", "title", "release_type", "edition", "artist_ids", "candidate_dates", "verified_date")}

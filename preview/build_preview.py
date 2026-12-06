@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from engine.apple_evidence import valid_stored_match, verified_match
+from engine.apple_evidence import valid_stored_match, verified_artist, verified_match
 from engine.genres import STYLE_MAP, normalize as normalize_genre
 from engine.genre_cache import VARIOUS_ARTISTS
 from engine.identity import normalize as normalize_identity
@@ -85,6 +85,8 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
             artwork = apple["artwork_url"]
             artwork_provenance = apple["artwork_provenance"]
             artwork_usage = apple["artwork_usage"]
+    if not artist_url:
+        artist_url = verified_artist(release, apple_cache, wikidata_cache)
     genres = set()
     for item in artist_styles(ids, wikidata_cache):
         genres.update(STYLE_MAP.get(normalize_genre(item["label"]), set()))

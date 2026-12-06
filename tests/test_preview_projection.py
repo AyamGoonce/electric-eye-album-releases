@@ -7,6 +7,18 @@ from preview.build_preview import build, public_metadata, reject_metadata_loss, 
 
 
 class PreviewProjectionTests(unittest.TestCase):
+    def test_artist_crosswalk_works_without_album_and_rejects_conflict(self):
+        release = {"id": "one", "artist_ids": ["id"]}
+        apple = {"wikidata_artists": {"id": {"entity": "Q42", "artist_id": 123}}}
+        wiki = {"artists": {"id": {"status": "matched", "entity": "https://www.wikidata.org/entity/Q42", "labels": []}}}
+        output = public_metadata(release, apple, wiki)
+        self.assertIn("/fr/artist/id123?l=en&at=1010lScn", output["artist_url"])
+        self.assertIsNone(output["album_url"])
+        apple["artists"] = {"id": {"artist_id": 999}}
+        self.assertIsNone(public_metadata(release, apple, wiki)["artist_url"])
+        wiki["artists"]["id"]["status"] = "ambiguous"
+        del apple["artists"]
+        self.assertIsNone(public_metadata(release, apple, wiki)["artist_url"])
     def test_exact_presentation_duplicates_preserve_backend_and_guard(self):
         base = {"artist": "Helpers Street Boys", "title": "I Seed It That Way (Tous nos plus grands classiques)", "date": "2026-12-06", "genres": [], "labels": [], "artwork_url": None}
         rows = [dict(base, id="one"), dict(base, id="two")]

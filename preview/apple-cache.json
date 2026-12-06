@@ -20,6 +20,10 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:20:56.690416+00:00"
     },
+    "2f5bb2c8-ef50-410c-89ce-67501b3bdb2b": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:34:22.187364+00:00"
+    },
     "40a08a96-b269-4677-b0ee-5ba7cb1bc4c1": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:19:42.042640+00:00"
@@ -27,6 +31,10 @@
     "4d771e79-f29f-46c2-a29c-2624567f5900": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:24:16.464249+00:00"
+    },
+    "532ab2fc-7b25-49a2-8b74-6cf32dc28e6a": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:34:22.187364+00:00"
     },
     "55c982fc-b8ea-4302-8957-323ca348310c": {
       "artist_id": null,
@@ -52,6 +60,10 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:28:42.764749+00:00"
     },
+    "89ad4ac3-39f7-470e-963a-56509c546377": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:34:22.187364+00:00"
+    },
     "93389500-cad4-4b8c-ae16-d3068eba74da": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:19:42.042640+00:00"
@@ -67,6 +79,10 @@
     "b285ad35-97bf-4302-ad3e-e6466e36ea80": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:27:12.139970+00:00"
+    },
+    "b4246b6b-b1fd-4401-b438-d12f98e5e2a4": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:34:22.187364+00:00"
     },
     "b877e8b9-26ac-4197-8818-55d1ebbca200": {
       "artist_id": null,
@@ -95,6 +111,10 @@
     "c4cc7b51-df93-412c-bdb1-a96668ae856c": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:27:12.139970+00:00"
+    },
+    "c6c132bb-6bdd-4151-b5b5-bc542d96463b": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:34:22.187364+00:00"
     },
     "d48d7e8d-79ef-4b6f-b1a7-01675ca7b966": {
       "artist_id": null,
@@ -171,6 +191,22 @@
         "edition": "original",
         "release_type": "album",
         "title": "A Play for a Time Traveller",
+        "verified_date": null
+      }
+    },
+    "2b07235d-c8bc-5e94-9faf-1c0de3669672": {
+      "checked_at": "2026-12-06T11:34:22.187364+00:00",
+      "identity": {
+        "artist": "Tessa Violet",
+        "artist_ids": [
+          "b4246b6b-b1fd-4401-b438-d12f98e5e2a4"
+        ],
+        "candidate_dates": [
+          "2027-01-05"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "There Will Be Joy",
         "verified_date": null
       }
     },
@@ -526,6 +562,26 @@
         "status": "artist_unresolved"
       }
     },
+    "1ccecc34-1451-5b4a-b942-a91d0b34aa32": {
+      "checked_at": "2026-12-06T11:34:22.187364+00:00",
+      "identity": {
+        "artist": "ionnalee",
+        "artist_ids": [
+          "c6c132bb-6bdd-4151-b5b5-bc542d96463b"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "MOUTH OF A RIVER",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "38ee362b-fef0-41b3-b063-c2fc07a0d783",
+        "status": "artist_unresolved"
+      }
+    },
     "1ebe8235-b230-5ccb-93dd-7ad9f6605fd6": {
       "checked_at": "2026-12-06T11:13:12.489565+00:00",
       "identity": {
@@ -754,6 +810,26 @@
         "status": "artist_unresolved"
       }
     },
+    "34a2e1f8-da86-5ba1-b43b-0d9e5ebb9ced": {
+      "checked_at": "2026-12-06T11:34:22.187364+00:00",
+      "identity": {
+        "artist": "悒うつぼ",
+        "artist_ids": [
+          "532ab2fc-7b25-49a2-8b74-6cf32dc28e6a"
+        ],
+        "candidate_dates": [
+          "2026-12-12"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "空寝入生呿呻",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "0e796f64-3518-4a13-b6ce-de7096bee57d",
+        "status": "artist_unresolved"
+      }
+    },
     "3583d573-83b3-5d2a-bc49-832d6f839f80": {
       "checked_at": "2026-12-06T11:17:51.670047+00:00",
       "identity": {
@@ -903,6 +979,26 @@
         "verified_date": null
       },
       "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "4ddceb0c-9f4d-5637-9063-1f2adf350b65": {
+      "checked_at": "2026-12-06T11:34:22.187364+00:00",
+      "identity": {
+        "artist": "Various Artists",
+        "artist_ids": [
+          "89ad4ac3-39f7-470e-963a-56509c546377"
+        ],
+        "candidate_dates": [
+          "2026-12-06"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Generacja JAZZ 2.0",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "843c3895-717d-429f-b91a-9f38f73a78a1",
         "status": "artist_unresolved"
       }
     },

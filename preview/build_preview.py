@@ -150,11 +150,34 @@ def reject_upcoming_identity_loss(rows, previous_rows, export, today, presentati
         raise ValueError("Preview lost an upcoming release identity: " + identifier)
 
 
-def group_indistinguishable(rows, export, separate=()):
+def group_indistinguishable(rows, export, separate=(), reviewed_groups=()):
     """Group identical public presentations without merging backend records."""
     backend = {r["id"]: r for r in export["releases"]}
+    visible = {r["id"]: r for r in rows}
+    aliases = {}
+    used = set()
+    for group in reviewed_groups:
+        if (not isinstance(group, list) or len(group) < 2 or any(not isinstance(x, str) or not x for x in group)
+                or len(set(group)) != len(group) or set(group) & (used | set(separate))):
+            raise ValueError("Invalid reviewed presentation group")
+        used.update(group)
+        members = sorted((visible[x] for x in group if x in visible), key=lambda r: r["id"])
+        if len(members) < 2:
+            continue
+        first = members[0]
+        signature = {k: v for k, v in first.items() if k != "id"}
+        basis = backend[first["id"]]
+        for row in members[1:]:
+            record = backend[row["id"]]
+            if ({k: v for k, v in row.items() if k != "id"} != signature or
+                    record["release_type"] != basis["release_type"] or record["edition"] != basis["edition"] or
+                    sorted(record.get("catalogue_numbers") or []) != sorted(basis.get("catalogue_numbers") or [])):
+                raise ValueError("Reviewed group contains conflicting presentation or edition")
+            aliases[row["id"]] = first["id"]
     groups = {}
     for row in rows:
+        if row["id"] in used:
+            continue
         record = backend[row["id"]]
         ids = record.get("artist_ids") or []
         if len(ids) != 1 or ids[0] == VARIOUS_ARTISTS or row["id"] in separate:
@@ -163,7 +186,6 @@ def group_indistinguishable(rows, export, separate=()):
                row["date"], record["release_type"], record["edition"],
                tuple(sorted(record.get("catalogue_numbers") or [])))
         groups.setdefault(key, []).append(row)
-    aliases = {}
     for members in groups.values():
         if len(members) < 2:
             continue
@@ -177,7 +199,7 @@ def group_indistinguishable(rows, export, separate=()):
     return [row for row in rows if row["id"] not in aliases], aliases
 
 
-def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, separate=()):
+def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, separate=(), reviewed_groups=()):
     bundle = Path(bundle)
     generation = (bundle / "CURRENT").read_text().strip()
     if not re.fullmatch(r"[a-f0-9]{64}", generation):
@@ -219,7 +241,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
                      "source": "", "source_url": "",
                      "date_verified": False})
     rows.sort(key=lambda r: (r["date"], r["artist"].casefold(), r["title"].casefold(), r["id"]))
-    rows, presentation_aliases = group_indistinguishable(rows, export, separate)
+    rows, presentation_aliases = group_indistinguishable(rows, export, separate, reviewed_groups)
     if not rows:
         raise ValueError("Refusing empty preview publication")
     output = Path(output)
@@ -283,6 +305,6 @@ if __name__ == "__main__":
     mappings = validate_label_mappings(json.loads(Path(args.label_mappings).read_text()))
     eye = json.loads(Path(args.electric_eye_cache).read_text())
     policy = json.loads(Path(args.presentation_policy).read_text())
-    if not isinstance(policy, dict) or set(policy) != {"schema_version", "separate"} or policy["schema_version"] != 1 or not isinstance(policy["separate"], list) or any(not isinstance(x, str) or not x for x in policy["separate"]):
+    if not isinstance(policy, dict) or set(policy) - {"schema_version", "separate", "groups"} or policy.get("schema_version") != 1 or not isinstance(policy.get("separate"), list) or any(not isinstance(x, str) or not x for x in policy["separate"]) or not isinstance(policy.get("groups", []), list):
         raise ValueError("Invalid presentation policy")
-    build(args.bundle, args.output, cache, genre_cache, mappings, eye, set(policy["separate"]))
+    build(args.bundle, args.output, cache, genre_cache, mappings, eye, set(policy["separate"]), policy.get("groups", []))

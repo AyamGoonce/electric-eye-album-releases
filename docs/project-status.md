@@ -1,5 +1,16 @@
 # Project status
 
+## Reviewed presentation groups (2026-12-06)
+
+Explicit presentation groups now support manually reviewed duplicates without
+requiring artist IDs. They remain reversible aliases and fail closed unless
+all visible metadata, release type, edition and catalogue numbers agree;
+separation overrides cannot overlap a group. Backend records remain intact.
+The Helpers regression and conflicting-group cases are tested. Full local
+suite: 261 tests. Hosted validation of the private-state transport passed in
+runs 47678855905 and 47678855880; the private-state rehearsal has not been run
+because repository credentials and retention permission are not configured.
+
 ## Private-state transport and latest preview (2026-12-06)
 
 `engine.github_state` implements authenticated GitHub private draft-release

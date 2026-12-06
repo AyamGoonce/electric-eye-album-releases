@@ -272,9 +272,12 @@ reviewed authoritative-identity merge to consolidate them. `auto` restores
 normal editorial assessment; `include` and `exclude` are explicit owner
 decisions and do not claim independent date verification. The isolated preview
 accepts owner-authored albums without MusicBrainz IDs, and excludes explicit
-manual exclusions. Provider URLs and provider identity verification, general
-duplicate-group controls and protected field-level conflict resolution are
-not yet implemented in this interface. The standard runtime caches supplied
+manual exclusions. `preview/presentation-policy.json` accepts optional
+`groups`, a list of lists of reviewed release IDs, as well as `separate` IDs.
+Groups are reversible presentation-only aliases and require identical visible
+metadata, release type, edition and catalogue numbers; conflicting records
+fail closed. Provider URLs and provider identity verification and protected
+field-level conflict resolution are not yet implemented in this interface. The standard runtime caches supplied
 to the command must be the current ones; a guard refuses promotion if unrelated
 genres, genre evidence, labels, artwork, Apple data or artist links disappear.
 

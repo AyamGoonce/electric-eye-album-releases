@@ -7,6 +7,19 @@ from preview.build_preview import build, public_metadata, reject_metadata_loss, 
 
 
 class PreviewProjectionTests(unittest.TestCase):
+    def test_reviewed_group_supports_manual_identity_and_rejects_conflict(self):
+        row = {"artist": "Small Band", "title": "Album", "date": "2027-01-01", "genres": [], "labels": [], "artwork_url": None}
+        rows = [dict(row, id="one"), dict(row, id="two")]
+        export = {"releases": [{"id": i, "artist_ids": [], "release_type": "album", "edition": "original", "catalogue_numbers": []} for i in ("one", "two")]}
+        output, aliases = group_indistinguishable(rows, export, reviewed_groups=[["one", "two"]])
+        self.assertEqual(len(output), 1)
+        self.assertEqual(aliases, {"two": "one"})
+        with self.assertRaisesRegex(ValueError, "Invalid reviewed"):
+            group_indistinguishable(rows, export, separate={"one"}, reviewed_groups=[["one", "two"]])
+        rows[1]["title"] = "Different edition"
+        with self.assertRaisesRegex(ValueError, "conflicting"):
+            group_indistinguishable(rows, export, reviewed_groups=[["one", "two"]])
+
     def test_artist_crosswalk_works_without_album_and_rejects_conflict(self):
         release = {"id": "one", "artist_ids": ["id"]}
         apple = {"wikidata_artists": {"id": {"entity": "Q42", "artist_id": 123}}}

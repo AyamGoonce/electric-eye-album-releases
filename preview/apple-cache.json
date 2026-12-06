@@ -1,5 +1,9 @@
 {
   "artists": {
+    "01ffb2fb-566e-400e-91fb-905b3d86ba4b": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:42:12.008719+00:00"
+    },
     "0af8e986-fd90-485e-9a78-7f987d74fc3f": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:38:55.658859+00:00"
@@ -8,9 +12,17 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:19:42.042640+00:00"
     },
+    "1a30328b-20b2-48bd-8e56-2884d3b040c0": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:42:12.008719+00:00"
+    },
     "1a9698b0-618a-4164-87cc-d80331539cac": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:20:56.690416+00:00"
+    },
+    "1b6768a9-c6ee-4db0-93c2-14195b3cc50f": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:42:12.008719+00:00"
     },
     "23caeef7-b9c1-48aa-9fdb-5ac41dbe8c99": {
       "artist_id": null,
@@ -59,6 +71,10 @@
     "67c72e4e-8940-4b6c-bb44-74fbbffc7a01": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:20:56.690416+00:00"
+    },
+    "6bb86e57-5e85-4669-9d64-210a755a8900": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:42:12.008719+00:00"
     },
     "70913556-e3d3-456c-b1e4-5a08493c6871": {
       "artist_id": null,
@@ -427,6 +443,38 @@
         "edition": "original",
         "release_type": "album",
         "title": "Das Herz ist schwer",
+        "verified_date": null
+      }
+    },
+    "bb5661af-6ca3-56a3-a1a2-31be6ad0df84": {
+      "checked_at": "2026-12-06T11:42:12.008719+00:00",
+      "identity": {
+        "artist": "Jude Kerr",
+        "artist_ids": [
+          "7598f546-01c8-4c84-94a8-2b0b9b62b912"
+        ],
+        "candidate_dates": [
+          "2026-12-18"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "The Flower Girl",
+        "verified_date": null
+      }
+    },
+    "c50c4a42-56f1-5cff-8e47-5fd66f7ef076": {
+      "checked_at": "2026-12-06T11:42:12.008719+00:00",
+      "identity": {
+        "artist": "Jonathan Kershaw",
+        "artist_ids": [
+          "01ffb2fb-566e-400e-91fb-905b3d86ba4b"
+        ],
+        "candidate_dates": [
+          "2026-12-08"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Dark Tales",
         "verified_date": null
       }
     }
@@ -1670,6 +1718,69 @@
       },
       "result": {
         "release_group_checked": "3603558b-e6a9-4f05-91ac-f460e4a18dee",
+        "status": "artist_unresolved"
+      }
+    },
+    "c16da2a6-7c18-5150-a938-0762b08f306e": {
+      "checked_at": "2026-12-06T11:42:12.008719+00:00",
+      "identity": {
+        "artist": "Hollow Front",
+        "artist_ids": [
+          "6bb86e57-5e85-4669-9d64-210a755a8900"
+        ],
+        "candidate_dates": [
+          "2026-12-12"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "No Love Without Despair",
+        "verified_date": null
+      },
+      "result": {
+        "relation_parser_version": 2,
+        "release_group_checked": "494c0c96-6289-4dd9-867d-7d2deeff4ad3",
+        "status": "artist_unresolved"
+      }
+    },
+    "c3163beb-4891-5c7c-9cd5-5c2b87f87dea": {
+      "checked_at": "2026-12-06T11:42:12.008719+00:00",
+      "identity": {
+        "artist": "Wayne Stevenson",
+        "artist_ids": [
+          "1a30328b-20b2-48bd-8e56-2884d3b040c0"
+        ],
+        "candidate_dates": [
+          "2026-12-18"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Saltwater and Gold",
+        "verified_date": null
+      },
+      "result": {
+        "relation_parser_version": 2,
+        "release_group_checked": "65b661f5-7f7f-4663-8017-f4485edab3f8",
+        "status": "artist_unresolved"
+      }
+    },
+    "c852bdc0-f290-5bdb-b898-a875f728a0d3": {
+      "checked_at": "2026-12-06T11:42:12.008719+00:00",
+      "identity": {
+        "artist": "Dreamer",
+        "artist_ids": [
+          "1b6768a9-c6ee-4db0-93c2-14195b3cc50f"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Autogenesis",
+        "verified_date": null
+      },
+      "result": {
+        "relation_parser_version": 2,
+        "release_group_checked": "6a255b05-3ff1-46c0-aa8f-2552cb2f48a0",
         "status": "artist_unresolved"
       }
     }

@@ -1,5 +1,17 @@
 # Project status
 
+## Published isolated preview and rollback (2026-12-06)
+
+Hosted preview run 47644286015 published the newer checkpoint: 119 releases,
+67 with label names, four with reviewed official label links, and 17 with
+Wikidata-backed artist-level genres. Artwork, Apple album links and artist
+links remain at zero. Explicit test-preview rollback now verifies both current
+and target checksums, requires the expected current asset, rejects unsafe
+source-bearing legacy payloads, and atomically changes only the pointer. The
+rollback path is regression-tested locally; it has not been exercised against
+the live test branch. Persistent production state, wider cleared discovery,
+Apple linking, artwork and genre coverage remain outstanding.
+
 ## Fresh retained-mode hosted checkpoint (2026-12-06)
 
 Manual run 47643849293 restored the earlier runtime bundle, collected sources,

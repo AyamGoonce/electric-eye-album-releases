@@ -1,5 +1,26 @@
 # Project status
 
+## Private-state transport and latest preview (2026-12-06)
+
+`engine.github_state` implements authenticated GitHub private draft-release
+assets, private-visibility checks, content-SHA guarded pointer updates with
+unique revisions, checksum/inner-bundle verification, three referenced
+generations, rollback and independent-directory recovery. Simulated tests
+exercise stale writers, interrupted promotion/upload, corrupted data,
+private/permission checks and retained-generation pruning. The manual-only
+`private-state-rehearsal.yml` has a separate fresh-runner recovery job. This
+has not been exercised against GitHub: owner setup and explicit source-retention
+permission are still required. Failed uploads or ambiguous errors can leave
+orphan draft releases; automatic orphan pruning is intentionally absent.
+
+Hosted preview 47678298730 checksum-verifies 417 presentations, 120 artist
+genre rows, 41 album/artwork rows, 84 artist links including six Electric Eye
+links, 67 label-name rows and one Helpers Street Boys presentation. The
+preview queue contains 118 resolved and 279 processed-but-unresolved artists.
+Full suite: 260 tests. Manual intake remains partial (no verified provider URL
+entry or generic grouping controls); the queue is Wikidata-only and not yet
+scheduled independently of expiring runtime seeds. No production activation.
+
 ## Manual release entry and hosted queue (2026-12-06)
 
 Run 47677762467 published a checksum-verified 417-row isolated preview with

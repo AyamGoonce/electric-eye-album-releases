@@ -1,4 +1,4 @@
-# Private runtime-state deployment plan (not yet implemented)
+# Private runtime-state transport and deployment
 
 The album repository is public. Do not copy its complete runtime bundle into a
 public branch: the bundle contains retained source evidence whose redistribution
@@ -7,15 +7,30 @@ rights to store source data with GitHub; audit each source's retention terms
 before uploading it. Keep excluded research data separate if permission is not
 established.
 
-## Proposed architecture
+## Implemented transport
+
+`engine.github_state` and `engine.remote_state` implement private GitHub
+release-asset transport, read-back and inner bundle verification, a guarded
+contents-API pointer with a unique revision, three referenced generations,
+rollback and fresh-directory recovery. Successful promotions attempt to delete
+the displaced draft release. Partial uploads, ambiguous API failures and
+failed deletion can leave unreferenced drafts: automatic orphan cleanup is
+deliberately absent because an upload may still belong to a concurrent writer.
+Inspect and clean orphan drafts only after confirming no writers are active.
+No live private repository has been configured or tested; a passing simulation
+does not establish GitHub permission, retention rights, network behavior or
+hosted independent recovery. GitHub does not atomically couple repository
+visibility to asset upload: keep the dedicated repository private and restrict
+who can change its settings throughout every run.
 
 - Use a dedicated **private** GitHub repository owned by the project owner;
   check repository visibility through GitHub's authenticated API before every
   upload and download, and fail closed if it is public or cannot be verified.
-- Store each verified runtime bundle as an immutable, checksum-named release
-  asset. A small versioned pointer in a dedicated state branch records its
-  digest and previous generations. Commit and push pointer updates as normal
-  fast-forward commits; reject a stale writer rather than force-pushing.
+- Store each verified runtime bundle as an immutable, checksum-named draft
+  release asset. A small pointer in the private repository's default branch
+  records its digest and previous generations. Contents-API blob-SHA
+  compare-and-swap and a fresh pointer revision reject stale writers, including
+  a pointer that changes away and back.
 - Upload and independently download/verify the candidate bundle before
   advancing the pointer. Serialize workflows using a single concurrency group.
   Retain the current and at least two previous verified generations. Prune
@@ -27,16 +42,23 @@ established.
   A Git branch containing successive full bundles is unsuitable for bounded
   retention because deleting files does not remove blobs from Git history.
 
-## Minimal owner setup when implementation is ready
+## Minimal owner setup
 
-1. Create a private, dedicated state repository and provide its `owner/name`.
-2. Provide a fine-grained credential scoped only to that repository, with the
-   minimum contents/release permissions needed to read and publish state, as a
-   GitHub Actions secret in the album repository. Never paste the credential in
-   a chat, file, command line, log or public repository.
-3. Confirm that retained source evidence may be stored privately with GitHub,
-   or identify sources to exclude from remote snapshots.
+1. Create and initialize a dedicated **private** GitHub repository and supply
+   its `owner/name` as the workflow input. Do not change its visibility.
+2. Create a fine-grained token scoped only to that repository, with repository
+   **Contents: read and write** and mandatory **Metadata: read**. Store it as
+   `EE_PRIVATE_STATE_TOKEN` in the album repository's Actions secrets. Never
+   paste it in chat, a file, command line, log or public repository. Restrict
+   who can run workflows and change secrets/settings.
+3. Confirm that every retained source permits private storage with GitHub, or
+   remove non-permitted evidence before capture. The private repo alone does
+   not grant those rights. Once confirmed, dispatch `Private runtime state
+   rehearsal` with the private repository name, a still-available successful
+   runtime-shadow seed run ID, and the explicit retention confirmation. The
+   second job independently downloads and validates the bundle on a fresh
+   runner; neither job publishes runtime data as a public artifact.
 
-The transport, retention automation, secret configuration and independent
-fresh-runner recovery have **not** been implemented or demonstrated. This
-document is a design and setup handoff, not a production-readiness claim.
+Secret configuration, source-retention permission and actual fresh-runner
+recovery are still unverified. Production remains inactive. The rehearsal is
+manual; it is not yet a scheduled durable-runtime maintenance pipeline.

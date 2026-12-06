@@ -1,0 +1,70 @@
+name: Private runtime state rehearsal
+on:
+  workflow_dispatch:
+    inputs:
+      state_repository:
+        description: Dedicated private owner/name repository
+        required: true
+        type: string
+      seed_run_id:
+        description: Successful runtime-state-shadow run ID
+        required: true
+        type: string
+      retention_permission_confirmed:
+        description: Source-retention permission for this private GitHub repository is confirmed
+        required: true
+        type: boolean
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: electric-eye-private-runtime-state
+  cancel-in-progress: false
+jobs:
+  upload:
+    if: inputs.retention_permission_confirmed
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Fetch and verify existing runtime seed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SEED_RUN_ID: ${{ inputs.seed_run_id }}
+        run: |
+          [[ "$SEED_RUN_ID" =~ ^[0-9]+$ ]]
+          test "$(gh run view "$SEED_RUN_ID" --json conclusion --jq .conclusion)" = success
+          gh run download "$SEED_RUN_ID" --name runtime-state-shadow --dir "$RUNNER_TEMP/runtime-state"
+          generation="$(tr -d '\n' < "$RUNNER_TEMP/runtime-state/CURRENT")"
+          python -m engine.runtime_bundle verify --bundle-root "$RUNNER_TEMP/runtime-state" --generation "$generation"
+      - name: Publish verified private generation
+        env:
+          EE_STATE_TOKEN: ${{ secrets.EE_PRIVATE_STATE_TOKEN }}
+          EE_STATE_RETENTION_APPROVED: '1'
+          STATE_REPOSITORY: ${{ inputs.state_repository }}
+        run: |
+          generation="$(tr -d '\n' < "$RUNNER_TEMP/runtime-state/CURRENT")"
+          version="$(python -m engine.github_state status --repository "$STATE_REPOSITORY" | jq -r '.version // "absent"')"
+          python -m engine.github_state publish --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/runtime-state" --generation "$generation" --expected-version "$version"
+  fresh_runner_recovery:
+    needs: upload
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Recover and independently verify private state
+        env:
+          EE_STATE_TOKEN: ${{ secrets.EE_PRIVATE_STATE_TOKEN }}
+          EE_STATE_RETENTION_APPROVED: '1'
+          STATE_REPOSITORY: ${{ inputs.state_repository }}
+        run: |
+          python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/recovered-bundles" > "$RUNNER_TEMP/recovered-manifest.json"
+          generation="$(jq -er .generation "$RUNNER_TEMP/recovered-manifest.json")"
+          python -m engine.runtime_bundle restore --bundle-root "$RUNNER_TEMP/recovered-bundles" --generation "$generation" --destination "$RUNNER_TEMP/recovered-state"
+          python -m engine.diagnostics --checkpoint-root "$RUNNER_TEMP/recovered-state/checkpoint"

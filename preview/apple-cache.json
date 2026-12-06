@@ -1664,6 +1664,86 @@
       },
       "status": "verified"
     },
+    "eeeee6b6-9167-59c5-bddf-baada9d85e9f": {
+      "checked_at": "2026-12-06T17:18:38.107284+00:00",
+      "identity": {
+        "artist": "The Chats",
+        "artist_ids": [
+          "aafe3816-2d68-4528-adda-d68514c940d4"
+        ],
+        "candidate_dates": [
+          "2027-03-05"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Half Cut",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "incorrect_artist": 3
+      },
+      "status": "rejected"
+    },
+    "f0165b82-6ddf-53d8-9c44-c3248a83d399": {
+      "checked_at": "2026-12-06T17:18:38.107284+00:00",
+      "identity": {
+        "artist": "George FitzGerald",
+        "artist_ids": [
+          "ffa167fb-530d-4a46-8874-8511e39a9f57"
+        ],
+        "candidate_dates": [
+          "2027-02-12"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Lima Romeo",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "eligible": 1
+      },
+      "status": "verified"
+    },
+    "f4038a64-dbab-58db-9b74-3796ebe312ef": {
+      "checked_at": "2026-12-06T17:18:38.107284+00:00",
+      "identity": {
+        "artist": "James Marriott",
+        "artist_ids": [
+          "afe148c6-63ed-43c7-9db1-36fb7c87a44f"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Warning Signs",
+        "verified_date": null
+      },
+      "rejection_counts": {},
+      "status": "absent"
+    },
+    "fb5d3647-9198-541e-9be3-bb0a6b64318e": {
+      "checked_at": "2026-12-06T17:18:38.107284+00:00",
+      "identity": {
+        "artist": "One Step Closer",
+        "artist_ids": [
+          "7c77c0e1-cfae-444c-9ea1-28557322a78d"
+        ],
+        "candidate_dates": [
+          "2027-02-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Zero",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "eligible": 1,
+        "incorrect_artist": 25,
+        "title_variation": 1
+      },
+      "status": "verified"
+    },
     "fd541b8f-82c7-550a-970f-c48d91ee512a": {
       "checked_at": "2026-12-06T12:27:40.919214+00:00",
       "identity": {
@@ -4506,6 +4586,62 @@
         "status": "verified",
         "storefront": "fr",
         "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q15044932"
+      }
+    },
+    "f0165b82-6ddf-53d8-9c44-c3248a83d399": {
+      "checked_at": "2026-12-06T17:18:38.107284+00:00",
+      "identity": {
+        "artist": "George FitzGerald",
+        "artist_ids": [
+          "ffa167fb-530d-4a46-8874-8511e39a9f57"
+        ],
+        "candidate_dates": [
+          "2027-02-12"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Lima Romeo",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6816080036,
+        "album_url": "https://music.apple.com/fr/album/lima-romeo/6816080036?uo=4&l=en&at=1010lScn",
+        "artist_id": 448686597,
+        "artist_url": "https://music.apple.com/fr/artist/george-fitzgerald/448686597?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b6/5c/88/b65c88f7-1b96-b975-3647-2db009181697/887828058969.png/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q20707121"
+      }
+    },
+    "fb5d3647-9198-541e-9be3-bb0a6b64318e": {
+      "checked_at": "2026-12-06T17:18:38.107284+00:00",
+      "identity": {
+        "artist": "One Step Closer",
+        "artist_ids": [
+          "7c77c0e1-cfae-444c-9ea1-28557322a78d"
+        ],
+        "candidate_dates": [
+          "2027-02-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Zero",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6817007605,
+        "album_url": "https://music.apple.com/fr/album/zero/6817007605?uo=4&l=en&at=1010lScn",
+        "artist_id": 278131868,
+        "artist_url": "https://music.apple.com/fr/artist/one-step-closer/278131868?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/00/2b/0b/002b0b6b-512b-09ad-484a-984bf65da590/69060.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q110938205"
       }
     },
     "fd541b8f-82c7-550a-970f-c48d91ee512a": {

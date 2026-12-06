@@ -77,7 +77,7 @@ class AdapterTests(unittest.TestCase):
                               observed_at="2027-01-01T00:00:00+00:00")["listenbrainz"](source)
         self.assertEqual(len(urls),1)
         self.assertIn("release_date=2027-01-01",urls[0])
-        self.assertIn("days=30",urls[0])
+        self.assertIn("days=90",urls[0])
         self.assertEqual(result["rows"][0]["provider"],"ListenBrainz")
         self.assertEqual(result["rows"][0]["evidence_type"],"open_metadata")
 

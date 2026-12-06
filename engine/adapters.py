@@ -232,7 +232,7 @@ def build_adapters(*, read, pause, expired=lambda: False,
 
     def listenbrainz(source):
         endpoint = source["audit"]["endpoint"]
-        query = urlencode({"release_date": today.isoformat(), "days": 30,
+        query = urlencode({"release_date": today.isoformat(), "days": 90,
                            "past": "false", "future": "true",
                            "sort": "release_date"})
         payload = json.loads(read(endpoint + "?" + query))

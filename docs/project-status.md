@@ -1,5 +1,18 @@
 # Project status
 
+## ListenBrainz 90-day comparative probe (2026-12-06)
+
+A single 90-day request took 0.94 seconds and returned 306,729 bytes: 708 raw
+rows, 71 with secondary release types, and 418 distinct eligible primary
+album groups with full dates. Of those, 120 fell within 30 days and 298
+beyond; month counts were 101 December, 177 January, 126 February and 14
+March. These are discovery candidates, not a measured increase in the public
+inventory: overlap with retained releases, editions, date accuracy and
+editorial relevance require reconciliation. Only sparse unverified source
+tags mapped to the genre taxonomy. The adapter now requests the documented
+90-day maximum with the existing parser, duplicate checks and retention rules;
+its effect on the published preview remains to be measured in a fresh run.
+
 ## Standard export Wikidata evidence (2026-12-06)
 
 Cached Wikidata artist styles now enter the normal inventory assessment,

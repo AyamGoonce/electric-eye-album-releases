@@ -1,5 +1,172 @@
 {
-  "schema_version": 1,
-  "records": {},
-  "failures": {}
+  "failures": {
+    "05d0d9c6-c0e7-5fdf-9263-5dd244c472f9": {
+      "checked_at": "2026-12-06T11:11:30.516542+00:00",
+      "identity": {
+        "artist": "ShyScarf",
+        "artist_ids": [
+          "58183098-12ed-4624-87c3-6974db326416"
+        ],
+        "candidate_dates": [
+          "2026-12-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "The Forgotten Score And 5 Years Ago, Pt. 2",
+        "verified_date": null
+      }
+    },
+    "090fbd06-7839-5998-a222-e3a642f1b73e": {
+      "checked_at": "2026-12-06T11:11:30.516542+00:00",
+      "identity": {
+        "artist": "Void Sector Zero",
+        "artist_ids": [
+          "c42de87c-8f8f-4dcc-ae57-0164f40cdda1"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Dead Space Enigma",
+        "verified_date": null
+      }
+    }
+  },
+  "records": {
+    "03a4890f-98e9-528f-95bc-0792494469c0": {
+      "checked_at": "2026-12-06T11:11:30.516542+00:00",
+      "identity": {
+        "artist": "Ancestral Maloence",
+        "artist_ids": [
+          "0cedb1b8-9c7e-45d5-8836-52550daf07ab"
+        ],
+        "candidate_dates": [
+          "2027-01-02"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Ancestral Maloence",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "060af248-69b9-5832-9945-c33d4576ebf0": {
+      "checked_at": "2026-12-06T11:11:30.516542+00:00",
+      "identity": {
+        "artist": "Los Cruzados",
+        "artist_ids": [
+          "8f1d474b-866e-496d-847c-8f8401c53708"
+        ],
+        "candidate_dates": [
+          "2027-01-02"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "La Estación de Mi Locura",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "083258a8-3d24-5768-bb08-4a845ce01f9f": {
+      "checked_at": "2026-12-06T11:11:30.516542+00:00",
+      "identity": {
+        "artist": "Wings of Desire",
+        "artist_ids": [
+          "e903df20-47a9-40b4-b5f0-4696e580c82e"
+        ],
+        "candidate_dates": [
+          "2026-12-09"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Stand Still Like the Hummingbird",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "08698a11-7bbe-5661-bd4f-83d63a9cad5a": {
+      "checked_at": "2026-12-06T11:11:30.516542+00:00",
+      "identity": {
+        "artist": "Vexagon",
+        "artist_ids": [
+          "33a4a8b8-38db-4bda-8b54-11c062d51e3a"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Children Without a God",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "0a7ed16d-719d-585a-b9bb-5ea457e5fd1b": {
+      "checked_at": "2026-12-06T11:11:30.516542+00:00",
+      "identity": {
+        "artist": "Raven Hale",
+        "artist_ids": [
+          "fc64e6bb-e63a-44a3-9bf4-adbee03d2967"
+        ],
+        "candidate_dates": [
+          "2026-12-31"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Grau",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "0ac9ee24-999a-5da6-bb77-f7ff3bb29889": {
+      "checked_at": "2026-12-06T11:11:30.516542+00:00",
+      "identity": {
+        "artist": "Bren.d.o",
+        "artist_ids": [
+          "dc8c5f24-84fd-4aa7-9ff2-3bf0cda8b62d"
+        ],
+        "candidate_dates": [
+          "2027-01-01"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "The Corner",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "0b02bed3-3331-58b7-add9-685ff0eced9c": {
+      "checked_at": "2026-12-06T11:11:30.516542+00:00",
+      "identity": {
+        "artist": "Mattoo",
+        "artist_ids": [
+          "5c73e423-e132-40c5-9688-4c6ee9f28ce4"
+        ],
+        "candidate_dates": [
+          "2026-12-18"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Why",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    }
+  },
+  "schema_version": 1
 }

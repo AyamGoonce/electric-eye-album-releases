@@ -22,6 +22,16 @@
       "canonical_name": "Room40",
       "aliases": [],
       "official_label_url": "https://room40.org/"
+    },
+    "season-of-mist": {
+      "canonical_name": "Season of Mist",
+      "aliases": [],
+      "official_label_url": "https://www.season-of-mist.com/"
+    },
+    "memphis-industries": {
+      "canonical_name": "Memphis Industries",
+      "aliases": [],
+      "official_label_url": "https://www.memphis-industries.com/"
     }
   }
 }

@@ -1,5 +1,27 @@
 # Project status
 
+## Metadata audit and label-site mappings (2026-12-06)
+
+Registry: 138 sources, comprising 58 adapter-tested, five shadow-validated,
+52 pending, 20 manual-only and three blocked; 63 have adapters. Apple cache:
+12 verified releases, 71 unresolved legacy artist records, 40 Wikidata
+crosswalks without an Apple artist ID and 25 with one; direct attempts include
+12 verified, nine rejected and six absent. Five bounded French Apple searches
+for releases lacking a crosswalk took 14.3 seconds and returned no result
+meeting existing strict album matching even under a hypothetical candidate
+artist ID; no uncorroborated results were promoted. This small sample does not
+establish which individual matching requirement failed.
+
+MusicBrainz's published license distinguishes CC0 core data from supplementary
+noncommercial/share-alike data; its genre-entity assignments use user tags.
+Those genre assignments remain excluded from public commercial preview pending
+clearance. Two reviewed entity-level official URL mappings, Season of Mist and
+Memphis Industries, have been added using their own sites; mapping a URL never
+establishes a label assignment. Thirty Tigers describes itself as a
+distribution/label-services business; its existing attribution requires
+separate review rather than assuming it is a record label. Private durable
+state and recovery remain unimplemented.
+
 ## Latest renderer and editorial checkpoint (2026-12-06)
 
 Isolated preview run 47651643289 succeeded and its pointer checksum was

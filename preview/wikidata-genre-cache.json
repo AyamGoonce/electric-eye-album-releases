@@ -6,6 +6,72 @@
       "labels": [],
       "status": "not_found"
     },
+    "03098741-08b3-4dd7-b3f6-1b0bfa2c879c": {
+      "checked_at": "2026-12-06T12:25:56.001757+00:00",
+      "entity": "https://www.wikidata.org/entity/Q1091146",
+      "labels": [
+        "electronica",
+        "post-punk",
+        "post-rock"
+      ],
+      "status": "matched"
+    },
+    "0399582e-6437-4f23-a684-5707d92b32d9": {
+      "checked_at": "2026-12-06T12:25:56.001757+00:00",
+      "entity": "https://www.wikidata.org/entity/Q66793591",
+      "labels": [],
+      "status": "matched"
+    },
+    "03c2e506-e8bb-4bd6-9693-5aa97c8eea1c": {
+      "checked_at": "2026-12-06T12:25:56.001757+00:00",
+      "entity": "https://www.wikidata.org/entity/Q500492",
+      "labels": [
+        "alternative rock"
+      ],
+      "status": "matched"
+    },
+    "042c707d-75f5-4236-8ac0-24bad9ebbe9e": {
+      "checked_at": "2026-12-06T12:25:56.001757+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "042f03ce-bf49-4626-ab2f-ba8ae81faec3": {
+      "checked_at": "2026-12-06T12:25:56.001757+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "06382766-3bf9-43f1-a10f-26d43196ad08": {
+      "checked_at": "2026-12-06T12:25:58.217540+00:00",
+      "entity": "https://www.wikidata.org/entity/Q640008",
+      "labels": [],
+      "status": "matched"
+    },
+    "06aeaca5-c65b-46df-ac4d-fe8820ddcf8e": {
+      "checked_at": "2026-12-06T12:25:58.217540+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "072ad9d4-009d-43f8-97ac-17327821557c": {
+      "checked_at": "2026-12-06T12:25:58.217540+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "07879d35-c1af-4455-907f-49d7a835c224": {
+      "checked_at": "2026-12-06T12:25:58.217540+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "07c97ff1-12ea-4801-95c0-c5dc5f91c7b9": {
+      "checked_at": "2026-12-06T12:25:58.217540+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "094825f4-824e-4ab9-9739-75b3d2328509": {
       "checked_at": "2026-12-06T11:18:24.140270+00:00",
       "entity": "https://www.wikidata.org/entity/Q5432821",
@@ -26,8 +92,36 @@
       "labels": [],
       "status": "not_found"
     },
+    "0b426ef7-ea85-495e-8790-f5d6976731ee": {
+      "checked_at": "2026-12-06T12:26:00.342299+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "0cdb0359-5698-487d-9aae-a25fb4dcdc4d": {
+      "checked_at": "2026-12-06T12:26:00.342299+00:00",
+      "entity": "https://www.wikidata.org/entity/Q578376",
+      "labels": [
+        "blues rock",
+        "hard rock",
+        "stoner rock"
+      ],
+      "status": "matched"
+    },
     "0cedb1b8-9c7e-45d5-8836-52550daf07ab": {
       "checked_at": "2026-12-06T11:18:24.140270+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "0debb7d2-a090-478c-a099-24381640613b": {
+      "checked_at": "2026-12-06T12:26:00.342299+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "0ee5c6f2-0be1-4695-ad9a-42ca4addcf2d": {
+      "checked_at": "2026-12-06T12:26:00.342299+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"
@@ -37,6 +131,12 @@
       "entity": null,
       "labels": [],
       "status": "not_found"
+    },
+    "0fbad259-8ff2-41d7-b139-ed3ecef46dc5": {
+      "checked_at": "2026-12-06T12:26:00.342299+00:00",
+      "entity": "https://www.wikidata.org/entity/Q21013339",
+      "labels": [],
+      "status": "matched"
     },
     "112227ba-6b00-4886-815c-ffdbae24b6a2": {
       "checked_at": "2026-12-06T11:20:12.666549+00:00",

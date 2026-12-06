@@ -303,6 +303,40 @@
       },
       "status": "verified"
     },
+    "712da3f7-c6eb-53f3-a5bd-524fcf7b3510": {
+      "checked_at": "2026-12-06T12:26:00.633280+00:00",
+      "identity": {
+        "artist": "ShyScarf",
+        "artist_ids": [
+          "58183098-12ed-4624-87c3-6974db326416"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "The War: The Definitive Chronology",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
+    "8fae3762-6619-533e-a8cd-d90b4f9b1767": {
+      "checked_at": "2026-12-06T12:26:00.633280+00:00",
+      "identity": {
+        "artist": "Clutch",
+        "artist_ids": [
+          "0cdb0359-5698-487d-9aae-a25fb4dcdc4d"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Wasted Lands",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
     "94293637-30a8-5864-95c2-b9cd25c07c31": {
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "identity": {
@@ -336,6 +370,23 @@
         "verified_date": null
       },
       "status": "rejected"
+    },
+    "9952f490-1219-5697-b4c8-e377cf573f13": {
+      "checked_at": "2026-12-06T12:26:00.633280+00:00",
+      "identity": {
+        "artist": "ShyScarf",
+        "artist_ids": [
+          "58183098-12ed-4624-87c3-6974db326416"
+        ],
+        "candidate_dates": [
+          "2027-01-08"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "The Catalyst Collection",
+        "verified_date": null
+      },
+      "status": "absent"
     },
     "ae8e1398-5865-584c-8f61-c4a724662359": {
       "checked_at": "2026-12-06T12:18:28.600186+00:00",
@@ -388,6 +439,23 @@
       },
       "status": "rejected"
     },
+    "bbd5e044-a6c0-55e3-8118-bacef18ff0cc": {
+      "checked_at": "2026-12-06T12:26:00.633280+00:00",
+      "identity": {
+        "artist": "Inspiral Carpets",
+        "artist_ids": [
+          "03c2e506-e8bb-4bd6-9693-5aa97c8eea1c"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Burn Like The Sun",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
     "c16da2a6-7c18-5150-a938-0762b08f306e": {
       "checked_at": "2026-12-06T12:18:28.600186+00:00",
       "identity": {
@@ -404,6 +472,23 @@
         "verified_date": null
       },
       "status": "rejected"
+    },
+    "de687c65-3dbb-56e3-898a-d86e02fcec5a": {
+      "checked_at": "2026-12-06T12:26:00.633280+00:00",
+      "identity": {
+        "artist": "Sleeper",
+        "artist_ids": [
+          "06382766-3bf9-43f1-a10f-26d43196ad08"
+        ],
+        "candidate_dates": [
+          "2027-02-12"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "End Of The World",
+        "verified_date": null
+      },
+      "status": "verified"
     },
     "e50db0fe-aba9-5622-82e9-21cc2e87371e": {
       "checked_at": "2026-12-06T11:58:44.241171+00:00",
@@ -1769,6 +1854,34 @@
         "status": "artist_unresolved"
       }
     },
+    "8fae3762-6619-533e-a8cd-d90b4f9b1767": {
+      "checked_at": "2026-12-06T12:26:00.633280+00:00",
+      "identity": {
+        "artist": "Clutch",
+        "artist_ids": [
+          "0cdb0359-5698-487d-9aae-a25fb4dcdc4d"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Wasted Lands",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6800842734,
+        "album_url": "https://music.apple.com/fr/album/wasted-lands/6800842734?uo=4&l=en&at=1010lScn",
+        "artist_id": 154628,
+        "artist_url": "https://music.apple.com/fr/artist/clutch/154628?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7b/56/e6/7b56e681-5da4-0ac0-6de1-05ffa83f4069/850058296197.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q578376"
+      }
+    },
     "9405b62b-2f8c-5437-8e87-2f68095fea53": {
       "checked_at": "2026-12-06T11:27:12.139970+00:00",
       "identity": {
@@ -2097,6 +2210,34 @@
         "status": "artist_unresolved"
       }
     },
+    "bbd5e044-a6c0-55e3-8118-bacef18ff0cc": {
+      "checked_at": "2026-12-06T12:26:00.633280+00:00",
+      "identity": {
+        "artist": "Inspiral Carpets",
+        "artist_ids": [
+          "03c2e506-e8bb-4bd6-9693-5aa97c8eea1c"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Burn Like The Sun",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 1880353728,
+        "album_url": "https://music.apple.com/fr/album/burn-like-the-sun/1880353728?uo=4&l=en&at=1010lScn",
+        "artist_id": 19618282,
+        "artist_url": "https://music.apple.com/fr/artist/inspiral-carpets/19618282?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/96/1e/05/961e0593-8887-5aef-5aee-273cddd9a33e/cover.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q500492"
+      }
+    },
     "c16da2a6-7c18-5150-a938-0762b08f306e": {
       "checked_at": "2026-12-06T11:42:12.008719+00:00",
       "identity": {
@@ -2286,6 +2427,34 @@
         "status": "artist_unresolved"
       }
     },
+    "de687c65-3dbb-56e3-898a-d86e02fcec5a": {
+      "checked_at": "2026-12-06T12:26:00.633280+00:00",
+      "identity": {
+        "artist": "Sleeper",
+        "artist_ids": [
+          "06382766-3bf9-43f1-a10f-26d43196ad08"
+        ],
+        "candidate_dates": [
+          "2027-02-12"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "End Of The World",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6825858889,
+        "album_url": "https://music.apple.com/fr/album/end-of-the-world/6825858889?uo=4&l=en&at=1010lScn",
+        "artist_id": 1251660,
+        "artist_url": "https://music.apple.com/fr/artist/sleeper/1251660?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/eb/73/2d/eb732d52-d4f4-63ca-9768-101d4e115101/5053760162162_cover.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q640008"
+      }
+    },
     "e50db0fe-aba9-5622-82e9-21cc2e87371e": {
       "checked_at": "2026-12-06T11:58:44.241171+00:00",
       "identity": {
@@ -2317,10 +2486,40 @@
   },
   "schema_version": 1,
   "wikidata_artists": {
+    "03098741-08b3-4dd7-b3f6-1b0bfa2c879c": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:26:00.633280+00:00",
+      "entity": "Q1091146"
+    },
+    "0399582e-6437-4f23-a684-5707d92b32d9": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:26:00.633280+00:00",
+      "entity": "Q66793591"
+    },
+    "03c2e506-e8bb-4bd6-9693-5aa97c8eea1c": {
+      "artist_id": 19618282,
+      "checked_at": "2026-12-06T12:26:00.633280+00:00",
+      "entity": "Q500492"
+    },
+    "06382766-3bf9-43f1-a10f-26d43196ad08": {
+      "artist_id": 1251660,
+      "checked_at": "2026-12-06T12:26:00.633280+00:00",
+      "entity": "Q640008"
+    },
     "094825f4-824e-4ab9-9739-75b3d2328509": {
       "artist_id": null,
       "checked_at": "2026-12-06T12:18:28.600186+00:00",
       "entity": "Q5432821"
+    },
+    "0cdb0359-5698-487d-9aae-a25fb4dcdc4d": {
+      "artist_id": 154628,
+      "checked_at": "2026-12-06T12:26:00.633280+00:00",
+      "entity": "Q578376"
+    },
+    "0fbad259-8ff2-41d7-b139-ed3ecef46dc5": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T12:26:00.633280+00:00",
+      "entity": "Q21013339"
     },
     "14462bd2-b852-454f-a193-2ddb471dffe7": {
       "artist_id": 1353777585,

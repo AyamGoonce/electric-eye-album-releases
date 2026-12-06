@@ -6,8 +6,10 @@ from engine.merge_evidence_cache import merge
 class CacheMergeTests(unittest.TestCase):
     def test_electric_eye_bridge_merge_rejects_conflicting_identifiers(self):
         base = {"schema_version": 1, "source_revision": "a", "index_revision": "b", "artists": [{"name": "Band", "slug": "band", "musicbrainz_id": None}]}
-        incoming = {**base, "artists": [{"name": "Band", "slug": "band", "musicbrainz_id": "id", "identity_bridge": {"musicbrainz_id": "id"}}]}
-        self.assertEqual(merge(base, incoming, "electric-eye")["artists"][0]["musicbrainz_id"], "id")
+        incoming = {**base, "identity_attempts": {"id": {"status": "verified", "checked_at": "2026-01-01T00:00:00+00:00"}}, "artists": [{"name": "Band", "slug": "band", "musicbrainz_id": "id", "identity_bridge": {"musicbrainz_id": "id"}}]}
+        merged = merge(base, incoming, "electric-eye")
+        self.assertEqual(merged["artists"][0]["musicbrainz_id"], "id")
+        self.assertEqual(merged["identity_attempts"]["id"]["status"], "verified")
         base["artists"][0]["musicbrainz_id"] = "other"
         with self.assertRaisesRegex(ValueError, "Conflicting"):
             merge(base, incoming, "electric-eye")

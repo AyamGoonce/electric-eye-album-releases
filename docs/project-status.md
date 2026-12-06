@@ -1,5 +1,22 @@
 # Project status
 
+## Latest verified isolated payload (2026-12-06)
+
+Run 47674154190 published and checksum-verified 417 presentations from the
+418-release baseline, with the Helpers Street Boys alias group preserved.
+It has 66 artist-level genres (15.83%), no album-level genres, 67 label
+names, six official label URLs, 22 Apple album/artwork links, 45 Apple artist
+links and three Electric Eye artist links (Doro, Floor Jansen and Clutch).
+Artist-only Apple links are based on verified cached identifier crosswalks;
+French storefront availability has not been individually checked for every
+link. New genre and album coverage arose from the existing preview workflow.
+
+Electric Eye snapshot merges now retain timestamped negative/error identity
+attempts as well as positive bridges, preventing unnecessary retries after
+runtime restoration. Explicit source retention permission, private remote
+transport, remote retention and independent recovery remain open. Manual
+editorial ingestion and broader artist/genre orchestration remain open.
+
 ## Hosted crosswalk retention (2026-12-06)
 
 Run 47673973631 restored runtime state, merged the Electric Eye bridge cache,

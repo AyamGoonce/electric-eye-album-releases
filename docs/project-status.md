@@ -1,5 +1,31 @@
 # Project status
 
+## Latest isolated preview (2026-12-06)
+
+Run 47652675457 succeeded; its immutable asset and pointer checksum verified.
+It contains 418 releases, 44 artist-level genres (10.53%) and no album-level
+genres, 67 label names, six official label links, 13 verified Apple album
+links and artwork URLs, 12 Apple artist links and one Electric Eye artist
+link. The two new official label links come from reviewed entity mappings;
+the two additional genres and one Apple match came from the existing bounded
+preview workflow, not the five-query diagnostic sample below. The preview
+cache is newer than the runtime seed and must be merged in the next rebuild.
+
+## Source and private-state handoff (2026-12-06)
+
+The owner reports applying the test-page renderer correction; frontend and
+Apple presentation are owner-managed and were not re-audited this turn.
+MusicAvis says its feed derives from Wikipedia; its advertised feed's twelve
+dated entries were empty and covered today and past days only. It is not an
+independent corroborator or useful upcoming source in this sample. Its
+downstream reuse terms remain unreviewed.
+
+`docs/private-runtime-state-plan.md` records a proposed private-repository,
+immutable-release-asset design and minimal owner setup. This is not an
+implementation or a recovery demonstration. Private GitHub storage requires
+source-retention permission and appropriately scoped authentication; no
+restricted source data or credential was published.
+
 ## Metadata audit and label-site mappings (2026-12-06)
 
 Registry: 138 sources, comprising 58 adapter-tested, five shadow-validated,

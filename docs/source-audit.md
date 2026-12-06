@@ -1,5 +1,13 @@
 # Source qualification
 
+MusicAvis's own homepage identifies its metal calendar as a downstream view of
+Wikipedia. On 2026-12-06 its advertised RSS feed returned twelve dated daily
+items, all containing empty lists, for today and the prior eleven days; it did
+not provide a forthcoming release list in that sample. Treat this as a
+low-yield subscription rather than an independent confirmation source. Its
+homepage: https://metal.musicavis.ca/. Public reuse of any nonempty derived
+content and applicable attribution/share-alike requirements remain unreviewed.
+
 CDCat's documented keyless API permits catalogue metadata reuse under CC BY-SA
 4.0 with attribution, but excludes artwork and lyrics. One five-record album
 response on 2026-12-06 reported 153 total records; the sample was dated before

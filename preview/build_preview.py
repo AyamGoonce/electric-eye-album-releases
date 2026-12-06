@@ -19,6 +19,9 @@ if __package__ in (None, ""):
 from engine.apple_match import APPLE_STOREFRONT, _apple_url, affiliate_url
 from engine.genres import STYLE_MAP, normalize as normalize_genre
 from engine.genre_cache import VARIOUS_ARTISTS
+from engine.identity import normalize as normalize_identity
+from engine.release_metadata import validate_label_mappings
+from engine.runtime_bundle import verify as verify_bundle
 
 
 def _safe_url(value):
@@ -33,7 +36,7 @@ def _safe_url(value):
         return None
 
 
-def public_metadata(release, apple_cache=None, wikidata_cache=None):
+def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappings=None):
     """Project only independently cleared metadata; never expose provenance."""
     labels = {}
     for item in release.get("label_assignments", []):
@@ -46,6 +49,12 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None):
             continue
         labels.setdefault(name, {"name": name})
         url = _safe_url(item.get("official_label_url"))
+        if not url and label_mappings:
+            for mapping in label_mappings["labels"].values():
+                names = [mapping["canonical_name"], *mapping.get("aliases", [])]
+                if normalize_identity(name) in {normalize_identity(n) for n in names}:
+                    url = _safe_url(mapping.get("official_label_url"))
+                    break
         if url:
             labels[name]["url"] = url
     artwork = next((_safe_url(item.get("url")) for item in release.get("artwork", [])
@@ -104,22 +113,13 @@ def reject_metadata_loss(rows, previous_rows):
             raise ValueError("Preview label loss: " + row["id"])
 
 
-def build(bundle, output, apple_cache=None, wikidata_cache=None):
+def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None):
     bundle = Path(bundle)
     generation = (bundle / "CURRENT").read_text().strip()
     if not re.fullmatch(r"[a-f0-9]{64}", generation):
         raise ValueError("Invalid bundle generation")
     base = bundle / generation
-    manifest = json.loads((base / "manifest.json").read_text())
-    if manifest["generation"] != generation:
-        raise ValueError("Bundle generation mismatch")
-    for path, meta in manifest["files"].items():
-        file = (base / path).resolve()
-        if not file.is_relative_to(base.resolve()):
-            raise ValueError("Unsafe bundle path")
-        content = file.read_bytes()
-        if len(content) != meta["bytes"] or hashlib.sha256(content).hexdigest() != meta["sha256"]:
-            raise ValueError("Bundle checksum mismatch: " + path)
+    manifest = verify_bundle(bundle, generation)
     export_path = "checkpoint/" + manifest["checkpoint_generation"] + "/export.json"
     if export_path not in manifest["files"]:
         raise ValueError("Export is not covered by manifest")
@@ -148,7 +148,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None):
         if date < today or not r["artist"].strip() or not r["title"].strip():
             continue
         rows.append({"id": r["id"], "artist": r["artist"], "title": r["title"],
-                     "date": date, **public_metadata(r, apple_cache, wikidata_cache),
+                     "date": date, **public_metadata(r, apple_cache, wikidata_cache, label_mappings),
                      "source": "", "source_url": "",
                      "date_verified": False})
     rows.sort(key=lambda r: (r["date"], r["artist"].casefold(), r["title"].casefold(), r["id"]))
@@ -169,7 +169,11 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None):
             raise ValueError("Previous preview count mismatch")
         if len(rows) < previous["count"] * 0.6:
             raise ValueError("Preview inventory collapse; review before publishing")
-        if export["generated_at"] < previous["generated_at"]:
+        candidate_time = dt.datetime.fromisoformat(export["generated_at"])
+        previous_time = dt.datetime.fromisoformat(previous["generated_at"])
+        if candidate_time.tzinfo is None or previous_time.tzinfo is None:
+            raise ValueError("Preview timestamps must be timezone-aware")
+        if candidate_time < previous_time:
             raise ValueError("Older checkpoint cannot replace preview")
         reject_metadata_loss(rows, old_payload["releases"])
     payload = {"schema_version": 1, "mode": "public-test", "generated_at": export["generated_at"],
@@ -201,7 +205,9 @@ if __name__ == "__main__":
     parser.add_argument("--output", required=True)
     parser.add_argument("--apple-cache")
     parser.add_argument("--wikidata-cache")
+    parser.add_argument("--label-mappings", default="data/label_mappings.json")
     args = parser.parse_args()
     cache = json.loads(Path(args.apple_cache).read_text()) if args.apple_cache else None
     genre_cache = json.loads(Path(args.wikidata_cache).read_text()) if args.wikidata_cache else None
-    build(args.bundle, args.output, cache, genre_cache)
+    mappings = validate_label_mappings(json.loads(Path(args.label_mappings).read_text()))
+    build(args.bundle, args.output, cache, genre_cache, mappings)

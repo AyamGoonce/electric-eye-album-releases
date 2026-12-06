@@ -1,9 +1,21 @@
 import unittest
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
 
-from preview.build_preview import public_metadata, reject_metadata_loss
+from preview.build_preview import build, public_metadata, reject_metadata_loss
 
 
 class PreviewProjectionTests(unittest.TestCase):
+    def test_preview_refuses_unverified_bundle(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root)
+            (path / "CURRENT").write_text("a" * 64)
+            with patch("preview.build_preview.verify_bundle", side_effect=ValueError("corrupt bundle")):
+                with self.assertRaisesRegex(ValueError, "corrupt bundle"):
+                    build(path, path / "output")
+            self.assertFalse((path / "output").exists())
+
     def test_existing_metadata_cannot_silently_disappear(self):
         old = [{"id": "one", "labels": [{"name": "Label"}], "genres": ["rock"], "artwork_url": "https://example.test/a"}]
         row = {"id": "one", "labels": [{"name": "Label"}], "genres": ["rock"], "artwork_url": "https://example.test/b"}
@@ -34,6 +46,13 @@ class PreviewProjectionTests(unittest.TestCase):
                    {"name": "Other", "entity_type": "record_label", "verification_status": "unverified",
                     "provenance": [{"provider": "MusicBrainz"}]}]}
         self.assertEqual(public_metadata(release)["labels"], [{"name": "Label", "url": "https://label.example/"}])
+
+    def test_reviewed_exact_label_mapping_adds_official_link(self):
+        release = {"label_assignments": [{"name": "Napalm Records", "entity_type": "record_label", "verification_status": "verified_metadata", "provenance": [{"provider": "MusicBrainz"}]}]}
+        mappings = {"labels": {"napalm": {"canonical_name": "Napalm Records", "aliases": [], "official_label_url": "https://label.napalmrecords.com/"}}}
+        self.assertEqual(public_metadata(release, label_mappings=mappings)["labels"], [{"name": "Napalm Records", "url": "https://label.napalmrecords.com/"}])
+        release["label_assignments"][0]["name"] = "Napalm Records Unrelated"
+        self.assertNotIn("url", public_metadata(release, label_mappings=mappings)["labels"][0])
 
     def test_apple_match_requires_unchanged_identity_and_internal_link_wins(self):
         mbid = "01234567-89ab-cdef-0123-456789abcdef"

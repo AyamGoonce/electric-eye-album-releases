@@ -1,5 +1,26 @@
 # Project status
 
+## Fresh retained-mode hosted checkpoint (2026-12-06)
+
+Manual run 47643849293 restored the earlier runtime bundle, collected sources,
+and completed guarded reconciliation and local publication validation. Its
+checkpoint contains 212 records, 186 with upcoming dates, and 63 qualified
+sources reported complete. An isolated preview projection from this checkpoint
+passed the previous-generation gates and increased the eligible public count
+from 107 to 119, with 14 artist-level genres, 67 labeled releases and four
+reviewed official label links. This is a shadow checkpoint, not production.
+The subsequent hosted preview must still be verified after publication.
+
+## Reviewed label URLs (2026-12-06)
+
+The preview may attach an exact reviewed official-site mapping to an already
+verified record-label assignment; it never infers an assignment from a label
+name alone. Three mappings were checked against the labels' own sites:
+https://label.napalmrecords.com/, https://www.playitagainsam.net/pages/about,
+and https://room40.org/. An isolated projection produced four releases with
+official label links. Direct preview builds now verify the complete runtime
+bundle and compare timezone-aware publication timestamps.
+
 ## Guarded live-discovery rehearsal (2026-12-06)
 
 The manual runtime shadow workflow has an optional `retained` mode: it

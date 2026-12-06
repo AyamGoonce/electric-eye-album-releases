@@ -7,6 +7,21 @@
         "Metal Blade"
       ],
       "official_label_url": "https://www.metalblade.com/"
+    },
+    "napalm-records": {
+      "canonical_name": "Napalm Records",
+      "aliases": [],
+      "official_label_url": "https://label.napalmrecords.com/"
+    },
+    "play-it-again-sam": {
+      "canonical_name": "Play It Again Sam",
+      "aliases": [],
+      "official_label_url": "https://www.playitagainsam.net/"
+    },
+    "room40": {
+      "canonical_name": "Room40",
+      "aliases": [],
+      "official_label_url": "https://room40.org/"
     }
   }
 }

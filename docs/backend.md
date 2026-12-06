@@ -194,16 +194,16 @@ source without changing inventory and reports its strict health result. The
 manual `shadow-source.yml` workflow exposes the same diagnostic in GitHub and
 shares the full-shadow concurrency group.
 
-`engine.apple_match` contains an offline conservative matcher for future
-Apple Search API work. It requires a separately verified Apple artist ID,
+`engine.apple_match` contains a conservative matcher for Apple Search API
+results. It requires a separately verified Apple artist ID,
 matching artist and album names, a matching exact date and storefront, and a
 unique original album result. It rejects short track lists, track-specific
 links, multi-artist credits, reissues and editions until they can be resolved
-reliably. Affiliate formatting accepts a configured token; no token has been
-located or embedded. This is a tested matching component only: no Apple search,
-link export, artwork use, identity crosswalk or affiliate integration is active.
-Apple's Search API terms impose promotional-content and badge requirements;
-those must be addressed before using its artwork in an eventual frontend.
+reliably. Bounded cached searches can use independently verified MusicBrainz or
+Wikidata identity crosswalks. Links use the French storefront, `l=en`, and the
+configured affiliate token. Verified matches, artwork provenance and display
+conditions are retained in the standard export; the owner handles compliant
+frontend presentation.
 
 `python -m engine.diagnostics --checkpoint-root <checkpoint-root>` reports
 overall and dated-upcoming genre coverage, evidence scope, unresolved identity,
@@ -332,7 +332,7 @@ partial generations and never deletes or rewrites checkpoint history.
 
 ## Export format
 
-`export.json` schema version 4 contains:
+`export.json` schema version 7 contains (versions 4–6 remain readable):
 
 - `generated_at` and `inventory_updated_at`;
 - record, research and source counts;
@@ -359,6 +359,15 @@ The label contract exposes `label_assignments` plus the integration-friendly
 `artwork_provenance`; structured `artwork` entries retain their usage mode.
 Fields remain empty, with status `missing`, when no
 legitimate evidence is available.
+
+`apple_music` is null unless a cached match passes independent identity and
+current release/date checks. When present it includes the matched identity,
+Apple album and artist IDs and affiliate URLs, identity provenance, and optional
+artwork URL, provenance and usage condition. A verified Electric Eye artist
+URL takes precedence when constructing a public artist link. `genre_evidence`
+and `genre_classifications` distinguish artist/album scope and supported,
+confirmed or provisional evidence. Cached Wikidata styles are supported
+artist-level evidence, not proof of an album's genre.
 
 Typed `date_evidence` retains the source, authority and territory of each date
 claim. `territorial_dates` is the deterministic, de-duplicated projection for

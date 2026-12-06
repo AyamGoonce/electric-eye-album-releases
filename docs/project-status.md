@@ -1,5 +1,15 @@
 # Project status
 
+## Latest verified isolated preview (2026-12-06)
+
+Run 47649354318 used the schema-7 runtime seed and published 418 releases.
+The checked asset has 32 artist-level genres (7.66%), zero album-level
+genres, 67 label names, four official label links, and 11 each of verified
+Apple album links, Apple artist links and artwork; there are no verified
+Electric Eye artist links. The preview cache is newer than the seed and must
+be merged into the next runtime checkpoint. Durable remote state, wider
+qualified source coverage and substantially higher genre coverage remain open.
+
 ## Hosted schema-7 checkpoint (2026-12-06)
 
 Run 47649210261 restored and merged caches, rebuilt and captured a schema-7

@@ -337,6 +337,24 @@
       },
       "status": "verified"
     },
+    "1adc9b71-eb49-53ee-89db-575d8443195d": {
+      "checked_at": "2026-12-06T16:34:18.622387+00:00",
+      "identity": {
+        "artist": "Charlotte Cardin",
+        "artist_ids": [
+          "62a6ba5d-6e8a-406d-a768-44a433ff1f7f"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Midnight, mon amour",
+        "verified_date": null
+      },
+      "rejection_counts": {},
+      "status": "absent"
+    },
     "2b07235d-c8bc-5e94-9faf-1c0de3669672": {
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "identity": {
@@ -421,6 +439,46 @@
         "verified_date": null
       },
       "status": "verified"
+    },
+    "3fb8b80a-7c1d-54bf-869d-d7397070e3d4": {
+      "checked_at": "2026-12-06T16:34:18.622387+00:00",
+      "identity": {
+        "artist": "Joseph Kamel",
+        "artist_ids": [
+          "65ad35f7-604f-467e-b38a-f9bad15fbb34"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Demain",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "track_count": 1
+      },
+      "status": "rejected"
+    },
+    "4149b354-d977-5054-b2df-d36d15ce99b0": {
+      "checked_at": "2026-12-06T16:34:18.622387+00:00",
+      "identity": {
+        "artist": "Caoilfhionn Rose",
+        "artist_ids": [
+          "5c46a235-aa88-4f83-b0ed-1cd5129664fa"
+        ],
+        "candidate_dates": [
+          "2027-02-05"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Draw Out Your World",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "track_count": 1
+      },
+      "status": "rejected"
     },
     "452cfa84-b570-5cf5-9d5a-73c6eb30d775": {
       "checked_at": "2026-12-06T13:03:13.234524+00:00",
@@ -609,6 +667,26 @@
       },
       "status": "absent"
     },
+    "a7230083-9f4e-5d1c-b703-7801f012f640": {
+      "checked_at": "2026-12-06T16:34:18.622387+00:00",
+      "identity": {
+        "artist": "The Lemonheads",
+        "artist_ids": [
+          "58a53082-a629-4ff1-a44d-7492d6f6e8fb"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Townesville",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "eligible": 1
+      },
+      "status": "verified"
+    },
     "ae8e1398-5865-584c-8f61-c4a724662359": {
       "checked_at": "2026-12-06T12:18:28.600186+00:00",
       "identity": {
@@ -659,6 +737,26 @@
         "verified_date": null
       },
       "status": "rejected"
+    },
+    "b6523848-5edf-56d7-be4b-6f2657915711": {
+      "checked_at": "2026-12-06T16:34:18.622387+00:00",
+      "identity": {
+        "artist": "Palaye Royale",
+        "artist_ids": [
+          "669b08a0-2144-4800-a446-1522cfef228c"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Amsterdamage",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "eligible": 1
+      },
+      "status": "verified"
     },
     "b7ab07a2-28a7-5f4a-b82d-06d72b4cddd7": {
       "checked_at": "2026-12-06T12:18:28.600186+00:00",
@@ -2623,6 +2721,34 @@
         "status": "artist_unresolved"
       }
     },
+    "a7230083-9f4e-5d1c-b703-7801f012f640": {
+      "checked_at": "2026-12-06T16:34:18.622387+00:00",
+      "identity": {
+        "artist": "The Lemonheads",
+        "artist_ids": [
+          "58a53082-a629-4ff1-a44d-7492d6f6e8fb"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Townesville",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6807792451,
+        "album_url": "https://music.apple.com/fr/album/townesville/6807792451?uo=4&l=en&at=1010lScn",
+        "artist_id": 312507,
+        "artist_url": "https://music.apple.com/fr/artist/the-lemonheads/312507?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/75/cf/5e/75cf5eea-a856-d870-b815-7df79ea44f34/809236005632_cover.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q166006"
+      }
+    },
     "ae047308-a998-5eee-b815-9125f12cba0f": {
       "checked_at": "2026-12-06T11:31:52.744126+00:00",
       "identity": {
@@ -2749,6 +2875,34 @@
       "result": {
         "release_group_checked": "233b1d25-4fd6-4763-a462-ad30169fcfea",
         "status": "artist_unresolved"
+      }
+    },
+    "b6523848-5edf-56d7-be4b-6f2657915711": {
+      "checked_at": "2026-12-06T16:34:18.622387+00:00",
+      "identity": {
+        "artist": "Palaye Royale",
+        "artist_ids": [
+          "669b08a0-2144-4800-a446-1522cfef228c"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Amsterdamage",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6811894187,
+        "album_url": "https://music.apple.com/fr/album/amsterdamage/6811894187?uo=4&l=en&at=1010lScn",
+        "artist_id": 508487574,
+        "artist_url": "https://music.apple.com/fr/artist/palaye-royale/508487574?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/38/7c/fc/387cfcd2-c67d-9481-1259-981c98a4b9c5/823375441588_Cover.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q48699789"
       }
     },
     "b86b2fbf-3ae6-5950-bfbb-d9d48ff2f974": {
@@ -3474,15 +3628,60 @@
       "checked_at": "2026-12-06T16:28:36.131867+00:00",
       "entity": "Q16065508"
     },
+    "58a53082-a629-4ff1-a44d-7492d6f6e8fb": {
+      "artist_id": 312507,
+      "checked_at": "2026-12-06T16:34:18.622387+00:00",
+      "entity": "Q166006"
+    },
+    "59a86277-44a0-4e69-b784-77b93f35c1fe": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:34:18.622387+00:00",
+      "entity": "Q11855872"
+    },
+    "5b468602-86b9-433e-bf80-d7aac2c20b2f": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:34:18.622387+00:00",
+      "entity": "Q140050330"
+    },
     "5b9d784c-33eb-4a78-a976-c97b672370fa": {
       "artist_id": null,
       "checked_at": "2026-12-06T12:18:28.600186+00:00",
       "entity": "Q1573910"
     },
+    "5c46a235-aa88-4f83-b0ed-1cd5129664fa": {
+      "artist_id": 1123861401,
+      "checked_at": "2026-12-06T16:34:18.622387+00:00",
+      "entity": "Q132360430"
+    },
     "5c73e423-e132-40c5-9688-4c6ee9f28ce4": {
       "artist_id": 540912947,
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q141520719"
+    },
+    "62a6ba5d-6e8a-406d-a768-44a433ff1f7f": {
+      "artist_id": 784665014,
+      "checked_at": "2026-12-06T16:34:18.622387+00:00",
+      "entity": "Q27581861"
+    },
+    "63014302-c9fe-47df-b08b-a1db83c141de": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:34:18.622387+00:00",
+      "entity": "Q18910389"
+    },
+    "6545b2a5-bbdd-408d-9169-3d7aeade8093": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:34:18.622387+00:00",
+      "entity": "Q297210"
+    },
+    "65ad35f7-604f-467e-b38a-f9bad15fbb34": {
+      "artist_id": 1572951095,
+      "checked_at": "2026-12-06T16:34:18.622387+00:00",
+      "entity": "Q124219242"
+    },
+    "669b08a0-2144-4800-a446-1522cfef228c": {
+      "artist_id": 508487574,
+      "checked_at": "2026-12-06T16:34:18.622387+00:00",
+      "entity": "Q48699789"
     },
     "6bb86e57-5e85-4669-9d64-210a755a8900": {
       "artist_id": 1204962688,

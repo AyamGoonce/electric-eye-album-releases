@@ -910,6 +910,46 @@
       ],
       "status": "matched"
     },
+    "58a53082-a629-4ff1-a44d-7492d6f6e8fb": {
+      "checked_at": "2026-12-06T16:34:13.439470+00:00",
+      "entity": "https://www.wikidata.org/entity/Q166006",
+      "labels": [
+        "alternative rock",
+        "hardcore punk",
+        "power pop"
+      ],
+      "status": "matched"
+    },
+    "5995da4c-1448-446e-8747-4adf14eb145f": {
+      "checked_at": "2026-12-06T16:34:13.439470+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "59a86277-44a0-4e69-b784-77b93f35c1fe": {
+      "checked_at": "2026-12-06T16:34:13.439470+00:00",
+      "entity": "https://www.wikidata.org/entity/Q11855872",
+      "labels": [],
+      "status": "matched"
+    },
+    "5ac02137-b9ef-4c43-b55b-e523bf499e74": {
+      "checked_at": "2026-12-06T16:34:13.439470+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "5ace00de-ebe1-4d3f-b366-758cb367ce54": {
+      "checked_at": "2026-12-06T16:34:13.439470+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "5b468602-86b9-433e-bf80-d7aac2c20b2f": {
+      "checked_at": "2026-12-06T16:34:15.720880+00:00",
+      "entity": "https://www.wikidata.org/entity/Q140050330",
+      "labels": [],
+      "status": "matched"
+    },
     "5b9d784c-33eb-4a78-a976-c97b672370fa": {
       "checked_at": "2026-12-06T11:21:30.480394+00:00",
       "entity": "https://www.wikidata.org/entity/Q1573910",
@@ -924,6 +964,12 @@
       "labels": [],
       "status": "not_found"
     },
+    "5c46a235-aa88-4f83-b0ed-1cd5129664fa": {
+      "checked_at": "2026-12-06T16:34:15.720880+00:00",
+      "entity": "https://www.wikidata.org/entity/Q132360430",
+      "labels": [],
+      "status": "matched"
+    },
     "5c73e423-e132-40c5-9688-4c6ee9f28ce4": {
       "checked_at": "2026-12-06T11:25:01.567473+00:00",
       "entity": "https://www.wikidata.org/entity/Q141520719",
@@ -932,6 +978,66 @@
     },
     "5f9c2812-d547-47d2-bcf4-f3b38452d1fe": {
       "checked_at": "2026-12-06T11:25:01.567473+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "62a6ba5d-6e8a-406d-a768-44a433ff1f7f": {
+      "checked_at": "2026-12-06T16:34:15.720880+00:00",
+      "entity": "https://www.wikidata.org/entity/Q27581861",
+      "labels": [
+        "electronic music",
+        "jazz",
+        "pop music"
+      ],
+      "status": "matched"
+    },
+    "63014302-c9fe-47df-b08b-a1db83c141de": {
+      "checked_at": "2026-12-06T16:34:15.720880+00:00",
+      "entity": "https://www.wikidata.org/entity/Q18910389",
+      "labels": [
+        "power metal"
+      ],
+      "status": "matched"
+    },
+    "6545b2a5-bbdd-408d-9169-3d7aeade8093": {
+      "checked_at": "2026-12-06T16:34:15.720880+00:00",
+      "entity": "https://www.wikidata.org/entity/Q297210",
+      "labels": [
+        "thrash metal"
+      ],
+      "status": "matched"
+    },
+    "65ad35f7-604f-467e-b38a-f9bad15fbb34": {
+      "checked_at": "2026-12-06T16:34:18.126829+00:00",
+      "entity": "https://www.wikidata.org/entity/Q124219242",
+      "labels": [],
+      "status": "matched"
+    },
+    "669b08a0-2144-4800-a446-1522cfef228c": {
+      "checked_at": "2026-12-06T16:34:18.126829+00:00",
+      "entity": "https://www.wikidata.org/entity/Q48699789",
+      "labels": [
+        "art rock",
+        "garage rock",
+        "indie rock"
+      ],
+      "status": "matched"
+    },
+    "66eccc3a-d9ec-40b6-bfcd-dab49cb07383": {
+      "checked_at": "2026-12-06T16:34:18.126829+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "67733bf6-a06a-49a4-810f-cf584bc3a346": {
+      "checked_at": "2026-12-06T16:34:18.126829+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "677dbda0-ec10-4335-87ed-7b8b01ae354a": {
+      "checked_at": "2026-12-06T16:34:18.126829+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"

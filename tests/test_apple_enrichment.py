@@ -61,7 +61,7 @@ class AppleEnrichmentTests(unittest.TestCase):
         group_id = "12345678-9abc-def0-1234-56789abcdef0"
         self.release["release_group_id"] = group_id
         artist_response = {"id": self.mbid, "relations": []}
-        group_response = {"id": group_id, "relations": [{"type": "streaming music", "url": {"resource": "https://music.apple.com/us/album/album/20"}}]}
+        group_response = {"id": group_id, "relations": [{"type": "streaming music", "url": {"resource": "https://music.apple.com/us/album/album/20?uo=4"}}]}
         def fetch(url):
             if "/ws/2/artist/" in url:
                 return artist_response
@@ -73,5 +73,7 @@ class AppleEnrichmentTests(unittest.TestCase):
         result = cache["records"]["one"]["result"]
         self.assertEqual(result["status"], "verified")
         self.assertEqual(result["release_identity_provenance"], "https://musicbrainz.org/release-group/" + group_id)
+        track_response = {"id": group_id, "relations": [{"type": "streaming music", "url": {"resource": "https://music.apple.com/us/album/album/20?i=999"}}]}
+        self.assertIsNone(album_id_from_relations(track_response, group_id))
         group_response["relations"].append({"type": "streaming music", "url": {"resource": "https://music.apple.com/us/album/other/21"}})
         self.assertIsNone(album_id_from_relations(group_response, group_id))

@@ -8,7 +8,7 @@ from datetime import date, datetime, timedelta, timezone
 import json
 import re
 from time import sleep
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit
 from urllib.request import Request, urlopen
 from uuid import UUID
 from zoneinfo import ZoneInfo
@@ -56,7 +56,8 @@ def album_id_from_relations(payload, expected_id):
             match = re.fullmatch(r"/[a-z]{2}/album/(?:[^/]+/)?(?:id)?([0-9]+)", parsed.path)
             if (parsed.scheme == "https" and parsed.hostname == "music.apple.com" and
                     parsed.username is None and parsed.password is None and parsed.port in (None, 443) and
-                    not parsed.query and match and int(match.group(1)) > 0):
+                    not any(key == "i" for key, _ in parse_qsl(parsed.query, keep_blank_values=True)) and
+                    match and int(match.group(1)) > 0):
                 ids.add(int(match.group(1)))
         except ValueError:
             continue
@@ -137,7 +138,8 @@ def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
                 result_before = previous["result"]
                 needs_group_lookup = (result_before.get("status") == "artist_unresolved" and
                                       release.get("release_group_id") and
-                                      result_before.get("release_group_checked") != release["release_group_id"])
+                                      (result_before.get("release_group_checked") != release["release_group_id"] or
+                                       result_before.get("relation_parser_version") != 2))
                 if not needs_group_lookup and timedelta(0) <= age < _retry_after(release, result_before["status"], now):
                     continue
             except (KeyError, ValueError, TypeError):
@@ -173,6 +175,7 @@ def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
                     group = get("https://musicbrainz.org/ws/2/release-group/" + group_id + "?inc=url-rels&fmt=json")
                     album_id = album_id_from_relations(group, group_id)
                     result["release_group_checked"] = group_id
+                    result["relation_parser_version"] = 2
                     if album_id:
                         query = urlencode({"id": album_id, "entity": "album", "country": APPLE_STOREFRONT, "lang": "en_us"})
                         payload = get("https://itunes.apple.com/lookup?" + query)

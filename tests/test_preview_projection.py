@@ -3,7 +3,7 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
-from preview.build_preview import build, public_metadata, reject_metadata_loss
+from preview.build_preview import build, public_metadata, reject_metadata_loss, reject_upcoming_identity_loss
 
 
 class PreviewProjectionTests(unittest.TestCase):
@@ -24,6 +24,14 @@ class PreviewProjectionTests(unittest.TestCase):
             altered = dict(row, **{field: value})
             with self.assertRaises(ValueError):
                 reject_metadata_loss([altered], old)
+
+    def test_upcoming_identity_loss_requires_expiry_or_valid_redirect(self):
+        old = [{"id": "one", "date": "2027-01-15"}]
+        with self.assertRaisesRegex(ValueError, "lost an upcoming"):
+            reject_upcoming_identity_loss([], old, {"releases": [], "record_redirects": {}}, "2026-12-06")
+        reject_upcoming_identity_loss([], old, {"releases": [{"id": "one", "status": "past"}]}, "2026-12-06")
+        reject_upcoming_identity_loss([{"id": "two"}], old, {"releases": [], "record_redirects": {"one": "two"}}, "2026-12-06")
+        reject_upcoming_identity_loss([], old, {"releases": []}, "2027-01-16")
 
     def test_only_cleared_artwork_and_verified_internal_link(self):
         release = {"artwork": [{"url": "https://example.test/a.jpg", "usage_rights": "link_only"},

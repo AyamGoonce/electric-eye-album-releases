@@ -117,6 +117,22 @@ def reject_metadata_loss(rows, previous_rows):
             raise ValueError("Preview label link loss: " + row["id"])
 
 
+def reject_upcoming_identity_loss(rows, previous_rows, export, today):
+    current_ids = {row["id"] for row in rows}
+    backend = {row["id"]: row for row in export["releases"]}
+    redirects = export.get("record_redirects") or {}
+    for old in previous_rows:
+        identifier = old["id"]
+        if old.get("date", "") < today or identifier in current_ids:
+            continue
+        target = redirects.get(identifier)
+        if target in current_ids:
+            continue
+        if identifier in backend and backend[identifier].get("status") == "past":
+            continue
+        raise ValueError("Preview lost an upcoming release identity: " + identifier)
+
+
 def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None):
     bundle = Path(bundle)
     generation = (bundle / "CURRENT").read_text().strip()
@@ -179,6 +195,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
             raise ValueError("Preview timestamps must be timezone-aware")
         if candidate_time < previous_time:
             raise ValueError("Older checkpoint cannot replace preview")
+        reject_upcoming_identity_loss(rows, old_payload["releases"], export, today)
         reject_metadata_loss(rows, old_payload["releases"])
     payload = {"schema_version": 1, "mode": "public-test", "generated_at": export["generated_at"],
                "count": len(rows), "backend_count": len(export["releases"]),

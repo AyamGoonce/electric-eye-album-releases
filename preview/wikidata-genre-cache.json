@@ -511,6 +511,102 @@
       "entity": null,
       "labels": [],
       "status": "not_found"
+    },
+    "e0ee4f3a-1d1b-4a70-93e9-b43958a37f1d": {
+      "checked_at": "2026-12-06T11:32:23.317804+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "e182c07b-8e99-48f2-8f97-8c6ba629716e": {
+      "checked_at": "2026-12-06T11:32:23.317804+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "e321ee5c-c712-4533-abb0-f83b50679106": {
+      "checked_at": "2026-12-06T11:32:23.317804+00:00",
+      "entity": "https://www.wikidata.org/entity/Q64391963",
+      "labels": [],
+      "status": "matched"
+    },
+    "e3bb7d7b-fb0a-45ef-a8e2-530f354ef94e": {
+      "checked_at": "2026-12-06T11:32:23.317804+00:00",
+      "entity": "https://www.wikidata.org/entity/Q11883685",
+      "labels": [],
+      "status": "matched"
+    },
+    "e3d820d1-5c44-43df-b6b2-53767ac81ef6": {
+      "checked_at": "2026-12-06T11:32:23.317804+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "e52c3c7a-1ded-49e0-91d3-f627658b3d8a": {
+      "checked_at": "2026-12-06T11:32:25.656803+00:00",
+      "entity": "https://www.wikidata.org/entity/Q50179341",
+      "labels": [],
+      "status": "matched"
+    },
+    "e903df20-47a9-40b4-b5f0-4696e580c82e": {
+      "checked_at": "2026-12-06T11:32:25.656803+00:00",
+      "entity": "https://www.wikidata.org/entity/Q124131161",
+      "labels": [],
+      "status": "matched"
+    },
+    "e979123e-5370-4f4c-9483-c04a8982bcd7": {
+      "checked_at": "2026-12-06T11:32:25.656803+00:00",
+      "entity": "https://www.wikidata.org/entity/Q12636170",
+      "labels": [
+        "rock music"
+      ],
+      "status": "matched"
+    },
+    "f10c2fe9-e89e-4178-bc49-b7dc598503d7": {
+      "checked_at": "2026-12-06T11:32:25.656803+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "f25ff0c4-5cb9-472f-86ed-5451964d7bc4": {
+      "checked_at": "2026-12-06T11:32:25.656803+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "f3e5d65a-0510-4dd2-8bfb-0d06e86b6035": {
+      "checked_at": "2026-12-06T11:32:27.836373+00:00",
+      "entity": "https://www.wikidata.org/entity/Q1864849",
+      "labels": [
+        "hard rock"
+      ],
+      "status": "matched"
+    },
+    "f3fd92ca-4c67-462a-a98b-ffa1644cc0f7": {
+      "checked_at": "2026-12-06T11:32:27.836373+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "f4eb4d9f-dd4e-4d3b-ad65-f85631453d0d": {
+      "checked_at": "2026-12-06T11:32:27.836373+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "f58e17e6-3c99-4a17-969e-fcbb9ee2720e": {
+      "checked_at": "2026-12-06T11:32:27.836373+00:00",
+      "entity": "https://www.wikidata.org/entity/Q13712277",
+      "labels": [
+        "folk rock"
+      ],
+      "status": "matched"
+    },
+    "f693c708-c78e-45f5-bd5d-3e23824dfa92": {
+      "checked_at": "2026-12-06T11:32:27.836373+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
     }
   },
   "schema_version": 1

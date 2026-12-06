@@ -8,6 +8,10 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:20:56.690416+00:00"
     },
+    "23caeef7-b9c1-48aa-9fdb-5ac41dbe8c99": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:31:52.744126+00:00"
+    },
     "2673f767-9ec6-4b3b-8d7f-8b997c42388b": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:19:42.042640+00:00"
@@ -76,6 +80,14 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:28:42.764749+00:00"
     },
+    "bfb1fa82-09f9-4336-ad2a-9a055b5cf1eb": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:31:52.744126+00:00"
+    },
+    "c1c170b5-65d7-4655-82b9-8f6371c29337": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:31:52.744126+00:00"
+    },
     "c40feefb-33eb-4ce3-a6b9-5c72d5bc9035": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:20:56.690416+00:00"
@@ -103,6 +115,10 @@
     "f25ff0c4-5cb9-472f-86ed-5451964d7bc4": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:20:56.690416+00:00"
+    },
+    "f58e17e6-3c99-4a17-969e-fcbb9ee2720e": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:31:52.744126+00:00"
     },
     "f7a53251-08cd-48da-9cf3-0132b3d8ad7f": {
       "artist_id": null,
@@ -299,6 +315,22 @@
         "edition": "original",
         "release_type": "album",
         "title": "Forse",
+        "verified_date": null
+      }
+    },
+    "aa0a6b0c-d8ce-56e0-b043-244f77d612ed": {
+      "checked_at": "2026-12-06T11:31:52.744126+00:00",
+      "identity": {
+        "artist": "Dissentomy",
+        "artist_ids": [
+          "94bb51fa-d7bb-4f7c-ad5f-ee165775e267"
+        ],
+        "candidate_dates": [
+          "2026-12-10"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Devourer of The Forgotten",
         "verified_date": null
       }
     }
@@ -1222,6 +1254,86 @@
       },
       "result": {
         "release_group_checked": "700d3bf3-45b2-4cf7-bf1f-25b1e6414f0f",
+        "status": "artist_unresolved"
+      }
+    },
+    "a1bf1259-b293-5132-b933-85e1fb56c65d": {
+      "checked_at": "2026-12-06T11:31:52.744126+00:00",
+      "identity": {
+        "artist": "Team Alice",
+        "artist_ids": [
+          "c1c170b5-65d7-4655-82b9-8f6371c29337"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Team Alice",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "6e9bcd41-2146-4d58-8718-361c6945238e",
+        "status": "artist_unresolved"
+      }
+    },
+    "a489b906-30f9-571b-a91e-0f02557e2e31": {
+      "checked_at": "2026-12-06T11:31:52.744126+00:00",
+      "identity": {
+        "artist": "Gorgatron",
+        "artist_ids": [
+          "23caeef7-b9c1-48aa-9fdb-5ac41dbe8c99"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Turmoil",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "18c7a18d-6670-4b94-a7ab-9e7fbefb204f",
+        "status": "artist_unresolved"
+      }
+    },
+    "ae047308-a998-5eee-b815-9125f12cba0f": {
+      "checked_at": "2026-12-06T11:31:52.744126+00:00",
+      "identity": {
+        "artist": "Crematorium Dysfunctional Organism",
+        "artist_ids": [
+          "bfb1fa82-09f9-4336-ad2a-9a055b5cf1eb"
+        ],
+        "candidate_dates": [
+          "2026-12-25"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Crematorium Dysfunctional Organism",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "f70c673d-7f2b-4b45-96b9-1ea2e6b14f57",
+        "status": "artist_unresolved"
+      }
+    },
+    "ae8e1398-5865-584c-8f61-c4a724662359": {
+      "checked_at": "2026-12-06T11:31:52.744126+00:00",
+      "identity": {
+        "artist": "Keaton Henson",
+        "artist_ids": [
+          "f58e17e6-3c99-4a17-969e-fcbb9ee2720e"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Versions",
+        "verified_date": null
+      },
+      "result": {
+        "release_group_checked": "b4d04cf8-f4d2-4211-a008-db1b66c6e2a2",
         "status": "artist_unresolved"
       }
     }

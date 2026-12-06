@@ -461,15 +461,19 @@
       "status": "matched"
     },
     "2e088ea8-b8f7-4df4-ac83-7024a50aabf1": {
-      "checked_at": "2026-12-06T12:51:59.574403+00:00",
+      "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q7407099",
-      "labels": [],
+      "labels": [
+        "traditional folk music"
+      ],
+      "labels_complete": true,
       "status": "matched"
     },
     "2e1c52f0-71c4-47fe-a1a4-fc025b083672": {
-      "checked_at": "2026-12-06T12:51:59.574403+00:00",
+      "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q134139331",
       "labels": [],
+      "labels_complete": true,
       "status": "matched"
     },
     "2eaa7d46-4bb7-4808-aade-5e33c72896e9": {
@@ -500,9 +504,10 @@
       "status": "not_found"
     },
     "32fccc0d-2e88-47da-b9be-d9584cd23333": {
-      "checked_at": "2026-12-06T12:52:02.671870+00:00",
+      "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q41446287",
       "labels": [],
+      "labels_complete": true,
       "status": "matched"
     },
     "330cfb88-41a8-4a8f-8680-0dc67af3301b": {
@@ -544,9 +549,10 @@
       "status": "not_found"
     },
     "3944b36f-0ec2-4972-bab4-c45477b7b8f1": {
-      "checked_at": "2026-12-06T12:52:02.671870+00:00",
+      "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q66828953",
       "labels": [],
+      "labels_complete": true,
       "status": "matched"
     },
     "39540957-25e5-42b7-b183-48c1a269908f": {
@@ -565,15 +571,19 @@
       "status": "not_found"
     },
     "3b221a54-54b9-435c-a7f3-5cf8e2ce9fb2": {
-      "checked_at": "2026-12-06T13:03:08.632551+00:00",
+      "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q221101",
-      "labels": [],
+      "labels": [
+        "Q3071"
+      ],
+      "labels_complete": true,
       "status": "matched"
     },
     "3bfbe43b-dfb7-4e6a-bdee-1a554f168f1c": {
-      "checked_at": "2026-12-06T13:03:08.632551+00:00",
+      "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q26758113",
       "labels": [],
+      "labels_complete": true,
       "status": "matched"
     },
     "3cee7bee-c2dd-4790-b998-b717a4c0fcd6": {
@@ -589,9 +599,18 @@
       "status": "not_found"
     },
     "3e1f2ee4-16be-4406-bf18-6173840cf2b1": {
-      "checked_at": "2026-12-06T13:03:08.632551+00:00",
+      "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q14544318",
-      "labels": [],
+      "labels": [
+        "Dutch house",
+        "big room house",
+        "deep house",
+        "electro house",
+        "electronic dance music",
+        "future bass",
+        "progressive house"
+      ],
+      "labels_complete": true,
       "status": "matched"
     },
     "3f43888e-23cc-4424-9085-f309f63853a5": {
@@ -610,9 +629,10 @@
       "status": "matched"
     },
     "40bc5461-eefe-4eb8-be6b-7011ff2bd28e": {
-      "checked_at": "2026-12-06T13:03:10.884356+00:00",
+      "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q121793155",
       "labels": [],
+      "labels_complete": true,
       "status": "matched"
     },
     "416a8fc2-076b-4d9f-b972-a067e6b80e04": {
@@ -657,9 +677,12 @@
       "status": "not_found"
     },
     "436ef7cb-ffeb-4516-99df-b160f9b8323c": {
-      "checked_at": "2026-12-06T13:03:13.006054+00:00",
+      "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q1323653",
-      "labels": [],
+      "labels": [
+        "UK rap"
+      ],
+      "labels_complete": true,
       "status": "matched"
     },
     "450cbe7f-b4e8-49e7-9f14-4fbf7cea7b19": {
@@ -805,9 +828,10 @@
       "status": "not_found"
     },
     "4d802853-4a6e-47d6-b574-11f8e5b0c53e": {
-      "checked_at": "2026-12-06T16:26:17.292261+00:00",
+      "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q119056086",
       "labels": [],
+      "labels_complete": true,
       "status": "matched"
     },
     "4d8650ba-b4ed-4307-a6c8-368eb646210b": {
@@ -825,15 +849,22 @@
       "status": "not_found"
     },
     "4e6e78c6-160f-4e2b-8b25-3227a4ec677f": {
-      "checked_at": "2026-12-06T16:28:30.976219+00:00",
+      "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q109555660",
-      "labels": [],
+      "labels": [
+        "melodic death metal"
+      ],
+      "labels_complete": true,
       "status": "matched"
     },
     "4eeea7eb-7554-48cb-9e50-c26d434ed9ef": {
-      "checked_at": "2026-12-06T16:28:30.976219+00:00",
+      "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q112123144",
-      "labels": [],
+      "labels": [
+        "Q3071",
+        "riot grrrl"
+      ],
+      "labels_complete": true,
       "status": "matched"
     },
     "50a378bf-0d48-4215-afac-fd369521fdd6": {
@@ -917,9 +948,12 @@
       "status": "matched"
     },
     "56507280-58e5-4a3a-8c40-1cd1062ea0b9": {
-      "checked_at": "2026-12-06T16:28:35.567431+00:00",
+      "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q1495778",
-      "labels": [],
+      "labels": [
+        "melodic death metal"
+      ],
+      "labels_complete": true,
       "status": "matched"
     },
     "58183098-12ed-4624-87c3-6974db326416": {
@@ -955,9 +989,10 @@
       "status": "not_found"
     },
     "59a86277-44a0-4e69-b784-77b93f35c1fe": {
-      "checked_at": "2026-12-06T16:34:13.439470+00:00",
+      "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q11855872",
       "labels": [],
+      "labels_complete": true,
       "status": "matched"
     },
     "5ac02137-b9ef-4c43-b55b-e523bf499e74": {
@@ -973,9 +1008,10 @@
       "status": "not_found"
     },
     "5b468602-86b9-433e-bf80-d7aac2c20b2f": {
-      "checked_at": "2026-12-06T16:34:15.720880+00:00",
+      "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q140050330",
       "labels": [],
+      "labels_complete": true,
       "status": "matched"
     },
     "5b9d784c-33eb-4a78-a976-c97b672370fa": {
@@ -993,9 +1029,10 @@
       "status": "not_found"
     },
     "5c46a235-aa88-4f83-b0ed-1cd5129664fa": {
-      "checked_at": "2026-12-06T16:34:15.720880+00:00",
+      "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q132360430",
       "labels": [],
+      "labels_complete": true,
       "status": "matched"
     },
     "5c73e423-e132-40c5-9688-4c6ee9f28ce4": {
@@ -1038,9 +1075,10 @@
       "status": "matched"
     },
     "65ad35f7-604f-467e-b38a-f9bad15fbb34": {
-      "checked_at": "2026-12-06T16:34:18.126829+00:00",
+      "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q124219242",
       "labels": [],
+      "labels_complete": true,
       "status": "matched"
     },
     "669b08a0-2144-4800-a446-1522cfef228c": {
@@ -1078,9 +1116,12 @@
       "status": "not_found"
     },
     "683e2a60-8eef-4a36-8ddd-3056bf2bcf60": {
-      "checked_at": "2026-12-06T16:37:27.723018+00:00",
+      "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q66736000",
-      "labels": [],
+      "labels": [
+        "extreme metal"
+      ],
+      "labels_complete": true,
       "status": "matched"
     },
     "6844e996-6ff7-4f95-aa8c-4e7f4e5903f4": {
@@ -1171,9 +1212,12 @@
       "status": "not_found"
     },
     "6fc10cdb-04ce-412c-993f-fea0f4e6b95f": {
-      "checked_at": "2026-12-06T16:37:32.375503+00:00",
+      "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q4767345",
-      "labels": [],
+      "labels": [
+        "classical music"
+      ],
+      "labels_complete": true,
       "status": "matched"
     },
     "701260ad-d629-49b7-8cf0-931fb3a391dd": {
@@ -2828,6 +2872,3187 @@
       "labels_complete": true,
       "status": "matched"
     }
+  },
+  "maintenance": {
+    "artists": {
+      "01ffb2fb-566e-400e-91fb-905b3d86ba4b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:18:24.140270+00:00",
+        "due_at": "2027-01-05T11:18:24.140270+00:00",
+        "release_date": "2026-12-08",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "03098741-08b3-4dd7-b3f6-1b0bfa2c879c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:25:56.001757+00:00",
+        "due_at": "2027-01-05T12:25:56.001757+00:00",
+        "release_date": "2027-03-05",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "0399582e-6437-4f23-a684-5707d92b32d9": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "03c2e506-e8bb-4bd6-9693-5aa97c8eea1c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:25:56.001757+00:00",
+        "due_at": "2027-01-05T12:25:56.001757+00:00",
+        "release_date": "2027-01-29",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "042c707d-75f5-4236-8ac0-24bad9ebbe9e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:25:56.001757+00:00",
+        "due_at": "2027-01-05T12:25:56.001757+00:00",
+        "release_date": "2027-01-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "042f03ce-bf49-4626-ab2f-ba8ae81faec3": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:25:56.001757+00:00",
+        "due_at": "2027-01-05T12:25:56.001757+00:00",
+        "release_date": "2027-01-08",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "06382766-3bf9-43f1-a10f-26d43196ad08": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "06aeaca5-c65b-46df-ac4d-fe8820ddcf8e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:25:58.217540+00:00",
+        "due_at": "2027-01-05T12:25:58.217540+00:00",
+        "release_date": "2027-01-22",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "072ad9d4-009d-43f8-97ac-17327821557c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:25:58.217540+00:00",
+        "due_at": "2027-01-05T12:25:58.217540+00:00",
+        "release_date": "2027-01-08",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "07879d35-c1af-4455-907f-49d7a835c224": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:25:58.217540+00:00",
+        "due_at": "2027-01-05T12:25:58.217540+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "07c97ff1-12ea-4801-95c0-c5dc5f91c7b9": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:25:58.217540+00:00",
+        "due_at": "2027-01-05T12:25:58.217540+00:00",
+        "release_date": "2027-01-06",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "094825f4-824e-4ab9-9739-75b3d2328509": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:18:24.140270+00:00",
+        "due_at": "2027-01-05T11:18:24.140270+00:00",
+        "release_date": "2026-12-11",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "0ab56946-db56-4458-a882-af77d19cbc45": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:18:24.140270+00:00",
+        "due_at": "2027-01-05T11:18:24.140270+00:00",
+        "release_date": "2027-01-01",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "0af8e986-fd90-485e-9a78-7f987d74fc3f": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:34:52.891084+00:00",
+        "due_at": "2027-01-05T11:34:52.891084+00:00",
+        "release_date": "2026-12-06",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "0b426ef7-ea85-495e-8790-f5d6976731ee": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:26:00.342299+00:00",
+        "due_at": "2027-01-05T12:26:00.342299+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "0cdb0359-5698-487d-9aae-a25fb4dcdc4d": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:26:00.342299+00:00",
+        "due_at": "2027-01-05T12:26:00.342299+00:00",
+        "release_date": "2027-01-22",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "0cedb1b8-9c7e-45d5-8836-52550daf07ab": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:18:24.140270+00:00",
+        "due_at": "2027-01-05T11:18:24.140270+00:00",
+        "release_date": "2027-01-02",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "0debb7d2-a090-478c-a099-24381640613b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:26:00.342299+00:00",
+        "due_at": "2027-01-05T12:26:00.342299+00:00",
+        "release_date": "2027-01-08",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "0ee5c6f2-0be1-4695-ad9a-42ca4addcf2d": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:26:00.342299+00:00",
+        "due_at": "2027-01-05T12:26:00.342299+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "0f906212-a9cd-4837-b5cb-519819e66e87": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:18:24.140270+00:00",
+        "due_at": "2027-01-05T11:18:24.140270+00:00",
+        "release_date": "2027-01-01",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "0fbad259-8ff2-41d7-b139-ed3ecef46dc5": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2027-01-21",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "0fd6c99a-5e17-4c66-8cfb-82a4011d0900": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:27:34.553279+00:00",
+        "due_at": "2027-01-05T12:27:34.553279+00:00",
+        "release_date": "2027-02-04",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "10e8f0df-90f9-4957-aedd-c4e0d187e3a8": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:27:34.553279+00:00",
+        "due_at": "2027-01-05T12:27:34.553279+00:00",
+        "release_date": "2027-01-29",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "112227ba-6b00-4886-815c-ffdbae24b6a2": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:20:12.666549+00:00",
+        "due_at": "2027-01-05T11:20:12.666549+00:00",
+        "release_date": "2026-12-13",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "1174419f-7eb7-4fe3-8489-3309eb767029": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "11d94660-1963-4020-8762-4c5907e2ea48": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:27:34.553279+00:00",
+        "due_at": "2027-01-05T12:27:34.553279+00:00",
+        "release_date": "2027-02-12",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "12d67362-3c55-467d-8977-6cdd389ecfb6": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:27:34.553279+00:00",
+        "due_at": "2027-01-05T12:27:34.553279+00:00",
+        "release_date": "2027-01-29",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "12e93d72-49ce-4308-b98c-cfbbc0e27a17": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:27:37.288669+00:00",
+        "due_at": "2027-01-05T12:27:37.288669+00:00",
+        "release_date": "2027-02-19",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "12ec18d2-db1b-4bf5-9ba8-6462cf948191": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:27:37.288669+00:00",
+        "due_at": "2027-01-05T12:27:37.288669+00:00",
+        "release_date": "2027-02-02",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "14462bd2-b852-454f-a193-2ddb471dffe7": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "173a516d-1e17-46b6-81a3-90cec79705be": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:27:37.288669+00:00",
+        "due_at": "2027-01-05T12:27:37.288669+00:00",
+        "release_date": "2027-01-22",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "18bd263c-c93f-42ef-acf0-a37f4367a68e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:20:12.666549+00:00",
+        "due_at": "2027-01-05T11:20:12.666549+00:00",
+        "release_date": "2026-12-30",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "190d3a29-11c7-42ae-8932-2f04097a463c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:27:37.288669+00:00",
+        "due_at": "2027-01-05T12:27:37.288669+00:00",
+        "release_date": "2027-01-10",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "194229eb-eac8-462b-a723-5f3141dbc3b7": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:20:12.666549+00:00",
+        "due_at": "2027-01-05T11:20:12.666549+00:00",
+        "release_date": "2026-12-30",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "1a30328b-20b2-48bd-8e56-2884d3b040c0": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:20:12.666549+00:00",
+        "due_at": "2027-01-05T11:20:12.666549+00:00",
+        "release_date": "2026-12-07",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "1a74972b-82b9-49ba-9dcf-ca7cdaee4fa5": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2027-01-22",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "1a9698b0-618a-4164-87cc-d80331539cac": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:20:15.091718+00:00",
+        "due_at": "2027-01-05T11:20:15.091718+00:00",
+        "release_date": "2026-12-26",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "1b6768a9-c6ee-4db0-93c2-14195b3cc50f": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:20:15.091718+00:00",
+        "due_at": "2027-01-05T11:20:15.091718+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "1be9cf9d-d70d-4159-a347-b589d51a4216": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:27:40.608807+00:00",
+        "due_at": "2027-01-05T12:27:40.608807+00:00",
+        "release_date": "2027-02-01",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "1dc9f1ab-3748-46c5-ac64-4a1311680da5": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:27:40.608807+00:00",
+        "due_at": "2027-01-05T12:27:40.608807+00:00",
+        "release_date": "2027-01-15",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "1f16f132-d52d-4f1b-9e87-2905b9bb0f27": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:27:40.608807+00:00",
+        "due_at": "2027-01-05T12:27:40.608807+00:00",
+        "release_date": "2027-02-10",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "1f43d76f-8edf-44f6-aaf1-b65f05ad9402": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:27:40.608807+00:00",
+        "due_at": "2027-01-05T12:27:40.608807+00:00",
+        "release_date": "2027-01-22",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "2076da9a-2437-4694-815a-f58057628115": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:27:40.608807+00:00",
+        "due_at": "2027-01-05T12:27:40.608807+00:00",
+        "release_date": "2027-01-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "2192ab53-b7f4-4c5c-9ed6-f23ccffedf92": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:50:42.343565+00:00",
+        "due_at": "2027-01-05T12:50:42.343565+00:00",
+        "release_date": "2027-01-20",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "21b1af4b-e122-4dd8-a242-5b0e78edccc5": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:50:42.343565+00:00",
+        "due_at": "2027-01-05T12:50:42.343565+00:00",
+        "release_date": "2027-02-26",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "21b69dfa-97c0-42d0-baab-41906b578e43": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:20:15.091718+00:00",
+        "due_at": "2027-01-05T11:20:15.091718+00:00",
+        "release_date": "2026-12-18",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "21db5853-8622-4eb7-b318-2dacdb65ba78": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:50:42.343565+00:00",
+        "due_at": "2027-01-05T12:50:42.343565+00:00",
+        "release_date": "2027-02-26",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "21e4dca6-ba07-4a9a-afcf-eacc738c8d3c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:20:15.091718+00:00",
+        "due_at": "2027-01-05T11:20:15.091718+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "233e1021-951d-455d-a85e-3d1cac79850b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:50:42.343565+00:00",
+        "due_at": "2027-01-05T12:50:42.343565+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "23a88ac7-e128-4ee3-bef4-17ffe8ac2a57": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:50:42.343565+00:00",
+        "due_at": "2027-01-05T12:50:42.343565+00:00",
+        "release_date": "2027-01-15",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "23caeef7-b9c1-48aa-9fdb-5ac41dbe8c99": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:20:15.091718+00:00",
+        "due_at": "2027-01-05T11:20:15.091718+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "23d8426c-18c7-46e6-a51d-7395bd43c641": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:50:44.644468+00:00",
+        "due_at": "2027-01-05T12:50:44.644468+00:00",
+        "release_date": "2027-01-29",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "24241a76-75dc-4620-acef-acf2de41e706": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:50:44.644468+00:00",
+        "due_at": "2027-01-05T12:50:44.644468+00:00",
+        "release_date": "2027-02-12",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "24db1f15-509d-48a4-a410-b33fe131878b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:50:44.644468+00:00",
+        "due_at": "2027-01-05T12:50:44.644468+00:00",
+        "release_date": "2027-02-05",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "258bc482-9d02-4baa-885f-2968405d931e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2026-12-23",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "264ab4d8-9b83-4c37-8c2a-a3fcdc11e6f0": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:20:17.209600+00:00",
+        "due_at": "2027-01-05T11:20:17.209600+00:00",
+        "release_date": "2026-12-25",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "2673f767-9ec6-4b3b-8d7f-8b997c42388b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:20:17.209600+00:00",
+        "due_at": "2027-01-05T11:20:17.209600+00:00",
+        "release_date": "2027-01-01",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "27a1f2ee-2e1e-47cb-9f34-68c9c50b01c7": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:50:44.644468+00:00",
+        "due_at": "2027-01-05T12:50:44.644468+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "28e16668-e94c-4e2a-9432-56d053b3bebe": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:20:17.209600+00:00",
+        "due_at": "2027-01-05T11:20:17.209600+00:00",
+        "release_date": "2026-12-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "29c91854-8c45-469b-b36d-a11fb650638b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:50:44.644468+00:00",
+        "due_at": "2027-01-05T12:50:44.644468+00:00",
+        "release_date": "2027-01-29",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "29fa5199-af6a-4696-9780-2bba4e8bcdfc": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:50:46.735625+00:00",
+        "due_at": "2027-01-05T12:50:46.735625+00:00",
+        "release_date": "2027-02-10",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "2a34bb08-a845-431e-ab8b-5914f589d83b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:50:46.735625+00:00",
+        "due_at": "2027-01-05T12:50:46.735625+00:00",
+        "release_date": "2027-01-22",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "2b062b0c-5324-40a6-b437-0692a099cfa9": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:50:46.735625+00:00",
+        "due_at": "2027-01-05T12:50:46.735625+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "2b4f0c59-bd42-4d5c-9f14-e2a86550b0a8": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:50:46.735625+00:00",
+        "due_at": "2027-01-05T12:50:46.735625+00:00",
+        "release_date": "2027-02-19",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "2bc20c29-8c70-49e1-a92a-0738cda521a9": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:50:46.735625+00:00",
+        "due_at": "2027-01-05T12:50:46.735625+00:00",
+        "release_date": "2027-01-08",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "2c1bff04-cb95-4ea8-b20f-46311fe0a2af": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "2d058274-5c6d-4dbd-aff3-100ca9ae4c37": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2027-01-29",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "2e088ea8-b8f7-4df4-ac83-7024a50aabf1": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T17:13:13.130568+00:00",
+        "due_at": "2027-01-05T17:13:13.130568+00:00",
+        "release_date": "2027-02-26",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "2e1c52f0-71c4-47fe-a1a4-fc025b083672": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T17:13:13.130568+00:00",
+        "due_at": "2027-01-05T17:13:13.130568+00:00",
+        "release_date": "2027-02-26",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "2eaa7d46-4bb7-4808-aade-5e33c72896e9": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:51:59.574403+00:00",
+        "due_at": "2027-01-05T12:51:59.574403+00:00",
+        "release_date": "2027-01-22",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "2f5bb2c8-ef50-410c-89ce-67501b3bdb2b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:34:52.891084+00:00",
+        "due_at": "2027-01-05T11:34:52.891084+00:00",
+        "release_date": "2027-01-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "30e46d35-274b-41e3-8559-75b21e69c042": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:51:59.574403+00:00",
+        "due_at": "2027-01-05T12:51:59.574403+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "32615211-7b13-4dfd-97aa-4e9468834c06": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:21:25.965090+00:00",
+        "due_at": "2027-01-05T11:21:25.965090+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "32fccc0d-2e88-47da-b9be-d9584cd23333": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T17:13:13.130568+00:00",
+        "due_at": "2027-01-05T17:13:13.130568+00:00",
+        "release_date": "2027-01-06",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "330cfb88-41a8-4a8f-8680-0dc67af3301b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:21:25.965090+00:00",
+        "due_at": "2027-01-05T11:21:25.965090+00:00",
+        "release_date": "2026-12-28",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "33a4a8b8-38db-4bda-8b54-11c062d51e3a": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:21:25.965090+00:00",
+        "due_at": "2027-01-05T11:21:25.965090+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "33cef085-cd0e-4d72-8f30-3acb1cc3cbe0": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:21:25.965090+00:00",
+        "due_at": "2027-01-05T11:21:25.965090+00:00",
+        "release_date": "2026-12-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "3439245a-99c6-412f-9d3c-490fb7206e54": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:21:25.965090+00:00",
+        "due_at": "2027-01-05T11:21:25.965090+00:00",
+        "release_date": "2026-12-21",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "369ef23d-1e17-4f43-948b-e134c98b1cdf": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:21:28.390543+00:00",
+        "due_at": "2027-01-05T11:21:28.390543+00:00",
+        "release_date": "2026-12-18",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "38373ad6-67fe-4426-82c1-8c8cf532215a": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:52:02.671870+00:00",
+        "due_at": "2027-01-05T12:52:02.671870+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "3944b36f-0ec2-4972-bab4-c45477b7b8f1": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T17:13:13.130568+00:00",
+        "due_at": "2027-01-05T17:13:13.130568+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "39540957-25e5-42b7-b183-48c1a269908f": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:52:02.671870+00:00",
+        "due_at": "2027-01-05T12:52:02.671870+00:00",
+        "release_date": "2027-02-26",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "39e0b144-9c69-48b1-81a0-2faf194e42da": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T12:52:02.671870+00:00",
+        "due_at": "2027-01-05T12:52:02.671870+00:00",
+        "release_date": "2027-01-20",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "3b221a54-54b9-435c-a7f3-5cf8e2ce9fb2": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T17:13:13.130568+00:00",
+        "due_at": "2027-01-05T17:13:13.130568+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "3bfbe43b-dfb7-4e6a-bdee-1a554f168f1c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T17:13:13.130568+00:00",
+        "due_at": "2027-01-05T17:13:13.130568+00:00",
+        "release_date": "2027-01-22",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "3cee7bee-c2dd-4790-b998-b717a4c0fcd6": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T13:03:08.632551+00:00",
+        "due_at": "2027-01-05T13:03:08.632551+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "3dbc95a9-a241-4364-8651-8f0770075d4f": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T13:03:08.632551+00:00",
+        "due_at": "2027-01-05T13:03:08.632551+00:00",
+        "release_date": "2027-01-14",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "3e1f2ee4-16be-4406-bf18-6173840cf2b1": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T17:13:13.130568+00:00",
+        "due_at": "2027-01-05T17:13:13.130568+00:00",
+        "release_date": "2027-03-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "3f43888e-23cc-4424-9085-f309f63853a5": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T13:03:10.884356+00:00",
+        "due_at": "2027-01-05T13:03:10.884356+00:00",
+        "release_date": "2027-02-26",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "40a08a96-b269-4677-b0ee-5ba7cb1bc4c1": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2026-12-10",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "40bc5461-eefe-4eb8-be6b-7011ff2bd28e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T17:13:13.130568+00:00",
+        "due_at": "2027-01-05T17:13:13.130568+00:00",
+        "release_date": "2027-02-19",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "416a8fc2-076b-4d9f-b972-a067e6b80e04": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2027-01-01",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "4185977f-7c5c-4516-b4c2-a08dffcd0d3a": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T13:03:10.884356+00:00",
+        "due_at": "2027-01-05T13:03:10.884356+00:00",
+        "release_date": "2027-02-19",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "419d284f-5e20-4e10-bdc7-20b57f972c61": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:34:52.891084+00:00",
+        "due_at": "2027-01-05T11:34:52.891084+00:00",
+        "release_date": "2026-12-24",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "41a66092-c4f0-473b-adae-229aa267eb2e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T13:03:10.884356+00:00",
+        "due_at": "2027-01-05T13:03:10.884356+00:00",
+        "release_date": "2027-01-08",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "4245a64e-fdf8-4a6f-b30e-71d8d0ed9a5e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:21:28.390543+00:00",
+        "due_at": "2027-01-05T11:21:28.390543+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "4271e882-9aff-4962-94b8-6793d8d315c6": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T13:03:10.884356+00:00",
+        "due_at": "2027-01-05T13:03:10.884356+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "436ef7cb-ffeb-4516-99df-b160f9b8323c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T17:13:13.130568+00:00",
+        "due_at": "2027-01-05T17:13:13.130568+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "450cbe7f-b4e8-49e7-9f14-4fbf7cea7b19": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T13:03:13.006054+00:00",
+        "due_at": "2027-01-05T13:03:13.006054+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "451da3af-6af1-4445-aeca-499707ddcaa6": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T13:03:13.006054+00:00",
+        "due_at": "2027-01-05T13:03:13.006054+00:00",
+        "release_date": "2027-01-29",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "4522440b-d42a-4102-8a69-a2ee3f1c4243": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T13:03:13.006054+00:00",
+        "due_at": "2027-01-05T13:03:13.006054+00:00",
+        "release_date": "2027-03-05",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "4585f0ff-e5f0-4ac3-aad7-f2d3c69c35fc": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T13:03:13.006054+00:00",
+        "due_at": "2027-01-05T13:03:13.006054+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "45e323a7-0f67-4c64-9480-d8750a283326": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:21:28.390543+00:00",
+        "due_at": "2027-01-05T11:21:28.390543+00:00",
+        "release_date": "2026-12-25",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "4753d607-8b0c-47e6-af55-f1719598d919": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:26:11.965304+00:00",
+        "due_at": "2027-01-05T16:26:11.965304+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "47766183-f038-4876-8a0c-6c8c9b57e1ca": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:26:11.965304+00:00",
+        "due_at": "2027-01-05T16:26:11.965304+00:00",
+        "release_date": "2027-02-19",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "47b63ff9-7c33-4747-921b-7410f92adbb2": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:26:11.965304+00:00",
+        "due_at": "2027-01-05T16:26:11.965304+00:00",
+        "release_date": "2027-01-29",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "480ef047-d73a-466c-bac3-c55b42b7f9c7": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2027-01-02",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "48390dfc-0b93-4b8c-99a1-839181300ca0": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:26:11.965304+00:00",
+        "due_at": "2027-01-05T16:26:11.965304+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "48997692-a1de-4878-9074-bb41264aca94": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:26:11.965304+00:00",
+        "due_at": "2027-01-05T16:26:11.965304+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "49018fd2-95ef-4f7e-92bb-813159909314": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:26:14.346536+00:00",
+        "due_at": "2027-01-05T16:26:14.346536+00:00",
+        "release_date": "2027-01-22",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "4a52bf10-cd01-464d-9040-35f2da35eb87": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:26:14.346536+00:00",
+        "due_at": "2027-01-05T16:26:14.346536+00:00",
+        "release_date": "2027-01-15",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "4b2d6a23-034d-4a29-9bb9-d2462796da4e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:26:14.346536+00:00",
+        "due_at": "2027-01-05T16:26:14.346536+00:00",
+        "release_date": "2027-01-29",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "4bd31567-70a8-4007-9ac6-3c68c7fc3d45": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:26:14.346536+00:00",
+        "due_at": "2027-01-05T16:26:14.346536+00:00",
+        "release_date": "2027-01-08",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "4c07b732-f782-4824-9e98-8dfc24e8e3c4": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:26:14.346536+00:00",
+        "due_at": "2027-01-05T16:26:14.346536+00:00",
+        "release_date": "2027-01-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "4c824aba-82a0-419d-a177-2d72f83596d6": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:26:17.292261+00:00",
+        "due_at": "2027-01-05T16:26:17.292261+00:00",
+        "release_date": "2027-02-19",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "4d2956d1-a3f7-44bb-9a41-67563e1a0c94": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:26:17.292261+00:00",
+        "due_at": "2027-01-05T16:26:17.292261+00:00",
+        "release_date": "2027-02-26",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "4d60a679-0156-43c2-8bcd-fc19fb99060c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:26:17.292261+00:00",
+        "due_at": "2027-01-05T16:26:17.292261+00:00",
+        "release_date": "2027-01-22",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "4d771e79-f29f-46c2-a29c-2624567f5900": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:21:30.480394+00:00",
+        "due_at": "2027-01-05T11:21:30.480394+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "4d802853-4a6e-47d6-b574-11f8e5b0c53e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T17:13:13.130568+00:00",
+        "due_at": "2027-01-05T17:13:13.130568+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "4d8650ba-b4ed-4307-a6c8-368eb646210b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:26:17.292261+00:00",
+        "due_at": "2027-01-05T16:26:17.292261+00:00",
+        "release_date": "2027-01-08",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "4d975414-d36f-402d-b72d-afc5a3ebe850": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:28:30.976219+00:00",
+        "due_at": "2027-01-05T16:28:30.976219+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "4e6e78c6-160f-4e2b-8b25-3227a4ec677f": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T17:13:13.130568+00:00",
+        "due_at": "2027-01-05T17:13:13.130568+00:00",
+        "release_date": "2027-02-19",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "4eeea7eb-7554-48cb-9e50-c26d434ed9ef": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T17:13:13.130568+00:00",
+        "due_at": "2027-01-05T17:13:13.130568+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "50a378bf-0d48-4215-afac-fd369521fdd6": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:28:30.976219+00:00",
+        "due_at": "2027-01-05T16:28:30.976219+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "50fe3aa2-be5a-4323-a3bb-ad322f4deb14": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:28:30.976219+00:00",
+        "due_at": "2027-01-05T16:28:30.976219+00:00",
+        "release_date": "2027-03-02",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "512e1173-0a0b-4936-9357-b2cc8649b677": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:28:33.274832+00:00",
+        "due_at": "2027-01-05T16:28:33.274832+00:00",
+        "release_date": "2027-02-26",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "516870e4-f4fd-4719-8627-ceafa4a1adfb": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:28:33.274832+00:00",
+        "due_at": "2027-01-05T16:28:33.274832+00:00",
+        "release_date": "2027-01-22",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "5209d9e0-7368-4939-aaca-ddff451c5860": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:28:33.274832+00:00",
+        "due_at": "2027-01-05T16:28:33.274832+00:00",
+        "release_date": "2027-01-22",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "523d9697-e202-4d46-9e51-44b837fcf666": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:28:33.274832+00:00",
+        "due_at": "2027-01-05T16:28:33.274832+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "532ab2fc-7b25-49a2-8b74-6cf32dc28e6a": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:34:52.891084+00:00",
+        "due_at": "2027-01-05T11:34:52.891084+00:00",
+        "release_date": "2026-12-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "5473e666-9dba-45bb-a6f1-bfc5f8e3fc5f": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:28:33.274832+00:00",
+        "due_at": "2027-01-05T16:28:33.274832+00:00",
+        "release_date": "2027-02-19",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "556a0a0e-2a30-4e12-8b45-b118fc881769": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:28:35.567431+00:00",
+        "due_at": "2027-01-05T16:28:35.567431+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "55c982fc-b8ea-4302-8957-323ca348310c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:21:30.480394+00:00",
+        "due_at": "2027-01-05T11:21:30.480394+00:00",
+        "release_date": "2026-12-18",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "55e7a975-3fb2-48bc-9665-b2973b189892": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:28:35.567431+00:00",
+        "due_at": "2027-01-05T16:28:35.567431+00:00",
+        "release_date": "2027-02-19",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "560875e5-1a56-431e-8803-010ae9e4871c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:28:35.567431+00:00",
+        "due_at": "2027-01-05T16:28:35.567431+00:00",
+        "release_date": "2027-01-22",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "56507280-58e5-4a3a-8c40-1cd1062ea0b9": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T17:13:13.130568+00:00",
+        "due_at": "2027-01-05T17:13:13.130568+00:00",
+        "release_date": "2027-01-21",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "58183098-12ed-4624-87c3-6974db326416": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:21:30.480394+00:00",
+        "due_at": "2027-01-05T11:21:30.480394+00:00",
+        "release_date": "2026-12-19",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "584758b2-306b-4aea-8694-3876943c9968": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:28:35.567431+00:00",
+        "due_at": "2027-01-05T16:28:35.567431+00:00",
+        "release_date": "2027-02-19",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "58a53082-a629-4ff1-a44d-7492d6f6e8fb": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:34:13.439470+00:00",
+        "due_at": "2027-01-05T16:34:13.439470+00:00",
+        "release_date": "2027-01-22",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "5995da4c-1448-446e-8747-4adf14eb145f": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:34:13.439470+00:00",
+        "due_at": "2027-01-05T16:34:13.439470+00:00",
+        "release_date": "2027-01-22",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "59a86277-44a0-4e69-b784-77b93f35c1fe": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T17:13:13.130568+00:00",
+        "due_at": "2027-01-05T17:13:13.130568+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "5ac02137-b9ef-4c43-b55b-e523bf499e74": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:34:13.439470+00:00",
+        "due_at": "2027-01-05T16:34:13.439470+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "5ace00de-ebe1-4d3f-b366-758cb367ce54": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:34:13.439470+00:00",
+        "due_at": "2027-01-05T16:34:13.439470+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "5b468602-86b9-433e-bf80-d7aac2c20b2f": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T17:13:13.130568+00:00",
+        "due_at": "2027-01-05T17:13:13.130568+00:00",
+        "release_date": "2027-01-22",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "5b9d784c-33eb-4a78-a976-c97b672370fa": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:21:30.480394+00:00",
+        "due_at": "2027-01-05T11:21:30.480394+00:00",
+        "release_date": "2026-12-11",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "5bcf61e6-2f17-41fa-a266-323cb2bfb775": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:25:01.567473+00:00",
+        "due_at": "2027-01-05T11:25:01.567473+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "5c46a235-aa88-4f83-b0ed-1cd5129664fa": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T17:13:13.130568+00:00",
+        "due_at": "2027-01-05T17:13:13.130568+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "5c73e423-e132-40c5-9688-4c6ee9f28ce4": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2026-12-18",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "5f9c2812-d547-47d2-bcf4-f3b38452d1fe": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:25:01.567473+00:00",
+        "due_at": "2027-01-05T11:25:01.567473+00:00",
+        "release_date": "2026-12-31",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "62a6ba5d-6e8a-406d-a768-44a433ff1f7f": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:34:15.720880+00:00",
+        "due_at": "2027-01-05T16:34:15.720880+00:00",
+        "release_date": "2027-01-29",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "63014302-c9fe-47df-b08b-a1db83c141de": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:34:15.720880+00:00",
+        "due_at": "2027-01-05T16:34:15.720880+00:00",
+        "release_date": "2027-01-29",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "6545b2a5-bbdd-408d-9169-3d7aeade8093": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:34:15.720880+00:00",
+        "due_at": "2027-01-05T16:34:15.720880+00:00",
+        "release_date": "2027-02-12",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "65ad35f7-604f-467e-b38a-f9bad15fbb34": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T17:13:13.130568+00:00",
+        "due_at": "2027-01-05T17:13:13.130568+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "669b08a0-2144-4800-a446-1522cfef228c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:34:18.126829+00:00",
+        "due_at": "2027-01-05T16:34:18.126829+00:00",
+        "release_date": "2027-01-22",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "66eccc3a-d9ec-40b6-bfcd-dab49cb07383": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:34:18.126829+00:00",
+        "due_at": "2027-01-05T16:34:18.126829+00:00",
+        "release_date": "2027-01-20",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "67733bf6-a06a-49a4-810f-cf584bc3a346": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:34:18.126829+00:00",
+        "due_at": "2027-01-05T16:34:18.126829+00:00",
+        "release_date": "2027-01-23",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "677dbda0-ec10-4335-87ed-7b8b01ae354a": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:34:18.126829+00:00",
+        "due_at": "2027-01-05T16:34:18.126829+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "67c72e4e-8940-4b6c-bb44-74fbbffc7a01": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:25:01.567473+00:00",
+        "due_at": "2027-01-05T11:25:01.567473+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "683e2a60-8eef-4a36-8ddd-3056bf2bcf60": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T17:13:13.130568+00:00",
+        "due_at": "2027-01-05T17:13:13.130568+00:00",
+        "release_date": "2027-03-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "6844e996-6ff7-4f95-aa8c-4e7f4e5903f4": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:37:27.723018+00:00",
+        "due_at": "2027-01-05T16:37:27.723018+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "68aaf52d-c2bf-4a2f-9779-8afa07664153": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:37:27.723018+00:00",
+        "due_at": "2027-01-05T16:37:27.723018+00:00",
+        "release_date": "2027-01-15",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "69353910-1088-4a21-8174-c84a60545886": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:37:27.723018+00:00",
+        "due_at": "2027-01-05T16:37:27.723018+00:00",
+        "release_date": "2027-01-08",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "694d9b58-f440-450c-9e2c-212fa69d7fda": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:37:27.723018+00:00",
+        "due_at": "2027-01-05T16:37:27.723018+00:00",
+        "release_date": "2027-02-05",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "69c8cacb-12a6-4cee-9221-02eb3c396c04": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:37:29.792971+00:00",
+        "due_at": "2027-01-05T16:37:29.792971+00:00",
+        "release_date": "2027-02-19",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "6a93afbb-257f-4166-b389-9f2a1e5c5df8": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:37:29.792971+00:00",
+        "due_at": "2027-01-05T16:37:29.792971+00:00",
+        "release_date": "2027-01-22",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "6ab7ca43-2529-49fd-a6de-b29d037ef0d4": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:37:29.792971+00:00",
+        "due_at": "2027-01-05T16:37:29.792971+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "6bb86e57-5e85-4669-9d64-210a755a8900": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:25:01.567473+00:00",
+        "due_at": "2027-01-05T11:25:01.567473+00:00",
+        "release_date": "2026-12-12",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "6dd93b6d-600e-4c5a-a2ff-abe2df4672a2": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:37:29.792971+00:00",
+        "due_at": "2027-01-05T16:37:29.792971+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "6e802495-4381-4e6a-bdb0-cfe9ccb80873": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2027-01-01",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "6e91d65a-ab21-49b7-b81d-11c53c65601a": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:37:29.792971+00:00",
+        "due_at": "2027-01-05T16:37:29.792971+00:00",
+        "release_date": "2027-01-15",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "6ea2fc76-e075-40e7-b459-f5cc95dc5062": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:37:32.375503+00:00",
+        "due_at": "2027-01-05T16:37:32.375503+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "6fc10cdb-04ce-412c-993f-fea0f4e6b95f": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T17:13:13.130568+00:00",
+        "due_at": "2027-01-05T17:13:13.130568+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "701260ad-d629-49b7-8cf0-931fb3a391dd": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:37:32.375503+00:00",
+        "due_at": "2027-01-05T16:37:32.375503+00:00",
+        "release_date": "2027-01-22",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "70913556-e3d3-456c-b1e4-5a08493c6871": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2026-12-18",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "70a6a8fd-2ae7-4a1a-a457-846b65d68eb3": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:37:32.375503+00:00",
+        "due_at": "2027-01-05T16:37:32.375503+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "71c61763-3407-423c-b673-f90e90aaf6fa": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:34:52.891084+00:00",
+        "due_at": "2027-01-05T11:34:52.891084+00:00",
+        "release_date": "2026-12-06",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "71ccbcaf-4899-4040-9d8e-ebb8b4126216": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:37:32.375503+00:00",
+        "due_at": "2027-01-05T16:37:32.375503+00:00",
+        "release_date": "2027-01-22",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "734e5ba9-f148-4d93-9e3d-526bf172ceb6": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "73b8bacb-a128-4544-915a-7ba88183b2d5": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "7436b312-01d5-43e8-9bca-c2d1bbdf6be0": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "744d43a5-3cbf-4b43-acfc-045cc0062af2": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "74500d5a-2928-4f42-a0ad-20b4a48533e1": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-12",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "75932af9-3c2c-4a93-8e5a-2f2cf0f2d647": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-19",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "7598f546-01c8-4c84-94a8-2b0b9b62b912": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:25:03.749808+00:00",
+        "due_at": "2027-01-05T11:25:03.749808+00:00",
+        "release_date": "2026-12-18",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "7621d315-cc2e-40c5-ac86-9a62fa8accb0": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2027-03-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "7637ca15-c0eb-4fe1-bad0-23809f8f7870": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-26",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "763d6d7f-41f4-432f-b804-6611ee7dce6b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:25:03.749808+00:00",
+        "due_at": "2027-01-05T11:25:03.749808+00:00",
+        "release_date": "2026-12-21",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "7670001b-1929-4c5c-b181-c8976caf510e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "767a65bb-00b6-4d04-a26c-26454e9140f3": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "77066ca7-58f2-4c86-b6b5-e01c760d81f6": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:25:05.986612+00:00",
+        "due_at": "2027-01-05T11:25:05.986612+00:00",
+        "release_date": "2026-12-09",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "771f9ebc-46e5-44cc-a094-33c37fc830c5": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-17",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "777a21a8-0d0f-4cf3-86b4-65bc0eba5649": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2027-03-05",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "78d04917-6330-45a8-8051-3401359b20e9": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:25:05.986612+00:00",
+        "due_at": "2027-01-05T11:25:05.986612+00:00",
+        "release_date": "2026-12-08",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "795d12c3-099e-4195-8f40-6764472db494": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-26",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "7a1d28be-3e8c-4abd-a53d-deffb81750d9": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-20",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "7bad7f0c-9fb9-4d4a-9d44-bdb52705b5a9": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-02-01",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "7c77c0e1-cfae-444c-9ea1-28557322a78d": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-19",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "7ce51ba7-91f4-46aa-a030-1e22aaa7510d": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-26",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "7d209631-ccb8-4a87-8516-64abe4c22dba": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:25:05.986612+00:00",
+        "due_at": "2027-01-05T11:25:05.986612+00:00",
+        "release_date": "2026-12-31",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "81084478-5b8b-4d8e-a205-9cba8c33ec2a": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:25:05.986612+00:00",
+        "due_at": "2027-01-05T11:25:05.986612+00:00",
+        "release_date": "2026-12-07",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "812c46e5-3d65-4e80-ada8-269450c5621b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-19",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "817950ac-6f64-471f-8e36-c45ecf4471d9": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "823cea05-6c21-4ea8-bcc7-b1650ede4669": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2027-01-08",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "82d1ee2e-9c13-4404-9750-4b00736b0f9f": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "83ad497d-a191-4f68-b5a4-dd9ac046ac28": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "83d40c8f-6940-4510-864e-6126644a44f3": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2027-01-15",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "849a5e80-67d6-46b0-b986-657b13faaa10": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-12",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "850b3847-db11-4f65-a3a3-15cb7ec05ed9": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "85888ff4-b71c-44e7-873b-22ed1a446dae": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "85e16c13-e7c8-4896-95eb-d713364af98f": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2027-02-27",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "863dd609-c532-4663-be8c-c00bd6b2a378": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "86a064f9-3ed4-4621-b29d-d05442c6b1ae": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-12",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "86da1981-9d9a-49d5-b2f2-f968132e2a46": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "874c4e3b-6282-4b2b-8fe2-cfdcae3e4ae8": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:25:05.986612+00:00",
+        "due_at": "2027-01-05T11:25:05.986612+00:00",
+        "release_date": "2026-12-19",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "88d17133-abbc-42db-9526-4e2c1db60336": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-19",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "892ecc10-2980-479f-8a07-b9d54ff82cd6": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "8a524041-b8b2-413c-a575-653b29d6dff0": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2027-03-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "8a7a4e72-a099-425f-8238-80706fc1c746": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-22",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "8a9dbd8b-bfb6-43f8-ac08-e438f8fc45c9": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2027-01-09",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "8c03462f-49a9-4a20-ba95-0030c1abfad9": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:27:40.926866+00:00",
+        "due_at": "2027-01-05T11:27:40.926866+00:00",
+        "release_date": "2026-12-11",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "8c529e79-0914-4883-9661-95d6e829a576": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "8c5755b4-2de6-4158-bca9-e354cbf07437": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-05",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "8e45dc89-496e-4ff2-9218-3720f96b05d6": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "8f1d474b-866e-496d-847c-8f8401c53708": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:27:40.926866+00:00",
+        "due_at": "2027-01-05T11:27:40.926866+00:00",
+        "release_date": "2027-01-02",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "8faf5994-6e68-4c13-833b-108eb20295e6": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2027-01-08",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "8fc75798-fb44-4ce4-bce8-323a99f4f2a9": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-26",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "9058d01e-8afc-47a4-8664-621fb5f159c0": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:27:40.926866+00:00",
+        "due_at": "2027-01-05T11:27:40.926866+00:00",
+        "release_date": "2026-12-16",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "92dc699f-fcbc-4278-afbe-40b5ad060a55": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "93389500-cad4-4b8c-ae16-d3068eba74da": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:27:40.926866+00:00",
+        "due_at": "2027-01-05T11:27:40.926866+00:00",
+        "release_date": "2026-12-18",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "93882ce0-b677-4886-99fc-78ef9370d03c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-05",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "93bea054-d80e-453a-acae-9abeb0677584": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "9419548f-7322-41e1-813e-8ff8114a2eab": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2027-03-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "94bb51fa-d7bb-4f7c-ad5f-ee165775e267": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:27:40.926866+00:00",
+        "due_at": "2027-01-05T11:27:40.926866+00:00",
+        "release_date": "2026-12-10",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "959cf5bf-ee29-4af6-a85a-0b480181d988": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-19",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "97501ef9-b868-4d05-89d8-6161ccdf8d3f": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:27:43.311325+00:00",
+        "due_at": "2027-01-05T11:27:43.311325+00:00",
+        "release_date": "2027-01-01",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "97e7df49-bc34-47ae-835a-bff9ebe254bd": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "98a4bfb0-178e-43ff-a72c-222bdfa6129b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-01-29",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "9bcb480d-80f6-4f23-856d-ee9aa8d2d404": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "9e48b931-4fdb-4233-88dd-f7c7d15c7eab": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:27:43.311325+00:00",
+        "due_at": "2027-01-05T11:27:43.311325+00:00",
+        "release_date": "2026-12-12",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "9f02811e-d85f-4fa8-874a-94b54775ac2e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "a0082a61-7d2a-448e-bde9-2b1ef547d883": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-26",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "a0d6bf65-d17d-45d6-952a-0c18b103b1fb": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "a36f921f-c30b-4ae5-8255-e1743d5b64e4": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "a4db26ab-42e0-4015-9bd6-495637fbe5a7": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "a6b95ee9-e14d-496a-8520-f9836cd3941b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-04",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "a70a2830-84d4-40b9-8963-dafff51d9695": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:27:43.311325+00:00",
+        "due_at": "2027-01-05T11:27:43.311325+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "a7971d7e-5d25-4924-b910-1c43c160f134": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-22",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "a7af845b-0f55-4900-b62c-5286e258d13d": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-01-30",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "a7b01341-d18b-43a2-a8f4-534d4d9bce2c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "aa5069f5-1e46-47d3-b1a7-bb318f18586d": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "aafe3816-2d68-4528-adda-d68514c940d4": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2027-03-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ab926775-85a9-4b30-a712-87a8818ba2c6": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ac469e81-a30c-4d59-89f0-334e71a7b648": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2027-02-26",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "accd0785-20a2-4e5a-a85a-3489e3698b15": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-17",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "aec6909c-e85c-437c-8657-8bc0ce9a6dc9": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:27:43.311325+00:00",
+        "due_at": "2027-01-05T11:27:43.311325+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "af272a9e-211f-449a-b3f5-d043ef434715": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:27:43.311325+00:00",
+        "due_at": "2027-01-05T11:27:43.311325+00:00",
+        "release_date": "2026-12-13",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "afe148c6-63ed-43c7-9db1-36fb7c87a44f": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "b053efc9-e8ea-474a-981f-a3c6fffcc694": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2027-03-05",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "b15d17d4-37ea-4410-9ae4-60b5eee03459": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2027-02-26",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "b21d0d5c-2e8e-4d5a-9c26-4873c6ddaa27": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "b285ad35-97bf-4302-ad3e-e6466e36ea80": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:27:45.915670+00:00",
+        "due_at": "2027-01-05T11:27:45.915670+00:00",
+        "release_date": "2026-12-18",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "b28d86a4-faff-481e-83eb-56973f748b76": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:27:45.915670+00:00",
+        "due_at": "2027-01-05T11:27:45.915670+00:00",
+        "release_date": "2026-12-10",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "b3adc16a-abdb-4668-9b05-baabbf942db6": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-19",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "b41b38d4-ef3e-4f37-8c75-cfe9af999696": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-05",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "b4246b6b-b1fd-4401-b438-d12f98e5e2a4": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:34:55.159735+00:00",
+        "due_at": "2027-01-05T11:34:55.159735+00:00",
+        "release_date": "2027-01-05",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "b5180f44-f761-4fff-9696-e7917e7b2961": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "b7a65497-9fba-46b5-8c4e-0311cf6943b0": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-27",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "b7e442b4-30cd-4bd2-9238-032e74f7807d": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-12",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "b877e8b9-26ac-4197-8818-55d1ebbca200": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:27:45.915670+00:00",
+        "due_at": "2027-01-05T11:27:45.915670+00:00",
+        "release_date": "2026-12-25",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "b8b3d675-a685-4709-8219-4052435f770b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-22",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "b8ef3584-ccc5-4797-8281-c68afd09df3c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-05",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "b9585df2-bb26-4523-83fa-53d18b754d5b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:27:45.915670+00:00",
+        "due_at": "2027-01-05T11:27:45.915670+00:00",
+        "release_date": "2026-12-18",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ba147ea0-60c4-4a40-9da6-0d5c2b2e7b03": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-05",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ba286b2f-88dc-4c9e-bb9f-8b78ab6a84bb": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:27:45.915670+00:00",
+        "due_at": "2027-01-05T11:27:45.915670+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ba934f3d-4e53-482a-a632-6848935de50c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "bad4eb8c-3ff9-42b9-9c16-3b6197954810": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:29:11.661296+00:00",
+        "due_at": "2027-01-05T11:29:11.661296+00:00",
+        "release_date": "2027-01-02",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "bb9ff3dc-a337-4789-ba65-a52953ed0ba4": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "bbd80354-597e-4d53-94e4-92b3a7cb8f2c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-22",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "bbdc77fc-1ef2-4a91-b829-0f7047c62104": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "bc36faef-aa44-4758-9263-002091f22b0c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2027-02-26",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "bf73a036-9ced-4de5-b686-aecc12ddf0fc": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "bfb1fa82-09f9-4336-ad2a-9a055b5cf1eb": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:29:11.661296+00:00",
+        "due_at": "2027-01-05T11:29:11.661296+00:00",
+        "release_date": "2026-12-25",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "c07a6fa6-bc24-4bbe-9ecc-8d9f271ea00e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "c17f84fd-31d4-4688-8319-ec8a8f01349c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:29:11.661296+00:00",
+        "due_at": "2027-01-05T11:29:11.661296+00:00",
+        "release_date": "2026-12-19",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "c1c170b5-65d7-4655-82b9-8f6371c29337": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:29:11.661296+00:00",
+        "due_at": "2027-01-05T11:29:11.661296+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "c21ddb38-90e1-40cd-97fc-a04ab586b504": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-22",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "c40feefb-33eb-4ce3-a6b9-5c72d5bc9035": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:29:11.661296+00:00",
+        "due_at": "2027-01-05T11:29:11.661296+00:00",
+        "release_date": "2027-01-02",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "c42de87c-8f8f-4dcc-ae57-0164f40cdda1": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:29:13.852375+00:00",
+        "due_at": "2027-01-05T11:29:13.852375+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "c4cc7b51-df93-412c-bdb1-a96668ae856c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:29:13.852375+00:00",
+        "due_at": "2027-01-05T11:29:13.852375+00:00",
+        "release_date": "2026-12-11",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "c56c7010-8b8a-446b-b993-45e93dba4d97": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "c5981482-72cb-4760-9744-b64d9653d01b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2027-01-08",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "c62afc98-8596-4532-a1dd-bc1a595c927e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "c645c6cf-08a5-4067-90a0-941e532c4ed2": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "c6c132bb-6bdd-4151-b5b5-bc542d96463b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:34:55.159735+00:00",
+        "due_at": "2027-01-05T11:34:55.159735+00:00",
+        "release_date": "2026-12-11",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "c743e57a-5243-4c04-b908-68eb4b507eb5": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:29:13.852375+00:00",
+        "due_at": "2027-01-05T11:29:13.852375+00:00",
+        "release_date": "2026-12-07",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "c772c0d5-421e-4119-8719-66831012c148": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-19",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "c7a4dcf7-61f8-4126-bec8-3bfa3b18284a": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2027-01-15",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "c8b2be8e-9579-4e11-9f91-a00a9416e562": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "c8e46afa-c737-4048-92c8-9c8d4e28dafb": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "c9aee98e-b409-4197-b671-e959d2640e63": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-20",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ca5f0d86-7056-4222-a6cb-f8ea87dabf74": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:34:55.159735+00:00",
+        "due_at": "2027-01-05T11:34:55.159735+00:00",
+        "release_date": "2027-01-05",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "cc1338de-250a-4f62-ac40-85eac256ea49": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ce20d815-0708-484f-a12a-5e0bf02f8bed": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ce4da5b1-5ee3-4e65-883b-09db55026f63": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "cedbe9ce-d072-480a-9d37-cda3c27c15a3": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:29:13.852375+00:00",
+        "due_at": "2027-01-05T11:29:13.852375+00:00",
+        "release_date": "2026-12-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "d065eef7-3541-4d76-b54b-6ba15cba1554": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "d0d25805-3446-49eb-bf6b-b4fa821c3a7f": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "d109fccb-7894-4de2-a0d9-4bdc11dd5caf": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-21",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "d10d6441-dcc1-4202-93bf-0c0acf72913a": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2027-01-15",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "d1393ecb-431b-4fde-a6ea-d769f2f040cb": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-15",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "d1e8c93b-cebd-40b3-a444-b89c89ba3bfb": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-02-01",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "d25fa5a6-92bf-46a3-8bf7-31149b62eb84": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-12",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "d264a026-7485-4d3a-b4f1-f13fea5c76e2": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-15",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "d2701090-06bd-4159-8048-403bac1231d6": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "d322bf03-ae70-47ee-b9c8-17febaef7ab0": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "d393c207-0e06-4496-a663-1cea48c91176": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-22",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "d407ae0a-d53b-4f69-98ba-bbe9ed04d000": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:29:16.006933+00:00",
+        "due_at": "2027-01-05T11:29:16.006933+00:00",
+        "release_date": "2027-01-01",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "d48d7e8d-79ef-4b6f-b1a7-01675ca7b966": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:29:16.006933+00:00",
+        "due_at": "2027-01-05T11:29:16.006933+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "d5765860-abca-4246-9e2b-fc2e55aeed81": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2027-02-26",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "d5c376f9-f657-4323-879e-7c859521af93": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-17",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "d6129781-ca23-4a65-ac98-31840aff469f": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "d8915e13-d67a-4aa0-9c0b-1f126af951af": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2027-01-08",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "d9fccd7c-a14c-4c1a-8a3b-17d05b2f549c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "da0f9f4a-b99b-4bbc-944e-cec6c7e87eeb": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2027-03-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "da125be6-5931-4af4-8d77-c776417b86a0": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "da9e976f-6808-4f1b-950b-e4ffbf933ada": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-20",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "daf0a68a-fbdd-4a5a-9e7c-fab30cdbd6b6": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:29:16.006933+00:00",
+        "due_at": "2027-01-05T11:29:16.006933+00:00",
+        "release_date": "2026-12-07",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "dbfff37c-146d-4415-b765-9a76d48c749c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-22",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "dc8c5f24-84fd-4aa7-9ff2-3bf0cda8b62d": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:29:16.006933+00:00",
+        "due_at": "2027-01-05T11:29:16.006933+00:00",
+        "release_date": "2027-01-01",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "dd7b4254-ef54-46a6-b068-903a259d4c5d": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "dd97c15d-046f-4143-ab08-c8260ee4747d": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:29:16.006933+00:00",
+        "due_at": "2027-01-05T11:29:16.006933+00:00",
+        "release_date": "2026-12-06",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "de7ecc1f-487c-4ef9-8a0c-c18146c309c4": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-15",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "dfa715ac-b536-44df-af43-570d3ea3edec": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-12",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "e0da5e76-7ba9-4f5b-bf94-34cd54b380f3": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "e0ee4f3a-1d1b-4a70-93e9-b43958a37f1d": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:32:23.317804+00:00",
+        "due_at": "2027-01-05T11:32:23.317804+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "e182c07b-8e99-48f2-8f97-8c6ba629716e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:32:23.317804+00:00",
+        "due_at": "2027-01-05T11:32:23.317804+00:00",
+        "release_date": "2026-12-18",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "e1b56463-5540-4663-82cd-4fa4e02e66f4": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-22",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "e321ee5c-c712-4533-abb0-f83b50679106": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "e34848d3-83cd-427a-976d-4c40ed6f18f5": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-22",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "e3bb7d7b-fb0a-45ef-a8e2-530f354ef94e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2026-12-16",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "e3bda984-f349-4924-b4b8-f72478bbb3f3": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-12",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "e3d820d1-5c44-43df-b6b2-53767ac81ef6": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:32:23.317804+00:00",
+        "due_at": "2027-01-05T11:32:23.317804+00:00",
+        "release_date": "2026-12-18",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "e3fa3b7a-b883-4432-9152-ed0cf4d5c19c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2027-02-26",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "e4896526-ceb6-4c51-9e3f-b710620e9acb": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-20",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "e52c3c7a-1ded-49e0-91d3-f627658b3d8a": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "e538319d-a827-4bca-aefb-61f40ab74181": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "e903df20-47a9-40b4-b5f0-4696e580c82e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:04.619041+00:00",
+        "due_at": "2027-01-05T16:56:04.619041+00:00",
+        "release_date": "2026-12-09",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "e9176878-2030-40f2-a854-7382ef6f191d": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-15",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "e96896f5-45c2-46a1-889c-8f5ffc701f46": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-22",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "e979123e-5370-4f4c-9483-c04a8982bcd7": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:32:25.656803+00:00",
+        "due_at": "2027-01-05T11:32:25.656803+00:00",
+        "release_date": "2026-12-25",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "e9c41776-b083-443d-af79-4c6923db6db2": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-19",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ea1752c0-d057-4395-bca3-8fa3448d43b4": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ea57de56-4689-4957-8dbe-7794922b454e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "eac76b32-fe0a-4d9a-8a14-d908bb83b6f5": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:34:55.159735+00:00",
+        "due_at": "2027-01-05T11:34:55.159735+00:00",
+        "release_date": "2027-01-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "eb787615-da9d-4dd9-bc9f-feb3cb1092de": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-15",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ec4315c3-133d-448e-a61a-e93a723f3af6": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-19",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ec80bc0a-c081-40bf-b65c-472651a40783": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2027-02-26",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ec871330-d2ce-4ae8-b0bc-55f4e4b2974b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2027-01-08",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ecaa324b-792a-4c9a-8b5e-1d4cf76bc45e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-01-29",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ed114045-8462-4b49-89ae-527fa2544a2b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-15",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ed3cb034-c5f8-4148-8769-5e8105b0f602": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-12",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ee21da51-510a-4b6b-a91a-20cbe6970bef": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-22",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ee9a10be-e2af-47f2-a591-63e08b0e19db": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2027-02-26",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "eea85c38-427d-438a-8c59-6036e1c05d0e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-01-29",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ef656595-bbe8-4386-8953-be8df9f54472": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-15",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ef954679-5ee7-4016-acef-7ac71f2fa3d8": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-15",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "efae29b4-8d16-4ff7-98ba-ccd9ab6ef98f": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2027-03-05",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f0cbc955-f737-4656-82f4-0d9281245772": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-22",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f0dc3df7-2eae-43f9-8da7-f3c8d157e4f8": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2027-01-14",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f10c2fe9-e89e-4178-bc49-b7dc598503d7": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:32:25.656803+00:00",
+        "due_at": "2027-01-05T11:32:25.656803+00:00",
+        "release_date": "2026-12-21",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f158712b-00e8-4c1c-a5ac-3729cc2c8940": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:20.937055+00:00",
+        "due_at": "2027-01-05T16:52:20.937055+00:00",
+        "release_date": "2027-01-15",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f1d9fd6c-b5fc-497f-ac0f-37ad0e39f90c": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2027-02-26",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f25ff0c4-5cb9-472f-86ed-5451964d7bc4": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:32:25.656803+00:00",
+        "due_at": "2027-01-05T11:32:25.656803+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f3e5d65a-0510-4dd2-8bfb-0d06e86b6035": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:32:27.836373+00:00",
+        "due_at": "2027-01-05T11:32:27.836373+00:00",
+        "release_date": "2026-12-11",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f3ea24f5-4c32-4b9f-90d2-2711cabb901a": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-23",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f3fd92ca-4c67-462a-a98b-ffa1644cc0f7": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:32:27.836373+00:00",
+        "due_at": "2027-01-05T11:32:27.836373+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f41490ce-fe39-435d-86c0-ab5ce098b423": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-01-29",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f4deccf5-ddfb-4c67-a93d-4a154305eb38": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f4eb4d9f-dd4e-4d3b-ad65-f85631453d0d": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:32:27.836373+00:00",
+        "due_at": "2027-01-05T11:32:27.836373+00:00",
+        "release_date": "2026-12-31",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f527fa3e-853a-4c1c-af34-df921d7bd324": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:18.673766+00:00",
+        "due_at": "2027-01-05T16:52:18.673766+00:00",
+        "release_date": "2027-01-07",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f58e17e6-3c99-4a17-969e-fcbb9ee2720e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:32:27.836373+00:00",
+        "due_at": "2027-01-05T11:32:27.836373+00:00",
+        "release_date": "2026-12-11",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f6121305-462f-4fbb-911e-717b9babd468": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-19",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f659488d-9fab-4851-aec8-6ebe78977985": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-22",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f693c708-c78e-45f5-bd5d-3e23824dfa92": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:32:27.836373+00:00",
+        "due_at": "2027-01-05T11:32:27.836373+00:00",
+        "release_date": "2026-12-11",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f7a53251-08cd-48da-9cf3-0132b3d8ad7f": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:34:55.159735+00:00",
+        "due_at": "2027-01-05T11:34:55.159735+00:00",
+        "release_date": "2026-12-06",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f86c4b2d-a470-4b05-80be-6b40f236641d": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:29.744980+00:00",
+        "due_at": "2027-01-05T16:54:29.744980+00:00",
+        "release_date": "2027-02-05",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f8ed032c-0d34-4ae6-a069-91417097509e": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-01-29",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "f8eee948-327e-4aa5-82d6-529fd2fdde3b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2027-02-26",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "fc64e6bb-e63a-44a3-9bf4-adbee03d2967": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:34:57.337786+00:00",
+        "due_at": "2027-01-05T11:34:57.337786+00:00",
+        "release_date": "2026-12-31",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "fcb6b8af-028a-415c-a4d6-01ddb47dbaff": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:34:57.337786+00:00",
+        "due_at": "2027-01-05T11:34:57.337786+00:00",
+        "release_date": "2027-01-02",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "fcf44846-9a93-4021-8c56-73d93d081c64": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-01",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "fd049277-b590-4678-81ef-bf2aced1482b": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T11:34:57.337786+00:00",
+        "due_at": "2027-01-05T11:34:57.337786+00:00",
+        "release_date": "2026-12-18",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "fd36f43e-5bd1-488e-b844-0e059250ef78": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:52:23.433144+00:00",
+        "due_at": "2027-01-05T16:52:23.433144+00:00",
+        "release_date": "2027-01-22",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "fe464623-201a-4a68-9c1f-72e38ff18040": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:27.487873+00:00",
+        "due_at": "2027-01-05T16:54:27.487873+00:00",
+        "release_date": "2027-02-04",
+        "state": "unresolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ff4d8f86-9910-44b9-af31-dca51a6638a1": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:02.510375+00:00",
+        "due_at": "2027-01-05T16:56:02.510375+00:00",
+        "release_date": "2027-03-05",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ffa167fb-530d-4a46-8874-8511e39a9f57": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:56:00.294237+00:00",
+        "due_at": "2027-01-05T16:56:00.294237+00:00",
+        "release_date": "2027-02-12",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "ffef6d94-63d8-4047-afed-e12e1a8ad441": {
+        "attempts": 0,
+        "checked_at": "2026-12-06T16:54:25.123188+00:00",
+        "due_at": "2027-01-05T16:54:25.123188+00:00",
+        "release_date": "2027-01-29",
+        "state": "resolved",
+        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      }
+    },
+    "schema_version": 1
   },
   "schema_version": 1
 }

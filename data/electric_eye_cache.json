@@ -16402,10 +16402,20 @@
       ],
       "evidence": [],
       "has_direct_articles": true,
+      "identity_bridge": {
+        "checked_at": "2026-12-06T17:13:54.822274+00:00",
+        "members": [
+          "Evan Dando"
+        ],
+        "method": "member_corroboration",
+        "musicbrainz_id": "58a53082-a629-4ff1-a44d-7492d6f6e8fb",
+        "provider": "https://musicbrainz.org/artist/58a53082-a629-4ff1-a44d-7492d6f6e8fb",
+        "source": "https://www.electriceyerock.com/2025/09/the-lemonheads-cafe-de-la-danse-paris.html"
+      },
       "members": [
         "Evan Dando"
       ],
-      "musicbrainz_id": null,
+      "musicbrainz_id": "58a53082-a629-4ff1-a44d-7492d6f6e8fb",
       "name": "The Lemonheads",
       "review": null,
       "slug": "the-lemonheads"
@@ -48809,11 +48819,11 @@
       "status": "insufficient_evidence"
     },
     "58a53082-a629-4ff1-a44d-7492d6f6e8fb": {
-      "checked_at": "2026-12-06T16:54:55.866836+00:00",
-      "status": "error"
+      "checked_at": "2026-12-06T17:13:48.078003+00:00",
+      "status": "verified"
     },
     "8c5755b4-2de6-4158-bca9-e354cbf07437": {
-      "checked_at": "2026-12-06T16:56:36.279718+00:00",
+      "checked_at": "2026-12-06T17:13:48.078003+00:00",
       "status": "error"
     },
     "b41b38d4-ef3e-4f37-8c75-cfe9af999696": {
@@ -48821,8 +48831,8 @@
       "status": "verified"
     },
     "bbd80354-597e-4d53-94e4-92b3a7cb8f2c": {
-      "checked_at": "2026-12-06T16:54:55.866836+00:00",
-      "status": "error"
+      "checked_at": "2026-12-06T17:13:48.078003+00:00",
+      "status": "insufficient_evidence"
     },
     "f3e5d65a-0510-4dd2-8bfb-0d06e86b6035": {
       "checked_at": "2026-12-06T16:32:53.183898+00:00",

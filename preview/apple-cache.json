@@ -1315,6 +1315,48 @@
       },
       "status": "verified"
     },
+    "bce66a3d-b008-5c34-82f9-f6dc2f27ef61": {
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "identity": {
+        "artist": "Kacey Musgraves",
+        "artist_ids": [
+          "d1393ecb-431b-4fde-a6ea-d769f2f040cb"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Middle of Nowhere, Vol. 2: Tex Mex Tapes",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "incorrect_artist": 46,
+        "title_variation": 3,
+        "track_count": 1
+      },
+      "status": "rejected"
+    },
+    "bdb99db1-3443-53aa-9091-c62d43ef0c56": {
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "identity": {
+        "artist": "The Interrupters",
+        "artist_ids": [
+          "f8ed032c-0d34-4ae6-a069-91417097509e"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Battle Scars",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "eligible": 1
+      },
+      "status": "verified"
+    },
     "bde2ade4-ae1f-53e4-8bd8-a68bf868b89e": {
       "checked_at": "2026-12-06T16:26:17.678312+00:00",
       "identity": {
@@ -1383,6 +1425,44 @@
       },
       "status": "rejected"
     },
+    "c57e5898-c5cf-59f1-9054-3d22c91bfd86": {
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "identity": {
+        "artist": "NIHLNØTHING",
+        "artist_ids": [
+          "f1d9fd6c-b5fc-497f-ac0f-37ad0e39f90c"
+        ],
+        "candidate_dates": [
+          "2027-02-26"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "arctic",
+        "verified_date": null
+      },
+      "rejection_counts": {},
+      "status": "absent"
+    },
+    "c7334fe6-ea34-588d-b7e4-df8a06dddd84": {
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "identity": {
+        "artist": "Simple Minds",
+        "artist_ids": [
+          "f41490ce-fe39-435d-86c0-ab5ce098b423"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Sacrosanct",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "eligible": 1
+      },
+      "status": "verified"
+    },
     "ca5ab28d-1339-5c81-8cc5-9df3017f4b37": {
       "checked_at": "2026-12-06T12:50:47.041236+00:00",
       "identity": {
@@ -1417,6 +1497,26 @@
       },
       "status": "absent"
     },
+    "dd573bd1-fa1b-52c9-9b0c-9e45eaeb17c1": {
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "identity": {
+        "artist": "Modeselektor",
+        "artist_ids": [
+          "8a7a4e72-a099-425f-8238-80706fc1c746"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "MDSLKTR",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "eligible": 1
+      },
+      "status": "verified"
+    },
     "de687c65-3dbb-56e3-898a-d86e02fcec5a": {
       "checked_at": "2026-12-06T12:26:00.633280+00:00",
       "identity": {
@@ -1433,6 +1533,45 @@
         "verified_date": null
       },
       "status": "verified"
+    },
+    "e1118925-7cac-5a26-9c03-0b3119bc04b2": {
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "identity": {
+        "artist": "Everything but the Girl",
+        "artist_ids": [
+          "959cf5bf-ee29-4af6-a85a-0b480181d988"
+        ],
+        "candidate_dates": [
+          "2027-02-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Blue Reservoir",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "eligible": 1,
+        "incorrect_artist": 1
+      },
+      "status": "verified"
+    },
+    "e4be2f08-1e6b-5540-aa8e-adff15529fc3": {
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "identity": {
+        "artist": "Gen and the Degenerates",
+        "artist_ids": [
+          "c5981482-72cb-4760-9744-b64d9653d01b"
+        ],
+        "candidate_dates": [
+          "2027-01-08"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Earthly Delights",
+        "verified_date": null
+      },
+      "rejection_counts": {},
+      "status": "absent"
     },
     "e50db0fe-aba9-5622-82e9-21cc2e87371e": {
       "checked_at": "2026-12-06T11:58:44.241171+00:00",
@@ -1482,6 +1621,46 @@
         "release_type": "album",
         "title": "The Sum of Us",
         "verified_date": null
+      },
+      "status": "verified"
+    },
+    "e99197bc-1405-5d27-a102-901a4359ce14": {
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "identity": {
+        "artist": "Julia Rocka",
+        "artist_ids": [
+          "817950ac-6f64-471f-8e36-c45ecf4471d9"
+        ],
+        "candidate_dates": [
+          "2027-02-05"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "SAVOIR-VIVRE",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "track_count": 1
+      },
+      "status": "rejected"
+    },
+    "ea851849-b283-5940-8256-c45ad02a0a0e": {
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "identity": {
+        "artist": "This Is the Kit",
+        "artist_ids": [
+          "c7a4dcf7-61f8-4126-bec8-3bfa3b18284a"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Ghost Coat",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "eligible": 1
       },
       "status": "verified"
     },
@@ -3860,6 +4039,34 @@
         "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q500492"
       }
     },
+    "bdb99db1-3443-53aa-9091-c62d43ef0c56": {
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "identity": {
+        "artist": "The Interrupters",
+        "artist_ids": [
+          "f8ed032c-0d34-4ae6-a069-91417097509e"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Battle Scars",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6822654844,
+        "album_url": "https://music.apple.com/fr/album/battle-scars/6822654844?uo=4&l=en&at=1010lScn",
+        "artist_id": 886243994,
+        "artist_url": "https://music.apple.com/fr/artist/the-interrupters/886243994?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/06/14/ea/0614eaed-76e9-4d67-7d85-4b7966a2fff0/0045778055869.png/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q28451312"
+      }
+    },
     "bf711683-a497-56ea-85d1-6379b305c56e": {
       "checked_at": "2026-12-06T12:27:40.919214+00:00",
       "identity": {
@@ -3928,6 +4135,34 @@
         "relation_parser_version": 2,
         "release_group_checked": "65b661f5-7f7f-4663-8017-f4485edab3f8",
         "status": "artist_unresolved"
+      }
+    },
+    "c7334fe6-ea34-588d-b7e4-df8a06dddd84": {
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "identity": {
+        "artist": "Simple Minds",
+        "artist_ids": [
+          "f41490ce-fe39-435d-86c0-ab5ce098b423"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Sacrosanct",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6803466727,
+        "album_url": "https://music.apple.com/fr/album/sacrosanct/6803466727?uo=4&l=en&at=1010lScn",
+        "artist_id": 645533,
+        "artist_url": "https://music.apple.com/fr/artist/simple-minds/645533?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1e/54/a4/1e54a47d-0386-f4e3-e573-004de9d64df8/4099964251142.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q748836"
       }
     },
     "c852bdc0-f290-5bdb-b898-a875f728a0d3": {
@@ -4105,6 +4340,34 @@
         "status": "artist_unresolved"
       }
     },
+    "dd573bd1-fa1b-52c9-9b0c-9e45eaeb17c1": {
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "identity": {
+        "artist": "Modeselektor",
+        "artist_ids": [
+          "8a7a4e72-a099-425f-8238-80706fc1c746"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "MDSLKTR",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6832681967,
+        "album_url": "https://music.apple.com/fr/album/mdslktr/6832681967?uo=4&l=en&at=1010lScn",
+        "artist_id": 79932122,
+        "artist_url": "https://music.apple.com/fr/artist/modeselektor/79932122?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/57/80/ac/5780ac31-3fa8-6d7e-6640-5b7f52a99cfe/cover.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q829725"
+      }
+    },
     "de687c65-3dbb-56e3-898a-d86e02fcec5a": {
       "checked_at": "2026-12-06T12:26:00.633280+00:00",
       "identity": {
@@ -4131,6 +4394,34 @@
         "status": "verified",
         "storefront": "fr",
         "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q640008"
+      }
+    },
+    "e1118925-7cac-5a26-9c03-0b3119bc04b2": {
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "identity": {
+        "artist": "Everything but the Girl",
+        "artist_ids": [
+          "959cf5bf-ee29-4af6-a85a-0b480181d988"
+        ],
+        "candidate_dates": [
+          "2027-02-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Blue Reservoir",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6820172999,
+        "album_url": "https://music.apple.com/fr/album/blue-reservoir/6820172999?uo=4&l=en&at=1010lScn",
+        "artist_id": 164449,
+        "artist_url": "https://music.apple.com/fr/artist/everything-but-the-girl/164449?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/89/da/ed/89daed42-2ad8-fee6-0619-f10b5163a9eb/823375523314_Cover.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q313779"
       }
     },
     "e50db0fe-aba9-5622-82e9-21cc2e87371e": {
@@ -4187,6 +4478,34 @@
         "status": "verified",
         "storefront": "fr",
         "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q109555660"
+      }
+    },
+    "ea851849-b283-5940-8256-c45ad02a0a0e": {
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "identity": {
+        "artist": "This Is the Kit",
+        "artist_ids": [
+          "c7a4dcf7-61f8-4126-bec8-3bfa3b18284a"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Ghost Coat",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6809859524,
+        "album_url": "https://music.apple.com/fr/album/ghost-coat/6809859524?uo=4&l=en&at=1010lScn",
+        "artist_id": 163944323,
+        "artist_url": "https://music.apple.com/fr/artist/this-is-the-kit/163944323?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/93/92/e8/9392e8ab-194c-8791-ef3e-679622b42ac4/1089.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q15044932"
       }
     },
     "fd541b8f-82c7-550a-970f-c48d91ee512a": {
@@ -4655,6 +4974,11 @@
       "checked_at": "2026-12-06T16:56:04.802631+00:00",
       "entity": "Q3342474"
     },
+    "767a65bb-00b6-4d04-a26c-26454e9140f3": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q52586487"
+    },
     "777a21a8-0d0f-4cf3-86b4-65bc0eba5649": {
       "artist_id": 613161,
       "checked_at": "2026-12-06T16:56:04.802631+00:00",
@@ -4669,6 +4993,11 @@
       "artist_id": null,
       "checked_at": "2026-12-06T16:52:23.748488+00:00",
       "entity": "Q6390261"
+    },
+    "7c77c0e1-cfae-444c-9ea1-28557322a78d": {
+      "artist_id": 278131868,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q110938205"
     },
     "7ce51ba7-91f4-46aa-a030-1e22aaa7510d": {
       "artist_id": 1001742690,
@@ -4685,6 +5014,11 @@
       "checked_at": "2026-12-06T16:56:04.802631+00:00",
       "entity": "Q55583815"
     },
+    "817950ac-6f64-471f-8e36-c45ecf4471d9": {
+      "artist_id": 1524938920,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q112980141"
+    },
     "83ad497d-a191-4f68-b5a4-dd9ac046ac28": {
       "artist_id": null,
       "checked_at": "2026-12-06T16:54:29.951941+00:00",
@@ -4695,6 +5029,11 @@
       "checked_at": "2026-12-06T16:52:23.748488+00:00",
       "entity": "Q138542395"
     },
+    "849a5e80-67d6-46b0-b986-657b13faaa10": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q3481675"
+    },
     "86a064f9-3ed4-4621-b29d-d05442c6b1ae": {
       "artist_id": null,
       "checked_at": "2026-12-06T16:54:29.951941+00:00",
@@ -4704,6 +5043,11 @@
       "artist_id": 1307650474,
       "checked_at": "2026-12-06T16:56:04.802631+00:00",
       "entity": "Q66817366"
+    },
+    "8a7a4e72-a099-425f-8238-80706fc1c746": {
+      "artist_id": 79932122,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q829725"
     },
     "8c03462f-49a9-4a20-ba95-0030c1abfad9": {
       "artist_id": null,
@@ -4735,6 +5079,16 @@
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q25492818"
     },
+    "93882ce0-b677-4886-99fc-78ef9370d03c": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q136094792"
+    },
+    "959cf5bf-ee29-4af6-a85a-0b480181d988": {
+      "artist_id": 164449,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q313779"
+    },
     "97501ef9-b868-4d05-89d8-6161ccdf8d3f": {
       "artist_id": 28174275,
       "checked_at": "2026-12-06T12:18:28.600186+00:00",
@@ -4755,10 +5109,25 @@
       "checked_at": "2026-12-06T16:54:29.951941+00:00",
       "entity": "Q9358375"
     },
+    "aafe3816-2d68-4528-adda-d68514c940d4": {
+      "artist_id": 1321961023,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q50825678"
+    },
+    "afe148c6-63ed-43c7-9db1-36fb7c87a44f": {
+      "artist_id": 458203329,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q105758249"
+    },
     "b053efc9-e8ea-474a-981f-a3c6fffcc694": {
       "artist_id": 301631355,
       "checked_at": "2026-12-06T16:56:04.802631+00:00",
       "entity": "Q5947031"
+    },
+    "b15d17d4-37ea-4410-9ae4-60b5eee03459": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q18163837"
     },
     "b3adc16a-abdb-4668-9b05-baabbf942db6": {
       "artist_id": 1105306265,
@@ -4825,6 +5194,11 @@
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q1586070"
     },
+    "c5981482-72cb-4760-9744-b64d9653d01b": {
+      "artist_id": 1412791396,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q105085574"
+    },
     "c62afc98-8596-4532-a1dd-bc1a595c927e": {
       "artist_id": null,
       "checked_at": "2026-12-06T16:54:29.951941+00:00",
@@ -4839,6 +5213,16 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q2617377"
+    },
+    "c772c0d5-421e-4119-8719-66831012c148": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q132901742"
+    },
+    "c7a4dcf7-61f8-4126-bec8-3bfa3b18284a": {
+      "artist_id": 163944323,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q15044932"
     },
     "c8b2be8e-9579-4e11-9f91-a00a9416e562": {
       "artist_id": null,
@@ -4905,6 +5289,11 @@
       "checked_at": "2026-12-06T16:52:23.748488+00:00",
       "entity": "Q33093645"
     },
+    "da9e976f-6808-4f1b-950b-e4ffbf933ada": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q6147028"
+    },
     "dbfff37c-146d-4415-b765-9a76d48c749c": {
       "artist_id": null,
       "checked_at": "2026-12-06T16:52:23.748488+00:00",
@@ -4939,6 +5328,11 @@
       "artist_id": 1033453223,
       "checked_at": "2026-12-06T16:56:04.802631+00:00",
       "entity": "Q22003277"
+    },
+    "e3fa3b7a-b883-4432-9152-ed0cf4d5c19c": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q4973283"
     },
     "e52c3c7a-1ded-49e0-91d3-f627658b3d8a": {
       "artist_id": null,
@@ -5000,6 +5394,11 @@
       "checked_at": "2026-12-06T16:52:23.748488+00:00",
       "entity": "Q757508"
     },
+    "efae29b4-8d16-4ff7-98ba-ccd9ab6ef98f": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q110130723"
+    },
     "f1d9fd6c-b5fc-497f-ac0f-37ad0e39f90c": {
       "artist_id": 1892382032,
       "checked_at": "2026-12-06T16:56:04.802631+00:00",
@@ -5009,6 +5408,11 @@
       "artist_id": null,
       "checked_at": "2026-12-06T12:18:28.600186+00:00",
       "entity": "Q1864849"
+    },
+    "f41490ce-fe39-435d-86c0-ab5ce098b423": {
+      "artist_id": 645533,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q748836"
     },
     "f58e17e6-3c99-4a17-969e-fcbb9ee2720e": {
       "artist_id": 318147460,
@@ -5025,6 +5429,11 @@
       "checked_at": "2026-12-06T16:56:04.802631+00:00",
       "entity": "Q28451312"
     },
+    "f8eee948-327e-4aa5-82d6-529fd2fdde3b": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q99691950"
+    },
     "fcb6b8af-028a-415c-a4d6-01ddb47dbaff": {
       "artist_id": null,
       "checked_at": "2026-12-06T12:18:28.600186+00:00",
@@ -5034,6 +5443,16 @@
       "artist_id": 1465672438,
       "checked_at": "2026-12-06T16:52:23.748488+00:00",
       "entity": "Q100978614"
+    },
+    "ff4d8f86-9910-44b9-af31-dca51a6638a1": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q60463503"
+    },
+    "ffa167fb-530d-4a46-8874-8511e39a9f57": {
+      "artist_id": 448686597,
+      "checked_at": "2026-12-06T17:13:17.848336+00:00",
+      "entity": "Q20707121"
     },
     "ffef6d94-63d8-4047-afed-e12e1a8ad441": {
       "artist_id": null,

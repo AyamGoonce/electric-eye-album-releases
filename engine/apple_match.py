@@ -1,14 +1,14 @@
-"""Conservative, offline matching for Apple iTunes Search API album results.
-
-No search, credential, affiliate token, artwork reuse, or publishing is done
-here. The caller must supply a separately verified Apple artist identifier.
-"""
+"""Conservative Apple matching and centralized affiliate-link formatting."""
 from datetime import datetime
 import re
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from engine.genres import STYLE_MAP, normalize as normalize_genre
 from engine.identity import normalize
+
+APPLE_STOREFRONT = "fr"
+APPLE_LANGUAGE = "en"
+APPLE_AFFILIATE_TOKEN = "1010lScn"
 
 
 def _positive_id(value):
@@ -31,15 +31,18 @@ def _apple_url(value, kind, identifier):
             (kind != "album" or not any(key == "i" for key, _ in parse_qsl(parsed.query))))
 
 
-def affiliate_url(url, token):
-    """Append one configured affiliate token to a verified Apple Music URL."""
+def affiliate_url(url, token=APPLE_AFFILIATE_TOKEN, *, language=APPLE_LANGUAGE):
+    """Format an Apple Music link without changing the represented catalog item."""
     parsed = urlsplit(url)
     if (parsed.scheme != "https" or parsed.hostname != "music.apple.com" or
             parsed.username is not None or parsed.password is not None or parsed.port not in {None, 443}):
         raise ValueError("Invalid Apple Music URL")
     if not isinstance(token, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", token):
         raise ValueError("Invalid affiliate token")
-    query = [(key, value) for key, value in parse_qsl(parsed.query, keep_blank_values=True) if key != "at"]
+    if not isinstance(language, str) or not re.fullmatch(r"[a-z]{2}", language):
+        raise ValueError("Invalid Apple language")
+    query = [(key, value) for key, value in parse_qsl(parsed.query, keep_blank_values=True) if key not in {"at", "l"}]
+    query.append(("l", language))
     query.append(("at", token))
     return urlunsplit((parsed.scheme, parsed.netloc, parsed.path, urlencode(query), parsed.fragment))
 

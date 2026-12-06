@@ -16,7 +16,15 @@ class AppleMatchTests(unittest.TestCase):
         result = self.match([self.row])
         self.assertEqual(result["status"], "verified")
         self.assertEqual(result["genre_evidence"][0]["scope"], "album")
-        self.assertEqual(affiliate_url(result["album_url"] + "&at=old", "abc123"), "https://music.apple.com/us/album/album/20?uo=4&at=abc123")
+        self.assertEqual(affiliate_url(result["album_url"] + "&at=old", "abc123"), "https://music.apple.com/us/album/album/20?uo=4&l=en&at=abc123")
+
+    def test_default_configuration_is_idempotent_and_never_targets_internal_links(self):
+        url = "https://music.apple.com/fr/artist/example/10?at=old&l=fr&at=extra"
+        formatted = affiliate_url(url)
+        self.assertEqual(formatted, "https://music.apple.com/fr/artist/example/10?l=en&at=1010lScn")
+        self.assertEqual(affiliate_url(formatted), formatted)
+        with self.assertRaises(ValueError):
+            affiliate_url("https://electric-eye.example/artist/example")
 
     def test_rejects_mismatched_artist_date_edition_and_single(self):
         for field, value in (("artistId", 11), ("artistName", "Someone Else"), ("releaseDate", "2026-01-15T00:00:00Z"), ("collectionName", "Album (Deluxe)"), ("trackCount", 1), ("collectionViewUrl", "https://music.apple.com/gb/album/album/20"), ("collectionViewUrl", "https://music.apple.com/us/album/album/20?i=999")):

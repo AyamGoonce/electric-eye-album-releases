@@ -1,5 +1,37 @@
 # Project status
 
+## Isolated preview and Apple work (2026-12-06)
+
+The active preview is on the separate `test-publication` branch, not main.
+Its 107 entries come from a 197-record runtime seed and are limited to dated,
+ListenBrainz-backed MusicBrainz core data. A later local 208-record checkpoint
+has 179 upcoming: 112 ListenBrainz observations, 59 HeavyMusicGuide, five
+Metal Blade and three Numero Group. These are not a reconstruction of the
+original 190-entry page. The latter three sources lack cleared public reuse;
+their records cannot simply be republished. Existing artwork is link-only and
+MusicBrainz genre associations are supplementary CC BY-NC-SA data, unsuitable
+for unreviewed commercial publication. See MusicBrainz's data-license and
+database documentation. Further independently licensed sources and matching
+are needed before the lost inventory, images and genres can safely return.
+
+The preview no longer exposes discovery-source names or links; it can project
+licensed/public-domain artwork, verified official label URLs, and confirmed
+Electric Eye artist links when present. A previous-generation checksum and
+per-record metadata-loss guard were added. Against the current seed the
+result remains 107 releases, 67 labeled, zero cleared artwork, genres or
+artist/album links. The actual Blogger renderer's support for the new optional
+fields is not established by this backend test.
+
+Apple affiliate URL formatting now centralizes token `1010lScn`, `l=en`, and
+the French storefront default. A separate bounded, cache-first maintenance
+prototype requires a unique MusicBrainz artist-to-Apple URL relationship and
+strict album matching; it is not connected to runtime bundles, export or the
+preview. A five-request live attempt produced three unresolved artist links
+and two HTTP 503 errors, not a verified album. Queue rotation, durable cache,
+artwork rights, export/preview integration, independent hosted live testing
+and actual link coverage remain outstanding. Do not treat this as completed
+Apple integration.
+
 ## Discovery date boundary (2026-12-06)
 
 Discovery adapters and enrichment-queue release-date prioritization now use

@@ -1,0 +1,42 @@
+from datetime import datetime, timedelta, timezone
+import unittest
+
+from engine.apple_enrichment import artist_id_from_relations, refresh
+
+
+class AppleEnrichmentTests(unittest.TestCase):
+    def setUp(self):
+        self.mbid = "01234567-89ab-cdef-0123-456789abcdef"
+        self.release = {"id": "one", "artist": "Example", "title": "Album", "release_type": "album", "edition": "original", "artist_ids": [self.mbid], "candidate_dates": ["2027-01-15"], "verified_date": None}
+        self.relations = {"id": self.mbid, "relations": [{"type": "streaming music", "url": {"resource": "https://music.apple.com/fr/artist/example/10"}}]}
+        self.row = {"artistId": 10, "collectionId": 20, "artistName": "Example", "collectionName": "Album", "collectionType": "Album", "trackCount": 10, "releaseDate": "2027-01-15T00:00:00Z", "collectionViewUrl": "https://music.apple.com/fr/album/album/20", "artistViewUrl": "https://music.apple.com/fr/artist/example/10"}
+        self.now = datetime(2026, 12, 6, tzinfo=timezone.utc)
+
+    def test_exact_crosswalk_match_and_cache(self):
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            return self.relations if "musicbrainz.org" in url else {"results": [self.row]}
+        cache, report = refresh([self.release], {"schema_version": 1, "records": {}}, budget=2, now=self.now, fetch=fetch, pause=lambda _: None)
+        self.assertEqual(report["requests"], 2)
+        result = cache["records"]["one"]["result"]
+        self.assertEqual(result["status"], "verified")
+        self.assertIn("l=en&at=1010lScn", result["album_url"])
+        self.assertIn("l=en&at=1010lScn", result["artist_url"])
+        _, report = refresh([self.release], cache, budget=2, now=self.now + timedelta(days=1), fetch=fetch, pause=lambda _: None)
+        self.assertEqual(report["requests"], 0)
+        self.assertEqual(len(calls), 2)
+
+    def test_ambiguous_relationship_and_no_name_only_lookup(self):
+        self.relations["relations"].append({"type": "streaming music", "url": {"resource": "https://music.apple.com/fr/artist/other/11"}})
+        self.assertIsNone(artist_id_from_relations(self.relations, self.mbid))
+        cache, report = refresh([self.release], {"schema_version": 1, "records": {}}, budget=2, now=self.now, fetch=lambda _: self.relations, pause=lambda _: None)
+        self.assertEqual(report["requests"], 1)
+        self.assertEqual(cache["records"]["one"]["result"]["status"], "artist_unresolved")
+
+    def test_network_failure_does_not_create_negative_cache(self):
+        def failed(_):
+            raise OSError("unavailable")
+        cache, report = refresh([self.release], {"schema_version": 1, "records": {}}, budget=2, now=self.now, fetch=failed, pause=lambda _: None)
+        self.assertEqual(cache["records"], {})
+        self.assertEqual(len(report["failures"]), 1)

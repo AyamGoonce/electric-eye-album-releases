@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Run regression tests
+        run: python -m unittest discover
       - name: Fetch validated runtime artifact
         env:
           GH_TOKEN: ${{ github.token }}
@@ -35,7 +37,10 @@ jobs:
           test "$(gh run view "$RUN_ID" --json conclusion --jq .conclusion)" = success
           gh run download "$RUN_ID" --name runtime-state-shadow --dir "$RUNNER_TEMP/preview-runtime"
       - name: Build public-safe preview
-        run: python preview/build_preview.py --bundle "$RUNNER_TEMP/preview-runtime" --output preview/public
+        run: |
+          bundle_id="$(tr -d '\n' < "$RUNNER_TEMP/preview-runtime/CURRENT")"
+          python -m engine.runtime_bundle verify --bundle-root "$RUNNER_TEMP/preview-runtime" --generation "$bundle_id"
+          python preview/build_preview.py --bundle "$RUNNER_TEMP/preview-runtime" --output preview/public
       - name: Commit immutable generation and pointer together
         run: |
           git add preview/public

@@ -9,7 +9,61 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
+
+
+def _safe_url(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = urlsplit(value)
+        return value if (parsed.scheme == "https" and parsed.hostname and
+                         parsed.username is None and parsed.password is None and
+                         parsed.port in (None, 443)) else None
+    except ValueError:
+        return None
+
+
+def public_metadata(release):
+    """Project only independently cleared metadata; never expose provenance."""
+    labels = {}
+    for item in release.get("label_assignments", []):
+        if (item.get("verification_status") != "verified_metadata" or
+                item.get("entity_type") != "record_label" or not item.get("provenance") or
+                not all(p.get("provider") == "MusicBrainz" for p in item["provenance"])):
+            continue
+        name = item.get("name")
+        if not isinstance(name, str) or not name.strip():
+            continue
+        labels.setdefault(name, {"name": name})
+        url = _safe_url(item.get("official_label_url"))
+        if url:
+            labels[name]["url"] = url
+    artwork = next((_safe_url(item.get("url")) for item in release.get("artwork", [])
+                    if item.get("usage_rights") in {"licensed", "public_domain"}
+                    and _safe_url(item.get("url"))), None)
+    match = release.get("electric_eye_artist_match") or {}
+    artist_url = _safe_url(release.get("electric_eye_artist_url"))
+    if (match.get("match_status") != "identifier_confirmed" or not artist_url or
+            urlsplit(artist_url).hostname != "archive.electriceyerock.com"):
+        artist_url = None
+    return {"labels": [labels[n] for n in sorted(labels)], "artwork_url": artwork,
+            "artist_url": artist_url}
+
+
+def reject_metadata_loss(rows, previous_rows):
+    old_by_id = {row["id"]: row for row in previous_rows}
+    for row in rows:
+        old = old_by_id.get(row["id"], {})
+        for field in ("artwork_url", "artist_url", "album_url"):
+            if old.get(field) and not row.get(field):
+                raise ValueError("Preview metadata loss: " + field + " for " + row["id"])
+        if not set(old.get("genres", [])) <= set(row.get("genres", [])):
+            raise ValueError("Preview genre loss: " + row["id"])
+        old_labels = {item["name"] for item in old.get("labels", [])}
+        if not old_labels <= {item["name"] for item in row["labels"]}:
+            raise ValueError("Preview label loss: " + row["id"])
 
 
 def build(bundle, output):
@@ -55,15 +109,9 @@ def build(bundle, output):
         date = dates.pop()
         if date < today or not r["artist"].strip() or not r["title"].strip():
             continue
-        labels = sorted({a["name"] for a in r["label_assignments"]
-                         if a["verification_status"] == "verified_metadata"
-                         and a["entity_type"] == "record_label"
-                         and a["provenance"]
-                         and all(p["provider"] == "MusicBrainz" for p in a["provenance"])})
         rows.append({"id": r["id"], "artist": r["artist"], "title": r["title"],
-                     "date": date, "genres": [], "labels": [{"name": n} for n in labels],
-                     "source": "MusicBrainz via ListenBrainz", "source_url":
-                         "https://musicbrainz.org/release-group/" + r["release_group_id"],
+                     "date": date, "genres": [], **public_metadata(r),
+                     "source": "", "source_url": "",
                      "date_verified": False})
     rows.sort(key=lambda r: (r["date"], r["artist"].casefold(), r["title"].casefold(), r["id"]))
     if not rows:
@@ -73,13 +121,22 @@ def build(bundle, output):
     pointer = output / "current.json"
     if pointer.exists():
         previous = json.loads(pointer.read_text())
+        if not re.fullmatch(r"releases-[a-f0-9]{64}\.json", previous.get("asset", "")):
+            raise ValueError("Invalid previous preview asset")
+        previous_bytes = (output / previous["asset"]).read_bytes()
+        if hashlib.sha256(previous_bytes).hexdigest() != previous.get("sha256"):
+            raise ValueError("Previous preview checksum mismatch")
+        old_payload = json.loads(previous_bytes)
+        if old_payload.get("count") != previous["count"] or len(old_payload.get("releases", [])) != previous["count"]:
+            raise ValueError("Previous preview count mismatch")
         if len(rows) < previous["count"] * 0.6:
             raise ValueError("Preview inventory collapse; review before publishing")
         if export["generated_at"] < previous["generated_at"]:
             raise ValueError("Older checkpoint cannot replace preview")
+        reject_metadata_loss(rows, old_payload["releases"])
     payload = {"schema_version": 1, "mode": "public-test", "generated_at": export["generated_at"],
                "count": len(rows), "backend_count": len(export["releases"]),
-               "attribution": "MusicBrainz core metadata (CC0), via ListenBrainz",
+               "attribution": "",
                "releases": rows}
     encoded = (json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
     digest = hashlib.sha256(encoded).hexdigest()
@@ -93,7 +150,11 @@ def build(bundle, output):
                                         "count": len(rows), "generated_at": export["generated_at"]},
                                        indent=2) + "\n")
     next_pointer.replace(pointer)
-    print(f"Preview: {len(rows)} open-metadata upcoming candidates, {sum(bool(r['labels']) for r in rows)} labeled")
+    print(f"Preview: {len(rows)} upcoming; labels={sum(bool(r['labels']) for r in rows)}, "
+          f"artwork={sum(bool(r.get('artwork_url')) for r in rows)}, "
+          f"genres={sum(bool(r['genres']) for r in rows)}, "
+          f"artist_links={sum(bool(r.get('artist_url')) for r in rows)}, "
+          f"album_links={sum(bool(r.get('album_url')) for r in rows)}")
 
 
 if __name__ == "__main__":

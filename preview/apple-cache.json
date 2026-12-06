@@ -31,6 +31,22 @@
         "title": "Dead Space Enigma",
         "verified_date": null
       }
+    },
+    "14cad1b6-cf47-57a3-940f-2afc11336da9": {
+      "checked_at": "2026-12-06T11:13:12.489565+00:00",
+      "identity": {
+        "artist": "Kosta Jevtić",
+        "artist_ids": [
+          "f4eb4d9f-dd4e-4d3b-ad65-f85631453d0d"
+        ],
+        "candidate_dates": [
+          "2026-12-31"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "A Play for a Time Traveller",
+        "verified_date": null
+      }
     }
   },
   "records": {
@@ -161,6 +177,158 @@
         "edition": "original",
         "release_type": "album",
         "title": "Why",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "0c1d5122-7cdb-58a7-8126-2e8d45459b68": {
+      "checked_at": "2026-12-06T11:13:12.489565+00:00",
+      "identity": {
+        "artist": "Vaza",
+        "artist_ids": [
+          "33cef085-cd0e-4d72-8f30-3acb1cc3cbe0"
+        ],
+        "candidate_dates": [
+          "2026-12-12"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "New Religion",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "1438c798-2883-5594-950a-c648d6084a62": {
+      "checked_at": "2026-12-06T11:13:12.489565+00:00",
+      "identity": {
+        "artist": "James Shinra",
+        "artist_ids": [
+          "21b69dfa-97c0-42d0-baab-41906b578e43"
+        ],
+        "candidate_dates": [
+          "2026-12-18"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Borough Ghoul",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "17b3272f-240e-5b1b-a84f-c88fe5adf628": {
+      "checked_at": "2026-12-06T11:13:12.489565+00:00",
+      "identity": {
+        "artist": "Wayne Stevenson",
+        "artist_ids": [
+          "1a30328b-20b2-48bd-8e56-2884d3b040c0"
+        ],
+        "candidate_dates": [
+          "2026-12-07"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Bourbon on the Bootheel",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "1ebe8235-b230-5ccb-93dd-7ad9f6605fd6": {
+      "checked_at": "2026-12-06T11:13:12.489565+00:00",
+      "identity": {
+        "artist": "Matt Holubowski",
+        "artist_ids": [
+          "6e802495-4381-4e6a-bdb0-cfe9ccb80873"
+        ],
+        "candidate_dates": [
+          "2027-01-01"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Inside the Merry Loop",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "205296f4-bb86-53c3-ad91-645c9f8b3c77": {
+      "checked_at": "2026-12-06T11:13:12.489565+00:00",
+      "identity": {
+        "artist": "DJD (Tokyo)",
+        "artist_ids": [
+          "258bc482-9d02-4baa-885f-2968405d931e"
+        ],
+        "candidate_dates": [
+          "2026-12-23"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "DJD (Tokyo) My select It!",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "2164ffc5-81cb-5752-81b7-91dd29397381": {
+      "checked_at": "2026-12-06T11:13:12.489565+00:00",
+      "identity": {
+        "artist": "Sissy Spacek",
+        "artist_ids": [
+          "e321ee5c-c712-4533-abb0-f83b50679106"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Transmortal Eviscerated Xerox Acceleration Storm",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "21749f30-8c7a-5857-b5c6-e852a595f8ef": {
+      "checked_at": "2026-12-06T11:13:12.489565+00:00",
+      "identity": {
+        "artist": "Philippe JOUMARD",
+        "artist_ids": [
+          "18bd263c-c93f-42ef-acf0-a37f4367a68e"
+        ],
+        "candidate_dates": [
+          "2026-12-30"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Échos du Zodiaque 2026",
+        "verified_date": null
+      },
+      "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "24093c96-f6a1-5acc-b528-9ad65ff8ca0c": {
+      "checked_at": "2026-12-06T11:13:12.489565+00:00",
+      "identity": {
+        "artist": "Manntra",
+        "artist_ids": [
+          "e979123e-5370-4f4c-9483-c04a8982bcd7"
+        ],
+        "candidate_dates": [
+          "2026-12-25"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Wild Hunt",
         "verified_date": null
       },
       "result": {

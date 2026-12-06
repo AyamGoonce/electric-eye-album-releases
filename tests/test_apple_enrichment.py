@@ -48,3 +48,11 @@ class AppleEnrichmentTests(unittest.TestCase):
         self.assertEqual(_retry_after(self.release, "not_found", self.now + timedelta(days=33)), timedelta(days=1))
         self.assertEqual(_retry_after(self.release, "not_found", self.now + timedelta(days=39)), timedelta(hours=6))
         self.assertEqual(_retry_after(self.release, "verified", self.now + timedelta(days=39)), timedelta(days=30))
+
+    def test_artist_crosswalk_is_reused_for_another_album(self):
+        other = dict(self.release, id="two")
+        def fetch(url):
+            return self.relations if "musicbrainz.org" in url else {"results": [self.row]}
+        cache, report = refresh([self.release, other], {"schema_version": 1, "records": {}}, budget=4, now=self.now, fetch=fetch, pause=lambda _: None)
+        self.assertEqual(report["requests"], 3)
+        self.assertEqual(cache["records"]["two"]["result"]["status"], "verified")

@@ -71,7 +71,8 @@ def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
         raise ValueError("Timestamp must be timezone-aware")
     output = deepcopy(cache)
     output.setdefault("failures", {})
-    if not isinstance(output["failures"], dict):
+    output.setdefault("artists", {})
+    if not isinstance(output["failures"], dict) or not isinstance(output["artists"], dict):
         raise ValueError("Invalid Apple failure cache")
     failures, requests = [], 0
     def network(url):
@@ -88,8 +89,6 @@ def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
         previous = output["records"].get(row["id"], {})
         return (failure.get("checked_at") or previous.get("checked_at") or "", row["id"])
     for release in sorted(releases, key=priority):
-        if requests + 2 > budget:
-            break
         ids = release.get("artist_ids") or []
         if len(ids) != 1:
             continue
@@ -116,9 +115,24 @@ def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
                     continue
             except (KeyError, ValueError, TypeError):
                 pass
+        artist_entry = output["artists"].get(ids[0])
         try:
-            mb = get("https://musicbrainz.org/ws/2/artist/" + ids[0] + "?inc=url-rels&fmt=json")
-            artist_id = artist_id_from_relations(mb, ids[0])
+            artist_age = now - datetime.fromisoformat(artist_entry["checked_at"])
+            valid_artist_cache = (timedelta(0) <= artist_age <
+                                  timedelta(days=30 if artist_entry["artist_id"] else 3))
+        except (KeyError, ValueError, TypeError):
+            valid_artist_cache = False
+        required = (0 if valid_artist_cache and artist_entry["artist_id"] is None else
+                    1 if valid_artist_cache else 2)
+        if requests + required > budget:
+            break
+        try:
+            if valid_artist_cache:
+                artist_id = artist_entry["artist_id"]
+            else:
+                mb = get("https://musicbrainz.org/ws/2/artist/" + ids[0] + "?inc=url-rels&fmt=json")
+                artist_id = artist_id_from_relations(mb, ids[0])
+                output["artists"][ids[0]] = {"artist_id": artist_id, "checked_at": now.isoformat()}
             if artist_id is None:
                 result = {"status": "artist_unresolved"}
             else:

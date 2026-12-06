@@ -88,6 +88,7 @@ def main():
     parser.add_argument("--cache", required=True)
     parser.add_argument("--eligible-preview", required=True)
     parser.add_argument("--batch-size", type=int, default=5)
+    parser.add_argument("--batches", type=int, default=1)
     args = parser.parse_args()
     preview = Path(args.eligible_preview)
     pointer = json.loads((preview / "current.json").read_text())
@@ -101,14 +102,24 @@ def main():
     export = validate_export(json.loads(Path(args.export).read_text()))
     path = Path(args.cache)
     cache = json.loads(path.read_text()) if path.exists() else {"schema_version": 1, "artists": {}}
-    try:
-        result, report = refresh([row for row in export["releases"] if row["id"] in eligible], cache, batch_size=args.batch_size)
-    except Exception as exc:
-        # A provider outage must not poison the cache or block retained data.
-        print(json.dumps({"status": "failed", "error": type(exc).__name__ + ": " + str(exc)}))
-        return
-    _atomic_json(path, result)
-    print(json.dumps(report, sort_keys=True))
+    if not 1 <= args.batches <= 3:
+        parser.error("--batches must be between 1 and 3")
+    releases = [row for row in export["releases"] if row["id"] in eligible]
+    for batch in range(args.batches):
+        try:
+            result, report = refresh(releases, cache, batch_size=args.batch_size)
+        except Exception as exc:
+            # A provider outage must not poison the cache or block retained data.
+            print(json.dumps({"status": "failed", "error": type(exc).__name__ + ": " + str(exc)}))
+            return
+        _atomic_json(path, result)
+        cache = result
+        print(json.dumps(report, sort_keys=True))
+        if not report["requested_artists"]:
+            break
+        if batch + 1 < args.batches:
+            from time import sleep
+            sleep(2)
 
 
 if __name__ == "__main__":

@@ -9,9 +9,10 @@ collaborations and unknown labels remain unclassified. Wikidata structured
 data is CC0; no provider links or provenance are emitted in public rows.
 One live five-artist batch produced one usable classification, and an isolated
 preview build showed one classified release out of 107. A 25-artist query timed
-out, so the workflow uses five IDs per run and leaves the existing cache and
-preview intact if the provider fails. Coverage targets and durable integration
-with the main backend remain open.
+out, so the workflow uses at most three five-ID batches per run and preserves
+each successful batch if the provider fails. Hosted run 47643020502 published
+one artist-level classification among 107 releases. Coverage targets and
+durable integration with the main backend remain open.
 
 ## Apple-enabled preview rehearsal (2026-12-06)
 

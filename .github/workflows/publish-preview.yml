@@ -42,7 +42,7 @@ jobs:
           python -m engine.runtime_bundle verify --bundle-root "$RUNNER_TEMP/preview-runtime" --generation "$bundle_id"
           checkpoint_id="$(jq -er .checkpoint_generation "$RUNNER_TEMP/preview-runtime/$bundle_id/manifest.json")"
           python -m engine.apple_enrichment --export "$RUNNER_TEMP/preview-runtime/$bundle_id/checkpoint/$checkpoint_id/export.json" --cache preview/apple-cache.json --eligible-preview preview/public --budget 10
-          python -m engine.wikidata_genre --export "$RUNNER_TEMP/preview-runtime/$bundle_id/checkpoint/$checkpoint_id/export.json" --cache preview/wikidata-genre-cache.json --eligible-preview preview/public --batch-size 5
+          python -m engine.wikidata_genre --export "$RUNNER_TEMP/preview-runtime/$bundle_id/checkpoint/$checkpoint_id/export.json" --cache preview/wikidata-genre-cache.json --eligible-preview preview/public --batch-size 5 --batches 3
           python -m preview.build_preview --bundle "$RUNNER_TEMP/preview-runtime" --output preview/public --apple-cache preview/apple-cache.json --wikidata-cache preview/wikidata-genre-cache.json
       - name: Commit immutable generation and pointer together
         run: |

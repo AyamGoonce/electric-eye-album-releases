@@ -64,6 +64,10 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:27:12.139970+00:00"
     },
+    "5b9d784c-33eb-4a78-a976-c97b672370fa": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:46:05.518714+00:00"
+    },
     "5f9c2812-d547-47d2-bcf4-f3b38452d1fe": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:19:42.042640+00:00"
@@ -87,6 +91,10 @@
     "763d6d7f-41f4-432f-b804-6611ee7dce6b": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:27:12.139970+00:00"
+    },
+    "78d04917-6330-45a8-8051-3401359b20e9": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:46:05.518714+00:00"
     },
     "81084478-5b8b-4d8e-a205-9cba8c33ec2a": {
       "artist_id": null,
@@ -168,6 +176,10 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:44:30.021822+00:00"
     },
+    "cedbe9ce-d072-480a-9d37-cda3c27c15a3": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:46:05.518714+00:00"
+    },
     "d48d7e8d-79ef-4b6f-b1a7-01675ca7b966": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:19:42.042640+00:00"
@@ -191,6 +203,10 @@
     "f58e17e6-3c99-4a17-969e-fcbb9ee2720e": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:31:52.744126+00:00"
+    },
+    "f693c708-c78e-45f5-bd5d-3e23824dfa92": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:46:05.518714+00:00"
     },
     "f7a53251-08cd-48da-9cf3-0132b3d8ad7f": {
       "artist_id": null,
@@ -535,6 +551,38 @@
         "edition": "original",
         "release_type": "album",
         "title": "Old Souvenir",
+        "verified_date": null
+      }
+    },
+    "d5bc4151-dcf0-5354-a8a5-9e97388d1a76": {
+      "checked_at": "2026-12-06T11:46:05.518714+00:00",
+      "identity": {
+        "artist": "Merakirozes",
+        "artist_ids": [
+          "cedbe9ce-d072-480a-9d37-cda3c27c15a3"
+        ],
+        "candidate_dates": [
+          "2026-12-12"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "A Collective of Curiosities (gather as the white skies fall)",
+        "verified_date": null
+      }
+    },
+    "da66fd4e-db41-55af-ae13-6b0d68fadfae": {
+      "checked_at": "2026-12-06T11:46:05.518714+00:00",
+      "identity": {
+        "artist": "Minus Pilots",
+        "artist_ids": [
+          "d407ae0a-d53b-4f69-98ba-bbe9ed04d000"
+        ],
+        "candidate_dates": [
+          "2027-01-01"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Imagine Hyenas",
         "verified_date": null
       }
     }
@@ -1904,6 +1952,69 @@
       "result": {
         "relation_parser_version": 2,
         "release_group_checked": "bcd85265-7a60-4bb6-b249-dca8af33359c",
+        "status": "artist_unresolved"
+      }
+    },
+    "d512a543-9c7d-515e-9d4b-ddd78bebbadd": {
+      "checked_at": "2026-12-06T11:46:05.518714+00:00",
+      "identity": {
+        "artist": "Hammock",
+        "artist_ids": [
+          "5b9d784c-33eb-4a78-a976-c97b672370fa"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "A Moonrise Was the Second Coming",
+        "verified_date": null
+      },
+      "result": {
+        "relation_parser_version": 2,
+        "release_group_checked": "cba99d46-1f4d-46ae-819b-be94d148b10b",
+        "status": "artist_unresolved"
+      }
+    },
+    "d6ca4f44-207e-5483-a5ab-5dc1449a02a3": {
+      "checked_at": "2026-12-06T11:46:05.518714+00:00",
+      "identity": {
+        "artist": "Decarabion",
+        "artist_ids": [
+          "f693c708-c78e-45f5-bd5d-3e23824dfa92"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Desacralization",
+        "verified_date": null
+      },
+      "result": {
+        "relation_parser_version": 2,
+        "release_group_checked": "8825c5b0-f526-4ff4-8a6f-bbd9f35b3f65",
+        "status": "artist_unresolved"
+      }
+    },
+    "d891d8c8-4f34-5048-a4ee-b57c8df415f6": {
+      "checked_at": "2026-12-06T11:46:05.518714+00:00",
+      "identity": {
+        "artist": "HOTEL AZURE",
+        "artist_ids": [
+          "78d04917-6330-45a8-8051-3401359b20e9"
+        ],
+        "candidate_dates": [
+          "2026-12-08"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "01 Mediterranean Dreams",
+        "verified_date": null
+      },
+      "result": {
+        "relation_parser_version": 2,
+        "release_group_checked": "5a70a533-8952-4c9b-93a7-78b7820b54a5",
         "status": "artist_unresolved"
       }
     }

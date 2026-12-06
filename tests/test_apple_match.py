@@ -26,6 +26,14 @@ class AppleMatchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             affiliate_url("https://electric-eye.example/artist/example")
 
+    def test_artwork_is_retained_with_conditional_rights_only_for_apple_cdn(self):
+        self.row["artworkUrl100"] = "https://is1-ssl.mzstatic.com/image/example.jpg"
+        result = self.match([self.row])
+        self.assertEqual(result["artwork_url"], self.row["artworkUrl100"])
+        self.assertEqual(result["artwork_usage"], "apple_promotional_badge_required")
+        self.row["artworkUrl100"] = "https://mzstatic.com.evil.example/image.jpg"
+        self.assertNotIn("artwork_url", self.match([self.row]))
+
     def test_rejects_mismatched_artist_date_edition_and_single(self):
         for field, value in (("artistId", 11), ("artistName", "Someone Else"), ("releaseDate", "2026-01-15T00:00:00Z"), ("collectionName", "Album (Deluxe)"), ("trackCount", 1), ("collectionViewUrl", "https://music.apple.com/gb/album/album/20"), ("collectionViewUrl", "https://music.apple.com/us/album/album/20?i=999")):
             candidate = deepcopy(self.row)

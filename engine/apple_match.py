@@ -47,6 +47,19 @@ def affiliate_url(url, token=APPLE_AFFILIATE_TOKEN, *, language=APPLE_LANGUAGE):
     return urlunsplit((parsed.scheme, parsed.netloc, parsed.path, urlencode(query), parsed.fragment))
 
 
+def _artwork_url(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = urlsplit(value)
+        return value if (parsed.scheme == "https" and parsed.hostname and
+                         parsed.hostname.endswith(".mzstatic.com") and
+                         parsed.username is None and parsed.password is None and
+                         parsed.port in (None, 443)) else None
+    except ValueError:
+        return None
+
+
 def match_album(release, results, *, verified_apple_artist_id, storefront):
     """Return a unique supported exact album match or an explicit no-match status."""
     if not _positive_id(verified_apple_artist_id):
@@ -97,4 +110,11 @@ def match_album(release, results, *, verified_apple_artist_id, storefront):
     artist_url = row.get("artistViewUrl")
     if _apple_url(artist_url, "artist", verified_apple_artist_id) and urlsplit(artist_url).path.strip("/").split("/")[0] == storefront:
         result["artist_url"] = artist_url
+    artwork = _artwork_url(row.get("artworkUrl100"))
+    if artwork:
+        # Retain only the URL, not the image. Publication requires Apple's
+        # promotional display conditions, including an appropriate badge.
+        result["artwork_url"] = artwork
+        result["artwork_provenance"] = "Apple Search API"
+        result["artwork_usage"] = "apple_promotional_badge_required"
     return result

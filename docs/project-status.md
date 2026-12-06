@@ -1,5 +1,13 @@
 # Project status
 
+## Apple artwork URL retention (2026-12-06)
+
+When a verified Apple album match supplies an HTTPS Apple CDN artwork URL, the
+match cache now retains the URL, Apple Search API provenance and a conditional
+promotional-badge requirement. The preview does not embed it until the
+frontend meets those conditions. No actual Apple match or artwork coverage has
+yet been observed; this is a tested capability, not a coverage increase.
+
 ## Latest isolated-preview checkpoint (2026-12-06)
 
 Hosted run 47644699598 left 119 upcoming public releases, 67 with label names,

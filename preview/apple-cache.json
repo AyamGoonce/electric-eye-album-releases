@@ -218,6 +218,125 @@
     }
   },
   "direct_attempts": {
+    "05d0d9c6-c0e7-5fdf-9263-5dd244c472f9": {
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "identity": {
+        "artist": "ShyScarf",
+        "artist_ids": [
+          "58183098-12ed-4624-87c3-6974db326416"
+        ],
+        "candidate_dates": [
+          "2026-12-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "The Forgotten Score And 5 Years Ago, Pt. 2",
+        "verified_date": null
+      },
+      "status": "rejected"
+    },
+    "083258a8-3d24-5768-bb08-4a845ce01f9f": {
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "identity": {
+        "artist": "Wings of Desire",
+        "artist_ids": [
+          "e903df20-47a9-40b4-b5f0-4696e580c82e"
+        ],
+        "candidate_dates": [
+          "2026-12-09"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Stand Still Like the Hummingbird",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
+    "0b02bed3-3331-58b7-add9-685ff0eced9c": {
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "identity": {
+        "artist": "Mattoo",
+        "artist_ids": [
+          "5c73e423-e132-40c5-9688-4c6ee9f28ce4"
+        ],
+        "candidate_dates": [
+          "2026-12-18"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Why",
+        "verified_date": null
+      },
+      "status": "rejected"
+    },
+    "2b07235d-c8bc-5e94-9faf-1c0de3669672": {
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "identity": {
+        "artist": "Tessa Violet",
+        "artist_ids": [
+          "b4246b6b-b1fd-4401-b438-d12f98e5e2a4"
+        ],
+        "candidate_dates": [
+          "2027-01-05"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "There Will Be Joy",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
+    "3ca57a36-2344-5741-881a-effc8138bf33": {
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "identity": {
+        "artist": "Ulver",
+        "artist_ids": [
+          "7d209631-ccb8-4a87-8516-64abe4c22dba"
+        ],
+        "candidate_dates": [
+          "2026-12-31"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Neverland II",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
+    "94293637-30a8-5864-95c2-b9cd25c07c31": {
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "identity": {
+        "artist": "Thomas Bizien",
+        "artist_ids": [
+          "2c1bff04-cb95-4ea8-b20f-46311fe0a2af"
+        ],
+        "candidate_dates": [
+          "2026-12-11"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "19-26 (mixtape)",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
+    "9707e169-7ca0-5608-9de4-69e00f47e8eb": {
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "identity": {
+        "artist": "Pete Tong + Friends",
+        "artist_ids": [
+          "b9585df2-bb26-4523-83fa-53d18b754d5b"
+        ],
+        "candidate_dates": [
+          "2026-12-18"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Ibiza Classics: 5 Year Anniversary Edition",
+        "verified_date": null
+      },
+      "status": "rejected"
+    },
     "e50db0fe-aba9-5622-82e9-21cc2e87371e": {
       "checked_at": "2026-12-06T11:58:44.241171+00:00",
       "identity": {
@@ -969,6 +1088,34 @@
         "status": "artist_unresolved"
       }
     },
+    "2b07235d-c8bc-5e94-9faf-1c0de3669672": {
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "identity": {
+        "artist": "Tessa Violet",
+        "artist_ids": [
+          "b4246b6b-b1fd-4401-b438-d12f98e5e2a4"
+        ],
+        "candidate_dates": [
+          "2027-01-05"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "There Will Be Joy",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6828023359,
+        "album_url": "https://music.apple.com/fr/album/there-will-be-joy/6828023359?uo=4&l=en&at=1010lScn",
+        "artist_id": 829841579,
+        "artist_url": "https://music.apple.com/fr/artist/tessa-violet/829841579?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/db/5f/c2/db5fc2d9-ecc8-a877-8880-1249f3b3a72f/711641131069.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q6574985"
+      }
+    },
     "2b612622-c3e8-559e-8e58-a701e2a5e4c5": {
       "checked_at": "2026-12-06T11:17:51.670047+00:00",
       "identity": {
@@ -1085,7 +1232,7 @@
       }
     },
     "3ca57a36-2344-5741-881a-effc8138bf33": {
-      "checked_at": "2026-12-06T11:17:51.670047+00:00",
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "identity": {
         "artist": "Ulver",
         "artist_ids": [
@@ -1100,7 +1247,16 @@
         "verified_date": null
       },
       "result": {
-        "status": "artist_unresolved"
+        "album_id": 6835805220,
+        "album_url": "https://music.apple.com/fr/album/neverland-ii/6835805220?uo=4&l=en&at=1010lScn",
+        "artist_id": 429949476,
+        "artist_url": "https://music.apple.com/fr/artist/ulver/429949476?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/79/12/cd/7912cd82-60cf-5be0-418f-72c7f5419ddc/3006.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q780588"
       }
     },
     "3ddba278-c793-5181-91f6-5a0055a44fb0": {
@@ -2072,6 +2228,106 @@
       "artist_id": 1353777585,
       "checked_at": "2026-12-06T11:58:44.241171+00:00",
       "entity": "Q97610006"
+    },
+    "258bc482-9d02-4baa-885f-2968405d931e": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q142179748"
+    },
+    "2c1bff04-cb95-4ea8-b20f-46311fe0a2af": {
+      "artist_id": 1574107621,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q139969648"
+    },
+    "40a08a96-b269-4677-b0ee-5ba7cb1bc4c1": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q2923959"
+    },
+    "480ef047-d73a-466c-bac3-c55b42b7f9c7": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q2859515"
+    },
+    "58183098-12ed-4624-87c3-6974db326416": {
+      "artist_id": 1597634192,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q139411262"
+    },
+    "5c73e423-e132-40c5-9688-4c6ee9f28ce4": {
+      "artist_id": 540912947,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q141520719"
+    },
+    "6e802495-4381-4e6a-bdb0-cfe9ccb80873": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q29654664"
+    },
+    "70913556-e3d3-456c-b1e4-5a08493c6871": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q12808654"
+    },
+    "7d209631-ccb8-4a87-8516-64abe4c22dba": {
+      "artist_id": 429949476,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q780588"
+    },
+    "93389500-cad4-4b8c-ae16-d3068eba74da": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q25492818"
+    },
+    "9e48b931-4fdb-4233-88dd-f7c7d15c7eab": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q142100923"
+    },
+    "b4246b6b-b1fd-4401-b438-d12f98e5e2a4": {
+      "artist_id": 829841579,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q6574985"
+    },
+    "b9585df2-bb26-4523-83fa-53d18b754d5b": {
+      "artist_id": 364601381,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q947180"
+    },
+    "c4cc7b51-df93-412c-bdb1-a96668ae856c": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q1586070"
+    },
+    "c6c132bb-6bdd-4151-b5b5-bc542d96463b": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q2617377"
+    },
+    "dc8c5f24-84fd-4aa7-9ff2-3bf0cda8b62d": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q137298409"
+    },
+    "e321ee5c-c712-4533-abb0-f83b50679106": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q64391963"
+    },
+    "e903df20-47a9-40b4-b5f0-4696e580c82e": {
+      "artist_id": 106222369,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q124131161"
+    },
+    "e979123e-5370-4f4c-9483-c04a8982bcd7": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q12636170"
+    },
+    "f7a53251-08cd-48da-9cf3-0132b3d8ad7f": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "entity": "Q10338146"
     }
   }
 }

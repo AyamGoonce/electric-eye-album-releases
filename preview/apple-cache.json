@@ -252,6 +252,23 @@
       },
       "status": "rejected"
     },
+    "0736afce-62f2-5b63-84e9-72f1f8bd3943": {
+      "checked_at": "2026-12-06T16:28:36.131867+00:00",
+      "identity": {
+        "artist": "LAUREL",
+        "artist_ids": [
+          "560875e5-1a56-431e-8803-010ae9e4871c"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "CRYING ON THE TENNIS COURT",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
     "083258a8-3d24-5768-bb08-4a845ce01f9f": {
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "identity": {
@@ -354,6 +371,23 @@
       },
       "status": "absent"
     },
+    "3745d494-0313-502b-9bcd-3fabc15f7d41": {
+      "checked_at": "2026-12-06T16:28:36.131867+00:00",
+      "identity": {
+        "artist": "Lambrini Girls",
+        "artist_ids": [
+          "4eeea7eb-7554-48cb-9e50-c26d434ed9ef"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "No Refunds",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
     "3ca57a36-2344-5741-881a-effc8138bf33": {
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "identity": {
@@ -422,6 +456,23 @@
       },
       "status": "verified"
     },
+    "6ee2f46c-23c7-50ce-a2c6-4364324b7408": {
+      "checked_at": "2026-12-06T16:28:36.131867+00:00",
+      "identity": {
+        "artist": "Anna Erhard",
+        "artist_ids": [
+          "55e7a975-3fb2-48bc-9665-b2973b189892"
+        ],
+        "candidate_dates": [
+          "2027-02-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "1000 Sheep",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
     "712da3f7-c6eb-53f3-a5bd-524fcf7b3510": {
       "checked_at": "2026-12-06T12:26:00.633280+00:00",
       "identity": {
@@ -455,6 +506,23 @@
         "verified_date": null
       },
       "status": "absent"
+    },
+    "8a1d51c2-d934-5e11-8a31-fb4859b85c74": {
+      "checked_at": "2026-12-06T16:28:36.131867+00:00",
+      "identity": {
+        "artist": "Lake Street Dive",
+        "artist_ids": [
+          "584758b2-306b-4aea-8694-3876943c9968"
+        ],
+        "candidate_dates": [
+          "2027-02-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "What About Flamingos?",
+        "verified_date": null
+      },
+      "status": "verified"
     },
     "8fae3762-6619-533e-a8cd-d90b4f9b1767": {
       "checked_at": "2026-12-06T12:26:00.633280+00:00",
@@ -778,6 +846,23 @@
         "verified_date": null
       },
       "status": "rejected"
+    },
+    "e768219d-f478-567f-b863-fe05bde9245d": {
+      "checked_at": "2026-12-06T16:28:36.131867+00:00",
+      "identity": {
+        "artist": "The Halo Effect",
+        "artist_ids": [
+          "4e6e78c6-160f-4e2b-8b25-3227a4ec677f"
+        ],
+        "candidate_dates": [
+          "2027-02-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "The Sum of Us",
+        "verified_date": null
+      },
+      "status": "verified"
     },
     "fd541b8f-82c7-550a-970f-c48d91ee512a": {
       "checked_at": "2026-12-06T12:27:40.919214+00:00",
@@ -1204,6 +1289,34 @@
       },
       "result": {
         "status": "artist_unresolved"
+      }
+    },
+    "0736afce-62f2-5b63-84e9-72f1f8bd3943": {
+      "checked_at": "2026-12-06T16:28:36.131867+00:00",
+      "identity": {
+        "artist": "LAUREL",
+        "artist_ids": [
+          "560875e5-1a56-431e-8803-010ae9e4871c"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "CRYING ON THE TENNIS COURT",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6812861047,
+        "album_url": "https://music.apple.com/fr/album/crying-on-the-tennis-court/6812861047?uo=4&l=en&at=1010lScn",
+        "artist_id": 843550047,
+        "artist_url": "https://music.apple.com/fr/artist/laurel/843550047?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bd/45/e6/bd45e609-491f-eeeb-d54a-227f176c3d3a/712132186018_cover.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q24413097"
       }
     },
     "083258a8-3d24-5768-bb08-4a845ce01f9f": {
@@ -2147,6 +2260,34 @@
         "status": "artist_unresolved"
       }
     },
+    "6ee2f46c-23c7-50ce-a2c6-4364324b7408": {
+      "checked_at": "2026-12-06T16:28:36.131867+00:00",
+      "identity": {
+        "artist": "Anna Erhard",
+        "artist_ids": [
+          "55e7a975-3fb2-48bc-9665-b2973b189892"
+        ],
+        "candidate_dates": [
+          "2027-02-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "1000 Sheep",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6822488202,
+        "album_url": "https://music.apple.com/fr/album/1000-sheep/6822488202?uo=4&l=en&at=1010lScn",
+        "artist_id": 967252764,
+        "artist_url": "https://music.apple.com/fr/artist/anna-erhard/967252764?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ea/84/ad/ea84ad9f-e24a-4a9c-9046-30d39b9855c2/885288092813.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q129402949"
+      }
+    },
     "7007dd4c-ab25-5bac-ba51-60b1a794d2ee": {
       "checked_at": "2026-12-06T11:20:56.690416+00:00",
       "identity": {
@@ -2244,6 +2385,34 @@
       "result": {
         "release_group_checked": "b1ff9e39-388a-4604-9544-6e907ffb7104",
         "status": "artist_unresolved"
+      }
+    },
+    "8a1d51c2-d934-5e11-8a31-fb4859b85c74": {
+      "checked_at": "2026-12-06T16:28:36.131867+00:00",
+      "identity": {
+        "artist": "Lake Street Dive",
+        "artist_ids": [
+          "584758b2-306b-4aea-8694-3876943c9968"
+        ],
+        "candidate_dates": [
+          "2027-02-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "What About Flamingos?",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6809530405,
+        "album_url": "https://music.apple.com/fr/album/what-about-flamingos/6809530405?uo=4&l=en&at=1010lScn",
+        "artist_id": 212608674,
+        "artist_url": "https://music.apple.com/fr/artist/lake-street-dive/212608674?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2d/62/33/2d6233bd-699d-af61-8730-a7239db08a4f/881453877636_cover.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q16065508"
       }
     },
     "8a29f419-e21d-5b61-ab08-91bfa1356bfd": {
@@ -2951,6 +3120,34 @@
         "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q97610006"
       }
     },
+    "e768219d-f478-567f-b863-fe05bde9245d": {
+      "checked_at": "2026-12-06T16:28:36.131867+00:00",
+      "identity": {
+        "artist": "The Halo Effect",
+        "artist_ids": [
+          "4e6e78c6-160f-4e2b-8b25-3227a4ec677f"
+        ],
+        "candidate_dates": [
+          "2027-02-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "The Sum of Us",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6832563462,
+        "album_url": "https://music.apple.com/fr/album/the-sum-of-us/6832563462?uo=4&l=en&at=1010lScn",
+        "artist_id": 1592180647,
+        "artist_url": "https://music.apple.com/fr/artist/the-halo-effect/1592180647?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/eb/91/3eeb9133-471b-4230-1a7a-6d4accf4a08c/cover.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q109555660"
+      }
+    },
     "fd541b8f-82c7-550a-970f-c48d91ee512a": {
       "checked_at": "2026-12-06T12:27:40.919214+00:00",
       "identity": {
@@ -3237,10 +3434,45 @@
       "checked_at": "2026-12-06T16:26:17.678312+00:00",
       "entity": "Q2277663"
     },
+    "4e6e78c6-160f-4e2b-8b25-3227a4ec677f": {
+      "artist_id": 1592180647,
+      "checked_at": "2026-12-06T16:28:36.131867+00:00",
+      "entity": "Q109555660"
+    },
+    "4eeea7eb-7554-48cb-9e50-c26d434ed9ef": {
+      "artist_id": 1541291393,
+      "checked_at": "2026-12-06T16:28:36.131867+00:00",
+      "entity": "Q112123144"
+    },
+    "5209d9e0-7368-4939-aaca-ddff451c5860": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:28:36.131867+00:00",
+      "entity": "Q135209376"
+    },
+    "55e7a975-3fb2-48bc-9665-b2973b189892": {
+      "artist_id": 967252764,
+      "checked_at": "2026-12-06T16:28:36.131867+00:00",
+      "entity": "Q129402949"
+    },
+    "560875e5-1a56-431e-8803-010ae9e4871c": {
+      "artist_id": 843550047,
+      "checked_at": "2026-12-06T16:28:36.131867+00:00",
+      "entity": "Q24413097"
+    },
+    "56507280-58e5-4a3a-8c40-1cd1062ea0b9": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:28:36.131867+00:00",
+      "entity": "Q1495778"
+    },
     "58183098-12ed-4624-87c3-6974db326416": {
       "artist_id": 1597634192,
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q139411262"
+    },
+    "584758b2-306b-4aea-8694-3876943c9968": {
+      "artist_id": 212608674,
+      "checked_at": "2026-12-06T16:28:36.131867+00:00",
+      "entity": "Q16065508"
     },
     "5b9d784c-33eb-4a78-a976-c97b672370fa": {
       "artist_id": null,

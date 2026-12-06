@@ -790,8 +790,77 @@
       ],
       "status": "matched"
     },
+    "4d975414-d36f-402d-b72d-afc5a3ebe850": {
+      "checked_at": "2026-12-06T16:28:30.976219+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "4e6e78c6-160f-4e2b-8b25-3227a4ec677f": {
+      "checked_at": "2026-12-06T16:28:30.976219+00:00",
+      "entity": "https://www.wikidata.org/entity/Q109555660",
+      "labels": [],
+      "status": "matched"
+    },
+    "4eeea7eb-7554-48cb-9e50-c26d434ed9ef": {
+      "checked_at": "2026-12-06T16:28:30.976219+00:00",
+      "entity": "https://www.wikidata.org/entity/Q112123144",
+      "labels": [],
+      "status": "matched"
+    },
+    "50a378bf-0d48-4215-afac-fd369521fdd6": {
+      "checked_at": "2026-12-06T16:28:30.976219+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "50fe3aa2-be5a-4323-a3bb-ad322f4deb14": {
+      "checked_at": "2026-12-06T16:28:30.976219+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "512e1173-0a0b-4936-9357-b2cc8649b677": {
+      "checked_at": "2026-12-06T16:28:33.274832+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "516870e4-f4fd-4719-8627-ceafa4a1adfb": {
+      "checked_at": "2026-12-06T16:28:33.274832+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "5209d9e0-7368-4939-aaca-ddff451c5860": {
+      "checked_at": "2026-12-06T16:28:33.274832+00:00",
+      "entity": "https://www.wikidata.org/entity/Q135209376",
+      "labels": [
+        "power metal",
+        "rock music"
+      ],
+      "status": "matched"
+    },
+    "523d9697-e202-4d46-9e51-44b837fcf666": {
+      "checked_at": "2026-12-06T16:28:33.274832+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "532ab2fc-7b25-49a2-8b74-6cf32dc28e6a": {
       "checked_at": "2026-12-06T11:34:52.891084+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "5473e666-9dba-45bb-a6f1-bfc5f8e3fc5f": {
+      "checked_at": "2026-12-06T16:28:33.274832+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "556a0a0e-2a30-4e12-8b45-b118fc881769": {
+      "checked_at": "2026-12-06T16:28:35.567431+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"
@@ -802,11 +871,42 @@
       "labels": [],
       "status": "not_found"
     },
+    "55e7a975-3fb2-48bc-9665-b2973b189892": {
+      "checked_at": "2026-12-06T16:28:35.567431+00:00",
+      "entity": "https://www.wikidata.org/entity/Q129402949",
+      "labels": [
+        "indie pop"
+      ],
+      "status": "matched"
+    },
+    "560875e5-1a56-431e-8803-010ae9e4871c": {
+      "checked_at": "2026-12-06T16:28:35.567431+00:00",
+      "entity": "https://www.wikidata.org/entity/Q24413097",
+      "labels": [
+        "chamber pop",
+        "indie pop"
+      ],
+      "status": "matched"
+    },
+    "56507280-58e5-4a3a-8c40-1cd1062ea0b9": {
+      "checked_at": "2026-12-06T16:28:35.567431+00:00",
+      "entity": "https://www.wikidata.org/entity/Q1495778",
+      "labels": [],
+      "status": "matched"
+    },
     "58183098-12ed-4624-87c3-6974db326416": {
       "checked_at": "2026-12-06T11:21:30.480394+00:00",
       "entity": "https://www.wikidata.org/entity/Q139411262",
       "labels": [
         "electronic music"
+      ],
+      "status": "matched"
+    },
+    "584758b2-306b-4aea-8694-3876943c9968": {
+      "checked_at": "2026-12-06T16:28:35.567431+00:00",
+      "entity": "https://www.wikidata.org/entity/Q16065508",
+      "labels": [
+        "jazz"
       ],
       "status": "matched"
     },

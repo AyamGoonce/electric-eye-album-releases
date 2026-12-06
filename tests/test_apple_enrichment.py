@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta, timezone
 import unittest
 
-from engine.apple_enrichment import _retry_after, artist_id_from_relations, refresh
+from engine.apple_enrichment import _retry_after, album_id_from_relations, artist_id_from_relations, refresh
 
 
 class AppleEnrichmentTests(unittest.TestCase):
@@ -56,3 +56,22 @@ class AppleEnrichmentTests(unittest.TestCase):
         cache, report = refresh([self.release, other], {"schema_version": 1, "records": {}}, budget=4, now=self.now, fetch=fetch, pause=lambda _: None)
         self.assertEqual(report["requests"], 3)
         self.assertEqual(cache["records"]["two"]["result"]["status"], "verified")
+
+    def test_release_group_crosswalk_verifies_album_without_artist_url_relation(self):
+        group_id = "12345678-9abc-def0-1234-56789abcdef0"
+        self.release["release_group_id"] = group_id
+        artist_response = {"id": self.mbid, "relations": []}
+        group_response = {"id": group_id, "relations": [{"type": "streaming music", "url": {"resource": "https://music.apple.com/us/album/album/20"}}]}
+        def fetch(url):
+            if "/ws/2/artist/" in url:
+                return artist_response
+            if "/ws/2/release-group/" in url:
+                return group_response
+            return {"results": [self.row]}
+        cache, report = refresh([self.release], {"schema_version": 1, "records": {}}, budget=4, now=self.now, fetch=fetch, pause=lambda _: None)
+        self.assertEqual(report["requests"], 3)
+        result = cache["records"]["one"]["result"]
+        self.assertEqual(result["status"], "verified")
+        self.assertEqual(result["release_identity_provenance"], "https://musicbrainz.org/release-group/" + group_id)
+        group_response["relations"].append({"type": "streaming music", "url": {"resource": "https://music.apple.com/us/album/other/21"}})
+        self.assertIsNone(album_id_from_relations(group_response, group_id))

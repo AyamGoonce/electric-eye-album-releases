@@ -1,7 +1,7 @@
 """Bounded Apple Search enrichment using MusicBrainz artist URL relationships.
 
 This is an explicit maintenance operation, not a discovery or publication step.
-Only a unique MusicBrainz-to-Apple artist relationship permits album matching.
+Only a unique MusicBrainz-to-Apple artist or release-group relationship permits matching.
 """
 from copy import deepcopy
 from datetime import date, datetime, timedelta, timezone
@@ -40,6 +40,29 @@ def artist_id_from_relations(payload, expected_id):
     return next(iter(ids)) if len(ids) == 1 else None
 
 
+def album_id_from_relations(payload, expected_id):
+    if not isinstance(payload, dict) or payload.get("id") != expected_id or not isinstance(payload.get("relations"), list):
+        raise ValueError("Invalid MusicBrainz release-group response")
+    ids = set()
+    for relation in payload["relations"]:
+        if not isinstance(relation, dict) or relation.get("type") != "streaming music":
+            continue
+        obj = relation.get("url")
+        resource = obj.get("resource", "") if isinstance(obj, dict) else ""
+        if not isinstance(resource, str):
+            continue
+        try:
+            parsed = urlsplit(resource)
+            match = re.fullmatch(r"/[a-z]{2}/album/(?:[^/]+/)?(?:id)?([0-9]+)", parsed.path)
+            if (parsed.scheme == "https" and parsed.hostname == "music.apple.com" and
+                    parsed.username is None and parsed.password is None and parsed.port in (None, 443) and
+                    not parsed.query and match and int(match.group(1)) > 0):
+                ids.add(int(match.group(1)))
+        except ValueError:
+            continue
+    return next(iter(ids)) if len(ids) == 1 else None
+
+
 def _retry_after(release, status, now):
     if status == "verified":
         return timedelta(days=30)
@@ -60,7 +83,7 @@ def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
     """Refresh exact matches; negative results expire sooner than positive ones.
 
     Errors are not cached as negative results. Each attempted record uses at
-    most two requests, with a conservative delay between every request.
+    most four requests, with a conservative delay between every request.
     """
     if not isinstance(cache, dict) or cache.get("schema_version") != 1 or not isinstance(cache.get("records"), dict):
         raise ValueError("Invalid Apple cache")
@@ -111,7 +134,11 @@ def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
         if previous and previous.get("identity") == key:
             try:
                 age = now - datetime.fromisoformat(previous["checked_at"])
-                if timedelta(0) <= age < _retry_after(release, previous["result"]["status"], now):
+                result_before = previous["result"]
+                needs_group_lookup = (result_before.get("status") == "artist_unresolved" and
+                                      release.get("release_group_id") and
+                                      result_before.get("release_group_checked") != release["release_group_id"])
+                if not needs_group_lookup and timedelta(0) <= age < _retry_after(release, result_before["status"], now):
                     continue
             except (KeyError, ValueError, TypeError):
                 pass
@@ -135,6 +162,34 @@ def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
                 output["artists"][ids[0]] = {"artist_id": artist_id, "checked_at": now.isoformat()}
             if artist_id is None:
                 result = {"status": "artist_unresolved"}
+                group_id = release.get("release_group_id")
+                try:
+                    valid_group = bool(group_id and str(UUID(group_id)) == group_id)
+                except (ValueError, TypeError, AttributeError):
+                    valid_group = False
+                if valid_group:
+                    if requests + 2 > budget:
+                        break
+                    group = get("https://musicbrainz.org/ws/2/release-group/" + group_id + "?inc=url-rels&fmt=json")
+                    album_id = album_id_from_relations(group, group_id)
+                    result["release_group_checked"] = group_id
+                    if album_id:
+                        query = urlencode({"id": album_id, "entity": "album", "country": APPLE_STOREFRONT, "lang": "en_us"})
+                        payload = get("https://itunes.apple.com/lookup?" + query)
+                        rows = payload.get("results") if isinstance(payload, dict) else None
+                        if not isinstance(rows, list):
+                            raise ValueError("Invalid Apple lookup response")
+                        artist_ids = {row.get("artistId") for row in rows if isinstance(row, dict) and row.get("collectionId") == album_id and isinstance(row.get("artistId"), int) and not isinstance(row["artistId"], bool) and row["artistId"] > 0}
+                        if len(artist_ids) == 1:
+                            result = match_album(release, rows, verified_apple_artist_id=next(iter(artist_ids)), storefront=APPLE_STOREFRONT)
+                            if result["status"] == "verified" and result["album_id"] == album_id:
+                                result["album_url"] = affiliate_url(result["album_url"])
+                                if result.get("artist_url"):
+                                    result["artist_url"] = affiliate_url(result["artist_url"])
+                                result["release_identity_provenance"] = "https://musicbrainz.org/release-group/" + group_id
+                            elif result["status"] == "verified":
+                                result = {"status": "ambiguous"}
+                            result.pop("genre_evidence", None)
             else:
                 query = urlencode({"term": release["artist"] + " " + release["title"], "entity": "album", "country": APPLE_STOREFRONT, "lang": "en_us", "limit": 50})
                 payload = get("https://itunes.apple.com/search?" + query)

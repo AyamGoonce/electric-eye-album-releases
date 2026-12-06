@@ -48,3 +48,13 @@ class PreviewProjectionTests(unittest.TestCase):
         self.assertEqual(public_metadata(release, cache)["artist_url"], release["electric_eye_artist_url"])
         release["candidate_dates"] = ["2027-01-22"]
         self.assertIsNone(public_metadata(release, cache)["album_url"])
+
+    def test_release_group_proof_is_bound_to_current_release(self):
+        group = "12345678-9abc-def0-1234-56789abcdef0"
+        release = {"id": "one", "artist_ids": ["id"], "release_group_id": group}
+        identity = {name: release.get(name) for name in ("artist", "title", "release_type", "edition", "artist_ids", "candidate_dates", "verified_date")}
+        result = {"status": "verified", "storefront": "fr", "release_identity_provenance": "https://musicbrainz.org/release-group/" + group, "album_id": 20, "artist_id": 10, "album_url": "https://music.apple.com/fr/album/album/20"}
+        cache = {"records": {"one": {"identity": identity, "result": result}}}
+        self.assertIsNotNone(public_metadata(release, cache)["album_url"])
+        release["release_group_id"] = "different"
+        self.assertIsNone(public_metadata(release, cache)["album_url"])

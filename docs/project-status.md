@@ -1,5 +1,22 @@
 # Project status
 
+## Preview enrichment progress (2026-12-06)
+
+Hosted run 47643314173 published 107 upcoming releases, 67 with label names,
+four with Wikidata-backed artist-level genres, and no artwork or artist/album
+links. The Wikidata cache covered 35 artist IDs; the Apple cache contained 39
+unresolved artist relationships. A second Apple path now checks a unique
+MusicBrainz release-group-to-Apple album relationship and then independently
+matches the French storefront result by artist, title, type and date. Its
+live yield is not yet established. Apple promotional artwork still requires a
+compliant badge in the eventual frontend and is not exposed here.
+
+For the seed underlying this preview, 174 records have future dates as of
+December 6: 107 ListenBrainz, 59 HeavyMusicGuide, five Metal Blade and three
+Numero Group. The latter 67 lack cleared public reuse; the original reported
+190-entry page has not been recovered for an exact row-by-row comparison.
+Do not equate the current 107-entry preview with full inventory coverage.
+
 ## Identifier-backed Wikidata genre batch (2026-12-06)
 
 A separate, cached preview enrichment matches a single MusicBrainz artist ID

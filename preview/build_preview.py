@@ -61,9 +61,12 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None):
     identity = {name: release.get(name) for name in ("artist", "title", "release_type", "edition", "artist_ids", "candidate_dates", "verified_date")}
     result = entry.get("result") or {}
     ids = release.get("artist_ids") or []
+    artist_proof = len(ids) == 1 and result.get("artist_identity_provenance") == "https://musicbrainz.org/artist/" + ids[0]
+    group_id = release.get("release_group_id")
+    group_proof = bool(group_id and result.get("release_identity_provenance") == "https://musicbrainz.org/release-group/" + group_id)
     if (entry.get("identity") == identity and len(ids) == 1 and
             result.get("status") == "verified" and result.get("storefront") == APPLE_STOREFRONT and
-            result.get("artist_identity_provenance") == "https://musicbrainz.org/artist/" + ids[0]):
+            (artist_proof or group_proof)):
         album_id, apple_artist_id = result.get("album_id"), result.get("artist_id")
         if (isinstance(album_id, int) and not isinstance(album_id, bool) and album_id > 0 and
                 isinstance(apple_artist_id, int) and not isinstance(apple_artist_id, bool) and apple_artist_id > 0 and

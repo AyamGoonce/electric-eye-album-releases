@@ -4,6 +4,14 @@ from engine.merge_evidence_cache import merge
 
 
 class CacheMergeTests(unittest.TestCase):
+    def test_electric_eye_bridge_merge_rejects_conflicting_identifiers(self):
+        base = {"schema_version": 1, "source_revision": "a", "index_revision": "b", "artists": [{"name": "Band", "slug": "band", "musicbrainz_id": None}]}
+        incoming = {**base, "artists": [{"name": "Band", "slug": "band", "musicbrainz_id": "id", "identity_bridge": {"musicbrainz_id": "id"}}]}
+        self.assertEqual(merge(base, incoming, "electric-eye")["artists"][0]["musicbrainz_id"], "id")
+        base["artists"][0]["musicbrainz_id"] = "other"
+        with self.assertRaisesRegex(ValueError, "Conflicting"):
+            merge(base, incoming, "electric-eye")
+
     def test_merge_preserves_distinct_entries_and_newer_evidence(self):
         old = {"schema_version": 1, "records": {}, "artists": {"a": {"artist_id": 1, "checked_at": "2026-01-01T00:00:00+00:00"}}}
         new = {"schema_version": 1, "records": {}, "artists": {"a": {"artist_id": 2, "checked_at": "2026-02-01T00:00:00+00:00"}, "b": {"artist_id": 3, "checked_at": "2026-01-01T00:00:00+00:00"}}}

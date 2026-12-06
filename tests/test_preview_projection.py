@@ -3,10 +3,26 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
-from preview.build_preview import build, public_metadata, reject_metadata_loss, reject_upcoming_identity_loss
+from preview.build_preview import build, public_metadata, reject_metadata_loss, reject_upcoming_identity_loss, group_indistinguishable
 
 
 class PreviewProjectionTests(unittest.TestCase):
+    def test_exact_presentation_duplicates_preserve_backend_and_guard(self):
+        base = {"artist": "Helpers Street Boys", "title": "I Seed It That Way (Tous nos plus grands classiques)", "date": "2026-12-06", "genres": [], "labels": [], "artwork_url": None}
+        rows = [dict(base, id="one"), dict(base, id="two")]
+        backend = {"releases": [{"id": i, "artist_ids": ["same"], "release_type": "album", "edition": "original", "catalogue_numbers": []} for i in ("one", "two")], "record_redirects": {}}
+        output, aliases = group_indistinguishable(rows, backend)
+        self.assertEqual(len(output), 1)
+        self.assertEqual(aliases, {"two": "one"})
+        self.assertEqual(len(backend["releases"]), 2)
+        reject_upcoming_identity_loss(output, rows, backend, "2026-12-06", aliases)
+        self.assertEqual(len(group_indistinguishable(rows, backend, separate={"two"})[0]), 2)
+        backend["releases"][1]["edition"] = "deluxe"
+        self.assertEqual(len(group_indistinguishable(rows, backend)[0]), 2)
+        backend["releases"][1]["edition"] = "original"
+        rows[1]["artwork_url"] = "https://example.test/other.jpg"
+        self.assertEqual(len(group_indistinguishable(rows, backend)[0]), 2)
+
     def test_preview_refuses_unverified_bundle(self):
         with tempfile.TemporaryDirectory() as root:
             path = Path(root)

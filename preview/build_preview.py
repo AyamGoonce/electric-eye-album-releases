@@ -18,10 +18,12 @@ if __package__ in (None, ""):
 
 from engine.apple_evidence import valid_stored_match, verified_match
 from engine.genres import STYLE_MAP, normalize as normalize_genre
+from engine.genre_cache import VARIOUS_ARTISTS
 from engine.identity import normalize as normalize_identity
 from engine.release_metadata import validate_label_mappings
 from engine.runtime_bundle import verify as verify_bundle
 from engine.wikidata_evidence import artist_styles
+from engine.electric_eye import match as match_electric_eye
 
 
 def _safe_url(value):
@@ -36,7 +38,7 @@ def _safe_url(value):
         return None
 
 
-def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappings=None):
+def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None):
     """Project only independently cleared metadata; never expose provenance."""
     labels = {}
     for item in release.get("label_assignments", []):
@@ -62,6 +64,10 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
                     and _safe_url(item.get("url"))), None)
     match = release.get("electric_eye_artist_match") or {}
     artist_url = _safe_url(release.get("electric_eye_artist_url"))
+    if electric_eye_cache is not None:
+        candidate = match_electric_eye({"identity": release}, electric_eye_cache, wikidata_cache)
+        if candidate and candidate.get("match_status") == "identifier_confirmed" and candidate.get("artist_url"):
+            match, artist_url = candidate, _safe_url(candidate["artist_url"])
     if (match.get("match_status") != "identifier_confirmed" or not artist_url or
             urlsplit(artist_url).hostname != "archive.electriceyerock.com"):
         artist_url = None
@@ -112,7 +118,7 @@ def reject_metadata_loss(rows, previous_rows):
             raise ValueError("Preview label link loss: " + row["id"])
 
 
-def reject_upcoming_identity_loss(rows, previous_rows, export, today):
+def reject_upcoming_identity_loss(rows, previous_rows, export, today, presentation_aliases=None):
     current_ids = {row["id"] for row in rows}
     backend = {row["id"]: row for row in export["releases"]}
     redirects = export.get("record_redirects") or {}
@@ -123,12 +129,41 @@ def reject_upcoming_identity_loss(rows, previous_rows, export, today):
         target = redirects.get(identifier)
         if target in current_ids:
             continue
+        if (presentation_aliases or {}).get(identifier) in current_ids:
+            continue
         if identifier in backend and backend[identifier].get("status") == "past":
             continue
         raise ValueError("Preview lost an upcoming release identity: " + identifier)
 
 
-def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None):
+def group_indistinguishable(rows, export, separate=()):
+    """Group identical public presentations without merging backend records."""
+    backend = {r["id"]: r for r in export["releases"]}
+    groups = {}
+    for row in rows:
+        record = backend[row["id"]]
+        ids = record.get("artist_ids") or []
+        if len(ids) != 1 or ids[0] == VARIOUS_ARTISTS or row["id"] in separate:
+            continue
+        key = (ids[0], normalize_identity(row["artist"]), normalize_identity(row["title"]),
+               row["date"], record["release_type"], record["edition"],
+               tuple(sorted(record.get("catalogue_numbers") or [])))
+        groups.setdefault(key, []).append(row)
+    aliases = {}
+    for members in groups.values():
+        if len(members) < 2:
+            continue
+        members.sort(key=lambda r: r["id"])
+        representative = members[0]
+        # Never transfer metadata between potentially different editions.
+        signature = {k: v for k, v in representative.items() if k != "id"}
+        for row in members[1:]:
+            if {k: v for k, v in row.items() if k != "id"} == signature:
+                aliases[row["id"]] = representative["id"]
+    return [row for row in rows if row["id"] not in aliases], aliases
+
+
+def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, separate=()):
     bundle = Path(bundle)
     generation = (bundle / "CURRENT").read_text().strip()
     if not re.fullmatch(r"[a-f0-9]{64}", generation):
@@ -163,10 +198,11 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
         if date < today or not r["artist"].strip() or not r["title"].strip():
             continue
         rows.append({"id": r["id"], "artist": r["artist"], "title": r["title"],
-                     "date": date, **public_metadata(r, apple_cache, wikidata_cache, label_mappings),
+                     "date": date, **public_metadata(r, apple_cache, wikidata_cache, label_mappings, electric_eye_cache),
                      "source": "", "source_url": "",
                      "date_verified": False})
     rows.sort(key=lambda r: (r["date"], r["artist"].casefold(), r["title"].casefold(), r["id"]))
+    rows, presentation_aliases = group_indistinguishable(rows, export, separate)
     if not rows:
         raise ValueError("Refusing empty preview publication")
     output = Path(output)
@@ -190,11 +226,11 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
             raise ValueError("Preview timestamps must be timezone-aware")
         if candidate_time < previous_time:
             raise ValueError("Older checkpoint cannot replace preview")
-        reject_upcoming_identity_loss(rows, old_payload["releases"], export, today)
+        reject_upcoming_identity_loss(rows, old_payload["releases"], export, today, presentation_aliases)
         reject_metadata_loss(rows, old_payload["releases"])
     payload = {"schema_version": 1, "mode": "public-test", "generated_at": export["generated_at"],
                "count": len(rows), "backend_count": len(export["releases"]),
-               "attribution": "",
+               "attribution": "", "presentation_aliases": presentation_aliases,
                "releases": rows}
     encoded = (json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
     digest = hashlib.sha256(encoded).hexdigest()
@@ -222,8 +258,14 @@ if __name__ == "__main__":
     parser.add_argument("--apple-cache")
     parser.add_argument("--wikidata-cache")
     parser.add_argument("--label-mappings", default="data/label_mappings.json")
+    parser.add_argument("--electric-eye-cache", default="data/electric_eye_cache.json")
+    parser.add_argument("--presentation-policy", default="preview/presentation-policy.json")
     args = parser.parse_args()
     cache = json.loads(Path(args.apple_cache).read_text()) if args.apple_cache else None
     genre_cache = json.loads(Path(args.wikidata_cache).read_text()) if args.wikidata_cache else None
     mappings = validate_label_mappings(json.loads(Path(args.label_mappings).read_text()))
-    build(args.bundle, args.output, cache, genre_cache, mappings)
+    eye = json.loads(Path(args.electric_eye_cache).read_text())
+    policy = json.loads(Path(args.presentation_policy).read_text())
+    if not isinstance(policy, dict) or set(policy) != {"schema_version", "separate"} or policy["schema_version"] != 1 or not isinstance(policy["separate"], list) or any(not isinstance(x, str) or not x for x in policy["separate"]):
+        raise ValueError("Invalid presentation policy")
+    build(args.bundle, args.output, cache, genre_cache, mappings, eye, set(policy["separate"]))

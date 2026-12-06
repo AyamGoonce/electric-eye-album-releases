@@ -60,6 +60,10 @@ def snapshot(repo, source_ref, index_ref):
                 evidence.append({"label": label, "scope": "artist", "audited": True, "source_url": REPO + source_sha + "/concert_calendar/artist_identity_overrides.json"})
         artists.append({"name": name, "slug": slug, "aliases": row.get("aliases") or [],
                         "alternate_spellings": row.get("alternateSpellings") or [],
+                        "members": row.get("members") or [],
+                        "article_ids": row.get("articleIds") or [],
+                        "article_urls": row.get("articleUrls") or [],
+                        "all_articles_direct": bool(row.get("articleIds") and row.get("directSubjectArticleCount") == len(row["articleIds"])),
                         "musicbrainz_id": row.get("musicBrainzId"),
                         "ambiguity": row.get("ambiguityClass"), "evidence": evidence, "review": review,
                         "has_direct_articles": bool(row.get("directSubjectArticleCount") or row.get("reviewedArticleIds"))})
@@ -91,7 +95,9 @@ def match(record, cache, wikidata_cache=None):
         id_match = id_match or wikidata_match
         if not id_match and (row.get("ambiguity") not in {None, "distinctive"} or name not in {normalize(x) for x in names}):
             continue
-        matches.append((row, id_match, review_url if wikidata_match else None))
+        bridge = row.get("identity_bridge") or {}
+        bridge_url = bridge.get("provider") if bridge.get("musicbrainz_id") == known_id else None
+        matches.append((row, id_match, review_url if wikidata_match else bridge_url))
     if len(matches) != 1:
         return None
     row, id_match, identity_provenance = matches[0]

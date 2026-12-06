@@ -10,6 +10,26 @@ from engine.runtime_bundle import validate_apple_cache, validate_wikidata_cache
 
 
 def merge(base, incoming, kind):
+    if kind == "electric-eye":
+        if any(not isinstance(x, dict) or x.get("schema_version") != 1 or not isinstance(x.get("artists"), list) for x in (base, incoming)):
+            raise ValueError("Invalid Electric Eye cache")
+        if any(base.get(key) != incoming.get(key) for key in ("source_revision", "index_revision")):
+            raise ValueError("Electric Eye snapshot revisions differ")
+        result = deepcopy(base)
+        by_key = {(x.get("name"), x.get("slug")): x for x in result["artists"]}
+        if len(by_key) != len(result["artists"]): raise ValueError("Ambiguous Electric Eye snapshot")
+        for row in incoming["artists"]:
+            target = by_key.get((row.get("name"), row.get("slug")))
+            if target is None: raise ValueError("Electric Eye snapshot identity changed")
+            old_id, new_id = target.get("musicbrainz_id"), row.get("musicbrainz_id")
+            if old_id and new_id and old_id != new_id: raise ValueError("Conflicting Electric Eye identifier")
+            for key in ("members", "article_ids", "article_urls", "all_articles_direct"):
+                if key in row and key not in target: target[key] = deepcopy(row[key])
+            bridge = row.get("identity_bridge")
+            if not old_id and new_id and isinstance(bridge, dict) and bridge.get("musicbrainz_id") == new_id:
+                target["musicbrainz_id"] = new_id
+                target["identity_bridge"] = deepcopy(bridge)
+        return result
     if kind == "apple":
         validator = validate_apple_cache
         collections = ("records", "artists", "failures", "wikidata_artists", "direct_attempts")
@@ -49,7 +69,7 @@ def merge(base, incoming, kind):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=("apple", "wikidata"))
+    parser.add_argument("kind", choices=("apple", "wikidata", "electric-eye"))
     parser.add_argument("--base", required=True)
     parser.add_argument("--incoming", required=True)
     args = parser.parse_args()

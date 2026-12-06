@@ -1,5 +1,33 @@
 # Project status
 
+## Artist crosswalk and presentation grouping (2026-12-06)
+
+The Electric Eye snapshot now retains indexed members and direct article
+associations. `engine.artist_crosswalk` compares distinctive exact/alias
+identity against independently obtained MusicBrainz band members and either
+two indexed members or a matching member in a directly associated article;
+ambiguous names, conflicting identifiers and missing evidence fail closed.
+It deduplicates work by artist ID and caches retry outcomes. In a bounded
+live batch Clutch was resolved from three corroborating members; its crosswalk
+is retained in the snapshot and inherited by future releases. Doro's attempt
+encountered an HTTP error and is in retry cooldown; Floor Jansen remains
+supported by the earlier Wikidata path. Offline preview projection preferred
+the verified Clutch archive URL over Apple without losing the Apple album link.
+
+The official linked release page and MusicBrainz both show the full title
+`I Seed It That Way (Tous nos plus grands classiques)`, so no parenthetical
+text was stripped. The preview groups exact indistinguishable presentation
+duplicates only when artist ID, full title, date, type, edition, catalogue
+numbers and displayed metadata agree. Backend records remain separate;
+the public payload records reversible presentation aliases, and a versioned
+separation policy can force records apart. An offline build against the
+previous preview's regression guards produced 417 rows from 418 by grouping
+the two Helpers Street Boys entries. Hosted results remain to be verified.
+
+Still outstanding: a live Doro bridge, artist-independent Apple matching,
+genre orchestration, manual-entry publication, additional source work and
+durable private-state transport/recovery. No production or Blogger changes.
+
 ## Collision review sample (2026-12-06)
 
 Two MusicBrainz release groups in the Helpers Street Boys exact-name/date

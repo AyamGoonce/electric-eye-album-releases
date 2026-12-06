@@ -1,5 +1,19 @@
 # Project status
 
+## Handoff: hosted cache validation (2026-12-06)
+
+Preview run 47679253659 passed after adding runtime-cache validation; its
+checksum-verified pointer still references the 417-row generation with 120
+artist-level genres, 41 album/artwork URLs, 84 artist links including six
+Electric Eye links, and 67 label-name rows. The queue contains 118 resolved
+and 279 processed-but-unresolved artists for the snapshot, with no pending
+entries in that snapshot. Validation run 47679253641 passed; full local
+suite: 262. The private rehearsal now verifies the exact promoted generation
+on a fresh runner, but has not been run against an owner-configured private
+repository. See `docs/private-runtime-state-plan.md` for owner prerequisites
+and limitations. Source qualification and independent non-Wikidata automated
+genre evidence did not advance in this batch.
+
 ## Latest validation (2026-12-06)
 
 Manual entry now has a real local checkpoint CLI round-trip test in addition

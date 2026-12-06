@@ -514,6 +514,24 @@
       },
       "status": "verified"
     },
+    "6c708c3e-6069-5e3b-8ebd-5849047ad1b3": {
+      "checked_at": "2026-12-06T16:37:36.469293+00:00",
+      "identity": {
+        "artist": "cleopatrick",
+        "artist_ids": [
+          "69c8cacb-12a6-4cee-9221-02eb3c396c04"
+        ],
+        "candidate_dates": [
+          "2027-02-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "BIG ONEE",
+        "verified_date": null
+      },
+      "rejection_counts": {},
+      "status": "absent"
+    },
     "6ee2f46c-23c7-50ce-a2c6-4364324b7408": {
       "checked_at": "2026-12-06T16:28:36.131867+00:00",
       "identity": {
@@ -547,6 +565,27 @@
         "verified_date": null
       },
       "status": "absent"
+    },
+    "7ac72a0a-4879-5086-ae76-3b256efedf3b": {
+      "checked_at": "2026-12-06T16:37:36.469293+00:00",
+      "identity": {
+        "artist": "Anna Meredith",
+        "artist_ids": [
+          "6fc10cdb-04ce-412c-993f-fea0f4e6b95f"
+        ],
+        "candidate_dates": [
+          "2027-02-12"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Darling",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "eligible": 1,
+        "incorrect_artist": 1
+      },
+      "status": "verified"
     },
     "80bbc62a-df0a-5e93-a012-6c45b066a26f": {
       "checked_at": "2026-12-06T13:03:13.234524+00:00",
@@ -666,6 +705,26 @@
         "verified_date": null
       },
       "status": "absent"
+    },
+    "a464a965-b95f-53e1-ac90-47bc483d66aa": {
+      "checked_at": "2026-12-06T16:37:36.469293+00:00",
+      "identity": {
+        "artist": "CHVRCHES",
+        "artist_ids": [
+          "6a93afbb-257f-4166-b389-9f2a1e5c5df8"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "All the King's Men",
+        "verified_date": null
+      },
+      "rejection_counts": {
+        "incorrect_artist": 5
+      },
+      "status": "rejected"
     },
     "a7230083-9f4e-5d1c-b703-7801f012f640": {
       "checked_at": "2026-12-06T16:34:18.622387+00:00",
@@ -2445,6 +2504,34 @@
         "status": "artist_unresolved"
       }
     },
+    "7ac72a0a-4879-5086-ae76-3b256efedf3b": {
+      "checked_at": "2026-12-06T16:37:36.469293+00:00",
+      "identity": {
+        "artist": "Anna Meredith",
+        "artist_ids": [
+          "6fc10cdb-04ce-412c-993f-fea0f4e6b95f"
+        ],
+        "candidate_dates": [
+          "2027-02-12"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Darling",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6817757253,
+        "album_url": "https://music.apple.com/fr/album/darling/6817757253?uo=4&l=en&at=1010lScn",
+        "artist_id": 307295598,
+        "artist_url": "https://music.apple.com/fr/artist/anna-meredith/307295598?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a0/c6/3c/a0c63c84-15be-97d6-9448-622e7dcd4c41/26UM1IM26600.rgb.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "status": "verified",
+        "storefront": "fr",
+        "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q4767345"
+      }
+    },
     "7bb50c62-bb79-5155-859d-1f228df5c4cf": {
       "checked_at": "2026-12-06T11:24:16.464249+00:00",
       "identity": {
@@ -3683,6 +3770,31 @@
       "checked_at": "2026-12-06T16:34:18.622387+00:00",
       "entity": "Q48699789"
     },
+    "683e2a60-8eef-4a36-8ddd-3056bf2bcf60": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:37:36.469293+00:00",
+      "entity": "Q66736000"
+    },
+    "68aaf52d-c2bf-4a2f-9779-8afa07664153": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:37:36.469293+00:00",
+      "entity": "Q131528185"
+    },
+    "694d9b58-f440-450c-9e2c-212fa69d7fda": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:37:36.469293+00:00",
+      "entity": "Q591105"
+    },
+    "69c8cacb-12a6-4cee-9221-02eb3c396c04": {
+      "artist_id": 1079055121,
+      "checked_at": "2026-12-06T16:37:36.469293+00:00",
+      "entity": "Q60753978"
+    },
+    "6a93afbb-257f-4166-b389-9f2a1e5c5df8": {
+      "artist_id": 566867492,
+      "checked_at": "2026-12-06T16:37:36.469293+00:00",
+      "entity": "Q5118436"
+    },
     "6bb86e57-5e85-4669-9d64-210a755a8900": {
       "artist_id": 1204962688,
       "checked_at": "2026-12-06T12:18:28.600186+00:00",
@@ -3692,6 +3804,21 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "entity": "Q29654664"
+    },
+    "6e91d65a-ab21-49b7-b81d-11c53c65601a": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:37:36.469293+00:00",
+      "entity": "Q85812693"
+    },
+    "6fc10cdb-04ce-412c-993f-fea0f4e6b95f": {
+      "artist_id": 307295598,
+      "checked_at": "2026-12-06T16:37:36.469293+00:00",
+      "entity": "Q4767345"
+    },
+    "701260ad-d629-49b7-8cf0-931fb3a391dd": {
+      "artist_id": null,
+      "checked_at": "2026-12-06T16:37:36.469293+00:00",
+      "entity": "Q1129118"
     },
     "70913556-e3d3-456c-b1e4-5a08493c6871": {
       "artist_id": null,

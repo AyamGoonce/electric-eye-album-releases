@@ -1,5 +1,24 @@
 # Project status
 
+## 90-day hosted inventory and preview (2026-12-06)
+
+Retained-source run 47648611604 succeeded with 511 inventory records, 485
+upcoming and 418 ListenBrainz candidates. Preview run 47648983161 published
+418 releases, up from 119, with 67 label names, four official label links,
+24 artist-level genres (5.74%), no album-level genres, four verified Apple
+album links, four Apple artist links and four Apple artwork URLs; verified
+Electric Eye artist links remain zero. The public asset checksum was verified.
+Month counts are 101 December, 177 January, 126 February and 14 March.
+These are candidates, not an editorially calibrated selection.
+
+Runtime restoration now merges the checked preview evidence caches by
+timestamp before rebuilding, rejecting equal-time conflicts. Preview seed
+points to the new retained checkpoint. Runtime artifacts still expire after
+three days. A public state branch cannot safely hold the complete bundle in
+plaintext: it includes source data whose public redistribution is not cleared.
+An appropriately protected, bounded durable remote-state design and a fresh
+runner recovery from it remain necessary before production.
+
 ## Standard export Apple evidence (2026-12-06)
 
 Schema 7 retains verified, identity-bound Apple album/artist links, artwork,

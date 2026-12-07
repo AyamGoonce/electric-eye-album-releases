@@ -81,7 +81,11 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
         album_url = apple["album_url"]
         if not artist_url:
             artist_url = apple["artist_url"]
-        if apple["artwork_url"]:
+        manual_artwork_lock = any(item.get("provider") == "Electric Eye Editorial" and
+                                  item.get("evidence_type") == "manual_editorial" and
+                                  "artwork" in item.get("manual_protected_fields", [])
+                                  for item in release.get("evidence", []))
+        if apple["artwork_url"] and not manual_artwork_lock:
             artwork = apple["artwork_url"]
             artwork_provenance = apple["artwork_provenance"]
             artwork_usage = apple["artwork_usage"]

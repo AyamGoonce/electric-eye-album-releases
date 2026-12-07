@@ -76,7 +76,7 @@ def _apply_manual_identity(record):
     if not manual:
         return
     fields = {"artist", "title", "release_type"}
-    allowed_fields = fields | {"genres"}
+    allowed_fields = fields | {"genres", "labels", "artwork"}
     for row in manual:
         protected = row.get("manual_protected_fields", sorted(fields))
         if (not isinstance(protected, list) or

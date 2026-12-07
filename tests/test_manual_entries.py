@@ -132,6 +132,27 @@ class ManualEntryTests(unittest.TestCase):
         self.assertEqual(rows[0]["labels"], [{"name": "Small Label", "url": "https://label.example/"}])
         self.assertEqual(rows[0]["artwork_url"], "https://label.example/cover.jpg")
 
+    def test_reversible_label_and_artwork_locks(self):
+        entry = {"schema_version": 1, "artist": "Small Band", "title": "Album", "date": "2027-01-15", "source_url": "https://label.example/release", "labels": [{"name": "Manual Label", "verified": True}], "artwork": [{"url": "https://label.example/manual.jpg", "usage_rights": "licensed"}], "protected_fields": ["labels", "artwork"]}
+        state, manual_id, rid = upsert(empty_state(), entry, self.now)
+        provenance = [{"provider": "MusicBrainz", "source_url": "https://musicbrainz.org/release/a", "retrieved_at": self.now}]
+        cache = {"schema_version": 1, "release_groups": {}, "wikidata": {}, "records": {rid: {"labels": [{"name": "Automatic Label", "entity_type": "record_label", "verification_status": "verified_metadata", "provenance": provenance}], "artwork": [{"url": "https://example.org/auto.jpg", "usage_rights": "public_domain", "provenance": provenance}]}}}
+        def exported():
+            return build_export(enrich_state(state, [], policy=DEFAULT_POLICY, metadata_cache=cache), generated_at=self.now)["releases"][0]
+        row = exported()
+        self.assertEqual(row["record_label_names"], ["Manual Label"])
+        apple = {"album_url": "https://music.apple.com/fr/album/id1", "artist_url": None, "artwork_url": "https://example.org/apple.jpg", "artwork_provenance": "Apple Search API", "artwork_usage": "apple_promotional_badge_required"}
+        with patch("preview.build_preview.verified_match", return_value=apple):
+            self.assertEqual(public_metadata(row)["artwork_url"], "https://label.example/manual.jpg")
+        entry.update(id=manual_id, labels=[], artwork=[])
+        state, _, _ = upsert(state, entry, "2026-12-07T12:00:00+01:00")
+        self.assertEqual(exported()["record_label_names"], [])
+        self.assertEqual(exported()["artwork_urls"], [])
+        entry["protected_fields"] = []
+        state, _, _ = upsert(state, entry, "2026-12-08T12:00:00+01:00")
+        self.assertEqual(exported()["record_label_names"], ["Automatic Label"])
+        self.assertEqual(exported()["artwork_urls"], ["https://example.org/auto.jpg"])
+
     def test_unrelated_metadata_loss_blocks_checkpoint(self):
         old = {"releases": [{"id": "other", "genres": ["jazz"], "artwork": [], "label_assignments": [], "genre_evidence": []}]}
         new = {"releases": [{"id": "other", "genres": [], "artwork": [], "label_assignments": [], "genre_evidence": []}]}

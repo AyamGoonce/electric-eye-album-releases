@@ -1,5 +1,14 @@
 # Project status
 
+## Manual label and artwork protection (2026-12-07)
+
+Manual `labels` and `artwork` locks now select owner-supplied values, including
+an explicit empty list, without deleting cached or source metadata. Conflicting
+manual values fail closed; releasing a lock restores automatic values. Preview
+projection respects an artwork lock even when a verified Apple album has its
+own artwork. Date locking remains outstanding. The existing public preview was
+not rebuilt; private bootstrap and permission gates remain in force.
+
 ## Manual genre protection and cached taxonomy (2026-12-07)
 
 Owner-authored manual records now support a reversible `genres` field lock,

@@ -4,6 +4,7 @@ Network retrieval is deliberately outside the six-hour build.  This module
 combines source-owned fields with a reviewed, identifier-keyed cache.
 """
 from copy import deepcopy
+import json
 from urllib.parse import urlsplit
 
 from engine.identity import normalize
@@ -216,18 +217,31 @@ def enrich_release_metadata(state, registry, *, metadata_cache=None, label_mappi
     result = deepcopy(state)
     for record_id, record in result["records"].items():
         labels, artwork = [], []
+        locks = {}
+        for field, key in (("labels", "label_assignments"), ("artwork", "artwork")):
+            locked = [row for row in record["observations"].values()
+                      if row.get("provider") == "Electric Eye Editorial"
+                      and row.get("evidence_type") == "manual_editorial"
+                      and field in row.get("manual_protected_fields", [])]
+            if locked:
+                values = {json.dumps(sorted(row.get(key) or [], key=lambda x: json.dumps(x, sort_keys=True)), sort_keys=True) for row in locked}
+                if len(values) != 1:
+                    raise ValueError("Conflicting protected manual " + field)
+                locks[field] = locked
         for observation in record["observations"].values():
             source = sources.get(observation["provider"], {})
             official = _official_assignment(source, observation)
-            if official:
+            if official and "labels" not in locks:
                 labels.append(official)
-            for item in observation.get("label_assignments") or []:
-                labels.append(_source_assignment(item, observation))
-            for item in observation.get("artwork") or []:
-                artwork.append(_source_artwork(item, observation))
+            if "labels" not in locks or observation in locks["labels"]:
+                for item in observation.get("label_assignments") or []:
+                    labels.append(_source_assignment(item, observation))
+            if "artwork" not in locks or observation in locks["artwork"]:
+                for item in observation.get("artwork") or []:
+                    artwork.append(_source_artwork(item, observation))
         for entry in _cache_entries(record_id, record, cache):
-            labels.extend(entry.get("labels", []))
-            artwork.extend(entry.get("artwork", []))
+            if "labels" not in locks: labels.extend(entry.get("labels", []))
+            if "artwork" not in locks: artwork.extend(entry.get("artwork", []))
 
         normalized_labels = []
         seen_labels = {}

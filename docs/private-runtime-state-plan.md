@@ -35,10 +35,11 @@ Those historical artifacts may contain material not cleared for public
 redistribution. The shadow workflows now fail closed before any future raw
 artifact upload unless the repository is currently verified private. This
 means their raw artifacts cannot be produced in the public album repository.
-Existing artifacts were not deleted: they include the last remote seed, and
-deletion would sacrifice recovery before a private replacement is established.
-Review exposure and recovery tradeoffs promptly with the owner; do not extend
-their lifetime or create another public plaintext copy.
+The owner authorized deletion, and all identified raw Actions artifacts were
+deleted on 2026-12-07. The former remote seed is no longer available. A locally
+encrypted, integrity-tested temporary copy exists but its contents are not
+cleared for private GitHub retention. See the incident report; do not create
+another public plaintext copy.
 
 Before granting retention permission, run `python -m engine.retention_audit
 --bundle-root <runtime-state> --generation <generation>`. It verifies the
@@ -101,12 +102,11 @@ an automated determination of permitted retention.
    audit), `derived_state_reviewed: true`, and
    `source_run_metadata_reviewed: true`. Do not approve unknown permissions.
    An unapproved new source or cache stops upload before any release is created.
-   This is an attestation, not automatic license verification. Once confirmed,
-   dispatch `Private runtime state
-   rehearsal` with the private repository name, a still-available successful
-   runtime-shadow seed run ID, and the explicit retention confirmation. The
-   second job independently downloads and validates the bundle on a fresh
-   runner; neither job publishes runtime data as a public artifact.
+   This is an attestation, not automatic license verification. The existing
+   rehearsal expects a deleted public artifact and is not currently runnable.
+   First implement a permission-cleared private bootstrap and sanitization;
+   do not recreate a public seed. A fresh-runner recovery must then be proven
+   before scheduling or production activation.
 
 Secret configuration, source-retention permission and actual fresh-runner
 recovery are still unverified. Production remains inactive. The rehearsal is

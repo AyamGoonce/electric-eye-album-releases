@@ -22,6 +22,9 @@ The API subsequently reported zero Actions artifacts, zero Actions caches,
 and no release assets. The two remote branches are main and test-publication.
 This inventory does not establish that historical logs or git history contain
 no sensitive material; further inspection is required.
+The latest seed run's 698-line log was screened for JSON `artist`, `title`,
+and `source_url` fields: the sole match was a numeric artist-scope diagnostic,
+not a release row. This limited check does not clear other log formats or runs.
 
 The tracked default `data/genre_cache.json` also contained MusicBrainz
 supplementary genre data. Its current branch version was replaced with an

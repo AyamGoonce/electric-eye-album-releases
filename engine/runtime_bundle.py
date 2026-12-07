@@ -51,6 +51,21 @@ def validate_apple_cache(value):
                 raise ValueError("Invalid Apple artist ID")
             if collection == "wikidata_artists" and not re.fullmatch(r"Q[1-9][0-9]*", entry.get("entity") or ""):
                 raise ValueError("Invalid Apple Wikidata identity")
+    entries = value.get("genre_research", {})
+    if not isinstance(entries, dict):
+        raise ValueError("Invalid iTunes genre research")
+    for identifier, item in entries.items():
+        try:
+            if str(UUID(identifier)) != identifier or not isinstance(item, dict): raise ValueError
+            if set(item) - {"artist_id", "checked_at", "status", "labels", "permission", "last_error_at"}: raise ValueError
+            if isinstance(item["artist_id"], bool) or not isinstance(item["artist_id"], int) or item["artist_id"] < 1: raise ValueError
+            if item["permission"] != "research_only_unverified" or item["status"] not in {"resolved", "unresolved", "ambiguous", "error"}: raise ValueError
+            if not isinstance(item["labels"], list) or any(not isinstance(x, str) or not x.strip() for x in item["labels"]): raise ValueError
+            if (item["status"] == "resolved") != bool(item["labels"]): raise ValueError
+            _time(item["checked_at"])
+            if item.get("last_error_at") is not None: _time(item["last_error_at"])
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
+            raise ValueError("Invalid iTunes genre research entry") from exc
     return value
 
 

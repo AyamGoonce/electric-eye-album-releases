@@ -1,5 +1,27 @@
 # Project status
 
+## iTunes artist genre research and Wikipedia expansion (2026-12-07)
+
+An independent iTunes Lookup provider uses already-verified Apple artist IDs,
+not album matches or name-only searches. It enforces crosswalk collision
+rejection, bounded requests and provider-specific 90-day resolved, 30-day
+unresolved and one-hour failure retries; successful evidence survives outages.
+Private cache entries are explicitly research-only and separately gated in
+retention audit. Shadow runtime integration defaults to zero requests and
+requires a separate retention attestation. Evidence is inherited only as
+provisional; public projection is unchanged. Ten unresolved artists yielded
+seven mapped genres in ten live requests. Results were not persisted because
+independent retention rights have not been established.
+
+A separate 20-artist Wikipedia batch yielded 11 mapped classifications in
+two grouped requests. Its result joins the previous eight in the owner-only
+local research cache; public genres have not increased. Wikimedia's terms
+distinguish contributed facts from licensed text, but the applicable public
+reuse and attribution decision remains open. See `genre-provider-benchmark.md`
+for source-specific findings and permission drafts. The private seed,
+independent recovery, preview refresh and targeted history cleanup remain
+blocked on a rights-permitted recoverable state, not on this genre provider.
+
 ## Independent Wikipedia genre research (2026-12-07)
 
 A bounded, grouped Wikipedia infobox provider now uses previously verified

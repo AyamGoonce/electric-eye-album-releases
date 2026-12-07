@@ -38,6 +38,9 @@ def audit(root, generation):
         if name == "cache/wikidata-genre-cache.json" and payload.get("wikipedia"):
             cache[name + "#wikipedia"] = {"collection_counts": {"artists": len(payload["wikipedia"])},
                                           "retention_permission": "not_established"}
+        if name == "cache/apple-cache.json" and payload.get("genre_research"):
+            cache[name + "#genre-research"] = {"collection_counts": {"artists": len(payload["genre_research"])},
+                                                "retention_permission": "not_established"}
     return {"schema_version": 1, "bundle_generation": generation,
             "inventory_records": len(state["records"]), "sources": sources,
             "research_queue_items": len(state["research_queue"]), "caches": cache,

@@ -45,7 +45,7 @@ def merge(base, incoming, kind):
         raise ValueError("Unknown evidence cache")
     validator(base)
     validator(incoming)
-    extra = {"maintenance", "wikipedia"} if kind == "wikidata" else set()
+    extra = {"maintenance", "wikipedia"} if kind == "wikidata" else {"genre_research"}
     if (set(base) | set(incoming)) - ({"schema_version"} | set(collections) | extra):
         raise ValueError("Unknown cache field")
     result = deepcopy(base)
@@ -91,6 +91,15 @@ def merge(base, incoming, kind):
                     target[key] = deepcopy(candidate)
             elif candidate["checked_at"] == old["checked_at"] and candidate != old:
                 raise ValueError("Conflicting Wikipedia cache evidence")
+    if kind == "apple" and "genre_research" in incoming:
+        target = result.setdefault("genre_research", {})
+        for key, candidate in incoming["genre_research"].items():
+            old = target.get(key)
+            if old is None or datetime.fromisoformat(candidate["checked_at"]) > datetime.fromisoformat(old["checked_at"]):
+                if old is None or old["status"] != "resolved" or candidate["status"] != "error" or old["artist_id"] != candidate["artist_id"]:
+                    target[key] = deepcopy(candidate)
+            elif candidate["checked_at"] == old["checked_at"] and candidate != old:
+                raise ValueError("Conflicting iTunes genre evidence")
     validator(result)
     return result
 

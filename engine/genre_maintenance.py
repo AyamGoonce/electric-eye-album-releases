@@ -144,6 +144,11 @@ def main():
     parser.add_argument("--budget", type=int, default=20)
     parser.add_argument("--wikipedia-budget", type=int, default=0,
                         help="optional research-only Wikipedia artist budget (0 disables)")
+    parser.add_argument("--itunes-budget", type=int, default=0,
+                        help="optional research-only iTunes artist budget (0 disables)")
+    parser.add_argument("--apple-cache", help="private Apple cache; retention approval required")
+    parser.add_argument("--allow-itunes-research-retention", action="store_true",
+                        help="attest that this private research cache may be retained")
     args = parser.parse_args()
     export = validate_export(json.loads(Path(args.export).read_text()))
     if args.eligible_preview:
@@ -165,6 +170,15 @@ def main():
         from engine.wikipedia_genre import refresh as wikipedia_refresh
         updated, report["wikipedia"] = wikipedia_refresh(
             [row for row in export["releases"] if row["id"] in eligible], updated, budget=args.wikipedia_budget)
+    if args.itunes_budget:
+        if not args.apple_cache or not args.allow_itunes_research_retention:
+            parser.error("--itunes-budget requires --apple-cache and explicit retention attestation")
+        from engine.itunes_genre import refresh as itunes_refresh
+        apple_path = Path(args.apple_cache)
+        apple = json.loads(apple_path.read_text())
+        apple, report["itunes"] = itunes_refresh(
+            [row for row in export["releases"] if row["id"] in eligible], apple, updated, budget=args.itunes_budget)
+        _atomic_json(apple_path, apple)
     _atomic_json(path, updated)
     print(json.dumps(report, sort_keys=True))
 

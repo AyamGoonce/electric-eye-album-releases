@@ -211,6 +211,8 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
         from engine.wikipedia_genre import artist_evidence as wikipedia_evidence
         classifications.extend({"label": item["label"], "scope": "artist", "status": "provisional", "source_url": item["source_url"]}
                                for item in wikipedia_evidence(artist_ids, wikidata_cache))
+        from engine.itunes_genre import artist_evidence as itunes_evidence
+        classifications.extend(itunes_evidence(artist_ids, apple_cache, wikidata_cache))
         for observation in record["observations"].values():
             if observation.get("genre_hint_scope") == "album":
                 classifications.extend({"label": label, "scope": "album", "status": "provisional", "source_url": observation.get("genre_hint_source_url") or observation["source_url"]} for label in observation.get("genre_hints") or [])

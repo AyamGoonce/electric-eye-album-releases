@@ -1,13 +1,20 @@
 from pathlib import Path
+import json
 import unittest
 
 
 class ArtifactPrivacyTests(unittest.TestCase):
+    def test_public_seed_contains_no_supplementary_genres(self):
+        root = Path(__file__).resolve().parents[1]
+        cache = json.loads((root / "data/genre_cache.json").read_text())
+        self.assertEqual(cache, {"schema_version": 1, "artists": {}, "release_groups": {}})
+
     def test_raw_shadow_uploads_fail_closed_on_private_check(self):
         root = Path(__file__).resolve().parents[1]
         paths = [root / ".github/workflows" / ("shadow-" + name + ".yml")
                  for name in ("runtime", "all", "rss", "calendar", "wikidata")]
         paths.append(root / "docs/production-publication.yml.template")
+        paths.append(root / ".github/workflows/audit-all.yml")
         for path in paths:
             text = path.read_text()
             with self.subTest(path=path.name):

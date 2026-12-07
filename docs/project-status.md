@@ -1,5 +1,16 @@
 # Project status
 
+## Exposure remediation (2026-12-07)
+
+The owner-authorized removal of raw public Actions artifacts is complete;
+the API reports zero artifacts and caches, and no release assets. The latest
+seed was verified through encrypted local pack/decrypt/install before removal;
+temporary local storage is not durable and retention permissions remain open.
+The registry assessment was another raw upload and now has the private-repo
+guard. Preview rebuild and private rehearsal still reference the deleted seed
+and will fail safely until a permitted replacement is available. See
+`docs/artifact-exposure-incident-2026-12-07.md` for IDs and limitations.
+
 ## Artifact exposure and current seed deadline (2026-12-07)
 
 GitHub API reports the current runtime-state-shadow artifact from run

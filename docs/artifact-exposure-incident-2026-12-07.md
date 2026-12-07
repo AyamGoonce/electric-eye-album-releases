@@ -1,0 +1,47 @@
+# Public Actions artifact exposure — 2026-12-07
+
+The public repository previously retained raw runtime and discovery artifacts.
+They were potentially downloadable by signed-in readers. This is not evidence
+that any third party did or did not access them.
+
+The owner authorized immediate removal. The following artifact IDs were
+deleted successfully, including the latest seed (15997599691):
+
+* Runtime: 15997599691, 15988396841, 15987456467, 15986856237,
+  15986834541, 15985057681, 15958653646, 15958143926.
+* Unified: 15959260295, 15957891945, 15940776854, 15940741752,
+  15940501379, 15939274584, 15938874000, 15928351570, 15902900958,
+  15900604738, 15900535946, 15879715461, 15878550281, 15877759316,
+  15875816057, 15874268499, 15873423559, 15871684119, 15871127662,
+  15871080116, 15870424775, 15868835169, 15867620570, 15864024375.
+* Other raw discovery: 15865010217, 15864510420, 15863236156,
+  15862613982, 15861982063, 15860737399, 15859738864.
+* Registry assessment containing shadow discovery: 15865996028.
+
+The API subsequently reported zero Actions artifacts, zero Actions caches,
+and no release assets. The two remote branches are main and test-publication.
+This inventory does not establish that historical logs or git history contain
+no sensitive material; further inspection is required.
+
+The tracked default `data/genre_cache.json` also contained MusicBrainz
+supplementary genre data. Its current branch version was replaced with an
+empty, schema-valid cache, with a regression test. The previous contents
+remain in public Git history; ordinary forward commits cannot remove that
+exposure. History rewriting and the downstream consequences require a separate
+owner decision. Other tracked caches and historical logs need rights review.
+
+Before deletion, generation
+`6ec83a02a02872ac70c246629436c7bb52d9a8d01f4148d0d7226e6fe6a64807`
+was packed, encrypted locally with AES-256-CBC/PBKDF2, decrypted, and
+successfully installed using the archive SHA-256 and inner bundle verification.
+The encrypted copy and separately stored key are in owner-only temporary
+directories outside the repository. Temporary storage can disappear; this is
+not a durable backup and retention rights remain unresolved. The existing
+plaintext local working copy also remains subject to retention review.
+
+Future raw artifact uploads require a successful private-repository check,
+including the registry-wide assessment. The isolated preview and private
+rehearsal workflows previously depended on the now-deleted seed and cannot
+rebuild from it until a permission-cleared replacement is configured. Existing
+published preview assets were not deleted. No production publication was
+activated.

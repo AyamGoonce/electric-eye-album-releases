@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 from engine.identity import normalize
 from engine.genres import STYLE_MAP, normalize as normalize_style
@@ -12,6 +12,28 @@ from engine.metadata_refresh import _atomic_json
 
 REPO = "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/"
 PATTERN = re.compile(r"(?:dominant MusicBrainz tags:|Exact Bandcamp artist match; tags:|Wikidata genres:|subgenres map to one defensible public bucket:)\s*(.+?)(?:\.$|$)", re.I)
+
+
+def _permitted_styles(row):
+    """Exclude uncleared MusicBrainz supplementary-tag-derived classifications.
+
+    An independently reviewed identity override remains separate evidence;
+    merely having a MusicBrainz identity URL does not license its genre tags.
+    """
+    review = row.get("review") or {}
+    review_text = " ".join(str(review.get(key) or "") for key in ("notes", "evidence_source", "evidence_type", "evidence_url"))
+    restricted_review = "musicbrainz" in review_text.casefold()
+    allowed = []
+    for evidence in row.get("evidence") or []:
+        url = evidence.get("source_url") or ""
+        host = (urlsplit(url).hostname or "").casefold()
+        independent_override = bool(re.fullmatch(re.escape(REPO) + r"[0-9a-f]{40}/concert_calendar/artist_identity_overrides\.json", url))
+        if host == "musicbrainz.org" or host.endswith(".musicbrainz.org"):
+            continue
+        if restricted_review and not independent_override:
+            continue
+        allowed.append(evidence)
+    return allowed
 
 
 def snapshot(repo, source_ref, index_ref):
@@ -58,7 +80,7 @@ def snapshot(repo, source_ref, index_ref):
         for label in override.get("genres") or []:
             if normalize_style(label) in STYLE_MAP and normalize_style(label) not in excluded:
                 evidence.append({"label": label, "scope": "artist", "audited": True, "source_url": REPO + source_sha + "/concert_calendar/artist_identity_overrides.json"})
-        artists.append({"name": name, "slug": slug, "aliases": row.get("aliases") or [],
+        artist = {"name": name, "slug": slug, "aliases": row.get("aliases") or [],
                         "alternate_spellings": row.get("alternateSpellings") or [],
                         "members": row.get("members") or [],
                         "article_ids": row.get("articleIds") or [],
@@ -66,7 +88,11 @@ def snapshot(repo, source_ref, index_ref):
                         "all_articles_direct": bool(row.get("articleIds") and row.get("directSubjectArticleCount") == len(row["articleIds"])),
                         "musicbrainz_id": row.get("musicBrainzId"),
                         "ambiguity": row.get("ambiguityClass"), "evidence": evidence, "review": review,
-                        "has_direct_articles": bool(row.get("directSubjectArticleCount") or row.get("reviewedArticleIds"))})
+                        "has_direct_articles": bool(row.get("directSubjectArticleCount") or row.get("reviewedArticleIds"))}
+        artist["evidence"] = _permitted_styles(artist)
+        if review and "musicbrainz" in str(review.get("notes") or "").casefold():
+            review["notes"] = None
+        artists.append(artist)
     return {"schema_version": 1, "source_revision": source_sha, "index_revision": index_sha, "artists": artists}
 
 
@@ -103,7 +129,7 @@ def match(record, cache, wikidata_cache=None):
     row, id_match, identity_provenance = matches[0]
     result = {"artist_url": "https://archive.electriceyerock.com/artist/" + quote(row["slug"], safe="") + "/" if row["slug"] and id_match and row.get("has_direct_articles") else None,
             "match_status": "identifier_confirmed" if id_match else "provisional_name",
-            "evidence": row["evidence"]}
+            "evidence": _permitted_styles(row)}
     if identity_provenance:
         result["identity_provenance"] = identity_provenance
     return result

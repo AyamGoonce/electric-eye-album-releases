@@ -1,6 +1,8 @@
 import unittest
+import json
+from pathlib import Path
 
-from engine.electric_eye import match
+from engine.electric_eye import match, _permitted_styles
 from engine.editorial import DEFAULT_POLICY
 from engine.enrichment import enrich_state
 from tests import test_enrichment
@@ -52,4 +54,21 @@ class ElectricEyeTests(unittest.TestCase):
         self.assertIsNone(match(record, self.cache, cache)["artist_url"])
         record["identity"]["artist"] = "Unrelated"
         self.assertIsNone(match(record, self.cache, cache))
+
+    def test_uncleared_musicbrainz_tags_do_not_become_public_genre(self):
+        record = {"identity": {"artist": "The Example", "artist_ids": ["artist-id"]}}
+        self.row["review"] = {"notes": "dominant MusicBrainz tags: jazz"}
+        self.assertEqual(match(record, self.cache)["evidence"], [])
+        self.row["evidence"].append({"label": "folk", "scope": "artist", "audited": True,
+                                    "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/" + "a" * 40 + "/concert_calendar/artist_identity_overrides.json"})
+        self.assertEqual([x["label"] for x in match(record, self.cache)["evidence"]], ["folk"])
+        self.row["review"] = {}
+        self.row["evidence"][0]["source_url"] = "https://musicbrainz.org/artist/123"
+        self.assertEqual([x["label"] for x in match(record, self.cache)["evidence"]], ["folk"])
+
+    def test_committed_snapshot_has_no_musicbrainz_derived_style_notes(self):
+        cache = json.loads((Path(__file__).resolve().parents[1] / "data/electric_eye_cache.json").read_text())
+        for row in cache["artists"]:
+            self.assertNotIn("musicbrainz", str((row.get("review") or {}).get("notes") or "").casefold())
+            self.assertEqual(row.get("evidence") or [], _permitted_styles(row))
 

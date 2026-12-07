@@ -7138,32 +7138,7 @@
       "article_urls": [
         "https://www.electriceyerock.com/2023/05/ice-nine-kills-stade-de-france-saint.html"
       ],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "heavy metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "metalcore",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "symphonic metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "alternative metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": true,
       "members": [],
       "musicbrainz_id": null,
@@ -7173,7 +7148,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Metal / Hard Rock",
-        "notes": "Exact artist match; dominant MusicBrainz tags: heavy metal, metalcore, symphonic metal, alternative metal, melodic metalcore",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": "ice-nine-kills"
@@ -9028,14 +9003,7 @@
       "article_urls": [
         "https://www.electriceyerock.com/2026/03/la-guns-return-to-paris-area-in-fall.html"
       ],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "hard rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": true,
       "members": [
         "Tracii Guns"
@@ -9047,7 +9015,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Metal / Hard Rock",
-        "notes": "Exact artist match; dominant MusicBrainz tags: hard rock, glam metal",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": "l-a-guns"
@@ -14169,20 +14137,7 @@
         "https://www.electriceyerock.com/2026/08/simple-plan-capital-one-city-parks.html",
         "https://www.electriceyerock.com/2024/01/simple-plan-bataclan-paris-january-18th.html"
       ],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "alternative rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "pop punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": true,
       "members": [],
       "musicbrainz_id": null,
@@ -14192,7 +14147,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: alternative rock, pop punk",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": "simple-plan"
@@ -17189,38 +17144,7 @@
       "article_urls": [
         "https://www.electriceyerock.com/2025/09/the-vintage-caravan-petit-bain-paris.html"
       ],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "progressive rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "stoner rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "psychedelic rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "classic rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": true,
       "members": [],
       "musicbrainz_id": null,
@@ -17230,7 +17154,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: rock, progressive rock, stoner rock, psychedelic rock, classic rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": "the-vintage-caravan"
@@ -19330,32 +19254,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "alternative rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "pop rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "pop punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -19365,7 +19264,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: rock, alternative rock, pop rock, pop punk",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -19887,38 +19786,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "progressive metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "death metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "symphonic metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "folk metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -19928,7 +19796,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Metal / Hard Rock",
-        "notes": "Exact artist match; dominant MusicBrainz tags: melodic death metal, progressive metal, metal, death metal, symphonic metal, folk metal, death doom, death-doom metal, melodic heavy metal, melodic death doom, melodic/death-metal, melodic death-doom metal",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -19962,44 +19830,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "post-rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "progressive rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "post-punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "psychedelic rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "art rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -20009,7 +19840,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: rock, post-rock, progressive rock, math rock, post-punk, psychedelic rock, art rock, experimental rock, art punk, alternative/indie rock, mantra rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -20068,14 +19899,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "indie",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -20085,7 +19909,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: indie",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -20097,14 +19921,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "metalcore",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -20114,7 +19931,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Metal / Hard Rock",
-        "notes": "Exact artist match; dominant MusicBrainz tags: metalcore, melodic metalcore",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -20429,20 +20246,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "post-punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -20452,7 +20256,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: punk, post-punk, dance-punk, classic pop and rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -20680,14 +20484,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "techno",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -20697,7 +20494,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Electronic",
-        "notes": "Exact artist match; dominant MusicBrainz tags: techno, techno gauloise",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -20873,20 +20670,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "metalcore",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -20896,7 +20680,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Metal / Hard Rock",
-        "notes": "Exact artist match; dominant MusicBrainz tags: metal, metalcore",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -20994,20 +20778,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "sophisti-pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -21017,7 +20788,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Pop",
-        "notes": "Exact artist match; dominant MusicBrainz tags: pop, sophisti-pop, bedroom pop, popmusik",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -21080,20 +20851,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "k-pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -21103,7 +20861,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Pop",
-        "notes": "Exact artist match; dominant MusicBrainz tags: pop, kpop, k-pop, 2nd gen k-pop",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -21172,14 +20930,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "psychedelic rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -21189,7 +20940,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: psychedelic rock, shoegaze",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -21252,26 +21003,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "alternative rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "indie rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -21281,7 +21013,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: rock, alternative rock, indie rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -21373,7 +21105,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Hip-hop / Rap",
-        "notes": "Exact artist match; dominant MusicBrainz tags: experimental hip hop, underground hip hop",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -21495,50 +21227,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "indie rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "alternative rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "post-punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "grunge",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "garage rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "punk rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -21548,7 +21237,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: indie rock, alternative rock, rock and indie, post-punk, grunge, garage rock, punk, punk rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -21617,14 +21306,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "electropop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -21634,7 +21316,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Pop",
-        "notes": "Exact artist match; dominant MusicBrainz tags: electropop",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -21646,32 +21328,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "doom metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "sludge metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "post-metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -21681,7 +21338,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Metal / Hard Rock",
-        "notes": "Exact artist match; dominant MusicBrainz tags: metal, doom metal, stoner metal, sludge metal, post-metal, drone metal",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -21738,7 +21395,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Chanson Française / Variétés",
-        "notes": "Exact artist match; dominant MusicBrainz tags: chanson française, chanson alternative",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -22198,26 +21855,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "alternative rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "gothic rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -22227,7 +21865,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: rock, alternative rock, gothic rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -22337,14 +21975,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "industrial metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -22354,7 +21985,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Metal / Hard Rock",
-        "notes": "Exact artist match; dominant MusicBrainz tags: industrial metal, rap metal",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -22395,14 +22026,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "garage punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -22412,7 +22036,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: garage punk, egg punk",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -22424,20 +22048,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "psychedelic folk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "folk pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -22447,7 +22058,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Folk / Country",
-        "notes": "Exact artist match; dominant MusicBrainz tags: psychedelic folk, folk pop",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -22522,20 +22133,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "industrial metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "alternative metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -22545,7 +22143,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Metal / Hard Rock",
-        "notes": "Exact artist match; dominant MusicBrainz tags: industrial metal, alternative metal",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -22557,14 +22155,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "folk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -22574,7 +22165,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Folk / Country",
-        "notes": "Exact artist match; dominant MusicBrainz tags: folk",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -22637,20 +22228,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "metalcore",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -22660,7 +22238,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Metal / Hard Rock",
-        "notes": "Exact artist match; dominant MusicBrainz tags: metal, metalcore, post-metalcore",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -22723,14 +22301,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "garage rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -22740,7 +22311,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: garage rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -22803,14 +22374,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "alternative rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -22820,7 +22384,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: alternative rock, glam rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -22832,32 +22396,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "metalcore",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "death metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "deathcore",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -22867,7 +22406,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Metal / Hard Rock",
-        "notes": "Exact artist match; dominant MusicBrainz tags: metal, metalcore, death metal, deathcore",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -22879,14 +22418,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "gothic rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -22896,7 +22428,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: gothic, gothic rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -23191,26 +22723,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "alternative rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "indie rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -23220,7 +22733,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: rock, alternative rock, indie rock, rock and indie, dance-rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -23511,7 +23024,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Reggae / Dub / Ska",
-        "notes": "Exact artist match; dominant MusicBrainz tags: reggae, dub",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -23639,14 +23152,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -23656,7 +23162,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Pop",
-        "notes": "Exact artist match; dominant MusicBrainz tags: emo pop, alternative pop, hyperpop, pop",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -23668,14 +23174,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "alternative rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -23685,7 +23184,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: alternative rock, experimental rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -23697,20 +23196,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "progressive rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "psychedelic rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -23720,7 +23206,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: progressive rock, psychedelic rock, experimental rock, space rock, rock groups",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -23732,20 +23218,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "indie rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "indie pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -23755,7 +23228,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: indie rock, indie pop",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -23825,14 +23298,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "psychedelic rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -23842,7 +23308,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: krautrock, psychedelic rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -23854,26 +23320,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "alternative rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "post-punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -23883,7 +23330,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: rock, alternative rock, post-punk, rock and indie",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -23905,7 +23352,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "World / Latin",
-        "notes": "Exact artist match; dominant MusicBrainz tags: latin, worldwide, cumbia, alternative latin, cumbia mexicana",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -24068,14 +23515,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "electronic",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -24085,7 +23525,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Electronic",
-        "notes": "Exact artist match; dominant MusicBrainz tags: electronic rock, dance and electronica, electronic",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -24148,38 +23588,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "metalcore",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "hard rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "nu metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "alternative metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -24189,7 +23598,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Metal / Hard Rock",
-        "notes": "Exact artist match; dominant MusicBrainz tags: metal, metalcore, hard rock, nu metal, alternative metal, melodic metalcore",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -24201,20 +23610,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "synth-pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "electronic",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -24224,7 +23620,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Electronic",
-        "notes": "Exact artist match; dominant MusicBrainz tags: synthpop, synth-pop, electronic",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -24236,14 +23632,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "metalcore",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -24253,7 +23642,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Metal / Hard Rock",
-        "notes": "Exact artist match; dominant MusicBrainz tags: metalcore, progressive metalcore",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -24345,20 +23734,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "pop rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -24368,7 +23744,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: rock, pop rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -24584,26 +23960,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "soul",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "neo soul",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "r&b",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -24613,7 +23970,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "R&B / Soul / Funk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: soul, neo soul, r&b",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -24669,20 +24026,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "soul",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "r&b",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -24692,7 +24036,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "R&B / Soul / Funk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: soul, r&b, r&b/soul, alternative r&b, neosoul",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -24704,26 +24048,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "folk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "folk rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "indie folk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -24733,7 +24058,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Folk / Country",
-        "notes": "Exact artist match; dominant MusicBrainz tags: folk, folk rock, indie folk",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -24767,14 +24092,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "funk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -24784,7 +24102,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "R&B / Soul / Funk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: funk, electro-soul, funktronica, smooth soul, synth funk",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -24818,20 +24136,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "soul",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "r&b",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -24841,7 +24146,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "R&B / Soul / Funk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: soul, r&b",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -24853,32 +24158,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "jazz",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "jazz fusion",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "post-bop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "contemporary jazz",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -24888,7 +24168,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Jazz / Blues",
-        "notes": "Exact artist match; dominant MusicBrainz tags: jazz, jazz fusion, post-bop, contemporary jazz",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -24929,20 +24209,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "punk rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -24952,7 +24219,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: rock, punk rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -24964,20 +24231,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "country",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "folk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -24987,7 +24241,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Folk / Country",
-        "notes": "Exact artist match; dominant MusicBrainz tags: country, neofolk, lo-fi folk, folk, dark folk, gothic country",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -24999,14 +24253,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -25016,7 +24263,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: rock, industrial rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -25187,14 +24434,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "folk rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -25204,7 +24444,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Folk / Country",
-        "notes": "Exact artist match; dominant MusicBrainz tags: folk rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -25216,14 +24456,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "electronic",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -25233,7 +24466,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Electronic",
-        "notes": "Exact artist match; dominant MusicBrainz tags: trance, electronic, natural trance",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -25296,14 +24529,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "dream pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -25313,7 +24539,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Pop",
-        "notes": "Exact artist match; dominant MusicBrainz tags: dream pop",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -25325,14 +24551,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -25342,7 +24561,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Pop",
-        "notes": "Exact artist match; dominant MusicBrainz tags: pop, europop, italian pop",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -25418,14 +24637,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -25435,7 +24647,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: comedy rock, rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -25447,14 +24659,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -25464,7 +24669,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: punk, alternative/indie rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -25476,26 +24681,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "alternative rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "punk rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -25505,7 +24691,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: alternative rock, punk, punk rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -25648,14 +24834,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "post-rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -25665,7 +24844,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: post-rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -25815,26 +24994,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "post-punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "psychedelic rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -25844,7 +25004,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: rock, krautrock, post-punk, psychedelic rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -25913,20 +25073,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "indie pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "pop rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -25936,7 +25083,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: indie pop, pop rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -26006,20 +25153,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "post-punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -26029,7 +25163,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: punk, post-punk, art punk, synth punk",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -26185,20 +25319,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "indie rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -26208,7 +25329,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: indie rock, punk",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -26300,14 +25421,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -26317,7 +25431,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Pop",
-        "notes": "Exact artist match; dominant MusicBrainz tags: pop",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -26351,26 +25465,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "indie rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "indie pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "alternative rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -26380,7 +25475,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: indie rock, indie pop, alternative rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -26465,14 +25560,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "hip hop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -26482,7 +25570,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Hip-hop / Rap",
-        "notes": "Exact artist match; dominant MusicBrainz tags: hip hop, underground hip hop",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -26494,32 +25582,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "black metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "post-metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "metalcore",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -26529,7 +25592,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Metal / Hard Rock",
-        "notes": "Exact artist match; dominant MusicBrainz tags: atmospheric sludge metal, black metal, metal, post-metal, metalcore",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -26599,20 +25662,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "country",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "americana",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -26622,7 +25672,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Folk / Country",
-        "notes": "Exact artist match; dominant MusicBrainz tags: country, americana, psych-folk",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -26678,26 +25728,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "stoner rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "psychedelic rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -26707,7 +25738,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: space rock, stoner rock, psychedelic rock, rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -26719,14 +25750,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "indie folk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -26736,7 +25760,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Folk / Country",
-        "notes": "Exact artist match; dominant MusicBrainz tags: indie folk, pagan folk, dark folk, alternative folk",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -26821,14 +25845,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "americana",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -26838,7 +25855,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Folk / Country",
-        "notes": "Exact artist match; dominant MusicBrainz tags: americana, american folk",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -27097,32 +26114,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "indie pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "grunge",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "punk rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -27132,7 +26124,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: punk, indie pop, grunge, punk rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -27195,44 +26187,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "progressive rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "stoner rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "psychedelic rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "garage rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "garage punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -27242,7 +26197,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: progressive rock, stoner rock, rock, psychedelic rock, garage rock, krautrock, space rock, garage punk",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -27305,26 +26260,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "progressive metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "post-metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -27334,7 +26270,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Metal / Hard Rock",
-        "notes": "Exact artist match; dominant MusicBrainz tags: progressive metal, metal, post-metal",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -27346,14 +26282,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "electronic",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -27363,7 +26292,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Electronic",
-        "notes": "Exact artist match; dominant MusicBrainz tags: electronic",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -27407,7 +26336,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Reggae / Dub / Ska",
-        "notes": "Exact artist match; dominant MusicBrainz tags: reggae, dub",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -27448,14 +26377,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "electronic",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -27465,7 +26387,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Electronic",
-        "notes": "Exact artist match; dominant MusicBrainz tags: electronic, synthpop",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -27535,20 +26457,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "neo soul",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "contemporary r&b",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -27558,7 +26467,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "R&B / Soul / Funk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: neo soul, contemporary r&b",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -27672,38 +26581,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "indie",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "alternative rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "progressive rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "indie rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -27713,7 +26591,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: rock, indie, alternative rock, progressive rock, indie rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -27725,20 +26603,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "rap",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "hip hop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -27748,7 +26613,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Hip-hop / Rap",
-        "notes": "Exact artist match; dominant MusicBrainz tags: rap, hip hop, pop rap, emo rap",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -27818,26 +26683,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "indie pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "alternative rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "indie rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -27847,7 +26693,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: indie pop, rock and indie, alternative rock, indie rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -27888,20 +26734,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "jazz",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "vocal jazz",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -27911,7 +26744,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Jazz / Blues",
-        "notes": "Exact artist match; dominant MusicBrainz tags: jazz, vocal jazz",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -27962,7 +26795,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Reggae / Dub / Ska",
-        "notes": "Exact artist match; dominant MusicBrainz tags: ska, reggae",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -28083,7 +26916,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: industrial rock, rock and indie",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -28095,20 +26928,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "post-punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "gothic rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -28118,7 +26938,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: post-punk, gothic rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -28196,14 +27016,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "dream pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -28213,7 +27026,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Pop",
-        "notes": "Exact artist match; dominant MusicBrainz tags: dream pop, dreampop, psych pop",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -28283,26 +27096,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "alternative metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "metalcore",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "doom metal",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -28312,7 +27106,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Metal / Hard Rock",
-        "notes": "Exact artist match; dominant MusicBrainz tags: alternative metal, metalcore, doom metal",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -28324,38 +27118,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "alternative rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "punk rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "pop-punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "pop punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -28365,7 +27128,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: alternative rock, punk, punk rock, pop-punk, pop punk",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -28377,38 +27140,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "noise rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "garage rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "psychedelic rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "garage punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -28418,7 +27150,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: glam rock, noise rock, garage rock, psychedelic rock, garage punk, rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -28550,14 +27282,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -28567,7 +27292,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Pop",
-        "notes": "Exact artist match; dominant MusicBrainz tags: pop, hyperpop, hyper-pop",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -28579,14 +27304,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -28596,7 +27314,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Pop",
-        "notes": "Exact artist match; dominant MusicBrainz tags: pop",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -28652,14 +27370,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -28669,7 +27380,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -28681,20 +27392,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "indie rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "indie pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -28704,7 +27402,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: indie rock, indie pop, rock and indie",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -28716,14 +27414,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "punk rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -28733,7 +27424,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: rocksteady, punkabilly, surf rock, punk rock",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -28745,14 +27436,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -28762,7 +27446,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Pop",
-        "notes": "Exact artist match; dominant MusicBrainz tags: pop, bedroom pop",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -28854,32 +27538,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "post-rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "post-punk",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "indie rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "art rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -28889,7 +27548,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: post-rock, post-punk, indie rock, art rock, post-punk 2k",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -28901,20 +27560,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "alternative rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        },
-        {
-          "audited": true,
-          "label": "indie rock",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -28924,7 +27570,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: alternative rock, indie rock, rock and indie",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -29053,14 +27699,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "jazz",
-          "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/f36c32e5b465dbaae597745890b7f4cfcf7d2950/concert_calendar/genre_mappings.json"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -29070,7 +27709,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": null,
         "genre": "Jazz / Blues",
-        "notes": "Exact artist match; dominant MusicBrainz tags: jazz, jazz pop",
+        "notes": null,
         "review_date": "2026-08-24"
       },
       "slug": null
@@ -29800,14 +28439,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://musicbrainz.org/artist/c7c35593-10ec-42fa-a362-42ece8d89ffc"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -29829,14 +28461,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://musicbrainz.org/artist/71b8c13a-7a89-4f76-a19d-18819a4fa6e5"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -30253,14 +28878,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://musicbrainz.org/artist/2793d3b1-9210-44b7-93fe-4c4005064e76"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -30449,14 +29067,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://musicbrainz.org/artist/25b509ef-48ad-461b-a0bc-94cdddb8c919"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -30566,14 +29177,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://musicbrainz.org/artist/a071dcac-042c-4ab1-9058-e37891c7c181"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -30690,14 +29294,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://musicbrainz.org/artist/bb2b7bbf-75e5-43f8-8a9f-7769ae7d832a"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -30959,14 +29556,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://musicbrainz.org/artist/1fda852b-92e9-4562-82fa-c52820a77b23"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -31203,7 +29793,7 @@
         "evidence_type": "exact_artist_structured_genre",
         "evidence_url": "https://musicbrainz.org/artist/0b461f11-c7af-4ddb-a30e-5cb0aabb3e7f",
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact musical-artist identity reviewed; MusicBrainz classifies the project in the broad rock family.",
+        "notes": null,
         "review_date": "2026-08-25"
       },
       "slug": null
@@ -31237,14 +29827,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://musicbrainz.org/artist/4ebf2233-c729-4910-be78-18da1dd8c073"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -31254,7 +29837,7 @@
         "evidence_type": "exact_artist_structured_genre",
         "evidence_url": "https://musicbrainz.org/artist/4ebf2233-c729-4910-be78-18da1dd8c073",
         "genre": "Pop",
-        "notes": "Exact musical-artist identity reviewed; MusicBrainz genre evidence is Pop.",
+        "notes": null,
         "review_date": "2026-08-25"
       },
       "slug": null
@@ -31276,7 +29859,7 @@
         "evidence_type": "exact_artist_structured_genre",
         "evidence_url": "https://musicbrainz.org/artist/2bfe070f-ee24-447a-9857-bd155168cc62",
         "genre": "Electronic",
-        "notes": "Exact musical-group identity reviewed; MusicBrainz genre evidence is Electronic.",
+        "notes": null,
         "review_date": "2026-08-25"
       },
       "slug": null
@@ -32695,7 +31278,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": "https://musicbrainz.org/artist/0eabad49-1814-453a-8555-8a21edfbf0f4",
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact Australian singer identity; MusicBrainz rock evidence.",
+        "notes": null,
         "review_date": "2026-08-26"
       },
       "slug": null
@@ -32971,14 +31554,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://musicbrainz.org/artist/ffd9d946-518f-4e66-800f-994c26bf24d5"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -33088,14 +31664,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://musicbrainz.org/artist/3dd984f3-0632-4959-af8e-30b2b1b99f38"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -33117,14 +31686,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://musicbrainz.org/artist/c582bb96-3c61-4500-885b-bd8cb55acae6"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -33168,14 +31730,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://musicbrainz.org/artist/e913c999-cee5-4722-867c-0f4b08562e27"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -33965,14 +32520,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "jazz",
-          "scope": "artist",
-          "source_url": "https://musicbrainz.org/artist/1ffab459-9b77-488d-b224-49a9e730a41f"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -33982,7 +32530,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": "https://musicbrainz.org/artist/1ffab459-9b77-488d-b224-49a9e730a41f",
         "genre": "Jazz / Blues",
-        "notes": "Exact artist match; dominant MusicBrainz tags: jazz.",
+        "notes": null,
         "review_date": "2026-08-26"
       },
       "slug": null
@@ -34383,7 +32931,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": "https://musicbrainz.org/artist/8ef74994-73f6-459c-a10c-56a16e07b362",
         "genre": "R&B / Soul / Funk",
-        "notes": "Exact artist match; MusicBrainz tag: neo-soul.",
+        "notes": null,
         "review_date": "2026-08-26"
       },
       "slug": null
@@ -34434,7 +32982,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": "https://musicbrainz.org/artist/a4e3e7ca-87d7-4d5d-8a36-72e5f043e378",
         "genre": "R&B / Soul / Funk",
-        "notes": "Exact artist match; dominant MusicBrainz tags: soul and contemporary R&B.",
+        "notes": null,
         "review_date": "2026-08-26"
       },
       "slug": null
@@ -34456,7 +33004,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": "https://musicbrainz.org/artist/076caf66-1bb1-4486-8f46-910c83441eab",
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; dominant MusicBrainz evidence: rock, new wave and pop rock.",
+        "notes": null,
         "review_date": "2026-08-26"
       },
       "slug": null
@@ -34522,7 +33070,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": "https://musicbrainz.org/artist/cb96c37d-cb64-48d2-9b67-56a0eafb1e45",
         "genre": "Hip-hop / Rap",
-        "notes": "Exact artist match; MusicBrainz tag: hip hop.",
+        "notes": null,
         "review_date": "2026-08-26"
       },
       "slug": null
@@ -34544,7 +33092,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": "https://musicbrainz.org/artist/e4f6a122-099e-4ced-9efe-f46da2a790fb",
         "genre": "Electronic",
-        "notes": "Exact artist match; MusicBrainz tag: electronic.",
+        "notes": null,
         "review_date": "2026-08-26"
       },
       "slug": null
@@ -34720,7 +33268,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": "https://musicbrainz.org/artist/c64e43b7-f3b8-49ae-a016-02047f6dabf5",
         "genre": "Rock / Indie / Punk",
-        "notes": "Exact artist match; MusicBrainz tags: surf rock.",
+        "notes": null,
         "review_date": "2026-08-26"
       },
       "slug": null
@@ -34742,7 +33290,7 @@
         "evidence_type": "weighted exact-artist tag consensus",
         "evidence_url": "https://musicbrainz.org/artist/6bbe85ef-a40d-4c2e-a54a-0b1579e5bebf",
         "genre": "Jazz / Blues",
-        "notes": "Exact artist match; MusicBrainz tag: jazz.",
+        "notes": null,
         "review_date": "2026-08-26"
       },
       "slug": null
@@ -34849,14 +33397,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://musicbrainz.org/artist/354c2a04-7379-49cb-9553-97be5c82ca77"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -35105,14 +33646,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://musicbrainz.org/artist/847e8a0c-cc20-4213-9e16-975515c2a926"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -35185,14 +33719,7 @@
       "ambiguity": "distinctive",
       "article_ids": [],
       "article_urls": [],
-      "evidence": [
-        {
-          "audited": true,
-          "label": "pop",
-          "scope": "artist",
-          "source_url": "https://musicbrainz.org/artist/3cb275d9-6e5b-4da4-8805-98fe758eba3f"
-        }
-      ],
+      "evidence": [],
       "has_direct_articles": false,
       "members": [],
       "musicbrainz_id": null,
@@ -36153,7 +34680,7 @@
         "evidence_type": "editorial_review",
         "evidence_url": "https://bit.ly/JessieWare-AEG26",
         "genre": "R&B / Soul / Funk",
-        "notes": "Exact MusicBrainz identity has dominant soul/R&B tag evidence.",
+        "notes": null,
         "review_date": "2026-08-27"
       },
       "slug": null
@@ -36285,7 +34812,7 @@
         "evidence_type": "editorial_review",
         "evidence_url": "https://bit.ly/MontellFish-AEG26",
         "genre": "R&B / Soul / Funk",
-        "notes": "Exact MusicBrainz identity has alternative R&B tag evidence.",
+        "notes": null,
         "review_date": "2026-08-27"
       },
       "slug": null

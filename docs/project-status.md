@@ -1,5 +1,15 @@
 # Project status
 
+## Electric Eye genre rights guard (2026-12-07)
+
+The previously tracked Electric Eye snapshot included classifications and
+review notes derived from MusicBrainz supplementary tags. Matching and future
+snapshotting now exclude such evidence conservatively while preserving
+independent reviewed overrides. The current snapshot removes 227 evidence
+items and redacts 116 notes; Git history still contains older versions. The
+existing isolated preview was not rebuilt and needs a provenance recheck.
+This is a rights safeguard, not new genre coverage; it may reduce coverage.
+
 ## Recovery and sanitization continuation (2026-12-07)
 
 Encrypted recovery and key were moved separately to protected local Application

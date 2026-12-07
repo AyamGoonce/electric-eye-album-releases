@@ -43,6 +43,19 @@ release-metadata caches also have historical versions, but appearance alone
 does not establish an exposure: their field-level terms and provenance remain
 to be reviewed. A filename-oriented object scan is not a complete content audit.
 
+Subsequent review identified another concrete issue in the current Electric Eye
+snapshot: some review notes and genre evidence derive from MusicBrainz tags.
+The current snapshot removes 227 conservatively identified evidence items and
+redacts 116 tag-bearing notes; matching and future snapshots now apply a guard.
+Independent explicitly reviewed overrides remain eligible. Previous Git
+versions of this snapshot remain accessible and require inclusion in any
+owner-authorized history-cleanup review. The live preview was not rebuilt from
+this change. Its projection permits genre output only from Wikidata and
+owner-authored manual evidence; an offline comparison found no previously
+classified records with verified indexed links affected by the removed
+Electric Eye evidence. This does not independently audit every historical
+preview or all other source provenance.
+
 If the owner separately authorizes history cleanup: freeze writers and preserve
 an independently verified private backup only where retention is permitted;
 identify the exact offending blob versions and review affected refs; rehearse a

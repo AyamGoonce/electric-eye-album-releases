@@ -23,6 +23,20 @@ hosted independent recovery. GitHub does not atomically couple repository
 visibility to asset upload: keep the dedicated repository private and restrict
 who can change its settings throughout every run.
 
+Before granting retention permission, run `python -m engine.retention_audit
+--bundle-root <runtime-state> --generation <generation>`. It verifies the
+bundle and reports aggregate source coverage, sole-source records and cache
+collection sizes without printing release records. All permissions are
+explicitly marked unestablished; adapter qualification is not storage
+permission. The 2026-12-06 seed contained 511 records, including 59 sourced
+only from HeavyMusicGuide and 430 only from ListenBrainz, plus 64 artist and
+66 release-group entries in the MusicBrainz supplementary genre cache. The
+other source observations, all 138 source-run records, research queue and
+the Apple, Electric Eye, Wikidata and release-metadata caches also require
+separate review. No source-specific sanitization has been implemented: removing
+sole-source records would make a replacement recovery checkpoint incomplete,
+and merely clearing an observation does not remove its derived metadata.
+
 - Use a dedicated **private** GitHub repository owned by the project owner;
   check repository visibility through GitHub's authenticated API before every
   upload and download, and fail closed if it is public or cannot be verified.

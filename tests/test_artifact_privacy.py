@@ -14,6 +14,13 @@ class ArtifactPrivacyTests(unittest.TestCase):
         workflow = (root / ".github/workflows/shadow-runtime.yml").read_text()
         self.assertNotIn("python -m engine.enrichment_queue", workflow)
 
+    def test_preview_remains_manual_while_private_seed_is_unavailable(self):
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / ".github/workflows/publish-preview.yml").read_text()
+        self.assertIn("  workflow_dispatch:", workflow)
+        self.assertNotIn("  push:", workflow)
+        self.assertIn("preview.rollback_preview", workflow)
+
     def test_raw_shadow_uploads_fail_closed_on_private_check(self):
         root = Path(__file__).resolve().parents[1]
         paths = [root / ".github/workflows" / ("shadow-" + name + ".yml")

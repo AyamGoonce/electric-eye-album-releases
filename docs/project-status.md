@@ -1,5 +1,16 @@
 # Project status
 
+## Preview pause and local recovery hygiene (2026-12-07)
+
+The verified latest plaintext generation and its obsolete temporary pointer
+were removed after the encrypted persistent recovery copy was verified. Seven
+older distinct plaintext generations remain owner-only locally pending review;
+they were not assumed redundant. A snapshot change triggered isolated preview
+run 47830946160, which failed safely because the artifact was deleted; the
+published pointer was not replaced. Automatic preview push triggers are paused
+until a permission-cleared private seed and recovery are operational. Manual
+rollback remains available. No production workflow was activated.
+
 ## Electric Eye genre rights guard (2026-12-07)
 
 The previously tracked Electric Eye snapshot included classifications and

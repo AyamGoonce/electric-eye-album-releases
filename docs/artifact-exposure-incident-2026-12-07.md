@@ -33,14 +33,34 @@ remain in public Git history; ordinary forward commits cannot remove that
 exposure. History rewriting and the downstream consequences require a separate
 owner decision. Other tracked caches and historical logs need rights review.
 
+History inventory: `data/genre_cache.json` has three reachable Git blobs: the
+current empty blob and two earlier blobs with 51 artist/61 release-group and
+39 artist/56 release-group entries respectively; each earlier blob has three
+nonempty supplementary genre entries. Commits `d7762f6` and `c7ad43c` introduced
+the historical versions, and both main and test-publication descend from them.
+No tags were present locally. The public Apple, Wikidata, Electric Eye and
+release-metadata caches also have historical versions, but appearance alone
+does not establish an exposure: their field-level terms and provenance remain
+to be reviewed. A filename-oriented object scan is not a complete content audit.
+
+If the owner separately authorizes history cleanup: freeze writers and preserve
+an independently verified private backup only where retention is permitted;
+identify the exact offending blob versions and review affected refs; rehearse a
+targeted rewrite in an isolated clone; verify surviving code, tests, preview
+assets and pointers; coordinate replacement of both branch refs and existing
+clones; then follow GitHub's sensitive-data-removal process for server-side
+cached references and pull-request refs. Existing commit IDs and downstream
+clones change, and normal garbage collection does not immediately purge remote
+objects. Do not execute this procedure or force-push without explicit approval.
+
 Before deletion, generation
 `6ec83a02a02872ac70c246629436c7bb52d9a8d01f4148d0d7226e6fe6a64807`
 was packed, encrypted locally with AES-256-CBC/PBKDF2, decrypted, and
 successfully installed using the archive SHA-256 and inner bundle verification.
-The encrypted copy and separately stored key are in owner-only temporary
-directories outside the repository. Temporary storage can disappear; this is
-not a durable backup and retention rights remain unresolved. The existing
-plaintext local working copy also remains subject to retention review.
+The encrypted copy and separately stored key were moved to separate owner-only
+local Application Support directories outside Git and tested again. Local disk
+loss remains possible and retention rights remain unresolved. The plaintext
+local working copy remains temporarily for sanitization and rights review.
 
 Future raw artifact uploads require a successful private-repository check,
 including the registry-wide assessment. The isolated preview and private

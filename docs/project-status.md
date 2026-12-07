@@ -1,5 +1,27 @@
 # Project status
 
+## Recovery and sanitization continuation (2026-12-07)
+
+Encrypted recovery and key were moved separately to protected local Application
+Support directories. Decryption, archive hash and inner-bundle restoration
+passed again. The plaintext working copy remains temporarily; source-retention
+rights are not established. The exposure report now identifies the two
+nonempty historical supplementary-genre blobs and outlines, but does not
+authorize, targeted Git-history cleanup.
+
+`engine.state_sanitize.sanitize_inventory` is a conservative primitive, not a
+permission determination or complete bundle sanitizer. It requires explicit
+source/field attestations, drops unapproved observations and fields, rejects
+identities unsupported by a retained observation and its stable ID, drops
+research, redirects and run metadata, and rebuilds derived fields without old
+caches. Synthetic tests exercise checkpoint, bundle verification, restoration
+and local publication. An in-memory hypothetical all-source core-field test on
+the old 511-record snapshot retained 511 records, removed 1,400 observation
+fields, 56 research items and 138 source-run entries; it asserts no permission
+and is not a production seed. Cache sanitization, manual-decision preservation,
+historical checkpoint filtering, a safe bootstrap and real rights review remain
+outstanding. The live preview was not refreshed.
+
 ## Exposure remediation (2026-12-07)
 
 The owner-authorized removal of raw public Actions artifacts is complete;

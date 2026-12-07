@@ -17,6 +17,10 @@ the displaced draft release. Partial uploads, ambiguous API failures and
 failed deletion can leave unreferenced drafts: automatic orphan cleanup is
 deliberately absent because an upload may still belong to a concurrent writer.
 Inspect and clean orphan drafts only after confirming no writers are active.
+`python -m engine.github_state orphan-report --repository owner/name` produces
+a bounded read-only list of old candidate drafts, skipping pointer-referenced
+releases and failing if the pointer changes during the scan. The report never
+deletes anything and is not by itself proof that no concurrent writer exists.
 No live private repository has been configured or tested; a passing simulation
 does not establish GitHub permission, retention rights, network behavior or
 hosted independent recovery. GitHub does not atomically couple repository
@@ -36,6 +40,16 @@ the Apple, Electric Eye, Wikidata and release-metadata caches also require
 separate review. No source-specific sanitization has been implemented: removing
 sole-source records would make a replacement recovery checkpoint incomplete,
 and merely clearing an observation does not remove its derived metadata.
+
+Rights evidence is field-specific: [MusicBrainz core data is CC0, while its
+supplementary tags are CC BY-NC-SA](https://musicbrainz.org/doc/MusicBrainz_Database).
+[ListenBrainz documents CC0 for user listen data and text](https://listenbrainz.org/terms-of-service/),
+but its fresh-release response can include MusicBrainz release tags. In this
+seed, 31 ListenBrainz observations contain genre hints; the entire provider
+cannot therefore be approved as unrestricted simply from the core-data
+license. Artwork, Apple promotional metadata and other source-derived content
+also require their own rights review. This evidence is not legal advice or
+an automated determination of permitted retention.
 
 - Use a dedicated **private** GitHub repository owned by the project owner;
   check repository visibility through GitHub's authenticated API before every

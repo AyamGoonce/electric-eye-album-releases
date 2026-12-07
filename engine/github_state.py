@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 import os
 import re
+from datetime import datetime, timedelta, timezone
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -115,10 +116,50 @@ class GitHubState:
         self._require_private()
         self._json("DELETE", "/releases/" + str(record["release_id"]))
 
+    def orphan_report(self, *, now=None, min_age_hours=24, max_pages=10):
+        """List old unreferenced drafts without deleting concurrent uploads."""
+        from engine.remote_state import _validate_pointer
+        if not isinstance(min_age_hours, int) or isinstance(min_age_hours, bool) or min_age_hours < 24 or not 1 <= max_pages <= 10:
+            raise ValueError("Invalid orphan audit limits")
+        now = now or datetime.now(timezone.utc)
+        if now.tzinfo is None: raise ValueError("Invalid audit timestamp")
+        pointer, version = self.pointer()
+        if pointer is not None: _validate_pointer(pointer)
+        protected = {item["release_id"] for item in (pointer or {}).get("generations", [])}
+        candidates = []
+        complete = False
+        for page in range(1, max_pages + 1):
+            self._require_private()
+            releases = self._json("GET", "/releases?per_page=100&page=" + str(page))
+            if not isinstance(releases, list): raise ValueError("Invalid release listing")
+            for release in releases:
+                rid, tag = release.get("id"), release.get("tag_name")
+                if (not isinstance(rid, int) or isinstance(rid, bool) or rid < 1 or rid in protected or
+                        release.get("draft") is not True or not isinstance(tag, str) or not re.fullmatch(r"runtime-[a-f0-9]{32}", tag)):
+                    continue
+                try:
+                    created = datetime.fromisoformat(release["created_at"].replace("Z", "+00:00"))
+                    if created.tzinfo is None or now - created < timedelta(hours=min_age_hours): continue
+                except (KeyError, ValueError, TypeError, AttributeError):
+                    continue
+                assets = release.get("assets")
+                if not isinstance(assets, list) or len(assets) > 1:
+                    continue
+                if assets and (not isinstance(assets[0], dict) or not re.fullmatch(r"runtime-[a-f0-9]{64}\.zip", assets[0].get("name") or "")):
+                    continue
+                candidates.append({"release_id": rid, "created_at": created.isoformat(), "asset_count": len(assets)})
+            if len(releases) < 100:
+                complete = True
+                break
+        _, after = self.pointer()
+        if version != after: raise ValueError("Remote pointer changed during orphan audit")
+        return {"candidates": candidates, "complete": complete,
+                "note": "Read-only report; do not delete while any writer could be active."}
+
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("publish", "recover", "rollback", "status"))
+    parser.add_argument("operation", choices=("publish", "recover", "rollback", "status", "orphan-report"))
     parser.add_argument("--repository", required=True)
     parser.add_argument("--root")
     parser.add_argument("--generation")
@@ -131,6 +172,8 @@ def main(argv=None):
         if not remote.private(): raise ValueError("Remote repository is not verified private")
         pointer, version = remote.pointer()
         result = {"pointer": pointer, "version": version}
+    elif args.operation == "orphan-report":
+        result = remote.orphan_report()
     elif args.operation == "recover":
         if not args.root: parser.error("recover requires --root")
         result = recover(remote, args.root, consent=True, generation=args.generation)

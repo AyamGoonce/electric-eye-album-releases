@@ -1,5 +1,14 @@
 # Project status
 
+## Private draft inspection (2026-12-07)
+
+Private transport now provides a bounded, read-only orphan-draft report. It
+excludes retained pointer IDs, ignores recent drafts and fails if the pointer
+changes during the scan; it never deletes a candidate. Concurrent-writer
+exclusion is still necessary before any manual cleanup. Full local suite: 275
+tests. Hosted validation 47808756729 passed for the retention approval gate;
+real private-repository upload and independent recovery remain untested.
+
 ## Cached genre concept repair and retention preflight (2026-12-07)
 
 Run 47808179023 published a checksum-verified 412-row isolated preview with

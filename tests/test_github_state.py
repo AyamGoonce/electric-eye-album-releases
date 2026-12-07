@@ -1,6 +1,7 @@
 import io
 import json
 import unittest
+from datetime import datetime, timezone
 from unittest.mock import patch
 from urllib.request import Request
 
@@ -31,3 +32,16 @@ class GitHubStateTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "unexpected"):
                 client.delete(record)
             self.assertEqual(api.call_count, 1)
+
+    def test_orphan_report_is_bounded_read_only_and_detects_pointer_race(self):
+        client = GitHubState("owner/state", "example-token")
+        release = {"id": 9, "draft": True, "tag_name": "runtime-" + "a" * 32,
+                   "created_at": "2026-12-01T00:00:00Z", "assets": []}
+        with patch.object(client, "_require_private"), patch.object(client, "pointer", return_value=(None, None)), patch.object(client, "_json", return_value=[release]) as api:
+            report = client.orphan_report(now=datetime(2026, 12, 7, tzinfo=timezone.utc))
+            self.assertEqual([x["release_id"] for x in report["candidates"]], [9])
+            self.assertEqual(api.call_args.args[0], "GET")
+            self.assertTrue(report["complete"])
+        with patch.object(client, "_require_private"), patch.object(client, "pointer", side_effect=[(None, None), (None, "changed")]), patch.object(client, "_json", return_value=[release]):
+            with self.assertRaisesRegex(ValueError, "pointer changed"):
+                client.orphan_report(now=datetime(2026, 12, 7, tzinfo=timezone.utc))

@@ -113,3 +113,9 @@ an automated determination of permitted retention.
 Secret configuration, source-retention permission and actual fresh-runner
 recovery are still unverified. Production remains inactive. The rehearsal is
 manual; it is not yet a scheduled durable-runtime maintenance pipeline.
+
+The separate manual isolated-preview workflow is prepared to recover from the
+private repository using the same scoped secret, per-run retention confirmation
+and reviewed policy. It no longer downloads a public runtime artifact. This
+path is untested against a real private repository, and automatic preview
+triggers are paused until safe bootstrap and independent recovery are proven.

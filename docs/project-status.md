@@ -1,5 +1,15 @@
 # Project status
 
+## Private preview recovery path (2026-12-07)
+
+The manual isolated preview workflow now uses verified private-state transport
+instead of the deleted public Actions artifact. It requires a private repository,
+the scoped secret, explicit per-run retention confirmation, and a passing
+source/cache retention policy before rendering. Manual rollback remains
+independent. Automatic preview triggers remain paused. The path has not been
+run against an actual private repository; source-level rights, bootstrap,
+fresh-runner recovery and rollback proof are still outstanding.
+
 ## Reviewed Electric Eye genre benchmark (2026-12-07)
 
 An offline benchmark against the encrypted snapshot found ten identifier-

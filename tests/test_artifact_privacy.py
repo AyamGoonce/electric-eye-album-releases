@@ -20,6 +20,10 @@ class ArtifactPrivacyTests(unittest.TestCase):
         self.assertIn("  workflow_dispatch:", workflow)
         self.assertNotIn("  push:", workflow)
         self.assertIn("preview.rollback_preview", workflow)
+        self.assertIn("python -m engine.github_state recover", workflow)
+        self.assertIn('test "$RETENTION_CONFIRMED" = true', workflow)
+        self.assertIn("from engine.retention_audit import audit,enforce", workflow)
+        self.assertNotIn("gh run download", workflow)
 
     def test_raw_shadow_uploads_fail_closed_on_private_check(self):
         root = Path(__file__).resolve().parents[1]

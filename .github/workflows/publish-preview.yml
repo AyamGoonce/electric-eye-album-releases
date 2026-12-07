@@ -4,10 +4,15 @@ on:
   # Manual rollback remains available and does not require the deleted seed.
   workflow_dispatch:
     inputs:
-      seed_run_id:
-        description: Successful runtime-state shadow run
+      state_repository:
+        description: Dedicated private runtime-state repository (owner/name)
         required: false
         type: string
+      retention_permission_confirmed:
+        description: Reviewed source and field retention permissions remain valid
+        required: false
+        default: false
+        type: boolean
       operation:
         description: Preview operation
         required: true
@@ -40,16 +45,22 @@ jobs:
           python-version: '3.12'
       - name: Run regression tests
         run: python -m unittest discover
-      - name: Fetch validated runtime artifact
+      - name: Recover and validate private runtime state
         if: inputs.operation != 'rollback'
         env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.seed_run_id }}
+          EE_STATE_TOKEN: ${{ secrets.EE_PRIVATE_STATE_TOKEN }}
+          EE_STATE_RETENTION_APPROVED: '1'
+          EE_STATE_RETENTION_POLICY: ${{ vars.EE_PRIVATE_STATE_RETENTION_POLICY }}
+          STATE_REPOSITORY: ${{ inputs.state_repository }}
+          RETENTION_CONFIRMED: ${{ inputs.retention_permission_confirmed }}
         run: |
-          if [ -z "$RUN_ID" ]; then RUN_ID="$(jq -er .runtime_run_id preview/seed.json)"; fi
-          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
-          test "$(gh run view "$RUN_ID" --json conclusion --jq .conclusion)" = success
-          gh run download "$RUN_ID" --name runtime-state-shadow --dir "$RUNNER_TEMP/preview-runtime"
+          test "$RETENTION_CONFIRMED" = true
+          test -n "$STATE_REPOSITORY"
+          test -n "$EE_STATE_TOKEN"
+          python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/preview-runtime" > "$RUNNER_TEMP/recovered-manifest.json"
+          bundle_id="$(jq -er .generation "$RUNNER_TEMP/recovered-manifest.json")"
+          BUNDLE_ID="$bundle_id" python -c 'import json,os; from engine.retention_audit import audit,enforce; enforce(audit(os.path.join(os.environ["RUNNER_TEMP"],"preview-runtime"),os.environ["BUNDLE_ID"]),json.loads(os.environ["EE_STATE_RETENTION_POLICY"]))'
+          printf '%s\n' "$bundle_id" > "$RUNNER_TEMP/preview-runtime/CURRENT"
       - name: Build public-safe preview
         if: inputs.operation != 'rollback'
         run: |

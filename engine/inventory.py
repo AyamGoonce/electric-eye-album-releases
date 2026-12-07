@@ -76,7 +76,7 @@ def _apply_manual_identity(record):
     if not manual:
         return
     fields = {"artist", "title", "release_type"}
-    allowed_fields = fields | {"genres", "labels", "artwork"}
+    allowed_fields = fields | {"date", "genres", "labels", "artwork"}
     for row in manual:
         protected = row.get("manual_protected_fields", sorted(fields))
         if (not isinstance(protected, list) or
@@ -93,6 +93,17 @@ def _apply_manual_identity(record):
             record["identity"][field] = next(iter(values))
         elif automatic:
             record["identity"][field] = automatic[0][field]
+    _protected_date(record)
+
+
+def _protected_date(record):
+    dates = {row.get("date") for row in record["observations"].values()
+             if row.get("provider") == "Electric Eye Editorial"
+             and row.get("evidence_type") == "manual_editorial"
+             and "date" in row.get("manual_protected_fields", [])}
+    if len(dates) > 1 or None in dates:
+        raise ValueError("Conflicting protected manual date")
+    return next(iter(dates)) if dates else None
 
 
 def _similarity_key(identity):
@@ -159,7 +170,9 @@ def update_lifecycle(state, observed_at):
     as_of = datetime.fromisoformat(observed_at).astimezone(ZoneInfo("Europe/Paris")).date()
     changes = 0
     for record in state["records"].values():
-        dates = [date.fromisoformat(row["date"]) for row in record["observations"].values() if row.get("date")]
+        protected = _protected_date(record)
+        dates = ([date.fromisoformat(protected)] if protected else
+                 [date.fromisoformat(row["date"]) for row in record["observations"].values() if row.get("date")])
         status = "past" if dates and max(dates) < as_of else "candidate"
         if record.get("status") != status:
             record["status"] = status

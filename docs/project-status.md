@@ -1,5 +1,15 @@
 # Project status
 
+## Manual date protection (2026-12-07)
+
+A manual `date` lock now governs release expiry and preview date selection;
+conflicting locked dates fail closed. Releasing it restores normal retained
+source-date handling and eligible automatic preview dates, without deleting
+the underlying source observations or treating the editorial date as
+independent verification. A focused lifecycle test demonstrates a locked
+date expiring despite a later source date, then restoration to candidate status
+after the lock is released. Live preview remains frozen pending a safe seed.
+
 ## Manual label and artwork protection (2026-12-07)
 
 Manual `labels` and `artwork` locks now select owner-supplied values, including

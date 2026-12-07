@@ -84,7 +84,7 @@ class ManualEntryTests(unittest.TestCase):
         self.assertEqual(state["records"][target]["status"], "past")
 
     def test_invalid_protected_fields_rejected(self):
-        entry = {"schema_version": 1, "artist": "Band", "title": "Album", "date": "2027-01-01", "protected_fields": ["date"]}
+        entry = {"schema_version": 1, "artist": "Band", "title": "Album", "date": "2027-01-01", "protected_fields": ["imaginary"]}
         with self.assertRaisesRegex(ValueError, "protected fields"):
             upsert(empty_state(), entry, self.now)
 
@@ -109,6 +109,23 @@ class ManualEntryTests(unittest.TestCase):
         entry["protected_fields"] = []
         state, _, _ = upsert(state, entry, "2026-12-10T12:00:00+01:00")
         self.assertEqual(enrich_state(state, [], policy=DEFAULT_POLICY)["records"][target]["enrichment"]["genres"], ["jazz"])
+
+    def test_date_lock_controls_expiry_and_unlock_restores_later_source(self):
+        entry = {"schema_version": 1, "artist": "Small Band", "title": "Album", "date": "2027-01-15", "protected_fields": ["date"]}
+        state, manual_id, _ = upsert(empty_state(), entry, self.now)
+        row = {"provider": "Source", "source": "Source", "source_id": "new", "artist": "Small Band", "title": "Album", "release_type": "album", "date": "2027-01-15", "date_precision": "day", "territory": "worldwide", "source_url": "https://example.org/a", "observed_at": self.now, "evidence_type": "open_metadata", "verification": "candidate", "release_group_id": "11111111-1111-4111-8111-111111111111"}
+        state = reconcile_all(state, {"Source": {"status": "complete", "rows": [row]}}, "2026-12-08T12:00:00+01:00")["state"]
+        queue_id, item = next((k, v) for k, v in state["research_queue"].items() if v["reason"] == "possible_authoritative_match")
+        target = item["details"]["target_record_id"]
+        resolution = {"schema_version": 1, "resolutions": {queue_id: {"status": "resolved", "resolution": {"type": "authoritative_identity_merge", "record_id": target, "reviewed_at": "2026-12-08T13:00:00+01:00"}}}}
+        state = apply_resolutions(state, resolution)
+        row["date"] = "2027-02-01"
+        state = reconcile_all(state, {"Source": {"status": "complete", "rows": [row]}}, "2027-01-16T12:00:00+01:00")["state"]
+        self.assertEqual(state["records"][target]["status"], "past")
+        entry.update(id=manual_id, protected_fields=[])
+        state, _, _ = upsert(state, entry, "2027-01-17T12:00:00+01:00")
+        self.assertEqual(state["records"][target]["status"], "candidate")
+        self.assertEqual({row["date"] for row in state["records"][target]["observations"].values()}, {"2027-01-15", "2027-02-01"})
 
     def test_manual_metadata_and_real_projection_without_external_id(self):
         entry = {"schema_version": 1, "artist": "Small Band", "title": "Unheard", "date": "2099-01-01",

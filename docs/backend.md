@@ -255,7 +255,7 @@ patch: `schema_version` is 1; `artist`, `title` and ISO day-precision `date`
 are required. The printed `manual_id` must be included as `id` on revisions.
 Optional fields are `release_type`, `source_url`, `genres` (album styles),
 `override` (`auto`, `include`, `exclude`), `protected_fields`, `labels`, and `artwork`.
-`protected_fields` is a list drawn from `artist`, `title`, `release_type`, `genres`, `labels`, and `artwork`;
+`protected_fields` is a list drawn from `artist`, `title`, `release_type`, `date`, `genres`, `labels`, and `artwork`;
 omitting it protects all three for backward compatibility. A protected value
 survives reviewed merges and later automated observations; conflicting manual
 values fail closed. An empty list releases the locks and restores the latest
@@ -265,8 +265,10 @@ the public genre, and releasing the lock restores automated evidence. Original
 source observations and caches remain intact. `labels` and `artwork` locks
 likewise select the owner's supplied values, including an intentional empty
 list; artwork locks take precedence over Apple artwork in the preview.
-Release the lock to restore automated metadata. Date locks are not yet
-available. Each
+Release the lock to restore automated metadata. A `date` lock controls expiry
+and preview date selection; releasing it restores eligible automatic date
+selection when available. It does not erase source date conflicts or assert
+that the owner's date has independent verification. Each
 label accepts `name`, optional `imprint`, `territory`, `catalogue_number`,
 `catalogue_url`, `official_label_url` and `verified` (boolean). A verified
 label requires an explicit evidence URL. Artwork entries contain `url` and

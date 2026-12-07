@@ -268,7 +268,13 @@ credentials; do not commit them to the public repository.
 Records retain stable manual observation IDs and enter ordinary inventory,
 export, enrichment, expiry and checkpoint recovery. Exact later discoveries
 create a review queue item, not an automatic name-only merge. Apply the existing
-reviewed authoritative-identity merge to consolidate them. `auto` restores
+reviewed authoritative-identity merge to consolidate them. The shadow runtime
+also runs `python -m engine.manual_lookup --checkpoint-root <checkpoint> --budget 3`:
+it searches MusicBrainz core release-group metadata, requires one exact
+artist/title/type/day-date match and a non-truncated result, and records only a
+review candidate. It never silently merges namesakes. Negative and failed
+lookups are cached in the inventory with 30-day and one-hour retry intervals;
+changing the manually entered identity invalidates the prior attempt. `auto` restores
 normal editorial assessment; `include` and `exclude` are explicit owner
 decisions and do not claim independent date verification. The isolated preview
 accepts owner-authored albums without MusicBrainz IDs, and excludes explicit

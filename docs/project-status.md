@@ -1,5 +1,19 @@
 # Project status
 
+## Manual identity lookup (2026-12-07)
+
+The shadow runtime now runs a bounded MusicBrainz core release-group lookup
+for eligible manual entries. A unique, non-truncated exact artist/title/type/
+date match creates a normal authoritative candidate and existing review queue
+item; it never merges on name alone. Attempts and sanitized failure codes are
+checkpointed, with one-hour error and 30-day negative/success cooldowns, and
+identity changes invalidate earlier attempts. Unit tests cover matches,
+ambiguity, truncated results, date conflict and retry behavior. A live
+one-record benchmark encountered HTTP 503; successful live resolution and
+hosted runtime operation are not yet demonstrated. Full local suite: 278
+tests. Provider URLs, automatic reviewed merges and field-level conflict
+resolution remain unfinished.
+
 ## Private draft inspection (2026-12-07)
 
 Private transport now provides a bounded, read-only orphan-draft report. It

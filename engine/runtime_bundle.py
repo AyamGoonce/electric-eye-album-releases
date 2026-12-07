@@ -84,7 +84,7 @@ def validate_wikidata_cache(value):
                 if str(UUID(identifier)) != identifier or not isinstance(item, dict): raise ValueError
                 if set(item) - {"entity", "checked_at", "license", "status", "labels", "source_url", "last_error_at"} or not {"entity", "checked_at", "license", "status", "labels", "source_url"}.issubset(item): raise ValueError
                 if not re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", item["entity"]): raise ValueError
-                if item["license"] != "CC BY-SA 4.0" or item["status"] not in {"resolved", "unresolved", "no_article", "error"}: raise ValueError
+                if item["license"] != "CC BY-SA 4.0" or item["status"] not in {"resolved", "unresolved", "no_article", "ambiguous", "error"}: raise ValueError
                 if not isinstance(item["labels"], list) or any(not isinstance(x, str) or not x.strip() for x in item["labels"]): raise ValueError
                 if (item["status"] == "resolved") != bool(item["labels"]): raise ValueError
                 _time(item["checked_at"])

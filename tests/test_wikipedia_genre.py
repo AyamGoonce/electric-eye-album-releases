@@ -72,3 +72,11 @@ class WikipediaGenreTests(unittest.TestCase):
         self.assertIn({"label": "folk", "scope": "artist", "status": "provisional", "source_url": cache["wikipedia"][self.identifier]["source_url"]}, row["genre_classifications"])
         self.assertEqual(row["genres"], [])
         self.assertEqual(public_metadata(row, wikidata_cache=cache)["genres"], [])
+
+    def test_conflicting_crosswalk_is_quarantined_without_network(self):
+        other = "22222222-2222-4222-8222-222222222222"
+        self.cache["artists"][other] = dict(self.cache["artists"][self.identifier])
+        result, report = refresh(self.rows, self.cache, now=self.now, fetch=lambda _: self.fail("must not fetch"))
+        self.assertEqual(report["requests"], 0)
+        self.assertEqual(result["wikipedia"][self.identifier]["status"], "ambiguous")
+        self.assertEqual(artist_evidence([self.identifier], result), [])

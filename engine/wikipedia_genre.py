@@ -27,6 +27,9 @@ def artist_evidence(artist_ids, cache):
     if (identity.get("status") != "matched" or identity.get("entity") != entry.get("entity")
             or entry.get("status") != "resolved"):
         return []
+    if sum(other.get("status") == "matched" and other.get("entity") == entry["entity"]
+           for other in (cache or {}).get("artists", {}).values()) != 1:
+        return []
     return [{"label": label, "scope": "artist", "status": "research_only",
              "source_url": entry["source_url"], "license": entry["license"],
              "identity_entity": entry["entity"]} for label in entry["labels"]]
@@ -117,13 +120,25 @@ def refresh(releases, cache, *, budget=8, now=None, fetch=None, pause=sleep):
     jobs = sorted(candidates, key=lambda x: (candidates[x][0], candidates[x][1], x))[:budget]
     report = {"selected": len(jobs), "requests": 0, "resolved": 0, "unresolved": 0, "errors": 0, "remaining": max(0, len(candidates) - budget)}
     if not jobs: return result, report
+    counts = {}
+    for entry in result["artists"].values():
+        entity = entry.get("entity")
+        if entry.get("status") == "matched" and entity:
+            counts[entity] = counts.get(entity, 0) + 1
+    ambiguous = [identifier for identifier in jobs if counts[candidates[identifier][2]] > 1]
+    for identifier in ambiguous:
+        attempts[identifier] = {"entity": candidates[identifier][2], "checked_at": now.isoformat(),
+                                "license": LICENSE, "status": "ambiguous", "labels": [], "source_url": None}
+    report["unresolved"] += len(ambiguous)
+    jobs = [identifier for identifier in jobs if identifier not in ambiguous]
+    if not jobs:
+        validate_wikidata_cache(result)
+        return result, report
     def get(host, params):
         report["requests"] += 1
         return (fetch or _network)(host + "?" + urlencode(params))
     try:
         qids = [candidates[i][2].rsplit("/", 1)[-1] for i in jobs]
-        if len(set(qids)) != len(qids):
-            raise ValueError("Ambiguous entity crosswalk")
         data = get("https://www.wikidata.org/w/api.php", {"action": "wbgetentities", "ids": "|".join(qids), "props": "sitelinks", "sitefilter": "enwiki", "format": "json"})
         entities = data["entities"]
         titles = {i: entities[q].get("sitelinks", {}).get("enwiki", {}).get("title") for i, q in zip(jobs, qids)}
@@ -161,6 +176,6 @@ def refresh(releases, cache, *, budget=8, now=None, fetch=None, pause=sleep):
             else:
                 attempts[i] = {"entity": candidates[i][2], "checked_at": now.isoformat(), "license": LICENSE,
                                "status": "error", "labels": [], "source_url": None}
-        report.update(resolved=0, unresolved=0, errors=len(jobs))
+        report.update(resolved=0, unresolved=len(ambiguous), errors=len(jobs))
     validate_wikidata_cache(result)
     return result, report

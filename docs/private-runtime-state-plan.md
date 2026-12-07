@@ -86,8 +86,10 @@ an automated determination of permitted retention.
 
 ## Minimal owner setup
 
-1. Create and initialize a dedicated **private** GitHub repository and supply
-   its `owner/name` as the workflow input. Do not change its visibility.
+1. Create and initialize the proposed dedicated **private** GitHub repository
+   `AyamGoonce/electric-eye-album-releases-state`. Do not change its visibility.
+   No private upload or real recovery has been tested; repository creation
+   alone does not grant retention rights.
 2. Create a fine-grained token scoped only to that repository, with repository
    **Contents: read and write** and mandatory **Metadata: read**. Store it as
    `EE_PRIVATE_STATE_TOKEN` in the album repository's Actions secrets. Never

@@ -1,5 +1,12 @@
 # Project status
 
+## Reviewed Electric Eye genre benchmark (2026-12-07)
+
+An offline benchmark against the encrypted snapshot found ten identifier-
+confirmed Electric Eye matches, but zero with independently reviewed override
+genre evidence and zero new classifications from that path. No speculative
+genre assignments or further requests were made.
+
 ## Preview pause and local recovery hygiene (2026-12-07)
 
 The verified latest plaintext generation and its obsolete temporary pointer

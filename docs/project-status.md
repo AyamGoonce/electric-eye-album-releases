@@ -10,6 +10,11 @@ The registry assessment was another raw upload and now has the private-repo
 guard. Preview rebuild and private rehearsal still reference the deleted seed
 and will fail safely until a permitted replacement is available. See
 `docs/artifact-exposure-incident-2026-12-07.md` for IDs and limitations.
+The public default MusicBrainz supplementary-genre cache is now empty, and
+the shadow runtime no longer refreshes that uncleared cache automatically.
+The old cache remains accessible in Git history; its removal from current
+branches is not historical erasure. Source-level sanitization is not yet
+implemented, and no private retention permission has been inferred.
 
 ## Artifact exposure and current seed deadline (2026-12-07)
 

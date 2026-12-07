@@ -9,6 +9,11 @@ class ArtifactPrivacyTests(unittest.TestCase):
         cache = json.loads((root / "data/genre_cache.json").read_text())
         self.assertEqual(cache, {"schema_version": 1, "artists": {}, "release_groups": {}})
 
+    def test_runtime_does_not_fetch_uncleared_supplementary_genres(self):
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / ".github/workflows/shadow-runtime.yml").read_text()
+        self.assertNotIn("python -m engine.enrichment_queue", workflow)
+
     def test_raw_shadow_uploads_fail_closed_on_private_check(self):
         root = Path(__file__).resolve().parents[1]
         paths = [root / ".github/workflows" / ("shadow-" + name + ".yml")

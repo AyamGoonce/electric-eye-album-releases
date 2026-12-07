@@ -44,6 +44,26 @@ def audit(root, generation):
                          "Excluding sole-source records would make the recovery inventory incomplete."]}
 
 
+def enforce(report, policy):
+    """Require explicit review of observed sources and every bundled cache.
+
+    This verifies the owner's supplied decision, not the underlying legal
+    rights; downstream-derived state and source-run metadata need review too.
+    """
+    required = {"schema_version", "approved_sources", "approved_caches", "derived_state_reviewed", "source_run_metadata_reviewed"}
+    if (not isinstance(policy, dict) or set(policy) != required or policy["schema_version"] != 1 or
+            policy["derived_state_reviewed"] is not True or policy["source_run_metadata_reviewed"] is not True or
+            any(not isinstance(policy[key], list) or any(not isinstance(x, str) or not x for x in policy[key]) or len(set(policy[key])) != len(policy[key])
+                for key in ("approved_sources", "approved_caches"))):
+        raise ValueError("Invalid source-retention approval policy")
+    sources = {item["provider"] for item in report["sources"] if item["observations"]}
+    missing_sources = sources - set(policy["approved_sources"])
+    missing_caches = set(report["caches"]) - set(policy["approved_caches"])
+    if missing_sources or missing_caches:
+        raise ValueError("Retention approval missing for sources or caches")
+    return True
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle-root", required=True)

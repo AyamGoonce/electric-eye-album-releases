@@ -38,9 +38,11 @@ def _private(remote, consent):
         raise ValueError("Remote repository is not verified private")
 
 
-def publish(remote, root, generation, *, consent, expected_version):
+def publish(remote, root, generation, *, consent, expected_version, retention_policy=None):
     """Upload, download and verify before CAS promotion; preserve two backups."""
     _private(remote, consent)
+    from engine.retention_audit import audit, enforce
+    enforce(audit(root, generation), retention_policy)
     previous, version = remote.pointer()
     if version != expected_version:
         raise ValueError("Stale remote state pointer")

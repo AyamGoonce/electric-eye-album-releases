@@ -47,6 +47,7 @@ jobs:
         env:
           EE_STATE_TOKEN: ${{ secrets.EE_PRIVATE_STATE_TOKEN }}
           EE_STATE_RETENTION_APPROVED: '1'
+          EE_STATE_RETENTION_POLICY: ${{ vars.EE_PRIVATE_STATE_RETENTION_POLICY }}
           STATE_REPOSITORY: ${{ inputs.state_repository }}
         run: |
           generation="$(tr -d '\n' < "$RUNNER_TEMP/runtime-state/CURRENT")"

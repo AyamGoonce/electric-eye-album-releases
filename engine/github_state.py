@@ -140,7 +140,11 @@ def main(argv=None):
         if args.operation == "rollback": result = rollback(remote, args.generation, consent=True, expected_version=version)
         else:
             if not args.root: parser.error("publish requires --root")
-            result = publish(remote, args.root, args.generation, consent=True, expected_version=version)
+            try:
+                policy = json.loads(os.environ.get("EE_STATE_RETENTION_POLICY", ""))
+            except json.JSONDecodeError as exc:
+                raise ValueError("Missing or invalid EE_STATE_RETENTION_POLICY") from exc
+            result = publish(remote, args.root, args.generation, consent=True, expected_version=version, retention_policy=policy)
     print(json.dumps(result, sort_keys=True))
 
 

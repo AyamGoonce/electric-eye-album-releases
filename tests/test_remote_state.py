@@ -28,6 +28,9 @@ class MemoryRemote:
 
 
 class RemoteStateTests(RuntimeBundleTests):
+    policy = {"schema_version": 1, "approved_sources": ["Source"],
+              "approved_caches": ["cache/genre-cache.json", "cache/genre-queue.json", "cache/release-metadata-cache.json", "cache/electric-eye-cache.json"],
+              "derived_state_reviewed": True, "source_run_metadata_reviewed": True}
     def generation(self, n):
         identifier = "00000000-0000-4000-8000-000000000001"
         self.aux["genre-cache.json"].write_text(json.dumps({"schema_version": 1, "release_groups": {}, "artists": {identifier: {"retrieved_at": "2026-12-0" + str(n) + "T12:00:00+00:00", "genres": ["folk"]}}}))
@@ -37,7 +40,7 @@ class RemoteStateTests(RuntimeBundleTests):
         remote = MemoryRemote(); generations = []
         for n in range(1, 5):
             generation = self.generation(n); generations.append(generation)
-            result = publish(remote, self.root / "bundles", generation, consent=True, expected_version=remote.version)
+            result = publish(remote, self.root / "bundles", generation, consent=True, expected_version=remote.version, retention_policy=self.policy)
             self.assertEqual(result["prune_failures"], [])
         self.assertEqual(len(remote.payloads), 3)
         target = self.root / "fresh"
@@ -49,17 +52,17 @@ class RemoteStateTests(RuntimeBundleTests):
 
     def test_failure_does_not_replace_pointer_or_delete_retained_state(self):
         remote = MemoryRemote(); generation = self.generation(1)
-        publish(remote, self.root / "bundles", generation, consent=True, expected_version=None)
+        publish(remote, self.root / "bundles", generation, consent=True, expected_version=None, retention_policy=self.policy)
         pointer = deepcopy(remote.current); old_version = remote.version
         with self.assertRaisesRegex(ValueError, "Stale"):
-            publish(remote, self.root / "bundles", generation, consent=True, expected_version=None)
+            publish(remote, self.root / "bundles", generation, consent=True, expected_version=None, retention_policy=self.policy)
         remote.corrupt = True
         with self.assertRaisesRegex(ValueError, "verification"):
-            publish(remote, self.root / "bundles", generation, consent=True, expected_version=old_version)
+            publish(remote, self.root / "bundles", generation, consent=True, expected_version=old_version, retention_policy=self.policy)
         self.assertEqual(pointer, remote.current)
         with self.assertRaises(ValueError): recover(remote, self.root / "corrupt", consent=True)
         remote.corrupt = False; remote.interrupt = True
-        with self.assertRaises(OSError): publish(remote, self.root / "bundles", generation, consent=True, expected_version=old_version)
+        with self.assertRaises(OSError): publish(remote, self.root / "bundles", generation, consent=True, expected_version=old_version, retention_policy=self.policy)
         self.assertEqual(pointer, remote.current)
         remote.is_private = False
         with self.assertRaisesRegex(ValueError, "private"): recover(remote, self.root / "unsafe", consent=True)
@@ -67,9 +70,20 @@ class RemoteStateTests(RuntimeBundleTests):
 
     def test_interrupted_pointer_advance_never_prunes(self):
         remote = MemoryRemote(); generation = self.generation(1)
-        publish(remote, self.root / "bundles", generation, consent=True, expected_version=None)
+        publish(remote, self.root / "bundles", generation, consent=True, expected_version=None, retention_policy=self.policy)
         old = deepcopy(remote.current)
         with patch.object(remote, "advance", side_effect=OSError("failed")):
-            with self.assertRaises(OSError): publish(remote, self.root / "bundles", generation, consent=True, expected_version=remote.version)
+            with self.assertRaises(OSError): publish(remote, self.root / "bundles", generation, consent=True, expected_version=remote.version, retention_policy=self.policy)
         self.assertEqual(old, remote.current)
         self.assertIn(old["generations"][0]["release_id"], remote.payloads)
+
+    def test_unapproved_source_or_cache_never_uploads(self):
+        remote = MemoryRemote(); generation = self.generation(1)
+        policy = dict(self.policy, approved_sources=[])
+        with self.assertRaisesRegex(ValueError, "Retention approval missing"):
+            publish(remote, self.root / "bundles", generation, consent=True, expected_version=None, retention_policy=policy)
+        self.assertEqual(remote.counter, 0)
+        policy = dict(self.policy, approved_caches=[])
+        with self.assertRaisesRegex(ValueError, "Retention approval missing"):
+            publish(remote, self.root / "bundles", generation, consent=True, expected_version=None, retention_policy=policy)
+        self.assertEqual(remote.counter, 0)

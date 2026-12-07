@@ -1,5 +1,29 @@
 # Project status
 
+## Cached genre concept repair and retention preflight (2026-12-07)
+
+Run 47808179023 published a checksum-verified 412-row isolated preview with
+141 artist-genre rows, 41 album/artwork URLs and six Electric Eye links.
+The five removed presentations all had 2026-12-06 dates and expired, including
+Helpers Street Boys; the backend records remain. Before expiry, an offline
+comparison showed 120 to 142 genre rows using exact Wikidata style mappings
+and reviewed concept Q3071 (punk rock), with no requests. The queue now
+reclassifies cached unresolved evidence when taxonomy changes: 140 resolved,
+257 unresolved. No new independent automated genre source was implemented.
+
+The verified 511-record runtime seed contains 59 HeavyMusicGuide-only and
+430 ListenBrainz-only records, and 130 MusicBrainz supplementary-genre cache
+entries. `engine.retention_audit` reports source/caches without exposing
+release data and never treats qualification as retention permission. Remote
+upload now fails before asset creation unless explicit per-observed-source and
+per-cache approvals and derived-state review are supplied. This is an owner
+attestation, not automatic license verification or sanitization. Removing
+sole-source records would make recovery incomplete. Live private recovery,
+sanitization and unattended scheduling remain blocked on retention decisions
+and private-repository setup. Smithsonian Open Access is CC0 for designated
+metadata, but its API requires a free key; no yield benchmark was completed
+and it is not integrated. Full local suite: 274 tests.
+
 ## Handoff: hosted cache validation (2026-12-06)
 
 Preview run 47679253659 passed after adding runtime-cache validation; its

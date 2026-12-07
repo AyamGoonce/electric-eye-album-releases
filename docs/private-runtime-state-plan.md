@@ -67,7 +67,15 @@ and merely clearing an observation does not remove its derived metadata.
    who can run workflows and change secrets/settings.
 3. Confirm that every retained source permits private storage with GitHub, or
    remove non-permitted evidence before capture. The private repo alone does
-   not grant those rights. Once confirmed, dispatch `Private runtime state
+   not grant those rights. After reviewing the audit, set the album repository
+   Actions variable `EE_PRIVATE_STATE_RETENTION_POLICY` to a JSON object with
+   `schema_version: 1`, `approved_sources` (exact names for every source with
+   observations), `approved_caches` (every exact `cache/...` path in the
+   audit), `derived_state_reviewed: true`, and
+   `source_run_metadata_reviewed: true`. Do not approve unknown permissions.
+   An unapproved new source or cache stops upload before any release is created.
+   This is an attestation, not automatic license verification. Once confirmed,
+   dispatch `Private runtime state
    rehearsal` with the private repository name, a still-available successful
    runtime-shadow seed run ID, and the explicit retention confirmation. The
    second job independently downloads and validates the bundle on a fresh

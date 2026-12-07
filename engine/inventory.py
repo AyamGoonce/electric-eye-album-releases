@@ -76,10 +76,11 @@ def _apply_manual_identity(record):
     if not manual:
         return
     fields = {"artist", "title", "release_type"}
+    allowed_fields = fields | {"genres"}
     for row in manual:
         protected = row.get("manual_protected_fields", sorted(fields))
         if (not isinstance(protected, list) or
-                any(not isinstance(field, str) or field not in fields for field in protected) or
+                any(not isinstance(field, str) or field not in allowed_fields for field in protected) or
                 len(protected) != len(set(protected))):
             raise ValueError("Invalid protected manual identity fields")
     automatic = [row for row in record["observations"].values() if row not in manual]

@@ -1,5 +1,25 @@
 # Project status
 
+## Manual genre protection and cached taxonomy (2026-12-07)
+
+Owner-authored manual records now support a reversible `genres` field lock,
+including an explicit blank. Conflicting owner locks fail closed, source
+observations remain intact, and releasing the lock restores automated
+classifications. Schema-7 export carries the manual lock on its evidence entry,
+and the preview projector honors it even if a separate Wikidata cache exists.
+Date, label and artwork field locks remain outstanding.
+
+Reviewed exact taxonomy now maps `neofolk` to folk and preserves experimental,
+emo and dance as distinct categories without inferring broader genres. An
+offline join against the 412-release preview and the existing Wikidata cache
+found two previously unclassified releases with newly mappable structured
+Wikidata evidence: Aidan Baker and Heilung. This is eligibility in local
+projection, not a published preview change. Shared Wikidata entities claimed
+by multiple artist IDs are now rejected for new cache-based classification.
+Last.fm is intentionally excluded from discovery, enrichment and corroboration.
+Prior commit b5688ad hosted validation 47900455260 succeeded; sibling run
+47900499869 failed at startup, before a validation job ran.
+
 ## iTunes artist genre research and Wikipedia expansion (2026-12-07)
 
 An independent iTunes Lookup provider uses already-verified Apple artist IDs,

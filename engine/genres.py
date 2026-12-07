@@ -17,7 +17,7 @@ FAMILIES = {
 "pop":"pop|pop music|indie pop|art pop|power pop|synth pop|dream pop|electropop|chamber pop|pop rock|pop punk|sophisti pop|dance pop|k pop|j pop|hyperpop|pop rap|bedroom pop",
 "jazz":"jazz|jazz music|bebop|hard bop|post bop|cool jazz|free jazz|avant garde jazz|modal jazz|contemporary jazz|smooth jazz|vocal jazz|jazz fusion|jazz rock|jazz funk|spiritual jazz|latin jazz|nu jazz|gypsy jazz",
 "blues":"blues|blues music|electric blues|acoustic blues|delta blues|chicago blues|country blues|contemporary blues|blues rock|soul blues|piedmont blues|texas blues|jump blues",
-"folk":"folk|folk music|traditional folk|traditional folk music|contemporary folk|folk rock|indie folk|folk pop|folk metal|freak folk|psychedelic folk|celtic folk|acoustic folk",
+"folk":"folk|folk music|traditional folk|traditional folk music|contemporary folk|folk rock|indie folk|folk pop|folk metal|freak folk|psychedelic folk|celtic folk|acoustic folk|neofolk",
 "country":"country|country music|traditional country|outlaw country|alternative country|alt country|country rock|country pop|honky tonk|western swing|bluegrass",
 "soul":"soul|soul music|neo soul|deep soul|southern soul|northern soul|psychedelic soul|modern soul|soul blues|rhythm and blues|r&b|contemporary r&b|gospel soul",
 "funk":"funk|funk music|jazz funk|funk rock|psychedelic funk|deep funk|p funk|boogie funk",
@@ -28,6 +28,11 @@ FAMILIES.update({
     "electronic": "electronic|electronic music|electronica|electropop|synth pop|dubstep|techno|house music|ambient music|hyperpop|dutch house|big room house|deep house|electro house|electronic dance music|future bass|progressive house",
     "americana": "americana|americana music|alt country|alternative country",
     "hip_hop": "hip hop|hip hop music|rap|rap music|alternative hip hop|pop rap|uk rap",
+    # Keep broad classifications distinct rather than inferring a parent
+    # genre for styles whose instrumentation or lineage varies widely.
+    "experimental": "experimental|experimental music",
+    "emo": "emo|emo music",
+    "dance": "dance|dance music",
 })
 STYLE_MAP={}
 for family, styles in FAMILIES.items():

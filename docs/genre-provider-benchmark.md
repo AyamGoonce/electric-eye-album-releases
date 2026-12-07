@@ -11,7 +11,7 @@ provider was scraped or enabled.
 | Apple Music API | [Apple requires a developer token and Developer Program membership](https://developer.apple.com/documentation/AppleMusicAPI/generating-developer-tokens). | Not activated or purchased; separate from keyless iTunes Search. |
 | Discogs | [API terms](https://support.discogs.com/hc/en-us/articles/360009334593-API-Terms-of-Use) list selected CC0 fields, not explicit genre/style fields, and impose display attribution, freshness and use restrictions. | No genre reuse assumed and no API queries made; the current hidden-provenance public contract conflicts with required nearby attribution. |
 | Bandcamp | [API registration](https://bandcamp.com/developer) requires contact and approval. Artist tags do not establish permission for automated harvesting. | Deferred; no unapproved scraping. |
-| Last.fm | [API terms](https://www.last.fm/api/tos) direct commercial users to request permission. | Deferred; no commercial API access assumed. |
+| Last.fm | Explicitly excluded by owner decision. | Do not use for discovery, enrichment or corroboration; do not pursue access or permission. |
 | Electric Eye | Owner-authored reviewed overrides are distinct from third-party tags. | Existing identifier-confirmed snapshot sample contained ten matches but no independently reviewed override genres; previous MusicBrainz-tag-derived items were excluded. |
 | Discovery registry | Static review of all 138 configurations: 59 RSS adapters, one each for ECM, Numero Group, ListenBrainz and HeavyMusicGuide, and 75 without adapters. See `source-audit.md` and the [retention matrix](retention-permission-matrix.md). | ECM's adapter preserves explicit catalogue `jazz` categories as album evidence; HeavyMusicGuide's calendar preserves explicit categories; ListenBrainz retains tag hints; Numero and RSS currently have no source-native genre extractor. The snapshot contained 59 HeavyMusicGuide structured-genre observations and 31 ListenBrainz tag hints, neither cleared for public reuse. Source-level registry genres remain provisional hints, not precise classifications. Artist-page and full source-specific rights audits remain incomplete. |
 
@@ -43,10 +43,6 @@ zero-cost authorized API for public artist/label genre tags and release data,
 and may we cache and publicly display derived labels? Please specify access,
 attribution and retention terms."
 
-For Last.fm, contact partners@last.fm before commercial use: "May our
-advertising-supported release calendar use artist tags for attributed genre
-classification, cache derived classifications, and display them commercially?
-Please advise rate limits and conditions." A key alone is not permission.
 For Discogs, ask whether genres/styles are reusable in this precise workflow,
 whether a public Apple-linked calendar is allowed, and whether an exception to
 nearby attribution and six-hour freshness is available; otherwise do not

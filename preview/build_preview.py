@@ -91,8 +91,13 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
     manual_urls = {item.get("source_url") for item in release.get("evidence", [])
                    if item.get("provider") == "Electric Eye Editorial" and item.get("evidence_type") == "manual_editorial"}
     album_genres = set()
-    for item in artist_styles(ids, wikidata_cache):
-        genres.update(STYLE_MAP.get(normalize_genre(item["label"]), set()))
+    manual_genre_lock = any(item.get("provider") == "Electric Eye Editorial" and
+                            item.get("evidence_type") == "manual_editorial" and
+                            "genres" in item.get("manual_protected_fields", [])
+                            for item in release.get("evidence", []))
+    if not manual_genre_lock:
+        for item in artist_styles(ids, wikidata_cache):
+            genres.update(STYLE_MAP.get(normalize_genre(item["label"]), set()))
     for item in release.get("genre_classifications", []):
         if (item.get("scope") == "album" and item.get("status") == "confirmed" and
                 item.get("source_url") in manual_urls):

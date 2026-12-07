@@ -30,6 +30,15 @@ class WikidataGenreTests(unittest.TestCase):
         self.assertEqual(data[self.mbid]["status"], "ambiguous")
         self.assertEqual(public_metadata(self.release, wikidata_cache={"artists": data})["genres"], [])
 
+    def test_entity_claimed_by_two_artists_is_not_published(self):
+        entry = {"status": "matched", "entity": "https://www.wikidata.org/entity/Q123", "labels": ["jazz"]}
+        cache = {"artists": {self.mbid: entry, "22222222-2222-4222-8222-222222222222": dict(entry)}}
+        self.assertEqual(public_metadata(self.release, wikidata_cache=cache)["genres"], [])
+
+    def test_new_styles_preserve_specificity_without_inferred_parents(self):
+        cache = {"artists": {self.mbid: {"status": "matched", "entity": "https://www.wikidata.org/entity/Q123", "labels": ["neofolk", "experimental music", "emo", "dance music"]}}}
+        self.assertEqual(public_metadata(self.release, wikidata_cache=cache)["genres"], ["dance", "emo", "experimental", "folk"])
+
     def test_unmapped_evidence_is_retained_and_old_empty_entries_reassessed(self):
         unknown = dict(self.row, genreLabel={"value": "unmapped experimental style"})
         old = {"schema_version": 1, "artists": {self.mbid: {

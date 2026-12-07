@@ -155,6 +155,15 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
             raise ValueError("Conflicting editorial overrides")
         if manual_overrides:
             reviewed["override"] = next(iter(manual_overrides))
+        genre_locks = [row for row in record["observations"].values()
+                       if row.get("provider") == "Electric Eye Editorial"
+                       and row.get("evidence_type") == "manual_editorial"
+                       and "genres" in row.get("manual_protected_fields", [])]
+        if genre_locks:
+            genre_sets = {tuple(sorted(item["label"].strip().casefold()
+                                      for item in _source_style_evidence(row))) for row in genre_locks}
+            if len(genre_sets) != 1:
+                raise ValueError("Conflicting protected manual genres")
         styles = deepcopy(reviewed.get("styles") or [])
         styles.extend(styles_for(record, genre_cache))
         from engine.wikidata_evidence import artist_styles
@@ -190,6 +199,13 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
                     "audited": False,
                     "source_url": observation["source_url"],
                 })
+        if genre_locks:
+            # Keep all underlying observations and caches intact. Only the
+            # editorially selected view is replaced; an empty list is an
+            # intentional lock to blank and removing the lock restores it.
+            styles = []
+            for row in genre_locks:
+                styles.extend(_source_style_evidence(row))
         candidate = deepcopy(record["identity"])
         if reviewed.get("override"):
             candidate["override"] = reviewed["override"]
@@ -203,18 +219,20 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
                             "status": ("strongly_supported" if item["source_url"].startswith(("https://musicbrainz.org/", "https://www.wikidata.org/entity/")) else "confirmed"),
                             "source_url": item["source_url"]}
                            for item in styles if item.get("scope") in {"album", "artist"} and item.get("audited") is True]
-        if electric_eye and electric_eye["match_status"] == "provisional_name":
+        if not genre_locks and electric_eye and electric_eye["match_status"] == "provisional_name":
             classifications.extend({"label": item["label"], "scope": "artist", "status": "provisional", "source_url": item["source_url"]} for item in electric_eye["evidence"])
         # Attribution/share-alike handling is not yet available in the public
         # projection. Preserve Wikipedia as provisional research only, never
         # promote it into publishable genre buckets automatically.
         from engine.wikipedia_genre import artist_evidence as wikipedia_evidence
-        classifications.extend({"label": item["label"], "scope": "artist", "status": "provisional", "source_url": item["source_url"]}
-                               for item in wikipedia_evidence(artist_ids, wikidata_cache))
+        if not genre_locks:
+            classifications.extend({"label": item["label"], "scope": "artist", "status": "provisional", "source_url": item["source_url"]}
+                                   for item in wikipedia_evidence(artist_ids, wikidata_cache))
         from engine.itunes_genre import artist_evidence as itunes_evidence
-        classifications.extend(itunes_evidence(artist_ids, apple_cache, wikidata_cache))
+        if not genre_locks:
+            classifications.extend(itunes_evidence(artist_ids, apple_cache, wikidata_cache))
         for observation in record["observations"].values():
-            if observation.get("genre_hint_scope") == "album":
+            if not genre_locks and observation.get("genre_hint_scope") == "album":
                 classifications.extend({"label": label, "scope": "album", "status": "provisional", "source_url": observation.get("genre_hint_source_url") or observation["source_url"]} for label in observation.get("genre_hints") or [])
         record["enrichment"] = {
             "verification": assessed["verification"],

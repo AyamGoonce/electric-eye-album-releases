@@ -60,6 +60,8 @@ def _release(record, source_runs):
                 row["last_seen"] == (source_runs.get(row["provider"]) or {}).get(
                     "observed_at")),
         })
+        if row.get("provider") == "Electric Eye Editorial" and row.get("evidence_type") == "manual_editorial":
+            observations[-1]["manual_protected_fields"] = deepcopy(row.get("manual_protected_fields", ["artist", "release_type", "title"]))
     enrichment = deepcopy(record.get("enrichment") or {})
     assessment = deepcopy(record.get("editorial_assessment") or {
         "status": "unassessed",

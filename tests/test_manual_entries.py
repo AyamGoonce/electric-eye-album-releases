@@ -88,6 +88,28 @@ class ManualEntryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "protected fields"):
             upsert(empty_state(), entry, self.now)
 
+    def test_genre_lock_preserves_sources_and_releases_to_automatic_evidence(self):
+        entry = {"schema_version": 1, "artist": "Small Band", "title": "Album", "date": "2027-01-15", "genres": ["folk"], "protected_fields": ["genres"]}
+        state, manual_id, _ = upsert(empty_state(), entry, self.now)
+        row = {"provider": "Source", "source": "Source", "source_id": "new", "artist": "Small Band", "title": "Album", "release_type": "album", "date": "2027-01-15", "date_precision": "day", "territory": "worldwide", "source_url": "https://example.org/a", "observed_at": self.now, "evidence_type": "open_metadata", "verification": "candidate", "release_group_id": "11111111-1111-4111-8111-111111111111", "genre_evidence": [{"label": "jazz", "scope": "album", "audited": True, "source_url": "https://example.org/a"}]}
+        state = reconcile_all(state, {"Source": {"status": "complete", "rows": [row]}}, "2026-12-08T12:00:00+01:00")["state"]
+        queue_id, item = next((k, v) for k, v in state["research_queue"].items() if v["reason"] == "possible_authoritative_match")
+        target = item["details"]["target_record_id"]
+        resolution = {"schema_version": 1, "resolutions": {queue_id: {"status": "resolved", "resolution": {"type": "authoritative_identity_merge", "record_id": target, "reviewed_at": "2026-12-08T13:00:00+01:00"}}}}
+        state = apply_resolutions(state, resolution)
+        record = enrich_state(state, [], policy=DEFAULT_POLICY)["records"][target]
+        self.assertEqual(record["enrichment"]["genres"], ["folk"])
+        projected = next(row for row in build_export(enrich_state(state, [], policy=DEFAULT_POLICY), generated_at=self.now)["releases"] if row["id"] == target)
+        with patch("preview.build_preview.artist_styles", return_value=[{"label": "jazz"}]):
+            self.assertEqual(public_metadata(projected)["genres"], ["folk"])
+        self.assertEqual(record["observations"][next(k for k, v in record["observations"].items() if v["provider"] == "Source")]["genre_evidence"][0]["label"], "jazz")
+        entry.update(id=manual_id, genres=[], protected_fields=["genres"])
+        state, _, _ = upsert(state, entry, "2026-12-09T12:00:00+01:00")
+        self.assertEqual(enrich_state(state, [], policy=DEFAULT_POLICY)["records"][target]["enrichment"]["genres"], [])
+        entry["protected_fields"] = []
+        state, _, _ = upsert(state, entry, "2026-12-10T12:00:00+01:00")
+        self.assertEqual(enrich_state(state, [], policy=DEFAULT_POLICY)["records"][target]["enrichment"]["genres"], ["jazz"])
+
     def test_manual_metadata_and_real_projection_without_external_id(self):
         entry = {"schema_version": 1, "artist": "Small Band", "title": "Unheard", "date": "2099-01-01",
                  "genres": ["jazz"], "source_url": "https://label.example/release",

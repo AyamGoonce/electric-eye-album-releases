@@ -63,7 +63,7 @@ def upsert(state, entry, observed_at):
         raise ValueError("Manual releases require a day-precision date")
     row["manual_override"] = override
     protected = entry.get("protected_fields", ["artist", "title", "release_type"])
-    if (not isinstance(protected, list) or any(not isinstance(x, str) or x not in {"artist", "title", "release_type"} for x in protected)
+    if (not isinstance(protected, list) or any(not isinstance(x, str) or x not in {"artist", "title", "release_type", "genres"} for x in protected)
             or len(protected) != len(set(protected))):
         raise ValueError("Invalid protected fields")
     row["manual_protected_fields"] = sorted(protected)

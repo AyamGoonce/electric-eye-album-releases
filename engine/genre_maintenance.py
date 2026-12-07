@@ -142,6 +142,8 @@ def main():
     parser.add_argument("--cache", required=True)
     parser.add_argument("--eligible-preview")
     parser.add_argument("--budget", type=int, default=20)
+    parser.add_argument("--wikipedia-budget", type=int, default=0,
+                        help="optional research-only Wikipedia artist budget (0 disables)")
     args = parser.parse_args()
     export = validate_export(json.loads(Path(args.export).read_text()))
     if args.eligible_preview:
@@ -159,6 +161,10 @@ def main():
     path = Path(args.cache)
     cache = json.loads(path.read_text()) if path.exists() else {"schema_version": 1, "artists": {}}
     updated, report = maintain([row for row in export["releases"] if row["id"] in eligible], cache, budget=args.budget)
+    if args.wikipedia_budget:
+        from engine.wikipedia_genre import refresh as wikipedia_refresh
+        updated, report["wikipedia"] = wikipedia_refresh(
+            [row for row in export["releases"] if row["id"] in eligible], updated, budget=args.wikipedia_budget)
     _atomic_json(path, updated)
     print(json.dumps(report, sort_keys=True))
 

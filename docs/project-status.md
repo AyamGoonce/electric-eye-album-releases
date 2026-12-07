@@ -1,5 +1,30 @@
 # Project status
 
+## Independent Wikipedia genre research (2026-12-07)
+
+A bounded, grouped Wikipedia infobox provider now uses previously verified
+MusicBrainz-to-Wikidata identities and exact Wikidata sitelinks, reads only
+explicit linked genres from musical-artist infoboxes, and caches mapped labels,
+article revision, CC BY-SA provenance and provider-specific retry state. It
+never fetches by name alone. Eight currently unresolved preview artists were
+benchmarked in two requests: three had English articles and two yielded mapped
+styles (Heilung and Patty Gurdy); six yielded no mapped result. This is a small,
+nonrepresentative sample, not a population-wide coverage estimate. Upstream
+independence is not assumed. The eight-artist result, including both resolved
+entries and six negative outcomes, is persisted in an owner-only local research
+cache and has not been incorporated into a production runtime. Failed requests
+retain previous evidence and are retried after one hour; unresolved results
+after 30 days and resolved after 90.
+
+`genre_maintenance --wikipedia-budget N` persists this separate artist-level
+research and automatically carries it forward to future matching releases as
+provisional classifications. Public projection still excludes it: Wikimedia
+attribution and applicable share-alike requirements are not implemented in the
+public presentation. The shadow runtime budget defaults to zero via Actions
+variable `EE_WIKIPEDIA_RESEARCH_BUDGET`; enabling it requires separate
+Wikipedia cache retention approval (`cache/wikidata-genre-cache.json#wikipedia`).
+No live preview was refreshed and no change in public genre coverage is claimed.
+
 ## Authorized history rewrite rehearsal (2026-12-07)
 
 The requested targeted history cleanup was rehearsed locally, not pushed.

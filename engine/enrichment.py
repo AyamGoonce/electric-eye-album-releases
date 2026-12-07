@@ -205,6 +205,12 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
                            for item in styles if item.get("scope") in {"album", "artist"} and item.get("audited") is True]
         if electric_eye and electric_eye["match_status"] == "provisional_name":
             classifications.extend({"label": item["label"], "scope": "artist", "status": "provisional", "source_url": item["source_url"]} for item in electric_eye["evidence"])
+        # Attribution/share-alike handling is not yet available in the public
+        # projection. Preserve Wikipedia as provisional research only, never
+        # promote it into publishable genre buckets automatically.
+        from engine.wikipedia_genre import artist_evidence as wikipedia_evidence
+        classifications.extend({"label": item["label"], "scope": "artist", "status": "provisional", "source_url": item["source_url"]}
+                               for item in wikipedia_evidence(artist_ids, wikidata_cache))
         for observation in record["observations"].values():
             if observation.get("genre_hint_scope") == "album":
                 classifications.extend({"label": label, "scope": "album", "status": "provisional", "source_url": observation.get("genre_hint_source_url") or observation["source_url"]} for label in observation.get("genre_hints") or [])

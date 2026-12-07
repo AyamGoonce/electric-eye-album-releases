@@ -57,6 +57,8 @@ jobs:
           python -m engine.shadow_all
           python -m engine.backend --shadow shadow-all.json --checkpoint-root restored-state/checkpoint --mode retained --genre-cache restored-state/cache/genre-cache.json --metadata-cache restored-state/cache/release-metadata-cache.json --electric-eye-cache restored-state/cache/electric-eye-cache.json
       - name: Process a small bounded enrichment batch
+        env:
+          EE_WIKIPEDIA_RESEARCH_BUDGET: ${{ vars.EE_WIKIPEDIA_RESEARCH_BUDGET || '0' }}
         run: |
           if [ ! -f restored-state/cache/apple-cache.json ]; then cp preview/apple-cache.json restored-state/cache/apple-cache.json; fi
           if [ ! -f restored-state/cache/wikidata-genre-cache.json ]; then cp preview/wikidata-genre-cache.json restored-state/cache/wikidata-genre-cache.json; fi
@@ -65,7 +67,7 @@ jobs:
           python -m engine.merge_evidence_cache electric-eye --base restored-state/cache/electric-eye-cache.json --incoming data/electric_eye_cache.json
           python -m engine.manual_lookup --checkpoint-root restored-state/checkpoint --budget 3
           generation="$(tr -d '\n' < restored-state/checkpoint/CURRENT)"
-          python -m engine.genre_maintenance --export "restored-state/checkpoint/$generation/export.json" --cache restored-state/cache/wikidata-genre-cache.json --budget 20
+          python -m engine.genre_maintenance --export "restored-state/checkpoint/$generation/export.json" --cache restored-state/cache/wikidata-genre-cache.json --budget 20 --wikipedia-budget "$EE_WIKIPEDIA_RESEARCH_BUDGET"
       - name: Rebuild without discovery
         run: >-
           python -m engine.reenrich --checkpoint-root restored-state/checkpoint

@@ -74,6 +74,27 @@ def validate_wikidata_cache(value):
     if "maintenance" in value:
         from engine.genre_maintenance import validate_queue
         validate_queue(value["maintenance"])
+    if "wikipedia" in value:
+        from urllib.parse import urlsplit, parse_qs
+        entries = value["wikipedia"]
+        if not isinstance(entries, dict):
+            raise ValueError("Invalid Wikipedia cache")
+        for identifier, item in entries.items():
+            try:
+                if str(UUID(identifier)) != identifier or not isinstance(item, dict): raise ValueError
+                if set(item) - {"entity", "checked_at", "license", "status", "labels", "source_url", "last_error_at"} or not {"entity", "checked_at", "license", "status", "labels", "source_url"}.issubset(item): raise ValueError
+                if not re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", item["entity"]): raise ValueError
+                if item["license"] != "CC BY-SA 4.0" or item["status"] not in {"resolved", "unresolved", "no_article", "error"}: raise ValueError
+                if not isinstance(item["labels"], list) or any(not isinstance(x, str) or not x.strip() for x in item["labels"]): raise ValueError
+                if (item["status"] == "resolved") != bool(item["labels"]): raise ValueError
+                _time(item["checked_at"])
+                if item.get("last_error_at") is not None: _time(item["last_error_at"])
+                if item["status"] in {"resolved", "unresolved"}:
+                    u = urlsplit(item["source_url"]); q = parse_qs(u.query)
+                    if u.scheme != "https" or u.netloc != "en.wikipedia.org" or u.path != "/w/index.php" or set(q) != {"title", "oldid"} or len(q["title"]) != 1 or len(q["oldid"]) != 1 or not q["oldid"][0].isdigit(): raise ValueError
+                elif item["source_url"] is not None: raise ValueError
+            except (TypeError, ValueError, KeyError, AttributeError) as exc:
+                raise ValueError("Invalid Wikipedia cache entry") from exc
     return value
 
 

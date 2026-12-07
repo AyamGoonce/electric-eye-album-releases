@@ -45,7 +45,7 @@ def merge(base, incoming, kind):
         raise ValueError("Unknown evidence cache")
     validator(base)
     validator(incoming)
-    extra = {"maintenance"} if kind == "wikidata" else set()
+    extra = {"maintenance", "wikipedia"} if kind == "wikidata" else set()
     if (set(base) | set(incoming)) - ({"schema_version"} | set(collections) | extra):
         raise ValueError("Unknown cache field")
     result = deepcopy(base)
@@ -77,6 +77,20 @@ def merge(base, incoming, kind):
                 target[key] = deepcopy(candidate)
             elif candidate["updated_at"] == old["updated_at"] and candidate != old:
                 raise ValueError("Conflicting genre maintenance entries")
+    if kind == "wikidata" and "wikipedia" in incoming:
+        target = result.setdefault("wikipedia", {})
+        for key, candidate in incoming["wikipedia"].items():
+            old = target.get(key)
+            if old is not None and candidate.get("checked_at") == old.get("checked_at") and {k:v for k,v in candidate.items() if k != "last_error_at"} == {k:v for k,v in old.items() if k != "last_error_at"}:
+                a, b = old.get("last_error_at"), candidate.get("last_error_at")
+                if b and (not a or datetime.fromisoformat(b) > datetime.fromisoformat(a)):
+                    target[key] = deepcopy(candidate)
+                continue
+            if old is None or datetime.fromisoformat(candidate["checked_at"]) > datetime.fromisoformat(old["checked_at"]):
+                if candidate["status"] != "error" or old is None or old["status"] != "resolved":
+                    target[key] = deepcopy(candidate)
+            elif candidate["checked_at"] == old["checked_at"] and candidate != old:
+                raise ValueError("Conflicting Wikipedia cache evidence")
     validator(result)
     return result
 

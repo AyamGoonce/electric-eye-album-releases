@@ -88,7 +88,14 @@ jobs:
           --electric-eye-cache restored-state/cache/electric-eye-cache.json
           --apple-cache restored-state/cache/apple-cache.json
           --wikidata-genre-cache restored-state/cache/wikidata-genre-cache.json
+      - name: Require a currently private repository for raw artifacts
+        id: artifact_privacy
+        if: always()
+        env:
+          EE_ARTIFACT_TOKEN: ${{ github.token }}
+        run: python -c 'import os; from engine.github_state import GitHubState; raise SystemExit(0 if GitHubState(os.environ["GITHUB_REPOSITORY"], os.environ["EE_ARTIFACT_TOKEN"]).private() else "Raw runtime artifacts require a private repository")'
       - uses: actions/upload-artifact@v6
+        if: always() && steps.artifact_privacy.outcome == 'success'
         with:
           name: runtime-state-shadow
           path: runtime-state

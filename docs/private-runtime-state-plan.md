@@ -27,6 +27,19 @@ hosted independent recovery. GitHub does not atomically couple repository
 visibility to asset upload: keep the dedicated repository private and restrict
 who can change its settings throughout every run.
 
+**Existing artifact exposure:** the album repository is public and prior shadow
+workflows uploaded plaintext runtime/discovery artifacts to it. GitHub states
+that [signed-in users with repository read access can download workflow
+artifacts](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts).
+Those historical artifacts may contain material not cleared for public
+redistribution. The shadow workflows now fail closed before any future raw
+artifact upload unless the repository is currently verified private. This
+means their raw artifacts cannot be produced in the public album repository.
+Existing artifacts were not deleted: they include the last remote seed, and
+deletion would sacrifice recovery before a private replacement is established.
+Review exposure and recovery tradeoffs promptly with the owner; do not extend
+their lifetime or create another public plaintext copy.
+
 Before granting retention permission, run `python -m engine.retention_audit
 --bundle-root <runtime-state> --generation <generation>`. It verifies the
 bundle and reports aggregate source coverage, sole-source records and cache

@@ -1,5 +1,18 @@
 # Project status
 
+## Public artifact exposure guard (2026-12-07)
+
+GitHub documents that signed-in users with repository read access can download
+workflow artifacts. Prior shadow artifacts in this public repository contain
+runtime/discovery data with uncleared redistribution rights and may therefore
+have been accessible. Future shadow and template raw-artifact uploads now
+fail closed unless the repository is verified private at upload time. This
+deliberately blocks raw shadow-artifact creation in the public repo; private
+state transport and source-retention review must replace it. Existing
+artifacts were not deleted because they include the last remote seed; review
+the exposure versus recovery tradeoff promptly. This is not a claim that
+anyone accessed them. Local tests include a workflow guard regression.
+
 ## Manual identity lookup (2026-12-07)
 
 The shadow runtime now runs a bounded MusicBrainz core release-group lookup

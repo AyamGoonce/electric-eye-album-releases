@@ -254,7 +254,13 @@ the existing runtime caches. The JSON is a complete replacement record, not a
 patch: `schema_version` is 1; `artist`, `title` and ISO day-precision `date`
 are required. The printed `manual_id` must be included as `id` on revisions.
 Optional fields are `release_type`, `source_url`, `genres` (album styles),
-`override` (`auto`, `include`, `exclude`), `labels`, and `artwork`. Each
+`override` (`auto`, `include`, `exclude`), `protected_fields`, `labels`, and `artwork`.
+`protected_fields` is a list drawn from `artist`, `title`, and `release_type`;
+omitting it protects all three for backward compatibility. A protected value
+survives reviewed merges and later automated observations; conflicting manual
+values fail closed. An empty list releases the locks and restores the latest
+automated values if an automated observation exists. Date, label, artwork and
+genre locks are not yet available. Each
 label accepts `name`, optional `imprint`, `territory`, `catalogue_number`,
 `catalogue_url`, `official_label_url` and `verified` (boolean). A verified
 label requires an explicit evidence URL. Artwork entries contain `url` and
@@ -282,8 +288,8 @@ manual exclusions. `preview/presentation-policy.json` accepts optional
 `groups`, a list of lists of reviewed release IDs, as well as `separate` IDs.
 Groups are reversible presentation-only aliases and require identical visible
 metadata, release type, edition and catalogue numbers; conflicting records
-fail closed. Provider URLs and provider identity verification and protected
-field-level conflict resolution are not yet implemented in this interface. The standard runtime caches supplied
+fail closed. Provider URL and provider identity verification, and conflict
+resolution beyond the identity fields above, are not yet implemented in this interface. The standard runtime caches supplied
 to the command must be the current ones; a guard refuses promotion if unrelated
 genres, genre evidence, labels, artwork, Apple data or artist links disappear.
 

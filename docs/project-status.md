@@ -1,5 +1,19 @@
 # Project status
 
+## Artifact exposure and current seed deadline (2026-12-07)
+
+GitHub API reports the current runtime-state-shadow artifact from run
+47673973631 is unexpired and expires 2026-12-09 16:35:52 UTC. Because the
+repository is public, GitHub's documented artifact access means signed-in
+readers may be able to download it. It contains source evidence not cleared
+for public redistribution. No access by anyone is asserted. It was not
+deleted because it is the current remote seed; review deletion versus
+recovery immediately. All future raw shadow artifact uploads now fail closed
+unless their repository is currently private. Hosted validation runs
+47809982319 and 47809982281 passed; full local suite: 279 tests. The private
+rehearsal and preview remain dependent on the expiring historical seed until
+private retention permission and credentials are established.
+
 ## Public artifact exposure guard (2026-12-07)
 
 GitHub documents that signed-in users with repository read access can download

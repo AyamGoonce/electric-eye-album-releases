@@ -22,6 +22,17 @@ and is not a production seed. Cache sanitization, manual-decision preservation,
 historical checkpoint filtering, a safe bootstrap and real rights review remain
 outstanding. The live preview was not refreshed.
 
+Follow-up: `python -m engine.state_sanitize` can build a new local bundle from
+a verified single generation and a local JSON source-to-`fields`/`basis`
+attestation. It creates a fresh checkpoint, resets all auxiliary caches, refuses
+output inside a Git repository, verifies the resulting bundle and reports loss
+counts; no old checkpoints are copied. A synthetic owner-authored manual
+override and genre survive when their fields are explicitly permitted. Tests
+restore and locally publish the sanitized synthetic bundle. Cache-level
+retention, reviewed identities after manual merges, operational private bootstrap,
+and source-specific rights evidence remain unfinished; this command must not be
+interpreted as approval to upload or publish the result.
+
 ## Exposure remediation (2026-12-07)
 
 The owner-authorized removal of raw public Actions artifacts is complete;

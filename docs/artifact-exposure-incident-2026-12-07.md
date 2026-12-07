@@ -70,7 +70,7 @@ classified records with verified indexed links affected by the removed
 Electric Eye evidence. This does not independently audit every historical
 preview or all other source provenance.
 
-If the owner separately authorizes history cleanup: freeze writers and preserve
+For the owner-authorized history cleanup: freeze writers and preserve
 an independently verified private backup only where retention is permitted;
 identify the exact offending blob versions and review affected refs; rehearse a
 targeted rewrite in an isolated clone; verify surviving code, tests, preview
@@ -78,7 +78,7 @@ assets and pointers; coordinate replacement of both branch refs and existing
 clones; then follow GitHub's sensitive-data-removal process for server-side
 cached references and pull-request refs. Existing commit IDs and downstream
 clones change, and normal garbage collection does not immediately purge remote
-objects. Do not execute this procedure or force-push without explicit approval.
+objects. Do not force-push until the documented recovery and review gaps are resolved.
 
 Before deletion, generation
 `6ec83a02a02872ac70c246629436c7bb52d9a8d01f4148d0d7226e6fe6a64807`

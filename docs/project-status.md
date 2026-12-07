@@ -1,5 +1,27 @@
 # Project status
 
+## Authorized history rewrite rehearsal (2026-12-07)
+
+The requested targeted history cleanup was rehearsed locally, not pushed.
+Rewritten `920be8e` maps to `01f7cc73c256d9945e3d9ec1e79bb737f604841e` in
+the isolated clone. All 269 commit subjects and unrelated historical trees
+were retained, the branch-tip trees match exactly, identified reachable cache
+blobs were clean, `git fsck` and 292 tests passed. Remote branch/tag/PR-ref
+inventory found two branches and no tags or PR refs. An independently
+recoverable, rights-permitted pre-rewrite history backup is not established;
+the shared rehearsal clone is not one. Other historical data also remains
+unreviewed. No force-push was made.
+
+## ListenBrainz date provenance finding (2026-12-07)
+
+The upstream sitewide fresh-release SQL draws artist/release identities from
+MusicBrainz tables, tags from `release_tag`, and its displayed first-release
+date from `release_group_meta`. MusicBrainz lists the latter in the derived
+dump, so CC0 core-data permission must not automatically be assumed for this
+date. The 430 ListenBrainz-only records cannot be promoted merely by stripping
+genre hints: their dates need independently permitted core evidence or a
+reviewed license decision. See the retention matrix for primary-source links.
+
 ## Manual identity corrections and source evidence (2026-12-07)
 
 Manual entry accepts `protected_fields` for artist, title and release type.

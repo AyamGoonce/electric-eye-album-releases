@@ -33,6 +33,20 @@ remain in public Git history; ordinary forward commits cannot remove that
 exposure. History rewriting and the downstream consequences require a separate
 owner decision. Other tracked caches and historical logs need rights review.
 
+On 2026-12-07 the owner authorized targeted rewriting. An isolated shared-clone
+rehearsal rewrote both branches from `920be8e` to
+`01f7cc73c256d9945e3d9ec1e79bb737f604841e`: all 269 commits and subjects
+were retained, each corresponding historical tree differed only in
+`data/genre_cache.json` or `data/electric_eye_cache.json`, the tip trees were
+byte-identical, 11 reachable cache blobs had no flagged tag data, `git fsck`
+passed, and the 292-test suite passed on the rewritten tip. At the audit the
+remote had two branches, no tags and no pull-request refs. This is a local
+rehearsal only: no remote refs were rewritten. A durable, rights-permitted
+recovery copy of the pre-rewrite history has not been established, and other
+historical material remains unreviewed. The local shared clone depends on the
+original object store and is not an independent backup. Do not treat it as
+recovery or force-push until these gaps are resolved.
+
 History inventory: `data/genre_cache.json` has three reachable Git blobs: the
 current empty blob and two earlier blobs with 51 artist/61 release-group and
 39 artist/56 release-group entries respectively; each earlier blob has three

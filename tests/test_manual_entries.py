@@ -66,10 +66,22 @@ class ManualEntryTests(unittest.TestCase):
         row["title"] = "Album: Source Update"
         state = reconcile_all(state, {"Source": {"status": "complete", "rows": [row]}}, "2026-12-10T12:00:00+01:00")["state"]
         self.assertEqual(state["records"][target]["identity"]["title"], "Album: Corrected")
+        from engine.checkpoint import create_checkpoint, load_current
+        enriched = enrich_state(state, [], policy=DEFAULT_POLICY)
+        exported = build_export(enriched, generated_at="2026-12-10T12:00:00+01:00")
+        self.assertEqual(next(r for r in exported["releases"] if r["id"] == target)["title"], "Album: Corrected")
+        with tempfile.TemporaryDirectory() as root:
+            from engine.publication import publish, current
+            create_checkpoint(root, enriched, exported)
+            publish(root, Path(root) / "publication")
+            self.assertEqual(next(r for r in current(Path(root) / "publication")["export"]["releases"] if r["id"] == target)["title"], "Album: Corrected")
+            state = load_current(root)["state"]
         entry["protected_fields"] = []
         state, _, _ = upsert(state, entry, "2026-12-11T12:00:00+01:00")
         self.assertEqual(state["records"][target]["identity"]["title"], "Album: Source Update")
         self.assertEqual(state["record_redirects"][manual_rid], target)
+        state = reconcile_all(state, {}, "2027-01-16T12:00:00+01:00")["state"]
+        self.assertEqual(state["records"][target]["status"], "past")
 
     def test_invalid_protected_fields_rejected(self):
         entry = {"schema_version": 1, "artist": "Band", "title": "Album", "date": "2027-01-01", "protected_fields": ["date"]}

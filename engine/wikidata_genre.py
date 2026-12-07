@@ -11,6 +11,7 @@ from uuid import UUID
 from engine.genres import STYLE_MAP, normalize
 from engine.metadata_refresh import USER_AGENT, _atomic_json
 from engine.genre_cache import VARIOUS_ARTISTS
+from engine.wikidata_evidence import style_label
 
 
 def parse(payload, identifiers):
@@ -89,8 +90,8 @@ def refresh(releases, cache, *, batch_size=5, now=None, fetch=None):
     result = {**cache, "artists": dict(cache["artists"])}
     for identifier, entry in parsed.items():
         result["artists"][identifier] = {**entry, "checked_at": now.isoformat()}
-    return result, {"requested_artists": len(jobs), "matched_genres": sum(any(normalize(label) in STYLE_MAP for label in entry["labels"]) for entry in parsed.values()),
-                    "unmapped_styles": sorted({label for entry in parsed.values() for label in entry["labels"] if normalize(label) not in STYLE_MAP})}
+    return result, {"requested_artists": len(jobs), "matched_genres": sum(any(normalize(style_label(label)) in STYLE_MAP for label in entry["labels"]) for entry in parsed.values()),
+                    "unmapped_styles": sorted({label for entry in parsed.values() for label in entry["labels"] if normalize(style_label(label)) not in STYLE_MAP})}
 
 
 def main():

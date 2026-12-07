@@ -6,6 +6,7 @@ from pathlib import Path
 
 from engine.genre_cache import VARIOUS_ARTISTS
 from engine.genres import STYLE_MAP, normalize
+from engine.wikidata_evidence import style_label
 
 
 def diagnose(releases, cache):
@@ -26,9 +27,9 @@ def diagnose(releases, cache):
             category = entry.get("status") if entry.get("status") in {"not_found", "ambiguous"} else "invalid_cache"
         else:
             labels = entry.get("labels") or []
-            unknown = {label for label in labels if isinstance(label, str) and normalize(label) not in STYLE_MAP}
+            unknown = {label for label in labels if isinstance(label, str) and normalize(style_label(label)) not in STYLE_MAP}
             unmapped.update(unknown)
-            if any(isinstance(label, str) and normalize(label) in STYLE_MAP for label in labels):
+            if any(isinstance(label, str) and normalize(style_label(label)) in STYLE_MAP for label in labels):
                 category = "mapped"
             elif unknown:
                 category = "unmapped_only"

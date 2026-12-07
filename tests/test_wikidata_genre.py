@@ -65,3 +65,9 @@ class WikidataGenreTests(unittest.TestCase):
         cache = {"artists": {self.mbid: {"status": "matched", "entity": "https://www.wikidata.org/entity/Q123",
                                          "labels": ["traditional folk music", "hyperpop"]}}}
         self.assertEqual(public_metadata(self.release, wikidata_cache=cache)["genres"], ["electronic", "folk", "pop"])
+
+    def test_wikidata_concept_id_is_resolved_without_treating_other_ids_as_genres(self):
+        cache = {"artists": {self.mbid: {"status": "matched", "entity": "https://www.wikidata.org/entity/Q123", "labels": ["Q3071", "Q999999"]}}}
+        self.assertEqual(public_metadata(self.release, wikidata_cache=cache)["genres"], ["punk"])
+        report = diagnose([self.release], cache)
+        self.assertEqual(report["unmapped_styles"], {"Q999999": 1})

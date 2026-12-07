@@ -10,6 +10,7 @@ from engine.genre_cache import VARIOUS_ARTISTS
 from engine.genres import STYLE_MAP, normalize
 from engine.metadata_refresh import _atomic_json
 from engine.wikidata_genre import refresh
+from engine.wikidata_evidence import style_label
 
 
 def maintain(releases, cache, *, budget=20, now=None, fetch=None):
@@ -45,13 +46,17 @@ def maintain(releases, cache, *, budget=20, now=None, fetch=None):
                     checked = datetime.fromisoformat(cached["checked_at"])
                     if checked.tzinfo is None or checked > now:
                         raise ValueError
-                    initial["state"] = "resolved" if cached.get("status") == "matched" and any(normalize(x) in STYLE_MAP for x in cached.get("labels", [])) else "unresolved"
+                    initial["state"] = "resolved" if cached.get("status") == "matched" and any(normalize(style_label(x)) in STYLE_MAP for x in cached.get("labels", [])) else "unresolved"
                     initial["checked_at"] = checked.isoformat()
                     initial["due_at"] = (checked + timedelta(days=30)).isoformat()
                 except (KeyError, ValueError, TypeError):
                     pass
             jobs[identifier] = initial
         entry = jobs[identifier]
+        cached = result.get("artists", {}).get(identifier, {})
+        if (entry["state"] == "unresolved" and cached.get("status") == "matched" and
+                any(normalize(style_label(x)) in STYLE_MAP for x in cached.get("labels", []))):
+            entry.update(state="resolved", updated_at=now.isoformat())
         earliest = min(dates, default="9999-12-31")
         if entry.get("release_date") != earliest:
             entry["release_date"] = earliest
@@ -84,7 +89,7 @@ def maintain(releases, cache, *, budget=20, now=None, fetch=None):
         for identifier in selected:
             artist = result["artists"].get(identifier, {})
             labels = artist.get("labels") or []
-            state = "resolved" if artist.get("status") == "matched" and any(normalize(x) in STYLE_MAP for x in labels) else "unresolved"
+            state = "resolved" if artist.get("status") == "matched" and any(normalize(style_label(x)) in STYLE_MAP for x in labels) else "unresolved"
             jobs[identifier].update(state=state, checked_at=now.isoformat(), attempts=0,
                                     updated_at=now.isoformat(), due_at=(now + timedelta(days=30)).isoformat())
         requested = report["requested_artists"]

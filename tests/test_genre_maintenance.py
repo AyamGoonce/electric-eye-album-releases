@@ -41,3 +41,11 @@ class GenreMaintenanceTests(unittest.TestCase):
         merged = merge(self.cache, cache, "wikidata")
         self.assertEqual(merged["maintenance"], cache["maintenance"])
         validate_wikidata_cache(merged)
+
+    def test_existing_unresolved_is_reclassified_offline_after_taxonomy_update(self):
+        identifier = self.ids[0]
+        cache = {"schema_version": 1, "artists": {identifier: {"status": "matched", "entity": "https://www.wikidata.org/entity/Q10", "labels": ["Q3071"], "checked_at": self.now.isoformat()}},
+                 "maintenance": {"schema_version": 1, "artists": {identifier: {"state": "unresolved", "attempts": 0, "updated_at": self.now.isoformat(), "due_at": (self.now + timedelta(days=10)).isoformat(), "release_date": "2027-03-01"}}}}
+        updated, report = maintain([self.rows[0]], cache, now=self.now + timedelta(days=1), fetch=lambda _: self.fail("must stay offline"))
+        self.assertEqual(updated["maintenance"]["artists"][identifier]["state"], "resolved")
+        self.assertEqual(report["requested"], 0)

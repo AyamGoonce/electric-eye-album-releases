@@ -1,0 +1,22 @@
+# Runtime field retention evidence (2026-12-07)
+
+This matrix is evidence for review, not legal advice or a blanket authorization.
+The sanitizer requires source/field-specific attestations; unknown or mixed
+provenance must be excluded. Public redistribution and private retention are
+separate decisions. A verified identity does not establish a genre's license.
+
+| Data | Evidence | Current handling |
+| --- | --- | --- |
+| MusicBrainz core artist, release and release-group facts | [MusicBrainz core data is CC0](https://musicbrainz.org/doc/About/Data_License). | Potentially retain only fields demonstrably originating in core tables, after checking source and transformation. |
+| MusicBrainz artist/release genre associations and tags | [Genre associations use supplementary user tags](https://musicbrainz.org/doc/MusicBrainz_Database/Download); [supplementary data is CC BY-NC-SA](https://musicbrainz.org/doc/About/Data_License). | Exclude for this commercially oriented project; do not treat identifiers or the CC0 genre vocabulary as permission for associations. |
+| ListenBrainz fresh-release observations | [Service terms](https://listenbrainz.org/terms-of-service/) identify user listen data and text as CC0, but do not by themselves establish the origin or license of every field in a fresh-release response. | Review each core field against provenance; strip genre hints and unproven fields. Do not blanket-approve the provider. |
+| HeavyMusicGuide structured evidence, headlines and source fields | No verified retention or redistribution grant identified in the project evidence. | Exclude unless a field-specific permission is established; its 59 sole-source snapshot records may therefore be lost. |
+| Wikidata entity statements | Verify each relevant statement's provenance and the current [Wikidata data access terms](https://www.wikidata.org/wiki/Wikidata:Data_access). | Separately review identifier bindings, statements and caches; do not inherit unreviewed content or descriptions. |
+| Apple search results, artwork and genre | [iTunes Search API terms](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/index.html) provide conditional promotional-use rules; they do not establish unrestricted independent genre-dataset reuse. | Keep established link/artwork presentation constraints; do not introduce independent persistent Apple genre classification without applicable permission. Review cache fields separately. |
+| Electric Eye owner-authored records and reviewed overrides | Owner controls original editorial work; cached third-party evidence may have other rights. | Retain only demonstrably owner-authored fields and independent overrides. Exclude MusicBrainz-tag-derived notes and classifications. |
+| Research queue, source-run logs, derived evidence and prior checkpoints | May incorporate any of the above, including errors and excerpts. | Rebuild from permitted inputs; current sanitizer drops these and all historical checkpoints. Review any future preservation field by field. |
+
+No actual runtime bundle is certified by this document. The previous encrypted
+seed contains mixed material and is not approved for upload. A sanitized bundle
+with empty caches and only owner-approved source fields still needs independent
+provenance review before promotion or preview publication.

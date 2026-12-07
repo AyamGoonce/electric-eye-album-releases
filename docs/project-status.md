@@ -1,5 +1,18 @@
 # Project status
 
+## Manual identity corrections and source evidence (2026-12-07)
+
+Manual entry accepts `protected_fields` for artist, title and release type.
+Protected corrections survive a reviewed merge and subsequent automated
+updates; an empty list restores the latest automated identity when available.
+Conflicting protected values fail closed. Dates, labels, artwork and genre
+field-locking are not yet supported; this is not the complete manual lifecycle.
+Source-specific retention evidence and exclusions are summarized in
+`docs/retention-permission-matrix.md`. An offline snapshot scan found source-
+native structured genre evidence only from HeavyMusicGuide (59 records), with
+unreviewed permission; ListenBrainz supplied 31 tag hints. Neither was used as
+a new public genre source.
+
 ## Private preview recovery path (2026-12-07)
 
 The manual isolated preview workflow now uses verified private-state transport

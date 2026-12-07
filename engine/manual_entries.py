@@ -39,7 +39,7 @@ def _guard_existing_metadata(previous, candidate, edited_id):
 
 def upsert(state, entry, observed_at):
     """Return a new inventory and stable manual ID; no name-only auto-merge."""
-    allowed = {"schema_version", "id", "artist", "title", "date", "release_type", "source_url", "genres", "override", "labels", "artwork"}
+    allowed = {"schema_version", "id", "artist", "title", "date", "release_type", "source_url", "genres", "override", "labels", "artwork", "protected_fields"}
     if not isinstance(entry, dict) or set(entry) - allowed or entry.get("schema_version") != 1:
         raise ValueError("Invalid manual release entry")
     identifier = entry.get("id") or str(uuid4())
@@ -62,6 +62,11 @@ def upsert(state, entry, observed_at):
     if not row["date"]:
         raise ValueError("Manual releases require a day-precision date")
     row["manual_override"] = override
+    protected = entry.get("protected_fields", ["artist", "title", "release_type"])
+    if (not isinstance(protected, list) or any(not isinstance(x, str) or x not in {"artist", "title", "release_type"} for x in protected)
+            or len(protected) != len(set(protected))):
+        raise ValueError("Invalid protected fields")
+    row["manual_protected_fields"] = sorted(protected)
     row["genre_evidence"] = [{"label": x.strip(), "scope": "album", "audited": True, "source_url": source_url} for x in genres]
     labels = entry.get("labels", [])
     if not isinstance(labels, list):
@@ -87,10 +92,6 @@ def upsert(state, entry, observed_at):
     row["artwork"] = deepcopy(artwork)
     updated = reconcile_all(state, {PROVIDER: {"status": "complete", "rows": [row]}}, observed_at)["state"]
     record_id = updated["observation_index"][_observation_id(row)]
-    record = updated["records"][record_id]
-    # Owner-supplied corrections are explicit, not inferred from later sources.
-    for field in ("artist", "title", "release_type"):
-        record["identity"][field] = row[field]
     return updated, identifier, record_id
 
 

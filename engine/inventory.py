@@ -69,6 +69,31 @@ def _identity(row):
     }
 
 
+def _apply_manual_identity(record):
+    """Apply explicit owner field locks; conflicting owner decisions fail closed."""
+    manual = [row for row in record["observations"].values()
+              if row.get("provider") == "Electric Eye Editorial" and row.get("evidence_type") == "manual_editorial"]
+    if not manual:
+        return
+    fields = {"artist", "title", "release_type"}
+    for row in manual:
+        protected = row.get("manual_protected_fields", sorted(fields))
+        if (not isinstance(protected, list) or
+                any(not isinstance(field, str) or field not in fields for field in protected) or
+                len(protected) != len(set(protected))):
+            raise ValueError("Invalid protected manual identity fields")
+    automatic = [row for row in record["observations"].values() if row not in manual]
+    automatic.sort(key=lambda row: (datetime.fromisoformat(row["last_seen"]), row["provider"], row["source_id"]), reverse=True)
+    for field in fields:
+        values = {row[field] for row in manual if field in row.get("manual_protected_fields", sorted(fields))}
+        if len(values) > 1:
+            raise ValueError("Conflicting protected manual identity field: " + field)
+        if values:
+            record["identity"][field] = next(iter(values))
+        elif automatic:
+            record["identity"][field] = automatic[0][field]
+
+
 def _similarity_key(identity):
     return (
         normalize(identity["artist"]),
@@ -182,6 +207,7 @@ def _merge_records(state, old_id, target_id, observed_at):
         [target["last_seen"], old["last_seen"]], max)
     if not target["identity"].get("artist_ids") and old["identity"].get("artist_ids"):
         target["identity"]["artist_ids"] = deepcopy(old["identity"]["artist_ids"])
+    _apply_manual_identity(target)
     del records[old_id]
     redirects = state.setdefault("record_redirects", {})
     for alias, destination in list(redirects.items()):
@@ -321,6 +347,7 @@ def reconcile_all(previous, source_results, observed_at):
             record["observations"][observation_id] = observation
             record["last_seen"] = observed_at
             observation_index[observation_id] = record_id
+            _apply_manual_identity(record)
 
             # Exact text similarity is diagnostic only.  Without a shared
             # authoritative identifier, it must never silently merge records.

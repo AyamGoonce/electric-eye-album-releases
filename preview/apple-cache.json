@@ -288,7 +288,7 @@
       "status": "verified"
     },
     "083258a8-3d24-5768-bb08-4a845ce01f9f": {
-      "checked_at": "2026-12-06T11:59:57.126000+00:00",
+      "checked_at": "2026-12-07T11:15:17.046474+00:00",
       "identity": {
         "artist": "Wings of Desire",
         "artist_ids": [
@@ -302,6 +302,7 @@
         "title": "Stand Still Like the Hummingbird",
         "verified_date": null
       },
+      "rejection_counts": {},
       "status": "absent"
     },
     "0b02bed3-3331-58b7-add9-685ff0eced9c": {

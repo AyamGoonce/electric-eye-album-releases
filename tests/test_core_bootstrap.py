@@ -7,6 +7,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 from engine.core_bootstrap import candidate, collect, discover_ids
 
@@ -60,6 +61,22 @@ class CoreBootstrapTests(unittest.TestCase):
         self.assertEqual(report["accepted"], 1)
         self.assertEqual(len(calls), 1)
         self.assertEqual(result["rows"][0]["date"], "2027-01-29")
+
+    def test_transient_http_failure_retries_once_and_reports_failure_categories(self):
+        calls, pauses = [], []
+        def fetch(url):
+            calls.append(url)
+            if len(calls) == 1:
+                raise HTTPError(url, 503, "unavailable", {}, None)
+            return dict(self.group, releases=self.releases["releases"])
+        _, report = collect([GROUP], now=NOW, fetch=fetch, pause=pauses.append)
+        self.assertEqual((report["accepted"], report["requests"], report["retries"]), (1, 2, 1))
+        self.assertEqual(pauses, [3.0])
+        def failure(url):
+            raise HTTPError(url, 429, "private response", {}, None)
+        _, report = collect([GROUP], now=NOW, fetch=failure, pause=lambda _: None)
+        self.assertEqual(report["error_causes"], {"http_429": 1})
+        self.assertEqual(report["requests"], 2)
 
     def test_full_linked_page_requires_browse_completeness(self):
         calls = []

@@ -35,6 +35,10 @@ class ProductionPreviewTests(unittest.TestCase):
             self.assertEqual(json.loads(raw)["attribution_sources"][0]["name"], "MusicBrainz")
             with self.assertRaisesRegex(ValueError, "pointer changed"):
                 publish(path / "bundle", output, policy, expected_current="absent")
+            denied = dict(policy, approved_sources=[])
+            with self.assertRaises(ValueError):
+                publish(path / "bundle", output, denied, expected_current=first["asset"])
+            self.assertEqual(json.loads((output / "current.json").read_bytes()), first)
             with self.assertRaisesRegex(ValueError, "not approved"):
                 rollback(output, "releases-" + "a" * 64 + ".json", expected_current=first["asset"])
             wiki = {"schema_version": 1, "artists": {fixture_module.ARTIST: {"status": "matched", "entity": "https://www.wikidata.org/entity/Q123", "labels": ["folk"], "checked_at": fixture_module.NOW.isoformat()}}}
@@ -43,5 +47,10 @@ class ProductionPreviewTests(unittest.TestCase):
             self.assertNotEqual(first["asset"], second["asset"])
             with self.assertRaisesRegex(ValueError, "pointer changed"):
                 rollback(output, first["asset"], expected_current=first["asset"])
+            (output / first["asset"]).write_bytes(b"corrupt")
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                rollback(output, first["asset"], expected_current=second["asset"])
+            self.assertEqual(json.loads((output / "current.json").read_bytes()), second)
+            (output / first["asset"]).write_bytes(raw)
             self.assertEqual(rollback(output, first["asset"], expected_current=second["asset"]), first)
             self.assertEqual(json.loads((output / "current.json").read_bytes()), first)

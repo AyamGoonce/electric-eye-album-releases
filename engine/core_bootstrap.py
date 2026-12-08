@@ -11,6 +11,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import sleep
 from urllib.parse import urlencode
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from uuid import UUID
 from zoneinfo import ZoneInfo
@@ -121,13 +122,31 @@ def collect(group_ids, *, now=None, budget=10, fetch=_fetch, pause=sleep):
         raise ValueError("Timestamp must be timezone aware")
     jobs = list(dict.fromkeys(_uuid(x) for x in group_ids))[:budget]
     result = {"status": "complete", "rows": [], "research": []}
-    report = {"attempted": 0, "accepted": 0, "no_candidate": 0, "errors": 0}
+    report = {"attempted": 0, "accepted": 0, "no_candidate": 0, "errors": 0,
+              "error_causes": {}, "requests": 0, "retries": 0}
     calls = 0
+    def cause(error):
+        if isinstance(error, HTTPError):
+            return "http_" + str(error.code)
+        if isinstance(error, (TimeoutError,)) or isinstance(error, URLError) and isinstance(error.reason, TimeoutError):
+            return "timeout"
+        if isinstance(error, (ValueError, KeyError, TypeError, json.JSONDecodeError)):
+            return "malformed_response"
+        return "network_or_other"
     def get(url):
         nonlocal calls
-        if calls: pause(1.1)
-        calls += 1
-        return fetch(url)
+        for attempt in range(2):
+            if calls: pause(1.1 if not attempt else 3.0)
+            calls += 1
+            report["requests"] += 1
+            try:
+                return fetch(url)
+            except (HTTPError, URLError, TimeoutError) as error:
+                retryable = (isinstance(error, HTTPError) and (error.code == 429 or 500 <= error.code < 600)
+                             or not isinstance(error, HTTPError) and (isinstance(error, TimeoutError) or isinstance(error.reason, TimeoutError)))
+                if attempt or not retryable:
+                    raise
+                report["retries"] += 1
     for group_id in jobs:
         report["attempted"] += 1
         try:
@@ -144,10 +163,12 @@ def collect(group_ids, *, now=None, budget=10, fetch=_fetch, pause=sleep):
                 result["rows"].append(row); report["accepted"] += 1
             else:
                 report["no_candidate"] += 1
-        except Exception:
+        except Exception as error:
             # Do not publish exception bodies, source results, or credentials.
             result["status"] = "partial"
             report["errors"] += 1
+            category = cause(error)
+            report["error_causes"][category] = report["error_causes"].get(category, 0) + 1
     return result, report
 
 

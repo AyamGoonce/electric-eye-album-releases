@@ -1,0 +1,20 @@
+name: Isolated production publisher rehearsal
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: electric-eye-production-rehearsal
+  cancel-in-progress: false
+jobs:
+  rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      # Synthetic bundles and temporary directories only; no secrets, writes to
+      # remote repositories, or production/preview publication permissions.
+      - run: python -m unittest -v tests.test_production_preview tests.test_preview_rollback

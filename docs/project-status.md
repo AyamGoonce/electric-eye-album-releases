@@ -1,5 +1,18 @@
 # Project status
 
+## Authoritative preview pointer and genre maintenance (2026-12-08)
+
+Hosted run 47953266128 passed with bounded Wikidata maintenance: two artists
+requested, six resolved and ten unresolved unique artists. The authoritative
+GitHub branch pointer and SHA-256 verified asset
+`releases-ffc6caa480e3a4662c4ddc0eb9a15e3d8e99a85c8f869b7d7574118abd8eaa39.json`
+contain 17 releases, six with genres and none with labels, artwork, artist
+links or album links. An earlier raw-content request returned the preceding
+cached 17-record, zero-genre generation, so the zero-genre observation in
+the following historical entries is not the current branch state. Both the
+original 412-record asset and the preceding core-only asset remain immutable;
+do not republish the uncleared 412-record asset without a rights review.
+
 ## Verified preview refresh and remaining launch gates (2026-12-08)
 
 Hosted run 47952943943 successfully refreshed the isolated preview with the

@@ -1,5 +1,24 @@
 # Project status
 
+## Permission-cleared isolated preview (2026-12-08)
+
+Hosted run 47952649592 explicitly transitioned the isolated preview from the
+412-record mixed-source pointer to 17 core-sourced releases. The published
+asset `releases-a1cdf4ef1f5277e4640773bb1854f0b79b8d03f855b986afaba69d950292be5e.json`
+and its SHA-256 were verified through the public endpoint; the previous
+412-record immutable asset remains accessible for rollback. Initial published
+coverage was zero genres, labels, artwork, artist links and album links. This
+is an isolated preview, not production, and older asset accessibility is not
+permission to republish uncleared material. Private-state and isolated-preview
+daily schedules are configured at 04:17 and 04:47 UTC respectively; neither
+schedule has yet executed. Source errors remain frequent and the 17-record
+inventory is not sufficient evidence of a useful, reliable public launch.
+
+The core-only projector can additionally consume the checked-in Wikidata
+structured-data cache after schema validation and identity collision checks;
+Wikipedia research and other external caches remain prohibited in that mode.
+It still rejects uncleared source observations and derived metadata.
+
 ## Core backlog and persisted cursor (2026-12-08)
 
 Hosted run 47951888180 attempted 30 groups, accepted 11 candidates and

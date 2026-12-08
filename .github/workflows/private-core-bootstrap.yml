@@ -1,0 +1,79 @@
+name: Private core-only bootstrap rehearsal
+on:
+  workflow_dispatch:
+    inputs:
+      state_repository:
+        description: Dedicated private state repository owner/name
+        required: true
+        type: string
+      group_ids:
+        description: Comma-separated MusicBrainz release-group IDs, at most 10
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: electric-eye-private-runtime-state
+  cancel-in-progress: false
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      generation: ${{ steps.promotion.outputs.generation }}
+    env:
+      EE_STATE_TOKEN: ${{ secrets.EE_PRIVATE_STATE_TOKEN }}
+      EE_STATE_RETENTION_APPROVED: '1'
+      STATE_REPOSITORY: ${{ inputs.state_repository }}
+      EE_STATE_RETENTION_POLICY: '{"schema_version":1,"approved_sources":["MusicBrainz core release events"],"approved_caches":["cache/apple-cache.json","cache/electric-eye-cache.json","cache/genre-cache.json","cache/genre-queue.json","cache/release-metadata-cache.json","cache/wikidata-genre-cache.json"],"derived_state_reviewed":true,"source_run_metadata_reviewed":true}'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover
+      - name: Verify secret and empty private state
+        run: |
+          test -n "$EE_STATE_TOKEN"
+          python -m engine.github_state status --repository "$STATE_REPOSITORY" > "$RUNNER_TEMP/state-status.json"
+          test "$(jq -r '.version // "absent"' "$RUNNER_TEMP/state-status.json")" = absent
+      - name: Build and verify core-only seed
+        env:
+          GROUP_IDS: ${{ inputs.group_ids }}
+        run: |
+          IFS=',' read -r -a groups <<< "$GROUP_IDS"
+          test "${#groups[@]}" -ge 1 && test "${#groups[@]}" -le 10
+          args=()
+          for group in "${groups[@]}"; do
+            [[ "$group" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]
+            args+=(--group "$group")
+          done
+          python -m engine.core_bootstrap --checkpoint-root "$RUNNER_TEMP/checkpoint" --bundle-root "$RUNNER_TEMP/bundle" --budget 10 "${args[@]}" > "$RUNNER_TEMP/report.json"
+          jq '{accepted,attempted,errors,inventory,bundle_generation}' "$RUNNER_TEMP/report.json"
+          generation="$(jq -er .bundle_generation "$RUNNER_TEMP/report.json")"
+          python -m engine.retention_audit --bundle-root "$RUNNER_TEMP/bundle" --generation "$generation"
+      - name: Promote verified core-only state
+        id: promotion
+        run: |
+          generation="$(jq -er .bundle_generation "$RUNNER_TEMP/report.json")"
+          python -m engine.github_state publish --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/bundle" --generation "$generation" --expected-version absent
+          printf 'generation=%s\n' "$generation" >> "$GITHUB_OUTPUT"
+  recover:
+    needs: bootstrap
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      EE_STATE_TOKEN: ${{ secrets.EE_PRIVATE_STATE_TOKEN }}
+      EE_STATE_RETENTION_APPROVED: '1'
+      STATE_REPOSITORY: ${{ inputs.state_repository }}
+      EXPECTED_GENERATION: ${{ needs.bootstrap.outputs.generation }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Recover on independent runner
+        run: |
+          python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/recovered" --generation "$EXPECTED_GENERATION"
+          python -m engine.runtime_bundle restore --bundle-root "$RUNNER_TEMP/recovered" --generation "$EXPECTED_GENERATION" --destination "$RUNNER_TEMP/restored"
+          python -m engine.diagnostics --checkpoint-root "$RUNNER_TEMP/restored/checkpoint"

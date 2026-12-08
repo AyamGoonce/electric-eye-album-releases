@@ -1,5 +1,26 @@
 # Project status
 
+## Core-only launch bootstrap (2026-12-08)
+
+The dedicated `AyamGoonce/electric-eye-album-releases-state` repository is now
+private and the album repository lists `EE_PRIVATE_STATE_TOKEN`; the token's
+effective access is not established by its presence. A manually dispatched
+core-only bootstrap workflow checks the secret and private repository, requires
+an absent remote pointer, builds fresh MusicBrainz core release-event records
+without retaining discovery-provider tags or dates, audits its empty caches,
+uploads an immutable verified bundle, and then attempts recovery in a separate
+runner. It produces no public raw artifact. The policy is narrowly limited to
+`MusicBrainz core release events` and six empty auxiliary caches.
+
+A local three-group live attempt accepted one core candidate and returned two
+provider errors, producing a local checkpoint; this is a feasibility seed, not
+a useful launch inventory or proof of unattended discovery. The historical
+mixed-source checkpoint has not been uploaded or silently replaced. The public
+preview can project core-source observations but remains paused; its existing
+collapse and identity-loss guards still reject an unreviewed reseed. Fresh-runner
+recovery, independent rollback, live preview transition, automated discovery,
+and the production endpoint remain unproven.
+
 ## Manual date protection (2026-12-07)
 
 A manual `date` lock now governs release expiry and preview date selection;

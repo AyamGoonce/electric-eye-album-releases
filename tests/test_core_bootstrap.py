@@ -1,0 +1,82 @@
+from datetime import date, datetime, timezone
+from copy import deepcopy
+import unittest
+import json
+import tempfile
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+from unittest.mock import patch
+
+from engine.core_bootstrap import candidate, collect
+
+GROUP = "dcbc9e26-6605-4269-b0a6-81bd6da9dbd2"
+ARTIST = "11111111-1111-4111-8111-111111111111"
+RELEASE = "22222222-2222-4222-8222-222222222222"
+NOW = datetime(2026, 12, 8, tzinfo=timezone.utc)
+
+
+class CoreBootstrapTests(unittest.TestCase):
+    def setUp(self):
+        credit = [{"name": "Artist", "artist": {"id": ARTIST, "name": "Artist"}}]
+        self.group = {"id": GROUP, "primary-type": "Album", "secondary-types": [], "title": "Album", "artist-credit": credit, "first-release-date": "1999-01-01", "tags": [{"name": "not permitted"}]}
+        self.releases = {"release-count": 1, "releases": [{"id": RELEASE, "status": "Official", "title": "Album", "artist-credit": deepcopy(credit), "date": "1999-01-01", "release-events": [{"date": "2027-01-29"}], "tags": [{"name": "not permitted"}]}]}
+
+    def candidate(self):
+        return candidate(GROUP, self.group, self.releases, observed_at=NOW.isoformat(), today=NOW.date())
+
+    def test_only_core_event_date_and_fields_are_retained(self):
+        row = self.candidate()
+        self.assertEqual(row["date"], "2027-01-29")
+        self.assertEqual(row["artist_ids"], [ARTIST])
+        self.assertNotIn("tags", row)
+        self.assertNotIn("genre_hints", row)
+        self.assertEqual(row["release_group_id"], GROUP)
+
+    def test_rejects_truncation_old_partial_or_different_identity(self):
+        self.releases["release-count"] = 2
+        self.assertIsNone(self.candidate())
+        self.releases["release-count"] = 1
+        events = self.releases["releases"][0]["release-events"]
+        events.append({"date": "2026-01-01"})
+        self.assertIsNone(self.candidate())
+        events[-1] = {"date": "2026"}
+        self.assertIsNone(self.candidate())
+        events.pop()
+        self.releases["releases"][0]["artist-credit"][0]["artist"]["id"] = RELEASE
+        self.assertIsNone(self.candidate())
+
+    def test_failure_is_partial_and_does_not_leak_response(self):
+        def fetch(url):
+            if "/release-group/" in url: return self.group
+            raise OSError("private response")
+        result, report = collect([GROUP], now=NOW, fetch=fetch, pause=lambda _: None)
+        self.assertEqual(result, {"status": "partial", "rows": [], "research": []})
+        self.assertEqual(report["errors"], 1)
+
+    def test_secondary_releases_excluded(self):
+        self.group["secondary-types"] = ["Compilation"]
+        self.assertIsNone(self.candidate())
+
+    def test_build_verified_bundle_and_local_preview(self):
+        from engine.core_bootstrap import main
+        from engine.runtime_bundle import verify
+        from preview.build_preview import build
+        self.releases["releases"][0]["release-events"][0]["date"] = "2099-01-29"
+        row = candidate(GROUP, self.group, self.releases, observed_at=NOW.isoformat(), today=date(2098, 12, 8))
+        batch = {"status": "complete", "rows": [row], "research": []}
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            out = StringIO()
+            with patch("engine.core_bootstrap.collect", return_value=(batch, {"accepted": 1})), redirect_stdout(out):
+                main(["--group", GROUP, "--checkpoint-root", str(path / "checkpoint"), "--bundle-root", str(path / "bundle")])
+            report = json.loads(out.getvalue())
+            verify(path / "bundle", report["bundle_generation"])
+            # Preview consumes a CURRENT pointer, matching the runtime workflow.
+            (path / "bundle" / "CURRENT").write_text(report["bundle_generation"])
+            build(path / "bundle", path / "public")
+            pointer = json.loads((path / "public" / "current.json").read_text())
+            public = json.loads((path / "public" / pointer["asset"]).read_text())
+            self.assertEqual(public["count"], 1)
+            self.assertEqual(public["releases"][0]["date"], "2099-01-29")
+            self.assertEqual(public["releases"][0]["source"], "")

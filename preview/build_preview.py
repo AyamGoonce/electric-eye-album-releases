@@ -235,7 +235,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
             continue
         protected_manual = [e for e in manual if "date" in e.get("manual_protected_fields", [])]
         automatic = [e for e in r["evidence"]
-                        if e["provider"] == "ListenBrainz fresh releases"
+                        if e["provider"] in {"ListenBrainz fresh releases", "MusicBrainz core release events"}
                         and r["release_group_id"]
                         and e["evidence_type"] == "open_metadata"
                         and e["source_id"] == r["release_group_id"]

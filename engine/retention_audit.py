@@ -35,6 +35,11 @@ def audit(root, generation):
         payload = json.loads((base / name).read_text())
         cache[name] = {"collection_counts": {key: len(value) for key, value in payload.items() if isinstance(value, (dict, list))},
                        "retention_permission": "not_established"}
+        # Approving an empty cache container must not silently approve data
+        # inserted into that cache by a future workflow or provider.
+        if any(isinstance(value, (dict, list)) and value for value in payload.values()):
+            cache[name + "#nonempty"] = {"collection_counts": cache[name]["collection_counts"],
+                                          "retention_permission": "not_established"}
         if name == "cache/wikidata-genre-cache.json" and payload.get("wikipedia"):
             cache[name + "#wikipedia"] = {"collection_counts": {"artists": len(payload["wikipedia"])},
                                           "retention_permission": "not_established"}

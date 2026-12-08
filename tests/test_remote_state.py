@@ -29,7 +29,7 @@ class MemoryRemote:
 
 class RemoteStateTests(RuntimeBundleTests):
     policy = {"schema_version": 1, "approved_sources": ["Source"],
-              "approved_caches": ["cache/genre-cache.json", "cache/genre-queue.json", "cache/release-metadata-cache.json", "cache/electric-eye-cache.json"],
+              "approved_caches": ["cache/genre-cache.json", "cache/genre-cache.json#nonempty", "cache/genre-queue.json", "cache/release-metadata-cache.json", "cache/electric-eye-cache.json"],
               "derived_state_reviewed": True, "source_run_metadata_reviewed": True}
     def generation(self, n):
         identifier = "00000000-0000-4000-8000-000000000001"

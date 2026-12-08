@@ -1,5 +1,14 @@
 # Project status
 
+## Cache-retention safeguard (2026-12-08)
+
+The retention audit now requires a separate `#nonempty` permission for every
+populated auxiliary cache. Approval of an empty cache path can no longer
+silently authorize later provider data. Existing provider-specific Wikipedia
+and iTunes research permissions remain additional requirements. The current
+core-only policy has no `#nonempty` permissions and therefore fails closed if
+these caches acquire data without explicit review.
+
 ## First new core discoveries (2026-12-08)
 
 Hosted incremental run 47951428463 fetched ten groups, accepted five core

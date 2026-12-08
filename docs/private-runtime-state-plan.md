@@ -1,5 +1,32 @@
 # Private runtime-state transport and deployment
 
+## Current launch-sprint state (2026-12-08)
+
+The dedicated private repository and `EE_PRIVATE_STATE_TOKEN` now exist and
+hosted run 47950706570 verified a core-only promotion and fresh-runner recovery.
+Run 47951093946 demonstrated retention during partial provider failure, and
+47951349267 verified rollback and restoration of the original pointer. This
+does not validate the historical mixed-source archive or its retention rights.
+The private-only daily refresh is configured for 04:17 UTC; an actual scheduled
+execution and the public preview transition remain unverified.
+
+The configured policy applies only to newly built MusicBrainz core release
+events and owner-authored Electric Eye editorial observations. Its approved
+auxiliary caches are empty in the current core workflow; adding provider data
+to any cache requires a separate rights review and an explicit
+`cache/<name>#nonempty` approval before retention. Research-specific approvals
+remain independently required. It does not
+authorize wholesale upload of the old encrypted mixed-source archive:
+
+```json
+{"schema_version":1,"approved_sources":["MusicBrainz core release events","Electric Eye Editorial"],"approved_caches":["cache/apple-cache.json","cache/electric-eye-cache.json","cache/genre-cache.json","cache/genre-queue.json","cache/release-metadata-cache.json","cache/wikidata-genre-cache.json"],"derived_state_reviewed":true,"source_run_metadata_reviewed":true}
+```
+
+Older sections below record the prior state and original setup plan; where they
+say that the repository or secret is absent, this current section supersedes
+them. Public launch, useful inventory, owner authorization and historical
+exposure remediation are still outstanding.
+
 The album repository is public. Do not copy its complete runtime bundle into a
 public branch: the bundle contains retained source evidence whose redistribution
 is not cleared. A private repository protects access but does not itself grant

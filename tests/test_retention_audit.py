@@ -34,3 +34,15 @@ class RetentionAuditTests(RuntimeBundleTests):
             enforce(report, policy)
         policy["approved_caches"].append(special)
         self.assertTrue(enforce(report, policy))
+
+    def test_nonempty_cache_requires_separate_permission(self):
+        from tests.test_remote_state import RemoteStateTests
+        helper = RemoteStateTests(methodName="test_promote_recover_rollback_and_bounded_retention")
+        helper.setUp()
+        self.addCleanup(helper.tmp.cleanup)
+        generation = helper.generation(1)
+        report = audit(helper.root / "bundles", generation)
+        self.assertIn("cache/genre-cache.json#nonempty", report["caches"])
+        policy = dict(helper.policy, approved_caches=[x for x in helper.policy["approved_caches"] if not x.endswith("#nonempty")])
+        with self.assertRaisesRegex(ValueError, "Retention approval missing"):
+            enforce(report, policy)

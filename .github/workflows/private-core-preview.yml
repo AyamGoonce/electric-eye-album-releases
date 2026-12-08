@@ -11,6 +11,7 @@ on:
         type: boolean
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: album-release-public-preview
   cancel-in-progress: false
@@ -31,6 +32,13 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Require a recent successful scheduled private refresh
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api 'repos/${{ github.repository }}/actions/workflows/private-core-refresh.yml/runs?branch=main&event=schedule&per_page=1' > "$RUNNER_TEMP/private-runs.json"
+          python -c 'import json,sys; from datetime import datetime,timezone; runs=json.load(open(sys.argv[1]))["workflow_runs"]; assert runs, "No scheduled private refresh"; run=runs[0]; assert run["status"] == "completed" and run["conclusion"] == "success", "Latest scheduled private refresh incomplete or failed"; age=(datetime.now(timezone.utc)-datetime.fromisoformat(run["updated_at"].replace("Z","+00:00"))).total_seconds(); assert 0 <= age <= 21600, "Scheduled private refresh is stale"' "$RUNNER_TEMP/private-runs.json"
       - run: python -m unittest discover
       - name: Recover and audit private state
         run: |

@@ -49,7 +49,7 @@ jobs:
           [[ "$CORE_BUDGET" =~ ^[0-9]{1,2}$ ]]
           test "$CORE_BUDGET" -ge 1 && test "$CORE_BUDGET" -le 30
           python -m engine.core_bootstrap --discover --budget "$CORE_BUDGET" --checkpoint-root "$RUNNER_TEMP/restored/checkpoint" --bundle-root "$RUNNER_TEMP/next" > "$RUNNER_TEMP/report.json"
-          jq '{accepted,attempted,no_candidate,errors,error_causes,requests,retries,discovery_failed,inventory,bundle_generation}' "$RUNNER_TEMP/report.json"
+          jq '{accepted,attempted,no_candidate,errors,error_causes,retry_causes,requests,retries,discovery_failed,inventory,bundle_generation}' "$RUNNER_TEMP/report.json"
       - name: Guarded private promotion
         id: promotion
         run: |

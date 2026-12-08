@@ -71,6 +71,7 @@ class CoreBootstrapTests(unittest.TestCase):
             return dict(self.group, releases=self.releases["releases"])
         _, report = collect([GROUP], now=NOW, fetch=fetch, pause=pauses.append)
         self.assertEqual((report["accepted"], report["requests"], report["retries"]), (1, 2, 1))
+        self.assertEqual(report["retry_causes"], {"http_503": 1})
         self.assertEqual(pauses, [3.0])
         def failure(url):
             raise HTTPError(url, 429, "private response", {}, None)

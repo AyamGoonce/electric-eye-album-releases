@@ -123,7 +123,7 @@ def collect(group_ids, *, now=None, budget=10, fetch=_fetch, pause=sleep):
     jobs = list(dict.fromkeys(_uuid(x) for x in group_ids))[:budget]
     result = {"status": "complete", "rows": [], "research": []}
     report = {"attempted": 0, "accepted": 0, "no_candidate": 0, "errors": 0,
-              "error_causes": {}, "requests": 0, "retries": 0}
+              "error_causes": {}, "retry_causes": {}, "requests": 0, "retries": 0}
     calls = 0
     def cause(error):
         if isinstance(error, HTTPError):
@@ -147,6 +147,8 @@ def collect(group_ids, *, now=None, budget=10, fetch=_fetch, pause=sleep):
                 if attempt or not retryable:
                     raise
                 report["retries"] += 1
+                category = cause(error)
+                report["retry_causes"][category] = report["retry_causes"].get(category, 0) + 1
     for group_id in jobs:
         report["attempted"] += 1
         try:

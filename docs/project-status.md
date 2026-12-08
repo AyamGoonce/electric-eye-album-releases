@@ -1,5 +1,15 @@
 # Project status
 
+## Private incremental source-failure rehearsal (2026-12-08)
+
+Hosted run 47951093946 restored the private core seed and promoted a second
+generation. Discovery failed and one of two retained-group lookups errored;
+the two existing records remained in the new inventory. There were no newly
+discovered releases. The remote pointer retained two generations. A separate
+runner recovery and an explicit rollback-and-restore rehearsal are tracked by
+their hosted runs, not assumed from the promotion alone. The planned frontend
+contract is in `launch-frontend-contract.md`; no production endpoint exists.
+
 ## Private core seed and incremental rehearsal (2026-12-08)
 
 Hosted run 47950706570 promoted a core-only bundle containing two releases

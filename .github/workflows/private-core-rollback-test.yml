@@ -1,0 +1,45 @@
+name: Private state rollback rehearsal
+on:
+  workflow_dispatch:
+    inputs:
+      state_repository:
+        description: Dedicated private state repository owner/name
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: electric-eye-private-runtime-state
+  cancel-in-progress: false
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      EE_STATE_TOKEN: ${{ secrets.EE_PRIVATE_STATE_TOKEN }}
+      EE_STATE_RETENTION_APPROVED: '1'
+      STATE_REPOSITORY: ${{ inputs.state_repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify and select two retained generations
+        run: |
+          python -m engine.github_state status --repository "$STATE_REPOSITORY" > "$RUNNER_TEMP/start.json"
+          test "$(jq '.pointer.generations | length' "$RUNNER_TEMP/start.json")" -ge 2
+          jq -er '.pointer.generations[0].generation,.pointer.generations[1].generation,.version' "$RUNNER_TEMP/start.json" >/dev/null
+      - name: Roll back and restore original current generation
+        run: |
+          original="$(jq -er '.pointer.generations[0].generation' "$RUNNER_TEMP/start.json")"
+          previous="$(jq -er '.pointer.generations[1].generation' "$RUNNER_TEMP/start.json")"
+          version="$(jq -er .version "$RUNNER_TEMP/start.json")"
+          test "$original" != "$previous"
+          python -m engine.github_state rollback --repository "$STATE_REPOSITORY" --generation "$previous" --expected-version "$version"
+          python -m engine.github_state status --repository "$STATE_REPOSITORY" > "$RUNNER_TEMP/rolled.json"
+          test "$(jq -er '.pointer.generations[0].generation' "$RUNNER_TEMP/rolled.json")" = "$previous"
+          version="$(jq -er .version "$RUNNER_TEMP/rolled.json")"
+          python -m engine.github_state rollback --repository "$STATE_REPOSITORY" --generation "$original" --expected-version "$version"
+          python -m engine.github_state status --repository "$STATE_REPOSITORY" > "$RUNNER_TEMP/final.json"
+          test "$(jq -er '.pointer.generations[0].generation' "$RUNNER_TEMP/final.json")" = "$original"
+          python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/recovered" --generation "$original"

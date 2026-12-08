@@ -89,6 +89,15 @@ class CoreBootstrapTests(unittest.TestCase):
             wiki_pointer = json.loads((path / "wiki-public" / "current.json").read_text())
             wiki_public = json.loads((path / "wiki-public" / wiki_pointer["asset"]).read_text())
             self.assertEqual(wiki_public["releases"][0]["genres"], ["folk"])
+            eye = {"schema_version": 1, "artists": [{"name": "Artist", "slug": "artist", "aliases": [], "alternate_spellings": [], "musicbrainz_id": ARTIST, "has_direct_articles": True, "ambiguity": "distinctive", "evidence": []}]}
+            build(path / "bundle", path / "eye-public", electric_eye_cache=eye, core_only=True)
+            eye_pointer = json.loads((path / "eye-public" / "current.json").read_text())
+            eye_public = json.loads((path / "eye-public" / eye_pointer["asset"]).read_text())
+            self.assertEqual(eye_public["releases"][0]["artist_url"], "https://archive.electriceyerock.com/artist/artist/")
+            eye["artists"][0]["musicbrainz_id"] = RELEASE
+            build(path / "bundle", path / "eye-other", electric_eye_cache=eye, core_only=True)
+            other_pointer = json.loads((path / "eye-other" / "current.json").read_text())
+            self.assertIsNone(json.loads((path / "eye-other" / other_pointer["asset"]).read_text())["releases"][0]["artist_url"])
             with self.assertRaisesRegex(ValueError, "external enrichment"):
                 build(path / "bundle", path / "other", apple_cache={}, core_only=True)
             # A large inventory reduction is permitted only by the explicit

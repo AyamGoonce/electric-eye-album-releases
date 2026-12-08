@@ -84,3 +84,23 @@ class CoreBootstrapTests(unittest.TestCase):
             self.assertEqual(public["count"], 1)
             self.assertEqual(public["releases"][0]["date"], "2099-01-29")
             self.assertEqual(public["releases"][0]["source"], "")
+
+    def test_existing_owner_entry_survives_incremental_refresh(self):
+        from engine.core_bootstrap import main
+        from engine.checkpoint import create_checkpoint, load_current
+        from engine.editorial import DEFAULT_POLICY
+        from engine.enrichment import enrich_state
+        from engine.export import build_export
+        from engine.inventory import empty_state
+        from engine.manual_entries import upsert
+        state, _, rid = upsert(empty_state(), {"schema_version": 1, "artist": "Independent Artist", "title": "Album", "date": "2099-01-29", "genres": ["folk"], "protected_fields": ["genres"], "override": "include"}, NOW.isoformat())
+        state = enrich_state(state, [], policy=DEFAULT_POLICY)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "checkpoint"
+            create_checkpoint(root, state, build_export(state, generated_at=NOW.isoformat()))
+            batch = {"status": "partial", "rows": [], "research": []}
+            with patch("engine.core_bootstrap.collect", return_value=(batch, {"accepted": 0})), redirect_stdout(StringIO()):
+                main(["--group", GROUP, "--checkpoint-root", str(root)])
+            result = load_current(root)["state"]["records"][rid]
+            self.assertEqual(result["enrichment"]["genres"], ["folk"])
+            self.assertEqual(result["editorial_assessment"]["status"], "high")

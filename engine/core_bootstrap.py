@@ -211,8 +211,11 @@ def main(argv=None):
         report["discovery_failed"] = discovery_failed
         if not batch["rows"] and current is None:
             raise SystemExit("No validated core candidates; no checkpoint was written")
-        if current and any(row.get("provider") != SOURCE for record in current["state"]["records"].values() for row in record["observations"].values()):
-            raise ValueError("Core bootstrap cannot replace a mixed-source checkpoint")
+        allowed = {SOURCE, "Electric Eye Editorial"}
+        if current and any(row.get("provider") not in allowed for record in current["state"]["records"].values() for row in record["observations"].values()):
+            raise ValueError("Core bootstrap cannot replace an uncleared mixed-source checkpoint")
+        if current and any(row.get("provider") == "Electric Eye Editorial" and row.get("evidence_type") != "manual_editorial" for record in current["state"]["records"].values() for row in record["observations"].values()):
+            raise ValueError("Unverified editorial observation")
         state = current["state"] if current else empty_state()
         state = reconcile_all(state, {SOURCE: batch}, now.isoformat())["state"]
         state = enrich_state(state, [], policy=load_policy("data/editorial_policy.json"), wikidata_cache={})

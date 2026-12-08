@@ -1,5 +1,29 @@
 # Project status
 
+## First new core discoveries (2026-12-08)
+
+Hosted incremental run 47951428463 fetched ten groups, accepted five core
+candidates and encountered five provider errors. The retained inventory grew
+from two to six releases, demonstrating four new records without importing
+ListenBrainz dates or tags. Private promotion retained three generations.
+The subsequent independent-runner recovery must be checked separately.
+The core refresh path now also permits owner-authored manual editorial records
+and tests preservation of an inclusion and locked genre; uncleared third-party
+providers still fail closed. This local test does not demonstrate hosted manual
+administration or end-to-end publication. The narrow retention policy permits
+MusicBrainz core and owner-authored Electric Eye Editorial observations only;
+its six approved caches must remain empty or independently reviewed.
+
+## Private rollback and daily state maintenance (2026-12-08)
+
+Hosted rollback run 47951349267 verified the previous immutable private
+generation, moved the guarded pointer back, restored the original current
+generation and recovered it. The private core-only refresh is configured for
+04:17 UTC daily as well as manual dispatch; this schedule updates private
+state only and does not publish the preview or activate production. A real
+scheduled execution is still required to prove the trigger. Isolated preview
+and production endpoints remain unchanged.
+
 ## Private incremental source-failure rehearsal (2026-12-08)
 
 Hosted run 47951093946 restored the private core seed and promoted a second

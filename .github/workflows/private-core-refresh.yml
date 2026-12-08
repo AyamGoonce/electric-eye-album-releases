@@ -1,5 +1,8 @@
 name: Private core-only incremental rehearsal
 on:
+  # Private state only; this does not publish or activate production.
+  schedule:
+    - cron: '17 4 * * *'
   workflow_dispatch:
     inputs:
       state_repository:
@@ -20,8 +23,8 @@ jobs:
     env:
       EE_STATE_TOKEN: ${{ secrets.EE_PRIVATE_STATE_TOKEN }}
       EE_STATE_RETENTION_APPROVED: '1'
-      STATE_REPOSITORY: ${{ inputs.state_repository }}
-      EE_STATE_RETENTION_POLICY: '{"schema_version":1,"approved_sources":["MusicBrainz core release events"],"approved_caches":["cache/apple-cache.json","cache/electric-eye-cache.json","cache/genre-cache.json","cache/genre-queue.json","cache/release-metadata-cache.json","cache/wikidata-genre-cache.json"],"derived_state_reviewed":true,"source_run_metadata_reviewed":true}'
+      STATE_REPOSITORY: ${{ inputs.state_repository || 'AyamGoonce/electric-eye-album-releases-state' }}
+      EE_STATE_RETENTION_POLICY: '{"schema_version":1,"approved_sources":["MusicBrainz core release events","Electric Eye Editorial"],"approved_caches":["cache/apple-cache.json","cache/electric-eye-cache.json","cache/genre-cache.json","cache/genre-queue.json","cache/release-metadata-cache.json","cache/wikidata-genre-cache.json"],"derived_state_reviewed":true,"source_run_metadata_reviewed":true}'
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -53,7 +56,7 @@ jobs:
     env:
       EE_STATE_TOKEN: ${{ secrets.EE_PRIVATE_STATE_TOKEN }}
       EE_STATE_RETENTION_APPROVED: '1'
-      STATE_REPOSITORY: ${{ inputs.state_repository }}
+      STATE_REPOSITORY: ${{ inputs.state_repository || 'AyamGoonce/electric-eye-album-releases-state' }}
       EXPECTED_GENERATION: ${{ needs.refresh.outputs.generation }}
     steps:
       - uses: actions/checkout@v7

@@ -1,5 +1,20 @@
 # Project status
 
+## Verified preview refresh and remaining launch gates (2026-12-08)
+
+Hosted run 47952943943 successfully refreshed the isolated preview with the
+cleared Wikidata cache and normal regression guards. Public pointer and asset
+were re-fetched and checksum-verified: 17 releases, zero public genres, labels,
+artwork, artist links or album links. The 412-record prior asset remains
+accessible for rollback, but must not be republished without resolving its
+retention/publication rights. The private core inventory and both scheduled
+jobs are not sufficient to declare production launch ready: actual scheduled
+runs, more useful reliable discovery, sustained updates, production publisher
+and endpoint, and production-grade attribution contract remain unproven.
+Run 47952279934 recovered its 17-record result independently after 15 errors in
+30 checks. The core-only public reseed was explicitly authorized by the launch
+sprint; it was not a production publication.
+
 ## Permission-cleared isolated preview (2026-12-08)
 
 Hosted run 47952649592 explicitly transitioned the isolated preview from the

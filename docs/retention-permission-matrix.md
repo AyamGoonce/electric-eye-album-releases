@@ -16,7 +16,8 @@ separate decisions. A verified identity does not establish a genre's license.
 | Electric Eye owner-authored records and reviewed overrides | Owner controls original editorial work; cached third-party evidence may have other rights. | Retain only demonstrably owner-authored fields and independent overrides. Exclude MusicBrainz-tag-derived notes and classifications. |
 | Research queue, source-run logs, derived evidence and prior checkpoints | May incorporate any of the above, including errors and excerpts. | Rebuild from permitted inputs; current sanitizer drops these and all historical checkpoints. Review any future preservation field by field. |
 
-No actual runtime bundle is certified by this document. The previous encrypted
-seed contains mixed material and is not approved for upload. A sanitized bundle
-with empty caches and only owner-approved source fields still needs independent
-provenance review before promotion or preview publication.
+The December 8 core-only bundle was rebuilt from MusicBrainz core release events
+and empty caches and was independently recovered from the private repository.
+This does not certify the previous encrypted mixed-source seed, which remains
+unapproved for upload, or any populated provider cache. See the current
+project status for verified preview publication and remaining launch gates.

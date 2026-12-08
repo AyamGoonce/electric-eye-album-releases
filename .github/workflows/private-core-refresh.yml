@@ -1,0 +1,67 @@
+name: Private core-only incremental rehearsal
+on:
+  workflow_dispatch:
+    inputs:
+      state_repository:
+        description: Dedicated private state repository owner/name
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: electric-eye-private-runtime-state
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      generation: ${{ steps.promotion.outputs.generation }}
+    env:
+      EE_STATE_TOKEN: ${{ secrets.EE_PRIVATE_STATE_TOKEN }}
+      EE_STATE_RETENTION_APPROVED: '1'
+      STATE_REPOSITORY: ${{ inputs.state_repository }}
+      EE_STATE_RETENTION_POLICY: '{"schema_version":1,"approved_sources":["MusicBrainz core release events"],"approved_caches":["cache/apple-cache.json","cache/electric-eye-cache.json","cache/genre-cache.json","cache/genre-queue.json","cache/release-metadata-cache.json","cache/wikidata-genre-cache.json"],"derived_state_reviewed":true,"source_run_metadata_reviewed":true}'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover
+      - name: Recover verified private state
+        run: |
+          python -m engine.github_state status --repository "$STATE_REPOSITORY" > "$RUNNER_TEMP/status.json"
+          jq -er .version "$RUNNER_TEMP/status.json" >/dev/null
+          python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/previous" > "$RUNNER_TEMP/recovered.json"
+          generation="$(jq -er .generation "$RUNNER_TEMP/recovered.json")"
+          python -m engine.runtime_bundle restore --bundle-root "$RUNNER_TEMP/previous" --generation "$generation" --destination "$RUNNER_TEMP/restored"
+      - name: Refresh bounded core-only candidates
+        run: |
+          python -m engine.core_bootstrap --discover --budget 10 --checkpoint-root "$RUNNER_TEMP/restored/checkpoint" --bundle-root "$RUNNER_TEMP/next" > "$RUNNER_TEMP/report.json"
+          jq '{accepted,attempted,errors,discovery_failed,inventory,bundle_generation}' "$RUNNER_TEMP/report.json"
+      - name: Guarded private promotion
+        id: promotion
+        run: |
+          generation="$(jq -er .bundle_generation "$RUNNER_TEMP/report.json")"
+          version="$(jq -er .version "$RUNNER_TEMP/status.json")"
+          python -m engine.github_state publish --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/next" --generation "$generation" --expected-version "$version"
+          printf 'generation=%s\n' "$generation" >> "$GITHUB_OUTPUT"
+  recover:
+    needs: refresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      EE_STATE_TOKEN: ${{ secrets.EE_PRIVATE_STATE_TOKEN }}
+      EE_STATE_RETENTION_APPROVED: '1'
+      STATE_REPOSITORY: ${{ inputs.state_repository }}
+      EXPECTED_GENERATION: ${{ needs.refresh.outputs.generation }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Recover on independent runner
+        run: |
+          python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/recovered" --generation "$EXPECTED_GENERATION"
+          python -m engine.runtime_bundle restore --bundle-root "$RUNNER_TEMP/recovered" --generation "$EXPECTED_GENERATION" --destination "$RUNNER_TEMP/restored"
+          python -m engine.diagnostics --checkpoint-root "$RUNNER_TEMP/restored/checkpoint"

@@ -1,5 +1,18 @@
 # Project status
 
+## Private core seed and incremental rehearsal (2026-12-08)
+
+Hosted run 47950706570 promoted a core-only bundle containing two releases
+(three requested groups, one provider error) to the dedicated private state
+repository and verified an independent fresh-runner recovery. Generation
+`f0408849290950889619b28aa481f2b6b1b6ad7242b2e878302d4ee8ec0787be` was
+checksum-verified; no public runtime artifact was uploaded. This is a recovery
+proof, not a useful launch inventory, a rollback proof, or a refreshed preview.
+The incremental rehearsal now uses fresh-release IDs only as ephemeral
+discovery pointers and independently fetches MusicBrainz core identity and
+explicit release events; it rotates batches and revisits retained groups.
+It is manual-only pending a successful hosted incremental and review.
+
 ## Core-only launch bootstrap (2026-12-08)
 
 The dedicated `AyamGoonce/electric-eye-album-releases-state` repository is now

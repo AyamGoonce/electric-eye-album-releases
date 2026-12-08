@@ -8,7 +8,7 @@ from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
-from engine.core_bootstrap import candidate, collect
+from engine.core_bootstrap import candidate, collect, discover_ids
 
 GROUP = "dcbc9e26-6605-4269-b0a6-81bd6da9dbd2"
 ARTIST = "11111111-1111-4111-8111-111111111111"
@@ -57,6 +57,10 @@ class CoreBootstrapTests(unittest.TestCase):
     def test_secondary_releases_excluded(self):
         self.group["secondary-types"] = ["Compilation"]
         self.assertIsNone(self.candidate())
+
+    def test_discovery_discards_provider_metadata_and_deduplicates(self):
+        payload = {"payload": {"releases": [{"release_group_mbid": GROUP, "release_tags": ["uncleared"], "release_date": "2027-01-01"}, {"release_group_mbid": GROUP}, {"release_group_mbid": "invalid"}]}}
+        self.assertEqual(discover_ids(now=NOW, fetch=lambda _: payload), [GROUP])
 
     def test_build_verified_bundle_and_local_preview(self):
         from engine.core_bootstrap import main

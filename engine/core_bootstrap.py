@@ -13,6 +13,7 @@ from time import sleep
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from uuid import UUID
+from zoneinfo import ZoneInfo
 
 from engine.adapters import normalize_candidate
 from engine.checkpoint import create_checkpoint, load_current
@@ -132,7 +133,7 @@ def collect(group_ids, *, now=None, budget=10, fetch=_fetch, pause=sleep):
         try:
             group = get("https://musicbrainz.org/ws/2/release-group/" + group_id + "?" + urlencode({"inc": "artist-credits", "fmt": "json"}))
             releases = get("https://musicbrainz.org/ws/2/release?" + urlencode({"release-group": group_id, "inc": "artist-credits", "limit": 100, "fmt": "json"}))
-            row = candidate(group_id, group, releases, observed_at=now.isoformat(), today=now.date())
+            row = candidate(group_id, group, releases, observed_at=now.isoformat(), today=now.astimezone(ZoneInfo("Europe/Paris")).date())
             if row:
                 result["rows"].append(row); report["accepted"] += 1
             else:
@@ -144,17 +145,70 @@ def collect(group_ids, *, now=None, budget=10, fetch=_fetch, pause=sleep):
     return result, report
 
 
+def discover_ids(*, now=None, fetch=_fetch):
+    """Use fresh-release results only as ephemeral MusicBrainz ID pointers.
+
+    Titles, dates, provider tags and all other fields are discarded; every
+    accepted fact is fetched independently from MusicBrainz core endpoints.
+    """
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        raise ValueError("Timestamp must be timezone aware")
+    today = now.astimezone(ZoneInfo("Europe/Paris")).date()
+    url = "https://api.listenbrainz.org/1/explore/fresh-releases/?" + urlencode({"release_date": today.isoformat(), "days": 90, "past": "false", "future": "true", "sort": "release_date"})
+    rows = (fetch(url).get("payload") or {}).get("releases")
+    if not isinstance(rows, list) or len(rows) > 10000:
+        raise ValueError("Invalid discovery response")
+    identifiers = []
+    for row in rows:
+        try:
+            identifier = _uuid(row.get("release_group_mbid"))
+        except (ValueError, TypeError, AttributeError):
+            continue
+        if identifier not in identifiers:
+            identifiers.append(identifier)
+    return identifiers
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--group", action="append", required=True, help="canonical MusicBrainz release-group ID; repeat")
+    parser.add_argument("--group", action="append", default=[], help="canonical MusicBrainz release-group ID; repeat")
+    parser.add_argument("--discover", action="store_true", help="use ephemeral discovery pointers, then retrieve MusicBrainz core")
     parser.add_argument("--budget", type=int, default=10)
     parser.add_argument("--checkpoint-root", required=True)
     parser.add_argument("--bundle-root", help="capture a core-only bundle with empty caches")
     args = parser.parse_args(argv)
     now = datetime.now(timezone.utc)
-    batch, report = collect(args.group, now=now, budget=args.budget)
+    if not args.group and not args.discover:
+        parser.error("--group or --discover is required")
     with _lock(Path(args.checkpoint_root)):
         current = load_current(args.checkpoint_root)
+        jobs = list(args.group)
+        discovery_failed = False
+        if args.discover:
+            try:
+                found = discover_ids(now=now)
+            except Exception:
+                if current is None:
+                    raise
+                found, discovery_failed = [], True
+            if found:
+                # Rotate the starting point daily to give backlog items a turn.
+                start = (now.astimezone(ZoneInfo("Europe/Paris")).date().toordinal() * args.budget) % len(found)
+                jobs.extend(found[start:] + found[:start])
+        if current:
+            # Refresh a bounded share of retained IDs so postponements can
+            # be observed even if discovery no longer lists them.
+            known = sorted({row.get("release_group_id") for record in current["state"]["records"].values() for row in record["observations"].values() if row.get("provider") == SOURCE and row.get("release_group_id")})
+            if known:
+                offset = now.astimezone(ZoneInfo("Europe/Paris")).date().toordinal() % len(known)
+                known = known[offset:] + known[:offset]
+                slots = max(1, args.budget // 3)
+                jobs = known[:slots] + jobs
+        batch, report = collect(jobs, now=now, budget=args.budget)
+        if discovery_failed:
+            batch["status"] = "partial"
+        report["discovery_failed"] = discovery_failed
         if not batch["rows"] and current is None:
             raise SystemExit("No validated core candidates; no checkpoint was written")
         if current and any(row.get("provider") != SOURCE for record in current["state"]["records"].values() for row in record["observations"].values()):

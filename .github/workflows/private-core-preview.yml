@@ -40,12 +40,15 @@ jobs:
           printf '%s\n' "$generation" > "$RUNNER_TEMP/runtime/CURRENT"
       - name: Build core-only preview
         run: |
+          generation="$(tr -d '\n' < "$RUNNER_TEMP/runtime/CURRENT")"
+          checkpoint="$(jq -er .checkpoint_generation "$RUNNER_TEMP/runtime/$generation/manifest.json")"
+          python -m engine.genre_maintenance --export "$RUNNER_TEMP/runtime/$generation/checkpoint/$checkpoint/export.json" --cache preview/wikidata-genre-cache.json --eligible-preview preview/public --budget 20
           args=(--core-only)
           if [ "$ALLOW_CORE_RESEED" = true ]; then args+=(--allow-core-reseed); fi
           python -m preview.build_preview --bundle "$RUNNER_TEMP/runtime" --output preview/public --wikidata-cache preview/wikidata-genre-cache.json "${args[@]}"
       - name: Commit immutable generation and pointer together
         run: |
-          git add preview/public
+          git add preview/public preview/wikidata-genre-cache.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

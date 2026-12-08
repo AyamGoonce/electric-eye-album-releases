@@ -48,11 +48,29 @@ class CoreBootstrapTests(unittest.TestCase):
 
     def test_failure_is_partial_and_does_not_leak_response(self):
         def fetch(url):
-            if "/release-group/" in url: return self.group
             raise OSError("private response")
         result, report = collect([GROUP], now=NOW, fetch=fetch, pause=lambda _: None)
         self.assertEqual(result, {"status": "partial", "rows": [], "research": []})
         self.assertEqual(report["errors"], 1)
+
+    def test_group_lookup_uses_one_request_for_complete_small_groups(self):
+        calls = []
+        payload = dict(self.group, releases=self.releases["releases"])
+        result, report = collect([GROUP], now=NOW, fetch=lambda url: calls.append(url) or payload, pause=lambda _: None)
+        self.assertEqual(report["accepted"], 1)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(result["rows"][0]["date"], "2027-01-29")
+
+    def test_full_linked_page_requires_browse_completeness(self):
+        calls = []
+        payload = dict(self.group, releases=self.releases["releases"] * 25)
+        def fetch(url):
+            calls.append(url)
+            return payload if len(calls) == 1 else {"release-count": 101, "releases": self.releases["releases"]}
+        result, report = collect([GROUP], now=NOW, fetch=fetch, pause=lambda _: None)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(report["accepted"], 0)
+        self.assertEqual(result["rows"], [])
 
     def test_secondary_releases_excluded(self):
         self.group["secondary-types"] = ["Compilation"]

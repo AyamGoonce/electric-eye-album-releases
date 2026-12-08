@@ -131,8 +131,14 @@ def collect(group_ids, *, now=None, budget=10, fetch=_fetch, pause=sleep):
     for group_id in jobs:
         report["attempted"] += 1
         try:
-            group = get("https://musicbrainz.org/ws/2/release-group/" + group_id + "?" + urlencode({"inc": "artist-credits", "fmt": "json"}))
-            releases = get("https://musicbrainz.org/ws/2/release?" + urlencode({"release-group": group_id, "inc": "artist-credits", "limit": 100, "fmt": "json"}))
+            group = get("https://musicbrainz.org/ws/2/release-group/" + group_id + "?" + urlencode({"inc": "artist-credits+releases", "fmt": "json"}))
+            linked = group.get("releases")
+            if not isinstance(linked, list):
+                raise ValueError("Missing linked releases")
+            # Linked lookups are capped at 25. Below that limit the result is
+            # complete; at the limit a browse request must prove completeness.
+            releases = ({"release-count": len(linked), "releases": linked} if len(linked) < 25 else
+                        get("https://musicbrainz.org/ws/2/release?" + urlencode({"release-group": group_id, "inc": "artist-credits", "limit": 100, "fmt": "json"})))
             row = candidate(group_id, group, releases, observed_at=now.isoformat(), today=now.astimezone(ZoneInfo("Europe/Paris")).date())
             if row:
                 result["rows"].append(row); report["accepted"] += 1

@@ -9,6 +9,11 @@ on:
         description: Dedicated private state repository owner/name
         required: true
         type: string
+      budget:
+        description: Maximum release groups to check (1–30)
+        required: false
+        default: '10'
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -24,6 +29,7 @@ jobs:
       EE_STATE_TOKEN: ${{ secrets.EE_PRIVATE_STATE_TOKEN }}
       EE_STATE_RETENTION_APPROVED: '1'
       STATE_REPOSITORY: ${{ inputs.state_repository || 'AyamGoonce/electric-eye-album-releases-state' }}
+      CORE_BUDGET: ${{ inputs.budget || '10' }}
       EE_STATE_RETENTION_POLICY: '{"schema_version":1,"approved_sources":["MusicBrainz core release events","Electric Eye Editorial"],"approved_caches":["cache/apple-cache.json","cache/electric-eye-cache.json","cache/genre-cache.json","cache/genre-queue.json","cache/release-metadata-cache.json","cache/wikidata-genre-cache.json"],"derived_state_reviewed":true,"source_run_metadata_reviewed":true}'
     steps:
       - uses: actions/checkout@v7
@@ -40,7 +46,9 @@ jobs:
           python -m engine.runtime_bundle restore --bundle-root "$RUNNER_TEMP/previous" --generation "$generation" --destination "$RUNNER_TEMP/restored"
       - name: Refresh bounded core-only candidates
         run: |
-          python -m engine.core_bootstrap --discover --budget 10 --checkpoint-root "$RUNNER_TEMP/restored/checkpoint" --bundle-root "$RUNNER_TEMP/next" > "$RUNNER_TEMP/report.json"
+          [[ "$CORE_BUDGET" =~ ^[0-9]{1,2}$ ]]
+          test "$CORE_BUDGET" -ge 1 && test "$CORE_BUDGET" -le 30
+          python -m engine.core_bootstrap --discover --budget "$CORE_BUDGET" --checkpoint-root "$RUNNER_TEMP/restored/checkpoint" --bundle-root "$RUNNER_TEMP/next" > "$RUNNER_TEMP/report.json"
           jq '{accepted,attempted,errors,discovery_failed,inventory,bundle_generation}' "$RUNNER_TEMP/report.json"
       - name: Guarded private promotion
         id: promotion

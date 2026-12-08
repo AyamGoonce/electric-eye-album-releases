@@ -292,6 +292,15 @@
       "labels": [],
       "status": "not_found"
     },
+    "21586967-e0f5-458d-94f8-bd228452b049": {
+      "checked_at": "2026-12-08T00:23:32.711378+00:00",
+      "entity": "https://www.wikidata.org/entity/Q2778189",
+      "labels": [
+        "Hasidic music"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
     "2192ab53-b7f4-4c5c-9ed6-f23ccffedf92": {
       "checked_at": "2026-12-06T12:50:42.343565+00:00",
       "entity": null,
@@ -854,6 +863,13 @@
       "labels": [
         "melodic death metal"
       ],
+      "labels_complete": true,
+      "status": "matched"
+    },
+    "4ede6551-ea3e-4137-bea3-fffbbc0b6bf5": {
+      "checked_at": "2026-12-08T00:23:32.711378+00:00",
+      "entity": "https://www.wikidata.org/entity/Q141566375",
+      "labels": [],
       "labels_complete": true,
       "status": "matched"
     },
@@ -3219,6 +3235,14 @@
         "state": "unresolved",
         "updated_at": "2026-12-06T17:13:13.130568+00:00"
       },
+      "21586967-e0f5-458d-94f8-bd228452b049": {
+        "attempts": 0,
+        "checked_at": "2026-12-08T00:23:32.711378+00:00",
+        "due_at": "2027-01-07T00:23:32.711378+00:00",
+        "release_date": "2026-12-08",
+        "state": "unresolved",
+        "updated_at": "2026-12-08T00:23:32.711378+00:00"
+      },
       "2192ab53-b7f4-4c5c-9ed6-f23ccffedf92": {
         "attempts": 0,
         "checked_at": "2026-12-06T12:50:42.343565+00:00",
@@ -3319,9 +3343,9 @@
         "attempts": 0,
         "checked_at": "2026-12-06T11:20:17.209600+00:00",
         "due_at": "2027-01-05T11:20:17.209600+00:00",
-        "release_date": "2026-12-25",
+        "release_date": "2027-01-23",
         "state": "unresolved",
-        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+        "updated_at": "2026-12-08T00:23:32.711378+00:00"
       },
       "2673f767-9ec6-4b3b-8d7f-8b997c42388b": {
         "attempts": 0,
@@ -3850,6 +3874,14 @@
         "release_date": "2027-02-19",
         "state": "resolved",
         "updated_at": "2026-12-07T11:15:12.603796+00:00"
+      },
+      "4ede6551-ea3e-4137-bea3-fffbbc0b6bf5": {
+        "attempts": 0,
+        "checked_at": "2026-12-08T00:23:32.711378+00:00",
+        "due_at": "2027-01-07T00:23:32.711378+00:00",
+        "release_date": "2026-12-08",
+        "state": "unresolved",
+        "updated_at": "2026-12-08T00:23:32.711378+00:00"
       },
       "4eeea7eb-7554-48cb-9e50-c26d434ed9ef": {
         "attempts": 0,
@@ -5087,9 +5119,9 @@
         "attempts": 0,
         "checked_at": "2026-12-06T16:52:18.673766+00:00",
         "due_at": "2027-01-05T16:52:18.673766+00:00",
-        "release_date": "2027-01-15",
+        "release_date": "2027-01-27",
         "state": "unresolved",
-        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+        "updated_at": "2026-12-08T00:23:32.711378+00:00"
       },
       "bbd80354-597e-4d53-94e4-92b3a7cb8f2c": {
         "attempts": 0,
@@ -5784,8 +5816,8 @@
         "checked_at": "2026-12-06T16:54:25.123188+00:00",
         "due_at": "2027-01-05T16:54:25.123188+00:00",
         "release_date": "2027-01-29",
-        "state": "unresolved",
-        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+        "state": "resolved",
+        "updated_at": "2026-12-08T00:23:32.711378+00:00"
       },
       "ef656595-bbe8-4386-8953-be8df9f54472": {
         "attempts": 0,

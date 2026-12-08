@@ -1,5 +1,44 @@
 # Project status
 
+## Inventory recovery and production staging (2026-12-08)
+
+NOT READY FOR LAUNCH. The former 412-record preview contained four now-expired
+records, 14 retained in the 17-record reseed, and 394 other forthcoming
+ListenBrainz-only records. Three of the 17 were new. All 394 carry MusicBrainz
+release-group identifiers and are potential independent verification targets,
+not confirmed recoveries. The core-only reseed deliberately omitted the old
+observations and auxiliary enrichment caches, explaining the loss of artwork,
+links and labels; field-level rights and identity checks are still needed. The
+available audit does not attribute every exclusion to a specific lookup error,
+identity failure or missing date.
+
+Core lookups now request group identity and linked release events together,
+falling back to a complete browse for potentially truncated results. Hosted
+run 47957085513 accepted 12 of 30 checked groups and independently recovered
+the checkpoint. Preview run 47957973525 published a checksum-verified 21
+releases: seven with genres, none with label, artwork, artist or album links.
+Accepted group checks are not equivalent to new public releases.
+
+The legacy 28 assets were removed from the tips of main and test-publication;
+rollback is limited to explicitly approved core-only assets. Historic commits,
+caches and external copies remain exposed; deleting branch-tip files does not
+remove history. Targeted history remediation and rights-safe backup remain open.
+The live preview was refreshed; production remains disabled.
+
+The production workflow and `preview.production` implement isolated staging,
+retention-policy enforcement, immutable checksummed assets, guarded rollback
+and non-force branch publication, with the schedule and manual dispatch gated
+by an owner-controlled variable. Local tests cover two generations and rollback;
+hosted production publication, frontend attribution compatibility and real
+scheduled execution remain unverified. Do not enable the variable yet.
+
+MusicBrainz core dumps are CC0; supplementary derived datasets are not assumed
+to be. The available JSON group dump is approximately 1 GB compressed and
+the release dump approximately 22 GB, so a complete local index has not been
+benchmarked on a standard runner. Continue permission-cleared reconstruction,
+field-level enrichment recovery and scheduled dependency safeguards before
+launch; avoid replaying completed provider audits.
+
 ## Authoritative preview pointer and genre maintenance (2026-12-08)
 
 Hosted run 47953266128 passed with bounded Wikidata maintenance: two artists

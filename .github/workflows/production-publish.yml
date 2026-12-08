@@ -1,0 +1,78 @@
+name: Publish production album release calendar
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+    inputs:
+      confirm_activation:
+        description: Explicitly confirm production publication
+        required: true
+        default: false
+        type: boolean
+      rollback_asset:
+        description: Optional approved asset filename to restore
+        required: false
+        type: string
+      expected_current:
+        description: Current asset filename required for rollback
+        required: false
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: electric-eye-production-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    # This variable must remain absent/false until the owner authorizes launch.
+    if: vars.EE_PRODUCTION_PUBLICATION_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.confirm_activation == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      EE_STATE_TOKEN: ${{ secrets.EE_PRIVATE_STATE_TOKEN }}
+      EE_STATE_RETENTION_APPROVED: '1'
+      EE_STATE_RETENTION_POLICY: ${{ vars.EE_PRIVATE_STATE_RETENTION_POLICY }}
+      STATE_REPOSITORY: AyamGoonce/electric-eye-album-releases-state
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover
+      - name: Recover verified private state
+        if: inputs.rollback_asset == ''
+        run: |
+          python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/runtime" > "$RUNNER_TEMP/manifest.json"
+          generation="$(jq -er .generation "$RUNNER_TEMP/manifest.json")"
+          printf '%s\n' "$generation" > "$RUNNER_TEMP/runtime/CURRENT"
+      - name: Prepare isolated production branch worktree
+        run: |
+          if git ls-remote --exit-code --heads origin refs/heads/production >/dev/null; then
+            git fetch origin production:refs/remotes/origin/production
+            git worktree add --detach "$RUNNER_TEMP/production" refs/remotes/origin/production
+          else
+            git worktree add --detach "$RUNNER_TEMP/production" HEAD
+            git -C "$RUNNER_TEMP/production" switch --orphan production-staging
+          fi
+      - name: Validate and stage production asset
+        run: |
+          output="$RUNNER_TEMP/production/preview/public"
+          if test -n "$ROLLBACK_ASSET"; then
+            test -n "$EXPECTED_CURRENT"
+            python -m preview.production --output "$output" --expected-current "$EXPECTED_CURRENT" --rollback-asset "$ROLLBACK_ASSET"
+          else
+            if test -f "$output/current.json"; then expected="$(jq -er .asset "$output/current.json")"; else expected=absent; fi
+            python -m preview.production --bundle "$RUNNER_TEMP/runtime" --output "$output" --policy-env EE_STATE_RETENTION_POLICY --expected-current "$expected" --wikidata-cache preview/wikidata-genre-cache.json
+          fi
+        env:
+          ROLLBACK_ASSET: ${{ inputs.rollback_asset }}
+          EXPECTED_CURRENT: ${{ inputs.expected_current }}
+      - name: Atomically publish production branch commit
+        run: |
+          asset="$(jq -er .asset "$RUNNER_TEMP/production/preview/public/current.json")"
+          git -C "$RUNNER_TEMP/production" add preview/public/current.json preview/public/approved-assets.json "preview/public/$asset"
+          if git -C "$RUNNER_TEMP/production" diff --cached --quiet; then exit 0; fi
+          git -C "$RUNNER_TEMP/production" config user.name "github-actions[bot]"
+          git -C "$RUNNER_TEMP/production" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$RUNNER_TEMP/production" commit -m "Publish verified album release calendar"
+          git -C "$RUNNER_TEMP/production" push origin HEAD:refs/heads/production

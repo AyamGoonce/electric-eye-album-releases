@@ -1,7 +1,8 @@
-# Launch frontend contract: proposed, not activated
+# Launch frontend contract: implemented, not activated
 
-No production endpoint or production publisher currently exists. The following
-is a proposed separate branch and path, not a claim that the URL resolves:
+The production workflow stages and publishes to a separate branch, but is gated
+off until the owner sets `EE_PRODUCTION_PUBLICATION_ENABLED` to `true`. No
+production branch or live endpoint is implied until activation:
 
 * Manifest: `https://raw.githubusercontent.com/AyamGoonce/electric-eye-album-releases/production/preview/public/current.json`
 * Asset: resolve the manifest's `asset` filename relative to that manifest URL;
@@ -10,10 +11,9 @@ is a proposed separate branch and path, not a claim that the URL resolves:
 
 The existing isolated preview uses the same path on branch `test-publication`
 and the current public projection has schema 1 and mode `public-test`. A
-`public-production` mode is proposed but is **not implemented or checked
-against the separately managed Blogger frontend**. The production branch must
-not be created or advanced by this document. The legacy production workflow
-template is inert and uses obsolete artifact recovery; it is not launch-ready.
+`public-production` mode is implemented by `preview.production` but has not
+been checked against the separately managed Blogger frontend. The workflow is
+not a launch authorization and remains disabled by default.
 
 Manifest example, with the digest abbreviated only for readability:
 
@@ -40,12 +40,15 @@ artwork and genre detail may be null or empty. Internal source evidence remains
 in the private backend; the current public projection intentionally emits
 empty `source` and `source_url`.
 
-An expandable structured attribution contract is **not implemented**. Before
-using any source that requires public attribution, agree on a schema with the
-owner-managed renderer and validate it end to end; do not infer compatibility
-from an illustrative JSON object. Wikidata CC0 structured facts and MusicBrainz
-core CC0 facts do not require attribution under their respective published
-licenses, although provenance remains in the backend.
+The production asset additionally supplies `attribution_sources`, for example:
+
+```json
+[{"name":"MusicBrainz","url":"https://musicbrainz.org/","license":"CC0"}]
+```
+
+The existing `attribution` string remains present for compatibility. Whether
+the separately managed renderer displays the new array has not been verified.
+Before publishing a source requiring attribution, validate its presentation.
 
 Apple album and artist links, when independently verified, use the French
 storefront with exactly one `at=1010lScn` and `l=en`; verified Electric Eye
@@ -54,8 +57,9 @@ is optional and carries `artwork_provenance` and `artwork_usage`; display must
 satisfy Apple's applicable promotional presentation requirements. Do not copy
 artwork or infer rights from an image URL.
 
-Daily scheduling is an intended operating cadence, not an active production
-schedule. On failed collection, verification or promotion the pointer must
+The workflow has a daily schedule and manual dispatch, both gated off pending
+owner activation. Manual rollback requires an approved asset and the expected
+current asset. On failed collection, verification or promotion the pointer must
 remain unchanged; the frontend should keep its last checksum-verified payload,
 expire past releases by local calendar date and show a stale-data warning. A
 failed or missing new asset must never replace a verified in-session inventory.

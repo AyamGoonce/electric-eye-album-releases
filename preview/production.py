@@ -1,0 +1,127 @@
+"""Stage permission-cleared production assets locally; never deploy or activate."""
+import argparse
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+from tempfile import TemporaryDirectory
+
+from engine.checkpoint import _encoded
+from engine.publication import _atomic_write, _lock
+from engine.retention_audit import audit, enforce
+from preview.build_preview import build
+
+ASSET = re.compile(r"releases-([0-9a-f]{64})\.json\Z")
+
+
+def _read_pointer(root):
+    pointer = root / "current.json"
+    if not pointer.exists(): return None
+    value = json.loads(pointer.read_bytes())
+    match = ASSET.fullmatch(value.get("asset", ""))
+    if not match or value.get("sha256") != match.group(1):
+        raise ValueError("Invalid production pointer")
+    raw = (root / value["asset"]).read_bytes()
+    if sha256(raw).hexdigest() != value["sha256"]:
+        raise ValueError("Invalid production asset checksum")
+    payload = json.loads(raw)
+    if (payload.get("schema_version") != 1 or payload.get("mode") != "public-production" or
+            not isinstance(payload.get("releases"), list) or not payload["releases"] or
+            payload.get("count") != len(payload["releases"]) or value.get("count") != payload["count"]):
+        raise ValueError("Invalid production payload")
+    return value
+
+
+def _approvals(root):
+    path = root / "approved-assets.json"
+    value = json.loads(path.read_bytes()) if path.exists() else {"schema_version": 1, "assets": []}
+    if (not isinstance(value, dict) or set(value) != {"schema_version", "assets"} or value["schema_version"] != 1 or
+            not isinstance(value["assets"], list) or any(not isinstance(x, str) or not ASSET.fullmatch(x) for x in value["assets"]) or
+            len(value["assets"]) != len(set(value["assets"]))):
+        raise ValueError("Invalid production approvals")
+    return value
+
+
+def publish(bundle, output, policy, *, expected_current, wikidata_cache=None):
+    """Validate, project, and atomically stage a production generation."""
+    bundle, output = Path(bundle), Path(output)
+    generation = (bundle / "CURRENT").read_text().strip()
+    enforce(audit(bundle, generation), policy)
+    with _lock(output):
+        previous = _read_pointer(output)
+        if (previous or {}).get("asset", "absent") != expected_current:
+            raise ValueError("Production pointer changed")
+        approvals = _approvals(output)
+        if previous and previous["asset"] not in approvals["assets"]:
+            raise ValueError("Current production asset not approved")
+        with TemporaryDirectory(prefix="ee-production-") as temp:
+            staging = Path(temp)
+            if previous:
+                shutil.copyfile(output / "current.json", staging / "current.json")
+                shutil.copyfile(output / previous["asset"], staging / previous["asset"])
+            build(bundle, staging, wikidata_cache=wikidata_cache, core_only=True)
+            projected_pointer = json.loads((staging / "current.json").read_bytes())
+            payload = json.loads((staging / projected_pointer["asset"]).read_bytes())
+            payload["mode"] = "public-production"
+            payload["attribution_sources"] = [{"name": "MusicBrainz", "url": "https://musicbrainz.org/", "license": "CC0"}]
+            if any(row.get("genres") for row in payload["releases"]):
+                payload["attribution_sources"].append({"name": "Wikidata", "url": "https://www.wikidata.org/", "license": "CC0"})
+            raw = (json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
+        digest = sha256(raw).hexdigest()
+        asset = "releases-" + digest + ".json"
+        _atomic_write(output / asset, raw, immutable=True)
+        if asset not in approvals["assets"]: approvals["assets"].append(asset)
+        _atomic_write(output / "approved-assets.json", _encoded(approvals))
+        pointer = {"schema_version": 1, "asset": asset, "sha256": digest,
+                   "count": payload["count"], "generated_at": payload["generated_at"]}
+        _atomic_write(output / "current.json", _encoded(pointer))
+        return pointer
+
+
+def rollback(output, asset, *, expected_current):
+    """Roll back only to a previously approved and checksum-valid asset."""
+    root = Path(output)
+    with _lock(root):
+        current = _read_pointer(root)
+        if not current or current["asset"] != expected_current:
+            raise ValueError("Production pointer changed")
+        if asset not in _approvals(root)["assets"] or not ASSET.fullmatch(asset or ""):
+            raise ValueError("Production rollback asset not approved")
+        raw = (root / asset).read_bytes()
+        if sha256(raw).hexdigest() != ASSET.fullmatch(asset).group(1):
+            raise ValueError("Invalid production rollback checksum")
+        payload = json.loads(raw)
+        if payload.get("schema_version") != 1 or payload.get("mode") != "public-production" or not isinstance(payload.get("releases"), list) or not payload["releases"] or payload.get("count") != len(payload["releases"]):
+            raise ValueError("Invalid production rollback payload")
+        pointer = {"schema_version": 1, "asset": asset, "sha256": ASSET.fullmatch(asset).group(1), "count": payload["count"], "generated_at": payload["generated_at"]}
+        _atomic_write(root / "current.json", _encoded(pointer))
+        return pointer
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bundle")
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--policy", help="path to source-retention policy")
+    parser.add_argument("--policy-env", help="environment variable containing source-retention policy JSON")
+    parser.add_argument("--expected-current", required=True)
+    parser.add_argument("--wikidata-cache")
+    parser.add_argument("--rollback-asset", help="previously approved production asset")
+    args = parser.parse_args(argv)
+    if args.rollback_asset:
+        if args.bundle or args.policy or args.policy_env or args.wikidata_cache:
+            parser.error("rollback does not accept publication inputs")
+        print(json.dumps(rollback(args.output, args.rollback_asset, expected_current=args.expected_current), sort_keys=True))
+        return
+    if not args.bundle:
+        parser.error("--bundle is required for publication")
+    if bool(args.policy) == bool(args.policy_env):
+        parser.error("exactly one of --policy and --policy-env is required")
+    wiki = json.loads(Path(args.wikidata_cache).read_bytes()) if args.wikidata_cache else None
+    policy = json.loads(Path(args.policy).read_bytes()) if args.policy else json.loads(os.environ[args.policy_env])
+    print(json.dumps(publish(args.bundle, args.output, policy, expected_current=args.expected_current, wikidata_cache=wiki), sort_keys=True))
+
+
+if __name__ == "__main__": main()

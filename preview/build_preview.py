@@ -211,7 +211,7 @@ def group_indistinguishable(rows, export, separate=(), reviewed_groups=()):
 def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, separate=(), reviewed_groups=(), *, core_only=False, allow_core_reseed=False):
     if allow_core_reseed and not core_only:
         raise ValueError("Core reseed requires core-only validation")
-    if core_only and any(cache is not None for cache in (apple_cache, electric_eye_cache)):
+    if core_only and apple_cache is not None:
         raise ValueError("Core-only preview cannot use external enrichment caches")
     if core_only and wikidata_cache is not None:
         from engine.runtime_bundle import validate_wikidata_cache
@@ -349,7 +349,9 @@ if __name__ == "__main__":
     cache = json.loads(Path(args.apple_cache).read_text()) if args.apple_cache else None
     genre_cache = json.loads(Path(args.wikidata_cache).read_text()) if args.wikidata_cache else None
     mappings = validate_label_mappings(json.loads(Path(args.label_mappings).read_text()))
-    eye = None if args.core_only else json.loads(Path(args.electric_eye_cache).read_text())
+    # Electric Eye's own reviewed index supplies links only; matching still
+    # requires independently corroborated identity and a direct article.
+    eye = json.loads(Path(args.electric_eye_cache).read_text())
     policy = json.loads(Path(args.presentation_policy).read_text())
     if not isinstance(policy, dict) or set(policy) - {"schema_version", "separate", "groups"} or policy.get("schema_version") != 1 or not isinstance(policy.get("separate"), list) or any(not isinstance(x, str) or not x for x in policy["separate"]) or not isinstance(policy.get("groups", []), list):
         raise ValueError("Invalid presentation policy")

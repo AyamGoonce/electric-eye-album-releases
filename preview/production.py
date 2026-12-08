@@ -44,7 +44,7 @@ def _approvals(root):
     return value
 
 
-def publish(bundle, output, policy, *, expected_current, wikidata_cache=None):
+def publish(bundle, output, policy, *, expected_current, wikidata_cache=None, electric_eye_cache=None):
     """Validate, project, and atomically stage a production generation."""
     bundle, output = Path(bundle), Path(output)
     generation = (bundle / "CURRENT").read_text().strip()
@@ -61,7 +61,7 @@ def publish(bundle, output, policy, *, expected_current, wikidata_cache=None):
             if previous:
                 shutil.copyfile(output / "current.json", staging / "current.json")
                 shutil.copyfile(output / previous["asset"], staging / previous["asset"])
-            build(bundle, staging, wikidata_cache=wikidata_cache, core_only=True)
+            build(bundle, staging, wikidata_cache=wikidata_cache, electric_eye_cache=electric_eye_cache, core_only=True)
             projected_pointer = json.loads((staging / "current.json").read_bytes())
             payload = json.loads((staging / projected_pointer["asset"]).read_bytes())
             payload["mode"] = "public-production"
@@ -108,10 +108,11 @@ def main(argv=None):
     parser.add_argument("--policy-env", help="environment variable containing source-retention policy JSON")
     parser.add_argument("--expected-current", required=True)
     parser.add_argument("--wikidata-cache")
+    parser.add_argument("--electric-eye-cache")
     parser.add_argument("--rollback-asset", help="previously approved production asset")
     args = parser.parse_args(argv)
     if args.rollback_asset:
-        if args.bundle or args.policy or args.policy_env or args.wikidata_cache:
+        if args.bundle or args.policy or args.policy_env or args.wikidata_cache or args.electric_eye_cache:
             parser.error("rollback does not accept publication inputs")
         print(json.dumps(rollback(args.output, args.rollback_asset, expected_current=args.expected_current), sort_keys=True))
         return
@@ -120,8 +121,9 @@ def main(argv=None):
     if bool(args.policy) == bool(args.policy_env):
         parser.error("exactly one of --policy and --policy-env is required")
     wiki = json.loads(Path(args.wikidata_cache).read_bytes()) if args.wikidata_cache else None
+    eye = json.loads(Path(args.electric_eye_cache).read_bytes()) if args.electric_eye_cache else None
     policy = json.loads(Path(args.policy).read_bytes()) if args.policy else json.loads(os.environ[args.policy_env])
-    print(json.dumps(publish(args.bundle, args.output, policy, expected_current=args.expected_current, wikidata_cache=wiki), sort_keys=True))
+    print(json.dumps(publish(args.bundle, args.output, policy, expected_current=args.expected_current, wikidata_cache=wiki, electric_eye_cache=eye), sort_keys=True))
 
 
 if __name__ == "__main__": main()

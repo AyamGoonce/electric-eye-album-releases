@@ -2,6 +2,15 @@
   "schema_version": 1,
   "sources": [
     {
+      "name": "Consequence",
+      "url": "https://consequence.net/upcoming-releases/",
+      "genre": "general",
+      "kind": "publication",
+      "status": "audit_pending",
+      "enabled": false,
+      "notes": "Priority calendar. Automated access and commercial data reuse remain unverified; the calendar and robots file were inaccessible to the review tool on 2026-12-08. No automated adapter is enabled."
+    },
+    {
       "name": "Sputnikmusic",
       "url": "https://www.sputnikmusic.com/newreleases/upcoming/",
       "genre": "general",
@@ -560,16 +569,13 @@
       "url": "https://pitchfork.com/",
       "genre": "pop",
       "kind": "publication",
-      "status": "adapter_tested", "enabled": false, "adapter": "rss",
+      "status": "manual_only", "enabled": false,
       "audit": {
-        "date": "2026-12-04", "permission_confirmed": true, "cost": 0, "endpoint": "https://pitchfork.com/info/rss/",
-        "references": ["https://pitchfork.com/info/rss/", "https://pitchfork.com/feed/feed-news/rss", "https://pitchfork.com/feed/feed-album-reviews/rss", "https://pitchfork.com/robots.txt"],
-        "role": "publisher-advertised RSS subscription; announcement discovery shadow only",
-        "shadow": {"status": "complete", "announcements": 58, "errors": 0, "candidates": 0, "research": 2, "validation": "local bounded live parse 2026-12-04"}
+        "date": "2026-12-08", "permission_confirmed": false,
+        "references": ["https://pitchfork.com/terms-and-conditions/", "https://pitchfork.com/news/new-album-releases/"]
       },
-      "feeds": [{"group": "pop_news", "url": "https://pitchfork.com/feed/feed-news/rss"}, {"group": "pop_reviews", "url": "https://pitchfork.com/feed/feed-album-reviews/rss"}],
-      "endpoint_review": {"date": "2026-12-04", "status": "feed_validated", "url": "https://pitchfork.com/info/rss/", "references": ["https://pitchfork.com/info/rss/", "https://pitchfork.com/feed/feed-news/rss", "https://pitchfork.com/feed/feed-album-reviews/rss", "https://pitchfork.com/robots.txt"], "notes": "The official RSS directory advertises both feeds and robots review explicitly allows RSS paths; bounded live parsing completed."},
-      "notes": "RSS transport and announcement extraction validated for shadow subscription only; site terms prohibit content reuse, so public reuse is not cleared."
+      "endpoint_review": {"date": "2026-12-08", "status": "automation_restricted", "url": "https://pitchfork.com/news/new-album-releases/", "references": ["https://pitchfork.com/terms-and-conditions/"], "notes": "Terms prohibit automation and scraping except search engine indexing; advertised RSS does not establish permission for this workflow."},
+      "notes": "Manual reference only pending express permission. Historical feed shadow found no complete candidates."
     },
     {
       "name": "Jazzfuel",

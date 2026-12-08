@@ -42,7 +42,7 @@ jobs:
         run: |
           args=(--core-only)
           if [ "$ALLOW_CORE_RESEED" = true ]; then args+=(--allow-core-reseed); fi
-          python -m preview.build_preview --bundle "$RUNNER_TEMP/runtime" --output preview/public "${args[@]}"
+          python -m preview.build_preview --bundle "$RUNNER_TEMP/runtime" --output preview/public --wikidata-cache preview/wikidata-genre-cache.json "${args[@]}"
       - name: Commit immutable generation and pointer together
         run: |
           git add preview/public

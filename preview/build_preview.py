@@ -211,8 +211,13 @@ def group_indistinguishable(rows, export, separate=(), reviewed_groups=()):
 def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, separate=(), reviewed_groups=(), *, core_only=False, allow_core_reseed=False):
     if allow_core_reseed and not core_only:
         raise ValueError("Core reseed requires core-only validation")
-    if core_only and any(cache is not None for cache in (apple_cache, wikidata_cache, electric_eye_cache)):
+    if core_only and any(cache is not None for cache in (apple_cache, electric_eye_cache)):
         raise ValueError("Core-only preview cannot use external enrichment caches")
+    if core_only and wikidata_cache is not None:
+        from engine.runtime_bundle import validate_wikidata_cache
+        if set(wikidata_cache) - {"schema_version", "artists", "maintenance"}:
+            raise ValueError("Core-only preview rejects non-Wikidata research")
+        validate_wikidata_cache(wikidata_cache)
     bundle = Path(bundle)
     generation = (bundle / "CURRENT").read_text().strip()
     if not re.fullmatch(r"[a-f0-9]{64}", generation):
@@ -326,7 +331,7 @@ if __name__ == "__main__":
     parser.add_argument("--label-mappings", default="data/label_mappings.json")
     parser.add_argument("--electric-eye-cache", default="data/electric_eye_cache.json")
     parser.add_argument("--presentation-policy", default="preview/presentation-policy.json")
-    parser.add_argument("--core-only", action="store_true", help="reject non-core/non-editorial observations and external caches")
+    parser.add_argument("--core-only", action="store_true", help="reject non-core/non-editorial observations and uncleared external caches")
     parser.add_argument("--allow-core-reseed", action="store_true", help="explicitly permit a reviewed core-only transition from a previous preview")
     args = parser.parse_args()
     cache = json.loads(Path(args.apple_cache).read_text()) if args.apple_cache else None

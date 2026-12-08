@@ -84,6 +84,11 @@ class CoreBootstrapTests(unittest.TestCase):
             self.assertEqual(public["count"], 1)
             self.assertEqual(public["releases"][0]["date"], "2099-01-29")
             self.assertEqual(public["releases"][0]["source"], "")
+            wiki = {"schema_version": 1, "artists": {ARTIST: {"status": "matched", "entity": "https://www.wikidata.org/entity/Q123", "labels": ["folk"], "checked_at": NOW.isoformat()}}}
+            build(path / "bundle", path / "wiki-public", wikidata_cache=wiki, core_only=True)
+            wiki_pointer = json.loads((path / "wiki-public" / "current.json").read_text())
+            wiki_public = json.loads((path / "wiki-public" / wiki_pointer["asset"]).read_text())
+            self.assertEqual(wiki_public["releases"][0]["genres"], ["folk"])
             with self.assertRaisesRegex(ValueError, "external enrichment"):
                 build(path / "bundle", path / "other", apple_cache={}, core_only=True)
             # A large inventory reduction is permitted only by the explicit

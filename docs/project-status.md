@@ -1,5 +1,15 @@
 # Project status
 
+## Core backlog and persisted cursor (2026-12-08)
+
+Hosted run 47951888180 attempted 30 groups, accepted 11 candidates and
+encountered 13 provider errors; retained inventory grew from six to 14.
+It promoted a verified third private generation and recovered on a separate
+runner. These 14 are not a public preview publication and do not by themselves
+establish a useful launch inventory. The backlog cursor is now stored as a
+validated integer in the checkpoint, so repeated batches advance even on the
+same day without retaining discovery-provider rows or tags.
+
 ## Cache-retention safeguard (2026-12-08)
 
 The retention audit now requires a separate `#nonempty` permission for every

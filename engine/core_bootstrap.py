@@ -185,6 +185,7 @@ def main(argv=None):
         current = load_current(args.checkpoint_root)
         jobs = list(args.group)
         discovery_failed = False
+        next_cursor = None
         if args.discover:
             try:
                 found = discover_ids(now=now)
@@ -193,9 +194,17 @@ def main(argv=None):
                     raise
                 found, discovery_failed = [], True
             if found:
-                # Rotate the starting point daily to give backlog items a turn.
-                start = (now.astimezone(ZoneInfo("Europe/Paris")).date().toordinal() * args.budget) % len(found)
+                # Persist only a numeric cursor, never discovery-provider rows.
+                # Unlike a date-derived offset, multiple same-day batches
+                # advance through the backlog instead of repeating it.
+                prior = current["state"].get("core_discovery_cursor", 0) if current else 0
+                if isinstance(prior, bool) or not isinstance(prior, int) or prior < 0:
+                    raise ValueError("Invalid core discovery cursor")
+                start = prior % len(found)
                 jobs.extend(found[start:] + found[:start])
+                has_known = current and any(row.get("provider") == SOURCE and row.get("release_group_id") for record in current["state"]["records"].values() for row in record["observations"].values())
+                reserved = max(1, args.budget // 3) if has_known else 0
+                next_cursor = (start + max(1, args.budget - reserved - len(args.group))) % len(found)
         if current:
             # Refresh a bounded share of retained IDs so postponements can
             # be observed even if discovery no longer lists them.
@@ -218,6 +227,8 @@ def main(argv=None):
             raise ValueError("Unverified editorial observation")
         state = current["state"] if current else empty_state()
         state = reconcile_all(state, {SOURCE: batch}, now.isoformat())["state"]
+        if next_cursor is not None:
+            state["core_discovery_cursor"] = next_cursor
         state = enrich_state(state, [], policy=load_policy("data/editorial_policy.json"), wikidata_cache={})
         export = build_export(state, generated_at=now.isoformat())
         manifest = create_checkpoint(args.checkpoint_root, state, export)

@@ -442,6 +442,9 @@ def validate_state(state):
         raise ValueError("Invalid inventory state")
     if state["schema_version"] != SCHEMA_VERSION:
         raise ValueError("Unsupported inventory schema")
+    cursor = state.get("core_discovery_cursor", 0)
+    if isinstance(cursor, bool) or not isinstance(cursor, int) or cursor < 0:
+        raise ValueError("Invalid core discovery cursor")
     if any(not isinstance(state[name], dict) for name in required - {"schema_version"}):
         raise ValueError("Invalid inventory collection")
     redirects = state.get("record_redirects", {})

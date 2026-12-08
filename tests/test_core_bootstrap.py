@@ -104,3 +104,26 @@ class CoreBootstrapTests(unittest.TestCase):
             result = load_current(root)["state"]["records"][rid]
             self.assertEqual(result["enrichment"]["genres"], ["folk"])
             self.assertEqual(result["editorial_assessment"]["status"], "high")
+
+    def test_multiple_backlog_batches_advance_persistent_cursor(self):
+        from engine.core_bootstrap import main
+        from engine.checkpoint import create_checkpoint, load_current
+        from engine.editorial import DEFAULT_POLICY
+        from engine.enrichment import enrich_state
+        from engine.export import build_export
+        from engine.inventory import empty_state
+        from engine.manual_entries import upsert
+        state, _, _ = upsert(empty_state(), {"schema_version": 1, "artist": "Artist", "title": "Album", "date": "2099-01-29"}, NOW.isoformat())
+        state = enrich_state(state, [], policy=DEFAULT_POLICY)
+        ids = ["00000000-0000-4000-8000-%012d" % i for i in range(1, 7)]
+        calls = []
+        def fake_collect(jobs, **kwargs):
+            calls.append(jobs[:2])
+            return {"status": "partial", "rows": [], "research": []}, {"accepted": 0}
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "checkpoint"
+            create_checkpoint(root, state, build_export(state, generated_at=NOW.isoformat()))
+            with patch("engine.core_bootstrap.collect", side_effect=fake_collect), patch("engine.core_bootstrap.discover_ids", return_value=ids), redirect_stdout(StringIO()):
+                for _ in range(2): main(["--discover", "--budget", "2", "--checkpoint-root", str(root)])
+            self.assertEqual(calls, [ids[:2], ids[2:4]])
+            self.assertEqual(load_current(root)["state"]["core_discovery_cursor"], 4)

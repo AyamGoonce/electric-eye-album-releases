@@ -1,0 +1,53 @@
+name: Publish core-only isolated preview
+on:
+  schedule:
+    - cron: '47 4 * * *'
+  workflow_dispatch:
+    inputs:
+      allow_core_reseed:
+        description: Explicitly transition an older mixed-source preview to core-only inventory
+        required: false
+        default: false
+        type: boolean
+permissions:
+  contents: write
+concurrency:
+  group: album-release-public-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      EE_STATE_TOKEN: ${{ secrets.EE_PRIVATE_STATE_TOKEN }}
+      EE_STATE_RETENTION_APPROVED: '1'
+      EE_STATE_RETENTION_POLICY: ${{ vars.EE_PRIVATE_STATE_RETENTION_POLICY }}
+      ALLOW_CORE_RESEED: ${{ inputs.allow_core_reseed || false }}
+      STATE_REPOSITORY: AyamGoonce/electric-eye-album-releases-state
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: test-publication
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover
+      - name: Recover and audit private state
+        run: |
+          python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/runtime" > "$RUNNER_TEMP/manifest.json"
+          generation="$(jq -er .generation "$RUNNER_TEMP/manifest.json")"
+          BUNDLE_ID="$generation" python -c 'import json,os; from engine.retention_audit import audit,enforce; enforce(audit(os.path.join(os.environ["RUNNER_TEMP"],"runtime"),os.environ["BUNDLE_ID"]),json.loads(os.environ["EE_STATE_RETENTION_POLICY"]))'
+          printf '%s\n' "$generation" > "$RUNNER_TEMP/runtime/CURRENT"
+      - name: Build core-only preview
+        run: |
+          args=(--core-only)
+          if [ "$ALLOW_CORE_RESEED" = true ]; then args+=(--allow-core-reseed); fi
+          python -m preview.build_preview --bundle "$RUNNER_TEMP/runtime" --output preview/public "${args[@]}"
+      - name: Commit immutable generation and pointer together
+        run: |
+          git add preview/public
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh core-only isolated album preview"
+          git push origin HEAD:refs/heads/test-publication

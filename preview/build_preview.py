@@ -208,7 +208,11 @@ def group_indistinguishable(rows, export, separate=(), reviewed_groups=()):
     return [row for row in rows if row["id"] not in aliases], aliases
 
 
-def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, separate=(), reviewed_groups=()):
+def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, separate=(), reviewed_groups=(), *, core_only=False, allow_core_reseed=False):
+    if allow_core_reseed and not core_only:
+        raise ValueError("Core reseed requires core-only validation")
+    if core_only and any(cache is not None for cache in (apple_cache, wikidata_cache, electric_eye_cache)):
+        raise ValueError("Core-only preview cannot use external enrichment caches")
     bundle = Path(bundle)
     generation = (bundle / "CURRENT").read_text().strip()
     if not re.fullmatch(r"[a-f0-9]{64}", generation):
@@ -224,6 +228,17 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
     ids = [r["id"] for r in export["releases"]]
     if len(set(ids)) != len(ids):
         raise ValueError("Duplicate release IDs")
+    if core_only:
+        allowed = {("MusicBrainz core release events", "open_metadata"), ("Electric Eye Editorial", "manual_editorial")}
+        if any((e.get("provider"), e.get("evidence_type")) not in allowed for row in export["releases"] for e in row.get("evidence", [])):
+            raise ValueError("Core-only preview contains an uncleared source")
+        for row in export["releases"]:
+            manual_urls = {e.get("source_url") for e in row.get("evidence", []) if e.get("provider") == "Electric Eye Editorial" and e.get("evidence_type") == "manual_editorial"}
+            if (row.get("apple_music") or row.get("electric_eye_artist_url") or
+                    any(item.get("source_url") not in manual_urls for item in row.get("genre_classifications", [])) or
+                    any(item.get("source_url") not in manual_urls for item in row.get("genre_evidence", [])) or
+                    any(p.get("provider") != "Electric Eye Editorial" for field in ("label_assignments", "artwork") for item in row.get(field, []) for p in item.get("provenance", []))):
+                raise ValueError("Core-only preview contains uncleared derived metadata")
     today = dt.datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
     rows = []
     for r in export["releases"]:
@@ -268,7 +283,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
         old_payload = json.loads(previous_bytes)
         if old_payload.get("count") != previous["count"] or len(old_payload.get("releases", [])) != previous["count"]:
             raise ValueError("Previous preview count mismatch")
-        if len(rows) < previous["count"] * 0.6:
+        if len(rows) < previous["count"] * 0.6 and not allow_core_reseed:
             raise ValueError("Preview inventory collapse; review before publishing")
         candidate_time = dt.datetime.fromisoformat(export["generated_at"])
         previous_time = dt.datetime.fromisoformat(previous["generated_at"])
@@ -276,8 +291,9 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
             raise ValueError("Preview timestamps must be timezone-aware")
         if candidate_time < previous_time:
             raise ValueError("Older checkpoint cannot replace preview")
-        reject_upcoming_identity_loss(rows, old_payload["releases"], export, today, presentation_aliases)
-        reject_metadata_loss(rows, old_payload["releases"])
+        if not allow_core_reseed:
+            reject_upcoming_identity_loss(rows, old_payload["releases"], export, today, presentation_aliases)
+            reject_metadata_loss(rows, old_payload["releases"])
     payload = {"schema_version": 1, "mode": "public-test", "generated_at": export["generated_at"],
                "count": len(rows), "backend_count": len(export["releases"]),
                "attribution": "", "presentation_aliases": presentation_aliases,
@@ -310,12 +326,14 @@ if __name__ == "__main__":
     parser.add_argument("--label-mappings", default="data/label_mappings.json")
     parser.add_argument("--electric-eye-cache", default="data/electric_eye_cache.json")
     parser.add_argument("--presentation-policy", default="preview/presentation-policy.json")
+    parser.add_argument("--core-only", action="store_true", help="reject non-core/non-editorial observations and external caches")
+    parser.add_argument("--allow-core-reseed", action="store_true", help="explicitly permit a reviewed core-only transition from a previous preview")
     args = parser.parse_args()
     cache = json.loads(Path(args.apple_cache).read_text()) if args.apple_cache else None
     genre_cache = json.loads(Path(args.wikidata_cache).read_text()) if args.wikidata_cache else None
     mappings = validate_label_mappings(json.loads(Path(args.label_mappings).read_text()))
-    eye = json.loads(Path(args.electric_eye_cache).read_text())
+    eye = None if args.core_only else json.loads(Path(args.electric_eye_cache).read_text())
     policy = json.loads(Path(args.presentation_policy).read_text())
     if not isinstance(policy, dict) or set(policy) - {"schema_version", "separate", "groups"} or policy.get("schema_version") != 1 or not isinstance(policy.get("separate"), list) or any(not isinstance(x, str) or not x for x in policy["separate"]) or not isinstance(policy.get("groups", []), list):
         raise ValueError("Invalid presentation policy")
-    build(args.bundle, args.output, cache, genre_cache, mappings, eye, set(policy["separate"]), policy.get("groups", []))
+    build(args.bundle, args.output, cache, genre_cache, mappings, eye, set(policy["separate"]), policy.get("groups", []), core_only=args.core_only, allow_core_reseed=args.allow_core_reseed)

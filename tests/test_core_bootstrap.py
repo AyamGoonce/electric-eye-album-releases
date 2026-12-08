@@ -84,6 +84,21 @@ class CoreBootstrapTests(unittest.TestCase):
             self.assertEqual(public["count"], 1)
             self.assertEqual(public["releases"][0]["date"], "2099-01-29")
             self.assertEqual(public["releases"][0]["source"], "")
+            with self.assertRaisesRegex(ValueError, "external enrichment"):
+                build(path / "bundle", path / "other", apple_cache={}, core_only=True)
+            # A large inventory reduction is permitted only by the explicit
+            # core-only transition; the old immutable asset remains intact.
+            import hashlib
+            old = {"count": 3, "releases": [dict(public["releases"][0], id=str(n)) for n in range(3)]}
+            raw = json.dumps(old).encode()
+            digest = hashlib.sha256(raw).hexdigest()
+            filename = "releases-" + digest + ".json"
+            (path / "public" / filename).write_bytes(raw)
+            (path / "public" / "current.json").write_text(json.dumps({"asset": filename, "sha256": digest, "count": 3, "generated_at": "2026-01-01T00:00:00+00:00"}))
+            with self.assertRaisesRegex(ValueError, "inventory collapse"):
+                build(path / "bundle", path / "public", core_only=True)
+            build(path / "bundle", path / "public", core_only=True, allow_core_reseed=True)
+            self.assertEqual((path / "public" / filename).read_bytes(), raw)
 
     def test_existing_owner_entry_survives_incremental_refresh(self):
         from engine.core_bootstrap import main

@@ -310,6 +310,18 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
     if path.exists() and path.read_bytes() != encoded:
         raise ValueError("Immutable asset conflict")
     path.write_bytes(encoded)
+    if core_only:
+        from engine.checkpoint import _encoded
+        from engine.publication import _atomic_write
+        approval_path = output / "approved-assets.json"
+        approvals = json.loads(approval_path.read_text()) if approval_path.exists() else {"schema_version": 1, "assets": []}
+        if (not isinstance(approvals, dict) or set(approvals) != {"schema_version", "assets"} or approvals["schema_version"] != 1 or
+                not isinstance(approvals["assets"], list) or any(not isinstance(x, str) or not re.fullmatch(r"releases-[a-f0-9]{64}\.json", x) for x in approvals["assets"]) or
+                len(set(approvals["assets"])) != len(approvals["assets"])):
+            raise ValueError("Invalid preview rollback approvals")
+        if asset not in approvals["assets"]:
+            approvals["assets"].append(asset)
+        _atomic_write(approval_path, _encoded(approvals))
     next_pointer = output / "current.tmp"
     next_pointer.write_text(json.dumps({"schema_version": 1, "asset": asset, "sha256": digest,
                                         "count": len(rows), "generated_at": export["generated_at"]},

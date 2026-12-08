@@ -18,6 +18,16 @@ def rollback(root, asset, expected_current):
     match = ASSET.fullmatch(asset) if isinstance(asset, str) else None
     if not match or not ASSET.fullmatch(expected_current or ""):
         raise ValueError("Invalid preview asset name")
+    try:
+        approvals = json.loads((root / "approved-assets.json").read_text())
+    except (OSError, ValueError) as exc:
+        raise ValueError("Missing preview rollback approvals") from exc
+    if (not isinstance(approvals, dict) or set(approvals) != {"schema_version", "assets"} or approvals["schema_version"] != 1 or
+            not isinstance(approvals["assets"], list) or any(not isinstance(x, str) or not ASSET.fullmatch(x) for x in approvals["assets"]) or
+            len(set(approvals["assets"])) != len(approvals["assets"])):
+        raise ValueError("Invalid preview rollback approvals")
+    if asset not in approvals["assets"]:
+        raise ValueError("Preview rollback asset is not approved")
     pointer = json.loads((root / "current.json").read_text())
     if pointer.get("asset") != expected_current:
         raise ValueError("Preview changed since the rollback was requested")

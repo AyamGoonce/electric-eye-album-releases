@@ -685,6 +685,15 @@
       "labels": [],
       "status": "not_found"
     },
+    "433bb0a9-53e0-43e8-b080-38784381b1a1": {
+      "checked_at": "2026-12-10T20:20:12.545587+00:00",
+      "entity": "https://www.wikidata.org/entity/Q5469115",
+      "labels": [
+        "Americana"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
     "436ef7cb-ffeb-4516-99df-b160f9b8323c": {
       "checked_at": "2026-12-06T17:13:13.130568+00:00",
       "entity": "https://www.wikidata.org/entity/Q1323653",
@@ -3680,6 +3689,14 @@
         "release_date": "2027-02-05",
         "state": "unresolved",
         "updated_at": "2026-12-06T17:13:13.130568+00:00"
+      },
+      "433bb0a9-53e0-43e8-b080-38784381b1a1": {
+        "attempts": 0,
+        "checked_at": "2026-12-10T20:20:12.545587+00:00",
+        "due_at": "2027-01-09T20:20:12.545587+00:00",
+        "release_date": "2026-12-11",
+        "state": "resolved",
+        "updated_at": "2026-12-10T20:20:12.545587+00:00"
       },
       "436ef7cb-ffeb-4516-99df-b160f9b8323c": {
         "attempts": 0,

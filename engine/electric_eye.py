@@ -147,7 +147,7 @@ def match_distinctive(record, cache, wikidata_cache=None):
         return None
     name = normalize(identity["artist"])
     words = re.findall(r"[^\W_]+", name, re.UNICODE)
-    if (len(words) < 2 or sum(map(len, words)) < 10 or any(len(w) < 3 for w in words)
+    if (len(words) < 2 or sum(map(len, words)) < 10 or sum(len(w) >= 3 for w in words) < 2 or any(len(w) < 3 and w not in {"of", "in", "the"} for w in words)
             or re.search(r"[&/+]|\b(?:feat|featuring|with|tribute)\b", identity["artist"], re.I)):
         return None
     rows = [r for r in cache["artists"] if name in {

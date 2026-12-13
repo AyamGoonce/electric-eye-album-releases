@@ -7,7 +7,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 import json
 
-from engine.official_announcements import extract_article
+from engine.official_announcements import catalogue_target, extract_article, extract_catalogue
 from engine.core_bootstrap import main
 from preview.build_preview import build
 
@@ -51,3 +51,14 @@ class OfficialAnnouncementTests(TestCase):
             build(path / "bundle", public, core_only=True)
             next_payload = json.loads((public / json.loads((public / "current.json").read_text())["asset"]).read_text())
             self.assertEqual(next_payload["releases"][0]["id"], identifier)
+
+    def test_linked_label_catalogue_requires_matching_identity_and_full_date(self):
+        article = '''<p><a href="/artists/cloud-nothings/">Cloud Nothings</a> announce their new album
+        <a href="/releases/pne494-example/">What Kind of Hell Did You Survive?</a>, arriving January 29th.</p>'''
+        headline = "Cloud Nothings Announce New Album What Kind of Hell Did You Survive?"
+        target = catalogue_target(article, URL, headline)
+        page = "<h4>Cloud Nothings<br>What Kind of Hell Did You Survive?<br>January 29, 2027</h4>"
+        row = extract_catalogue(page, target, URL, today=NOW.date(), observed_at=NOW.isoformat())
+        self.assertEqual(row["date"], "2027-01-29")
+        self.assertIsNone(extract_catalogue(page.replace("Cloud Nothings", "Different Artist"), target, URL, today=NOW.date(), observed_at=NOW.isoformat()))
+        self.assertIsNone(catalogue_target(article.replace("January 29th", "January 29, 2027 and February 5, 2027"), URL, headline))

@@ -5,7 +5,7 @@ import re
 from urllib.parse import urljoin, urlsplit
 
 from engine.adapters import normalize_candidate
-from engine.announcements import explicit_release_date
+from engine.announcements import DATE_FORMAT, explicit_date_text, explicit_release_date
 from engine.feeds import parse_feed
 from engine.identity import normalize
 
@@ -97,6 +97,73 @@ def extract_article(html, url, headline, *, today, observed_at):
                                {"name": PROVIDER}, evidence_type="official_announcement", observed_at=observed_at)
 
 
+def catalogue_target(html, url, headline):
+    """Find one article-linked official album and artist, without guessing."""
+    parser = _Paragraphs()
+    parser.feed(html)
+    targets = set()
+    for paragraph in parser.paragraphs:
+        text = " ".join("".join(paragraph["text"]).split())
+        if not re.search(r"\b(?:album|full.length|lp)\b", text, re.I):
+            continue
+        # A conflicting or already explicit date requires review, not a
+        # catalogue fallback that silently chooses a different one.
+        if DATE_FORMAT.search(text):
+            continue
+        artists, albums = set(), set()
+        for link in paragraph["links"]:
+            target = urljoin(url, link["url"])
+            name = " ".join("".join(link["text"]).split())
+            if name and _official(target, "/artists/"):
+                artists.add(name)
+            if name and _official(target, "/releases/"):
+                albums.add((name, target))
+        if len(artists) == 1 and len(albums) == 1:
+            artist, (title, target) = next(iter(artists)), next(iter(albums))
+            if normalize(headline).startswith(normalize(artist) + " "):
+                targets.add((artist, title, target))
+    return next(iter(targets)) if len(targets) == 1 else None
+
+
+class _ReleaseHeadings(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.headings, self.lines = [], None
+    def handle_starttag(self, tag, attrs):
+        if tag == "h4" and self.lines is None:
+            self.lines = [""]
+        elif tag == "br" and self.lines is not None:
+            self.lines.append("")
+    def handle_data(self, data):
+        if self.lines is not None:
+            self.lines[-1] += data
+    def handle_endtag(self, tag):
+        if tag == "h4" and self.lines is not None:
+            self.headings.append([" ".join(x.split()) for x in self.lines if x.strip()])
+            self.lines = None
+
+
+def extract_catalogue(html, target, article_url, *, today, observed_at):
+    artist, title, catalogue_url = target
+    if not _official(catalogue_url, "/releases/") or len(html) > 2_000_000:
+        raise ValueError("Invalid official catalogue")
+    parser = _ReleaseHeadings()
+    parser.feed(html)
+    dates = set()
+    for lines in parser.headings:
+        if len(lines) != 3 or normalize(lines[0]) != normalize(artist) or normalize(lines[1]) != normalize(title):
+            continue
+        parsed = explicit_date_text(lines[2])
+        if parsed and parsed >= today.isoformat():
+            dates.add(parsed)
+    if len(dates) != 1:
+        return None
+    return normalize_candidate({"source_id": article_url, "artist": artist, "title": title,
+                                "date": dates.pop(), "source_url": article_url, "release_type": "album",
+                                "label_catalogue_url": catalogue_url}, {"name": PROVIDER},
+                               evidence_type="official_announcement", observed_at=observed_at)
+
+
 def collect(*, now, read, pause, limit=8):
     """Fetch one official feed and at most eight same-origin article pages."""
     if not 1 <= limit <= 8:
@@ -117,7 +184,13 @@ def collect(*, now, read, pause, limit=8):
         checked += 1
         try:
             pause(1)
-            row = extract_article(read(url), url, headline, today=today, observed_at=observed_at)
+            html = read(url)
+            row = extract_article(html, url, headline, today=today, observed_at=observed_at)
+            if row is None:
+                target = catalogue_target(html, url, headline)
+                if target:
+                    pause(1)
+                    row = extract_catalogue(read(target[2]), target, url, today=today, observed_at=observed_at)
             if row:
                 rows.append(row)
         except Exception:

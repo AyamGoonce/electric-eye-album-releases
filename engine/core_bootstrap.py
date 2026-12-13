@@ -27,6 +27,7 @@ from engine.metadata_refresh import USER_AGENT
 from engine.publication import _lock
 
 SOURCE = "MusicBrainz core release events"
+DUMP_SOURCE = "MusicBrainz core data dumps"
 
 
 def _uuid(value):
@@ -204,13 +205,15 @@ def main(argv=None):
     parser.add_argument("--group", action="append", default=[], help="canonical MusicBrainz release-group ID; repeat")
     parser.add_argument("--discover", action="store_true", help="use ephemeral discovery pointers, then retrieve MusicBrainz core")
     parser.add_argument("--official", action="store_true", help="also collect approved official label announcements")
+    parser.add_argument("--bulk-import", help="checksum-verified, CC0-only dump extraction")
+    parser.add_argument("--cache-directory", help="retain validated prior runtime cache files")
     parser.add_argument("--budget", type=int, default=10)
     parser.add_argument("--checkpoint-root", required=True)
     parser.add_argument("--bundle-root", help="capture a core-only bundle with empty caches")
     args = parser.parse_args(argv)
     now = datetime.now(timezone.utc)
-    if not args.group and not args.discover and not args.official:
-        parser.error("--group, --discover or --official is required")
+    if not args.group and not args.discover and not args.official and not args.bulk_import:
+        parser.error("--group, --discover, --official or --bulk-import is required")
     with _lock(Path(args.checkpoint_root)):
         current = load_current(args.checkpoint_root)
         jobs = list(args.group)
@@ -235,7 +238,7 @@ def main(argv=None):
                 has_known = current and any(row.get("provider") == SOURCE and row.get("release_group_id") for record in current["state"]["records"].values() for row in record["observations"].values())
                 reserved = max(1, args.budget // 3) if has_known else 0
                 next_cursor = (start + max(1, args.budget - reserved - len(args.group))) % len(found)
-        if current:
+        if current and (args.discover or args.group):
             # Refresh a bounded share of retained IDs so postponements can
             # be observed even if discovery no longer lists them.
             known = sorted({row.get("release_group_id") for record in current["state"]["records"].values() for row in record["observations"].values() if row.get("provider") == SOURCE and row.get("release_group_id")})
@@ -245,7 +248,22 @@ def main(argv=None):
                 slots = max(1, args.budget // 3)
                 jobs = known[:slots] + jobs
         batch, report = collect(jobs, now=now, budget=args.budget)
-        batches = {SOURCE: batch}
+        batches = {SOURCE: batch} if jobs or args.discover else {}
+        if args.bulk_import:
+            document = json.loads(Path(args.bulk_import).read_text())
+            if document.get("status") != "complete" or not isinstance(document.get("rows"), list):
+                raise ValueError("Invalid or incomplete bulk extraction")
+            allowed_fields = {"source", "source_id", "release_group_id", "artist", "title", "date", "artist_ids", "release_type", "verification", "source_url"}
+            rows = []
+            for item in document["rows"]:
+                if not isinstance(item, dict) or set(item) - allowed_fields or item.get("source") != DUMP_SOURCE:
+                    raise ValueError("Uncleared dump field or source")
+                gid = _uuid(item.get("release_group_id"))
+                if item.get("source_id") != gid or item.get("source_url") != "https://musicbrainz.org/release-group/" + gid:
+                    raise ValueError("Invalid dump identity")
+                rows.append(normalize_candidate(item, {"name": DUMP_SOURCE}, evidence_type="open_metadata", observed_at=now.isoformat()))
+            batches[DUMP_SOURCE] = {"status": "complete", "rows": rows, "research": []}
+            report["bulk"] = {"accepted": len(rows), "snapshot": document.get("snapshot")}
         if args.official:
             from engine.official_announcements import PROVIDER, collect as collect_official
             from engine.shadow_all import fetch
@@ -257,7 +275,7 @@ def main(argv=None):
         report["discovery_failed"] = discovery_failed
         if not any(item["rows"] for item in batches.values()) and current is None:
             raise SystemExit("No validated core candidates; no checkpoint was written")
-        allowed = {SOURCE, "Electric Eye Editorial", "Pure Noise"}
+        allowed = {SOURCE, DUMP_SOURCE, "Electric Eye Editorial", "Pure Noise"}
         if current and any(row.get("provider") not in allowed for record in current["state"]["records"].values() for row in record["observations"].values()):
             raise ValueError("Core bootstrap cannot replace an uncleared mixed-source checkpoint")
         if current and any(row.get("provider") == "Electric Eye Editorial" and row.get("evidence_type") != "manual_editorial" for record in current["state"]["records"].values() for row in record["observations"].values()):
@@ -283,8 +301,11 @@ def main(argv=None):
             with TemporaryDirectory(prefix="ee-core-caches-") as temp:
                 paths = {}
                 for name, value in empty.items():
-                    paths[name] = Path(temp) / name
-                    _atomic_json(paths[name], value)
+                    if args.cache_directory:
+                        paths[name] = Path(args.cache_directory) / name
+                    else:
+                        paths[name] = Path(temp) / name
+                        _atomic_json(paths[name], value)
                 bundle = capture(args.bundle_root, args.checkpoint_root, paths)
             report["bundle_generation"] = bundle["generation"]
     print(json.dumps({**report, "generation": manifest["generation"], "inventory": len(export["releases"])}, sort_keys=True))

@@ -242,7 +242,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
     if len(set(ids)) != len(ids):
         raise ValueError("Duplicate release IDs")
     if core_only:
-        allowed = {("MusicBrainz core release events", "open_metadata"), ("Electric Eye Editorial", "manual_editorial"), ("Pure Noise", "official_announcement")}
+        allowed = {("MusicBrainz core release events", "open_metadata"), ("MusicBrainz core data dumps", "open_metadata"), ("Electric Eye Editorial", "manual_editorial"), ("Pure Noise", "official_announcement")}
         if any((e.get("provider"), e.get("evidence_type")) not in allowed for row in export["releases"] for e in row.get("evidence", [])):
             raise ValueError("Core-only preview contains an uncleared source")
         for row in export["releases"]:
@@ -263,7 +263,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
             continue
         protected_manual = [e for e in manual if "date" in e.get("manual_protected_fields", [])]
         automatic = [e for e in r["evidence"]
-                        if e["provider"] in {"ListenBrainz fresh releases", "MusicBrainz core release events"}
+                        if e["provider"] in {"ListenBrainz fresh releases", "MusicBrainz core release events", "MusicBrainz core data dumps"}
                         and r["release_group_id"]
                         and e["evidence_type"] == "open_metadata"
                         and e["source_id"] == r["release_group_id"]

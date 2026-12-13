@@ -111,6 +111,15 @@ class CoreBootstrapTests(unittest.TestCase):
             (path / "public" / "current.json").write_text(json.dumps({"asset": filename, "sha256": digest, "count": 3, "generated_at": "2026-01-01T00:00:00+00:00"}))
             with self.assertRaisesRegex(ValueError, "inventory collapse"):
                 build(path / "bundle", path / "public", core_only=True)
+            expired = [dict(public["releases"][0], id="expired-" + str(n), date="2020-01-01") for n in range(3)]
+            expired.append(public["releases"][0])
+            old = {"count": len(expired), "releases": expired}
+            raw = json.dumps(old).encode()
+            digest = hashlib.sha256(raw).hexdigest()
+            filename = "releases-" + digest + ".json"
+            (path / "public" / filename).write_bytes(raw)
+            (path / "public" / "current.json").write_text(json.dumps({"asset": filename, "sha256": digest, "count": len(expired), "generated_at": "2026-01-01T00:00:00+00:00"}))
+            build(path / "bundle", path / "public", core_only=True)
             build(path / "bundle", path / "public", core_only=True, allow_core_reseed=True)
             self.assertEqual((path / "public" / filename).read_bytes(), raw)
 

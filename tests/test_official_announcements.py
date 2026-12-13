@@ -31,7 +31,10 @@ class OfficialAnnouncementTests(TestCase):
         self.assertIsNone(self.row(HTML.replace("out on January 29, 2027", "first single is out on January 29, 2027")))
 
     def test_persistent_reconciliation_and_public_projection_without_musicbrainz(self):
-        batch = {"status": "complete", "rows": [self.row()], "research": []}
+        # Keep the lifecycle fixture future-dated beyond the real release so
+        # unattended regression tests do not fail after January 2027.
+        future = dict(self.row(), date="2099-01-29")
+        batch = {"status": "complete", "rows": [future], "research": []}
         empty = {"status": "partial", "rows": [], "research": []}
         report = {"attempted": 0, "accepted": 0}
         with TemporaryDirectory() as temp, redirect_stdout(StringIO()):

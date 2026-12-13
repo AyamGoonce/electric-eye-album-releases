@@ -38,6 +38,7 @@ class ProductionPreviewTests(unittest.TestCase):
             raw = (output / first["asset"]).read_bytes()
             self.assertEqual(sha256(raw).hexdigest(), first["sha256"])
             self.assertEqual(json.loads(raw)["mode"], "public-production")
+            self.assertEqual(json.loads(raw)["attributions"], [])
             self.assertEqual(json.loads(raw)["attribution_sources"][0]["name"], "MusicBrainz")
             with self.assertRaisesRegex(ValueError, "pointer changed"):
                 publish(path / "bundle", output, policy, expected_current="absent")

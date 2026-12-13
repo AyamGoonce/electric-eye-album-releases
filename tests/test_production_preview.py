@@ -10,6 +10,7 @@ from io import StringIO
 
 from engine.core_bootstrap import candidate, main
 from preview.production import publish, rollback
+from preview.build_preview import build
 from tests import test_core_bootstrap as fixture_module
 
 
@@ -27,8 +28,13 @@ class ProductionPreviewTests(unittest.TestCase):
             with patch("engine.core_bootstrap.collect", return_value=(batch, {"accepted": 1})), redirect_stdout(StringIO()):
                 main(["--group", fixture_module.GROUP, "--checkpoint-root", str(path / "checkpoint"), "--bundle-root", str(path / "bundle")])
             output = path / "production"
-            with redirect_stdout(StringIO()):
-                first = publish(path / "bundle", output, policy, expected_current="absent")
+            presentation = {"schema_version": 1, "separate": ["separate-id"], "groups": [["one", "two"]]}
+            with patch("preview.production.build", wraps=build) as projector, redirect_stdout(StringIO()):
+                first = publish(path / "bundle", output, policy, expected_current="absent", presentation_policy=presentation)
+            self.assertEqual(projector.call_args.kwargs["reviewed_groups"], [["one", "two"]])
+            self.assertEqual(projector.call_args.kwargs["separate"], {"separate-id"})
+            with self.assertRaisesRegex(ValueError, "presentation policy"):
+                publish(path / "bundle", output, policy, expected_current=first["asset"], presentation_policy={})
             raw = (output / first["asset"]).read_bytes()
             self.assertEqual(sha256(raw).hexdigest(), first["sha256"])
             self.assertEqual(json.loads(raw)["mode"], "public-production")

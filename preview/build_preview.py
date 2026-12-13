@@ -237,6 +237,12 @@ def group_indistinguishable(rows, export, separate=(), reviewed_groups=()):
     return [row for row in rows if row["id"] not in aliases], aliases
 
 
+def validate_presentation_policy(policy):
+    if not isinstance(policy, dict) or set(policy) - {"schema_version", "separate", "groups"} or policy.get("schema_version") != 1 or not isinstance(policy.get("separate"), list) or any(not isinstance(x, str) or not x for x in policy["separate"]) or not isinstance(policy.get("groups", []), list):
+        raise ValueError("Invalid presentation policy")
+    return policy
+
+
 def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, separate=(), reviewed_groups=(), *, core_only=False, allow_core_reseed=False, allow_apple_promotional=False):
     if allow_core_reseed and not core_only:
         raise ValueError("Core reseed requires core-only validation")
@@ -398,6 +404,5 @@ if __name__ == "__main__":
     # requires independently corroborated identity and a direct article.
     eye = json.loads(Path(args.electric_eye_cache).read_text())
     policy = json.loads(Path(args.presentation_policy).read_text())
-    if not isinstance(policy, dict) or set(policy) - {"schema_version", "separate", "groups"} or policy.get("schema_version") != 1 or not isinstance(policy.get("separate"), list) or any(not isinstance(x, str) or not x for x in policy["separate"]) or not isinstance(policy.get("groups", []), list):
-        raise ValueError("Invalid presentation policy")
+    validate_presentation_policy(policy)
     build(args.bundle, args.output, cache, genre_cache, mappings, eye, set(policy["separate"]), policy.get("groups", []), core_only=args.core_only, allow_core_reseed=args.allow_core_reseed, allow_apple_promotional=args.allow_apple_promotional)

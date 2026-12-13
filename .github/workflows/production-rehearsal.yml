@@ -18,3 +18,65 @@ jobs:
       # Synthetic bundles and temporary directories only; no secrets, writes to
       # remote repositories, or production/preview publication permissions.
       - run: python -m unittest -v tests.test_production_preview tests.test_preview_rollback
+  recovered-inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      EE_STATE_TOKEN: ${{ secrets.EE_PRIVATE_STATE_TOKEN }}
+      EE_STATE_RETENTION_APPROVED: '1'
+      EE_STATE_RETENTION_POLICY: ${{ vars.EE_PRIVATE_STATE_RETENTION_POLICY }}
+      STATE_REPOSITORY: AyamGoonce/electric-eye-album-releases-state
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Recover reviewed private inventory
+        run: |
+          python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/runtime" > "$RUNNER_TEMP/manifest.json"
+          jq -er .generation "$RUNNER_TEMP/manifest.json" > "$RUNNER_TEMP/runtime/CURRENT"
+          git fetch origin test-publication:refs/remotes/origin/test-publication
+          git show refs/remotes/origin/test-publication:preview/wikidata-genre-cache.json > "$RUNNER_TEMP/wikidata-genre-cache.json"
+      - name: Stage two production generations and exercise guarded rollback
+        run: |
+          out="$RUNNER_TEMP/production-public"
+          common=(--bundle "$RUNNER_TEMP/runtime" --output "$out" --policy-env EE_STATE_RETENTION_POLICY --wikidata-cache "$RUNNER_TEMP/wikidata-genre-cache.json" --electric-eye-cache data/electric_eye_cache.json --presentation-policy preview/presentation-policy.json)
+          python -m preview.production "${common[@]}" --expected-current absent
+          first="$(jq -er .asset "$out/current.json")"
+          python -m preview.production "${common[@]}" --apple-cache preview/apple-cache.json --allow-apple-promotional --expected-current "$first"
+          second="$(jq -er .asset "$out/current.json")"
+          test "$first" != "$second"
+          if python -m preview.production --output "$out" --expected-current "$first" --rollback-asset "$first"; then exit 1; fi
+          test "$(jq -er .asset "$out/current.json")" = "$second"
+          python -m preview.production --output "$out" --expected-current "$second" --rollback-asset "$first"
+          test "$(jq -er .asset "$out/current.json")" = "$first"
+          python -m preview.production "${common[@]}" --apple-cache preview/apple-cache.json --allow-apple-promotional --expected-current "$first"
+          test "$(jq -er .asset "$out/current.json")" = "$second"
+      - name: Transfer cleared production projection for independent verification
+        uses: actions/upload-artifact@v4
+        with:
+          name: isolated-production-projection
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/production-public/current.json
+            ${{ runner.temp }}/production-public/approved-assets.json
+            ${{ runner.temp }}/production-public/releases-*.json
+  independent-verification:
+    needs: recovered-inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: test-publication
+      - uses: actions/download-artifact@v4
+        with:
+          name: isolated-production-projection
+          path: projection
+      - name: Verify manifest and immutable production asset
+        run: |
+          python -c 'import json,hashlib,pathlib,re; p=pathlib.Path("projection"); m=json.loads((p/"current.json").read_bytes()); name=m["asset"]; assert re.fullmatch(r"releases-[0-9a-f]{64}\.json",name); b=(p/name).read_bytes(); assert hashlib.sha256(b).hexdigest()==m["sha256"]==name[9:-5]; d=json.loads(b); assert d["schema_version"]==1 and d["mode"]=="public-production" and d["count"]==len(d["releases"])==m["count"] and d["count"]>0; assert isinstance(d["attribution_sources"],list); assert all(not x.get("source") and not x.get("source_url") for x in d["releases"]); keys=[(x["artist"].casefold(),x["title"].casefold(),x["date"]) for x in d["releases"]]; assert len(keys)==len(set(keys)), "duplicate public presentations"; print(json.dumps({"count":d["count"],"sha256":m["sha256"],"mode":d["mode"],"labels":sum(bool(x.get("labels")) for x in d["releases"]),"artwork":sum(bool(x.get("artwork_url")) for x in d["releases"])}))'
+      - name: Compare with the last verified public preview
+        run: |
+          python -c 'import json,hashlib,pathlib,datetime; from zoneinfo import ZoneInfo; from preview.build_preview import reject_metadata_loss; q=pathlib.Path("preview/public"); p=pathlib.Path("projection"); old=json.loads((q/"current.json").read_bytes()); b=(q/old["asset"]).read_bytes(); assert hashlib.sha256(b).hexdigest()==old["sha256"]; old=json.loads(b)["releases"]; m=json.loads((p/"current.json").read_bytes()); current=json.loads((p/m["asset"]).read_bytes()); rows=current["releases"]; ids={r["id"] for r in rows}; aliases=current.get("presentation_aliases",{}); today=datetime.datetime.now(ZoneInfo("Europe/Paris")).date().isoformat(); missing=[r["id"] for r in old if r["date"]>=today and r["id"] not in ids and aliases.get(r["id"]) not in ids]; assert not missing, "upcoming preview identity missing"; reject_metadata_loss(rows,old); print("preview_identity_and_metadata_retained",len(old))'

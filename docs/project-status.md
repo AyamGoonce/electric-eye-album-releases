@@ -1,5 +1,45 @@
 # Project status
 
+## Enrichment restructuring progress (2026-12-13)
+
+NOT READY FOR LAUNCH. The checksum-verified isolated preview run `49172594268`
+published 476 releases in asset
+`346180d6bbafbcff6bdd10a674ba860b43644b11f5958235a8649ba360d303b3`:
+169 classified (35.5%), 84 artist links (17.6%), including 13 Electric Eye
+links; 39 Apple album links and artwork URLs each (8.2%); and two official
+label links (0.4%). The 466 distinct release artists include 18 in the
+current authorized index snapshot, of whom 13 are linked. Single-word Delain,
+Gans, Knives, Saxon and Wargasm remain unresolved, not asserted matches.
+All Apple links in the asset use a single affiliate token and language setting.
+
+The local exact-index comparison now identifies uniquely indexed distinctive
+multiword names without provider lookups, rejects identifier conflicts,
+collaborations, index collisions and short ambiguous names, and never promotes
+name-only genre evidence. Electric Eye precedes Apple artist links. Genre cache
+maintenance has 184 resolved and 327 unresolved artist entries across its
+entire persistent queue, with no pending entries in that queue. Apple album
+diagnostics for these 476 releases: 39 verified, 343 not attempted, 19 not
+found, 40 identity unresolved, 17 conflicting or unsupported, and 18 temporary
+failures. These are release counts and not claims about individual artists.
+
+Separate manual Apple maintenance run `49172332385` made 29 bounded requests,
+reported eight HTTP 503 failures, and published no additional album or artwork
+matches. Verified positive cache entries now survive absent responses; future
+runs stop at the first 429/503. Do not retry the outage blindly. The workflow
+remains independent of ordinary publication. Direct Apple identity and album
+matching without intermediary identifiers, scheduled independent enrichment,
+comprehensive artist-level diagnostics, and efficient CC0 release-level label
+extraction remain unfinished. The artist name fallback does not claim that
+all distinctive homonyms have been ruled out; reviewed index identity quality
+remains a limitation.
+
+Production contract and a non-destructive exposure-response procedure are in
+`docs/production-contract-and-remediation.md`. Restricted historical assets
+are still reachable; no historical backup or cleanup has been executed. First
+weekly scheduled MusicBrainz bulk import remains unobserved, due Monday 02:17
+UTC, followed by scheduled incremental and preview refreshes. Production is
+disabled, and no Blogger or concert-calendar changes were made.
+
 ## Launch stabilization (2026-12-13)
 
 NOT READY FOR LAUNCH. Hosted isolated production rehearsal `49114977617`

@@ -71,6 +71,19 @@ class AppleEnrichmentTests(unittest.TestCase):
         self.assertEqual(report["requests"], 3)
         self.assertEqual(cache["records"]["two"]["result"]["status"], "verified")
 
+    def test_verified_match_survives_absent_album_and_retry_is_bounded(self):
+        def available(url):
+            return self.relations if "musicbrainz.org" in url else {"results": [self.row]}
+        cache, _ = refresh([self.release], {"schema_version": 1, "records": {}}, budget=2, now=self.now, fetch=available, pause=lambda _: None)
+        verified = cache["records"]["one"]
+        def temporarily_absent(url):
+            return self.relations if "musicbrainz.org" in url else {"results": []}
+        refreshed, _ = refresh([self.release], cache, budget=2, now=self.now + timedelta(days=31), fetch=temporarily_absent, pause=lambda _: None)
+        self.assertEqual(refreshed["records"]["one"], verified)
+        self.assertEqual(refreshed["failures"]["one"]["status"], "not_found")
+        _, report = refresh([self.release], refreshed, budget=2, now=self.now + timedelta(days=31, hours=1), fetch=temporarily_absent, pause=lambda _: None)
+        self.assertEqual(report["requests"], 0)
+
     def test_release_group_crosswalk_verifies_album_without_artist_url_relation(self):
         group_id = "12345678-9abc-def0-1234-56789abcdef0"
         self.release["release_group_id"] = group_id

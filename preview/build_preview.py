@@ -178,8 +178,10 @@ def group_indistinguishable(rows, export, separate=(), reviewed_groups=()):
                 or len(set(group)) != len(group) or set(group) & (used | set(separate))):
             raise ValueError("Invalid reviewed presentation group")
         used.update(group)
-        members = sorted((visible[x] for x in group if x in visible),
-                         key=lambda r: (not bool(r.get("date_verified")), r["id"]))
+        def reviewed_order(row):
+            seen = backend[row["id"]].get("first_seen")
+            return (0, dt.datetime.fromisoformat(seen).timestamp(), not bool(row.get("date_verified")), row["id"]) if seen else (1, 0, not bool(row.get("date_verified")), row["id"])
+        members = sorted((visible[x] for x in group if x in visible), key=reviewed_order)
         if len(members) < 2:
             continue
         first = members[0]

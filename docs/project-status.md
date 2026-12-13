@@ -1,5 +1,41 @@
 # Project status
 
+## CC0 bulk recovery demonstrated (2026-12-13)
+
+NOT READY FOR LAUNCH. Hosted run 49112129303 streamed and SHA-256 verified
+the 20261212-001002 release-group dump: 1,222,112,024 compressed bytes,
+4,709,726 groups scanned, 476 qualifying album groups, zero malformed JSON
+lines and two malformed candidate entities rejected. The complete scan took
+approximately 4 minutes 44 seconds. It promoted private generation
+`05bde3c13a8b6df3a6f28988653d001a6669dff1d78fa090c97345bbf9946dd1`
+with 504 backend records. No mixed-license archive was stored. A local
+independent recovery verified that generation.
+
+Preview run 49112657261 initially published 477 entries, including a duplicate
+Silent Planet release. The official announcement and the CC0 group agree on
+artist, full album title and date; label and independent discography corroborate
+the reviewed identification. Commit 00b8733 applies a reversible, explicit
+presentation group, preserves the first published official ID and compatible
+metadata, and leaves both backend observations intact. Corrected preview run
+49112929540 published 476 unique presentations, checksum verified:
+`36c3fbef33a89e37fd4ca1d1e6418bc94ef092a229b96bfafc2ac0eb94877bef`.
+It has 131 genre classifications, five Electric Eye artist links, one label
+link and no Apple links or artwork. Its 476 entries overlap 357 of the 360
+still-future records in the old 412-release preview by stable ID and exact
+artist/title/date. Exact presentation duplicates: zero.
+
+Official-only refresh 49113026502 succeeded after the bulk run, retained the
+CC0 state, made zero MusicBrainz requests and accepted two Pure Noise records;
+the second, Cloud Nothings / What Kind of Hell Did You Survive? / 2027-01-29,
+was independently confirmed against the label's linked catalogue. A reviewed
+presentation group preserves the already-published MusicBrainz-based public ID
+and merges compatible metadata without deleting either source observation.
+The full suite passes 327 tests. Release-group first-release dates are CC0
+dump evidence, not individually verified release-event dates. Label and artwork
+coverage, independent production validation, scheduled-run verification and
+historical exposure remediation remain open. Weekly private bulk refresh is
+scheduled after the demonstrated import; production remains disabled.
+
 ## MusicBrainz CC0 bulk recovery in progress (2026-12-13)
 
 NOT READY FOR LAUNCH. The original 412-record preview had 360 records still

@@ -275,7 +275,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
         rows.append({"id": r["id"], "artist": r["artist"], "title": r["title"],
                      "date": date, **public_metadata(r, apple_cache, wikidata_cache, label_mappings, electric_eye_cache),
                      "source": "", "source_url": "",
-                     "date_verified": False})
+                     "date_verified": bool(official and not protected_manual)})
     rows.sort(key=lambda r: (r["date"], r["artist"].casefold(), r["title"].casefold(), r["id"]))
     rows, presentation_aliases = group_indistinguishable(rows, export, separate, reviewed_groups)
     if not rows:

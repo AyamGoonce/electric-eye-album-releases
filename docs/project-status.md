@@ -1,5 +1,198 @@
 # Project status
 
+## CC0 bulk recovery demonstrated (2026-12-13)
+
+NOT READY FOR LAUNCH. Hosted run 49112129303 streamed and SHA-256 verified
+the 20261212-001002 release-group dump: 1,222,112,024 compressed bytes,
+4,709,726 groups scanned, 476 qualifying album groups, zero malformed JSON
+lines and two malformed candidate entities rejected. The complete scan took
+approximately 4 minutes 44 seconds. It promoted private generation
+`05bde3c13a8b6df3a6f28988653d001a6669dff1d78fa090c97345bbf9946dd1`
+with 504 backend records. No mixed-license archive was stored. A local
+independent recovery verified that generation.
+
+Preview run 49112657261 initially published 477 entries, including a duplicate
+Silent Planet release. The official announcement and the CC0 group agree on
+artist, full album title and date; label and independent discography corroborate
+the reviewed identification. Commit 00b8733 applies a reversible, explicit
+presentation group, preserves the first published official ID and compatible
+metadata, and leaves both backend observations intact. Corrected preview run
+49112929540 published 476 unique presentations, checksum verified:
+`36c3fbef33a89e37fd4ca1d1e6418bc94ef092a229b96bfafc2ac0eb94877bef`.
+It has 131 genre classifications, five Electric Eye artist links, one label
+link and no Apple links or artwork. Its 476 entries overlap 357 of the 360
+still-future records in the old 412-release preview by stable ID and exact
+artist/title/date. Exact presentation duplicates: zero.
+
+Official-only refresh 49113026502 succeeded after the bulk run, retained the
+CC0 state, made zero MusicBrainz requests and accepted two Pure Noise records;
+the second, Cloud Nothings / What Kind of Hell Did You Survive? / 2027-01-29,
+was independently confirmed against the label's linked catalogue. A reviewed
+presentation group preserves the already-published MusicBrainz-based public ID
+and merges compatible metadata without deleting either source observation.
+The full suite passes 327 tests. Release-group first-release dates are CC0
+dump evidence, not individually verified release-event dates. Label and artwork
+coverage, independent production validation, scheduled-run verification and
+historical exposure remediation remain open. Weekly private bulk refresh is
+scheduled after the demonstrated import; production remains disabled.
+
+## MusicBrainz CC0 bulk recovery in progress (2026-12-13)
+
+NOT READY FOR LAUNCH. The original 412-record preview had 360 records still
+future-dated on 2026-12-13; natural expiry does not explain the collapse to
+19 public releases. The permitted MusicBrainz JSON dump is a distinct source
+from ListenBrainz: core fields are CC0; annotation, genres, ratings and tags
+are excluded at ingestion. The hosted MusicBrainz API has a separate
+commercial-use condition, so the scheduled daily refresh no longer calls it.
+
+`engine.mb_bulk_stream` streams the official release-group dump, checks the
+published SHA-256 and writes only whitelisted core rows after full validation.
+`core_bootstrap --bulk-import` reconciles those rows against retained state;
+the preview accepts independently sourced first-release dates without requiring
+release-level API verification. Label/catalogue-number details are not present
+in the release-group dump and have not been fabricated. The release-group file
+for snapshot 20261212-001002 is 1,222,112,024 compressed bytes.
+
+First hosted run 49111455264 streamed for approximately six minutes but failed
+the completeness gate; private state was unchanged. Per-entity malformed-row
+handling and aggregate failure diagnostics were added afterwards. Corrected
+run 49112129303 is in progress at handoff; check its actual status before any
+retry or preview refresh. Automatic bulk scheduling is disabled pending a
+successful hosted import. Synthetic 5,000-record testing measured approximately
+13.8 MB inventory and 12.6 MB export; existing archive size guards may require
+careful scaling if the real result exceeds their bounds. No user-data reset or
+production activation was performed.
+
+Commits 4c0e577, 11e9a5c, fd96f28, 701473a, 72f3ef3 and 154d20b
+contain the bulk path and subsequent guards; the current local suite passes 326
+tests. The 19-record Pure Noise preview and prior private checkpoints remain
+last-known-good until bulk verification and guarded promotion succeed.
+
+## First independent label release published (2026-12-13)
+
+NOT READY FOR LAUNCH. The Pure Noise RSS feed and bounded official article
+extractor independently established Silent Planet / Infinite Sleep / 2027-01-29
+from an official artist link, album link and explicit album date. No article
+text is retained. The official-only record has stable ID
+`7cf2b4bb-5f4a-5127-8128-a7ba764e8fed` and no MusicBrainz release-group ID.
+Private refresh 49110275113 accepted one official record and independently
+recovered the checkpoint; isolated preview 49110413761 published it with
+`date_verified: true`. SHA-256 verified asset:
+`36cad2d77550bb4b3b48c8c705791d6ba4f3bf4628a4f42aacf7d27a9f32f28f`.
+The public generation has 19 releases, four more than the prior 15 (one Pure
+Noise, three MusicBrainz), with six genres and one Electric Eye artist link.
+No albums have public label, Apple or artwork links yet.
+
+Repeat private refresh 49110473104 succeeded; independent recovery of
+generation `4060fb13b2ebac69e7e9403ffac2f801c9c5b77b1caf1f86c3f3effc4a36cd97`
+confirmed the same stable ID, no MusicBrainz ID and Pure Noise provenance.
+Commits 2f0e9c0 and 58016bf implement the bounded official source pipeline;
+preview-branch equivalents are df10a0b and 9446bdf. Full suite: 321 tests.
+This is the first functioning independent source, not a resolution of the
+historic approximately 417-to-19 inventory regression. Further qualified
+sources, enrichment and conservative reconciliation remain essential.
+
+## Launch resumption (2026-12-13)
+
+NOT READY FOR LAUNCH. The former `/private/tmp` working checkout was partially
+removed by system cleanup; this checkout was recloned from main at 374a11e.
+The uncommitted status-only update from the interrupted execution was lost;
+its substantive state was recovered from hosted workflows. Private scheduled
+refreshes 48094798213, 48368048810, 48631959660, 48874133063 and 49017788695
+succeeded. The last reports 42 backend records, with one final HTTP 503 after
+retry. Scheduled preview 49020889029 failed safely because its percentage
+collapse guard counted already expired releases. The old pointer stayed live.
+
+The guard now compares against prior still-upcoming records; the separate
+identity-loss and metadata-loss gates remain in force. Full suite: 319 tests.
+Manual preview run 49106797836 passed and the public asset SHA-256 verified:
+`1565f63d7472bfaafd73fabb0049f0b593821e7c07cec153412a5aa9589607c4`.
+The preceding 33-record preview had 19 expired and 14 still-upcoming records;
+the new preview has those 14 plus one new record, for 15 total, six genres,
+one Electric Eye artist link and no labels, Apple album links or artwork.
+Genuine scheduled execution after this fix has not yet been observed.
+
+The Numero Group adapter is implemented but not production-cleared. A single
+local diagnostic returned eight dated candidates. Subsequent inspection of
+the current `/agents.md` found that server-to-server agent requests require
+Web Bot Auth; the diagnostic did not implement that requirement. Do not repeat
+it or retain/publish its records until compliant access and reuse are reviewed.
+The registry now disables this source and corrects its permission status. The
+other previously restricted sources remain deferred. No direct-label source
+was newly integrated into the private or public runtime in this batch.
+
+Production remains disabled. Direct-label independent discovery, permission-
+cleared metadata restoration, hosted production validation and historical
+exposure remediation remain outstanding. Prior isolated rehearsal 47958958388
+is not proof of actual production publication or frontend compatibility.
+
+## Inventory recovery and production staging (2026-12-08)
+
+NOT READY FOR LAUNCH. The former 412-record preview contained four now-expired
+records, 14 retained in the 17-record reseed, and 394 other forthcoming
+ListenBrainz-only records. Three of the 17 were new. All 394 carry MusicBrainz
+release-group identifiers and are potential independent verification targets,
+not confirmed recoveries. The core-only reseed deliberately omitted the old
+observations and auxiliary enrichment caches, explaining the loss of artwork,
+links and labels; field-level rights and identity checks are still needed. The
+available audit does not attribute every exclusion to a specific lookup error,
+identity failure or missing date.
+
+Core lookups now request group identity and linked release events together,
+falling back to a complete browse for potentially truncated results. Hosted
+run 47957085513 accepted 12 of 30 checked groups and independently recovered
+the checkpoint. Preview run 47957973525 published a checksum-verified 21
+releases: seven with genres, none with label, artwork, artist or album links.
+Accepted group checks are not equivalent to new public releases.
+
+The legacy 28 assets were removed from the tips of main and test-publication;
+rollback is limited to explicitly approved core-only assets. Historic commits,
+caches and external copies remain exposed; deleting branch-tip files does not
+remove history. Targeted history remediation and rights-safe backup remain open.
+The live preview was refreshed; production remains disabled.
+
+The production workflow and `preview.production` implement isolated staging,
+retention-policy enforcement, immutable checksummed assets, guarded rollback
+and non-force branch publication, with the schedule and manual dispatch gated
+by an owner-controlled variable. Local tests cover two generations and rollback;
+hosted production publication, frontend attribution compatibility and real
+scheduled execution remain unverified. Do not enable the variable yet.
+
+MusicBrainz core dumps are CC0; supplementary derived datasets are not assumed
+to be. The available JSON group dump is approximately 1 GB compressed and
+the release dump approximately 22 GB, so a complete local index has not been
+benchmarked on a standard runner. Continue permission-cleared reconstruction,
+field-level enrichment recovery and scheduled dependency safeguards before
+launch; avoid replaying completed provider audits.
+
+## Authoritative preview pointer and genre maintenance (2026-12-08)
+
+Hosted run 47953266128 passed with bounded Wikidata maintenance: two artists
+requested, six resolved and ten unresolved unique artists. The authoritative
+GitHub branch pointer and SHA-256 verified asset
+`releases-ffc6caa480e3a4662c4ddc0eb9a15e3d8e99a85c8f869b7d7574118abd8eaa39.json`
+contain 17 releases, six with genres and none with labels, artwork, artist
+links or album links. An earlier raw-content request returned the preceding
+cached 17-record, zero-genre generation, so the zero-genre observation in
+the following historical entries is not the current branch state. Both the
+original 412-record asset and the preceding core-only asset remain immutable;
+do not republish the uncleared 412-record asset without a rights review.
+
+## Verified preview refresh and remaining launch gates (2026-12-08)
+
+Hosted run 47952943943 successfully refreshed the isolated preview with the
+cleared Wikidata cache and normal regression guards. Public pointer and asset
+were re-fetched and checksum-verified: 17 releases, zero public genres, labels,
+artwork, artist links or album links. The 412-record prior asset remains
+accessible for rollback, but must not be republished without resolving its
+retention/publication rights. The private core inventory and both scheduled
+jobs are not sufficient to declare production launch ready: actual scheduled
+runs, more useful reliable discovery, sustained updates, production publisher
+and endpoint, and production-grade attribution contract remain unproven.
+Run 47952279934 recovered its 17-record result independently after 15 errors in
+30 checks. The core-only public reseed was explicitly authorized by the launch
+sprint; it was not a production publication.
+
 ## Permission-cleared isolated preview (2026-12-08)
 
 Hosted run 47952649592 explicitly transitioned the isolated preview from the

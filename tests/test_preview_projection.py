@@ -27,6 +27,11 @@ class PreviewProjectionTests(unittest.TestCase):
         out, aliases = group_indistinguishable(rows, export, reviewed_groups=[["a", "z"]])
         self.assertEqual((out[0]["id"], aliases), ("z", {"a": "z"}))
         self.assertEqual(out[0]["labels"][0]["name"], "Label")
+        export["releases"][0]["first_seen"] = "2026-12-01T00:00:00+00:00"
+        export["releases"][1]["first_seen"] = "2026-12-02T00:00:00+00:00"
+        out, aliases = group_indistinguishable(rows, export, reviewed_groups=[["a", "z"]])
+        self.assertEqual((out[0]["id"], aliases), ("a", {"z": "a"}))
+        self.assertTrue(out[0]["date_verified"])
         rows[0]["artwork_url"] = "https://example.org/one.jpg"
         rows[1]["artwork_url"] = "https://example.org/two.jpg"
         with self.assertRaisesRegex(ValueError, "conflicting metadata"):

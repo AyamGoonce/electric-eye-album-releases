@@ -1,5 +1,8 @@
 {
   "schema_version": 1,
   "separate": [],
-  "groups": [["7cf2b4bb-5f4a-5127-8128-a7ba764e8fed", "0e010c2e-f340-5fcc-983d-a6db3b80e8d2"]]
+  "groups": [
+    ["7cf2b4bb-5f4a-5127-8128-a7ba764e8fed", "0e010c2e-f340-5fcc-983d-a6db3b80e8d2"],
+    ["af012316-4d73-56ec-8893-da4b07bf71ec", "e38aa4ae-4e68-579d-a24a-ee28cf6005ec"]
+  ]
 }

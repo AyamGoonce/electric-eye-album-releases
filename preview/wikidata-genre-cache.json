@@ -68,6 +68,15 @@
       "labels": [],
       "status": "not_found"
     },
+    "06e3bce0-c612-4a5f-b095-9ffed1e4a656": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": "https://www.wikidata.org/entity/Q18632647",
+      "labels": [
+        "pop music"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
     "0713b8bd-6592-4f74-a546-ba15ca3596e4": {
       "checked_at": "2026-12-13T13:11:38.466256+00:00",
       "entity": null,
@@ -130,6 +139,12 @@
     },
     "0cedb1b8-9c7e-45d5-8836-52550daf07ab": {
       "checked_at": "2026-12-06T11:18:24.140270+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "0cf52333-c430-4485-8577-058c2468a5e8": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"
@@ -539,6 +554,12 @@
       "labels": [],
       "status": "not_found"
     },
+    "2a196843-c318-4ad7-b959-aeb2021e127d": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "2a34bb08-a845-431e-ab8b-5914f589d83b": {
       "checked_at": "2026-12-06T12:50:46.735625+00:00",
       "entity": "https://www.wikidata.org/entity/Q3321143",
@@ -610,6 +631,12 @@
       ],
       "status": "matched"
     },
+    "2ee44948-8538-4417-91ed-6befc9532bce": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "2f5bb2c8-ef50-410c-89ce-67501b3bdb2b": {
       "checked_at": "2026-12-06T11:34:52.891084+00:00",
       "entity": null,
@@ -621,6 +648,17 @@
       "entity": null,
       "labels": [],
       "status": "not_found"
+    },
+    "310c1e0e-b267-4055-971d-9d2526d8660c": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": "https://www.wikidata.org/entity/Q8030583",
+      "labels": [
+        "Christian metal",
+        "metalcore",
+        "post-hardcore"
+      ],
+      "labels_complete": true,
+      "status": "matched"
     },
     "32615211-7b13-4dfd-97aa-4e9468834c06": {
       "checked_at": "2026-12-06T11:21:25.965090+00:00",
@@ -703,6 +741,15 @@
       "entity": null,
       "labels": [],
       "status": "not_found"
+    },
+    "3b0e8f01-3fd9-4104-9532-1e4b526ce562": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": "https://www.wikidata.org/entity/Q178792",
+      "labels": [
+        "symphonic metal"
+      ],
+      "labels_complete": true,
+      "status": "matched"
     },
     "3b221a54-54b9-435c-a7f3-5cf8e2ce9fb2": {
       "checked_at": "2026-12-06T17:13:13.130568+00:00",
@@ -822,6 +869,12 @@
       "labels": [],
       "status": "not_found"
     },
+    "41cb3323-dc72-4973-aa2c-32b4b74b1b14": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "4245a64e-fdf8-4a6f-b30e-71d8d0ed9a5e": {
       "checked_at": "2026-12-06T11:21:28.390543+00:00",
       "entity": null,
@@ -833,6 +886,15 @@
       "entity": null,
       "labels": [],
       "status": "not_found"
+    },
+    "43024b74-34df-4520-87f9-a579a4a56db4": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": "https://www.wikidata.org/entity/Q688733",
+      "labels": [
+        "Britpop"
+      ],
+      "labels_complete": true,
+      "status": "matched"
     },
     "4306a798-e2f8-4192-9a45-2fd41cdae60c": {
       "checked_at": "2026-12-13T13:11:38.466256+00:00",
@@ -911,6 +973,15 @@
       "labels": [],
       "status": "not_found"
     },
+    "4687c208-023c-432d-8169-a22302367f5c": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": "https://www.wikidata.org/entity/Q15978692",
+      "labels": [
+        "contemporary Christian music"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
     "4753d607-8b0c-47e6-af55-f1719598d919": {
       "checked_at": "2026-12-06T16:26:11.965304+00:00",
       "entity": null,
@@ -952,6 +1023,12 @@
       "labels": [],
       "status": "not_found"
     },
+    "489cd228-1f63-4658-8fcc-d2a05394e526": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "49018fd2-95ef-4f7e-92bb-813159909314": {
       "checked_at": "2026-12-06T16:26:14.346536+00:00",
       "entity": "https://www.wikidata.org/entity/Q237548",
@@ -967,6 +1044,13 @@
         "alternative metal",
         "symphonic metal"
       ],
+      "status": "matched"
+    },
+    "4a6cce80-a98f-42f5-a251-f3243c822691": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": "https://www.wikidata.org/entity/Q85768032",
+      "labels": [],
+      "labels_complete": true,
       "status": "matched"
     },
     "4b2d6a23-034d-4a29-9bb9-d2462796da4e": {
@@ -1085,6 +1169,13 @@
       "labels_complete": true,
       "status": "matched"
     },
+    "4ef7f186-67b1-4c7f-b517-a2cb8b07f0a2": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": "https://www.wikidata.org/entity/Q115517413",
+      "labels": [],
+      "labels_complete": true,
+      "status": "matched"
+    },
     "50698127-f6f4-4c0c-8010-db98c21100e1": {
       "checked_at": "2026-12-13T13:11:38.466256+00:00",
       "entity": "https://www.wikidata.org/entity/Q190151",
@@ -1158,6 +1249,15 @@
       "labels": [],
       "status": "not_found"
     },
+    "5579a23d-c411-4930-987d-ff89d77c1c12": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": "https://www.wikidata.org/entity/Q158998",
+      "labels": [
+        "electropop"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
     "55c982fc-b8ea-4302-8957-323ca348310c": {
       "checked_at": "2026-12-06T11:21:30.480394+00:00",
       "entity": null,
@@ -1195,6 +1295,15 @@
       "entity": "https://www.wikidata.org/entity/Q1495778",
       "labels": [
         "melodic death metal"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
+    "565dfcd0-a0f3-4dd2-bee1-c32624b4a8c6": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": "https://www.wikidata.org/entity/Q68109175",
+      "labels": [
+        "heavy metal music"
       ],
       "labels_complete": true,
       "status": "matched"
@@ -1552,6 +1661,16 @@
       "labels": [],
       "status": "not_found"
     },
+    "741984e7-c1e3-4df7-b792-96194633235c": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": "https://www.wikidata.org/entity/Q142262061",
+      "labels": [
+        "alternative rock",
+        "indie rock"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
     "7436b312-01d5-43e8-9bca-c2d1bbdf6be0": {
       "checked_at": "2026-12-06T16:52:23.433144+00:00",
       "entity": "https://www.wikidata.org/entity/Q126720598",
@@ -1640,6 +1759,12 @@
       "labels": [],
       "status": "not_found"
     },
+    "7712cbd8-fe80-48b3-89d2-831114d78b17": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "771f9ebc-46e5-44cc-a094-33c37fc830c5": {
       "checked_at": "2026-12-06T16:52:20.937055+00:00",
       "entity": null,
@@ -1660,6 +1785,18 @@
     },
     "77ab3cbc-fe31-43d5-940d-689686206d8c": {
       "checked_at": "2026-12-13T13:03:21.957724+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "787e7ec8-6cbb-4a31-8ad3-be14c7f4662e": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "78be0e15-c134-47d2-a368-fb98605da186": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"
@@ -1765,6 +1902,16 @@
       "entity": null,
       "labels": [],
       "status": "not_found"
+    },
+    "82799747-1c25-4df6-92e1-6803e330b7f7": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": "https://www.wikidata.org/entity/Q1052606",
+      "labels": [
+        "classical music",
+        "contemporary worship music"
+      ],
+      "labels_complete": true,
+      "status": "matched"
     },
     "82d1ee2e-9c13-4404-9750-4b00736b0f9f": {
       "checked_at": "2026-12-06T16:52:23.433144+00:00",
@@ -1980,6 +2127,16 @@
       "entity": null,
       "labels": [],
       "status": "not_found"
+    },
+    "8f64d6ea-3f6c-408c-b2e0-e5334b28dae9": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": "https://www.wikidata.org/entity/Q85352042",
+      "labels": [
+        "indie rock",
+        "trip hop"
+      ],
+      "labels_complete": true,
+      "status": "matched"
     },
     "8faf5994-6e68-4c13-833b-108eb20295e6": {
       "checked_at": "2026-12-06T16:52:18.673766+00:00",
@@ -2451,6 +2608,18 @@
       "labels": [],
       "status": "not_found"
     },
+    "b9c0b7eb-4738-4deb-a657-0feee83816ff": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": "https://www.wikidata.org/entity/Q137925757",
+      "labels": [
+        "Q3071",
+        "mod revival",
+        "power pop",
+        "rock music"
+      ],
+      "labels_complete": true,
+      "status": "matched"
+    },
     "ba147ea0-60c4-4a40-9da6-0d5c2b2e7b03": {
       "checked_at": "2026-12-06T16:54:27.487873+00:00",
       "entity": "https://www.wikidata.org/entity/Q693583",
@@ -2556,6 +2725,17 @@
       "entity": null,
       "labels": [],
       "status": "not_found"
+    },
+    "c17f08f4-2542-46fb-97f3-3202d60c225a": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": "https://www.wikidata.org/entity/Q128010",
+      "labels": [
+        "death metal",
+        "groove metal",
+        "industrial metal"
+      ],
+      "labels_complete": true,
+      "status": "matched"
     },
     "c17f84fd-31d4-4688-8319-ec8a8f01349c": {
       "checked_at": "2026-12-06T11:29:11.661296+00:00",
@@ -2717,6 +2897,12 @@
     },
     "cc1338de-250a-4f62-ac40-85eac256ea49": {
       "checked_at": "2026-12-06T16:52:18.673766+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
+    "cd5a1637-d504-45f9-893a-0128b89d14bd": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
       "entity": null,
       "labels": [],
       "status": "not_found"
@@ -3137,6 +3323,13 @@
       "labels": [],
       "status": "not_found"
     },
+    "e9e02b3f-67d1-42de-9fd4-ef351da13aca": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": "https://www.wikidata.org/entity/Q138829483",
+      "labels": [],
+      "labels_complete": true,
+      "status": "matched"
+    },
     "ea1752c0-d057-4395-bca3-8fa3448d43b4": {
       "checked_at": "2026-12-06T16:54:25.123188+00:00",
       "entity": null,
@@ -3221,6 +3414,15 @@
       "entity": null,
       "labels": [],
       "status": "not_found"
+    },
+    "ee07606a-f44a-4050-bc9b-b89bc098c01a": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": "https://www.wikidata.org/entity/Q1812812",
+      "labels": [
+        "thrash metal"
+      ],
+      "labels_complete": true,
+      "status": "matched"
     },
     "ee21da51-510a-4b6b-a91a-20cbe6970bef": {
       "checked_at": "2026-12-06T16:52:23.433144+00:00",
@@ -3344,6 +3546,12 @@
       "labels_complete": true,
       "status": "matched"
     },
+    "f4520c7c-e11f-418a-bb60-06f56288e9ed": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "f4deccf5-ddfb-4c67-a93d-4a154305eb38": {
       "checked_at": "2026-12-06T16:54:27.487873+00:00",
       "entity": null,
@@ -3378,6 +3586,15 @@
       "labels": [
         "folk rock"
       ],
+      "status": "matched"
+    },
+    "f5ca3e16-e407-4b5f-94d0-7610a6c9a6af": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": "https://www.wikidata.org/entity/Q784418",
+      "labels": [
+        "metalcore"
+      ],
+      "labels_complete": true,
       "status": "matched"
     },
     "f6121305-462f-4fbb-911e-717b9babd468": {
@@ -3454,6 +3671,12 @@
       "labels": [],
       "status": "not_found"
     },
+    "fd1bf52a-26cb-43c9-b53e-9fdb82bbace1": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": null,
+      "labels": [],
+      "status": "not_found"
+    },
     "fd36f43e-5bd1-488e-b844-0e059250ef78": {
       "checked_at": "2026-12-06T16:52:23.433144+00:00",
       "entity": "https://www.wikidata.org/entity/Q100978614",
@@ -3483,6 +3706,15 @@
       "entity": null,
       "labels": [],
       "status": "not_found"
+    },
+    "ff084186-8c03-4a84-bdea-039a79b1b2fe": {
+      "checked_at": "2026-12-13T22:23:35.712613+00:00",
+      "entity": "https://www.wikidata.org/entity/Q558226",
+      "labels": [
+        "traditional folk music"
+      ],
+      "labels_complete": true,
+      "status": "matched"
     },
     "ff3213d2-d38e-4d39-b67e-1a1b8abc65c3": {
       "checked_at": "2026-12-13T19:34:25.329176+00:00",
@@ -3599,10 +3831,11 @@
       },
       "06e3bce0-c612-4a5f-b095-9ffed1e4a656": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-09",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "resolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "0713b8bd-6592-4f74-a546-ba15ca3596e4": {
         "attempts": 0,
@@ -3686,10 +3919,11 @@
       },
       "0cf52333-c430-4485-8577-058c2468a5e8": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-05-05",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "unresolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "0d77467c-e39a-433a-b294-9a344af0b6db": {
         "attempts": 0,
@@ -4157,10 +4391,11 @@
       },
       "2a196843-c318-4ad7-b959-aeb2021e127d": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-09",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "unresolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "2a34bb08-a845-431e-ab8b-5914f589d83b": {
         "attempts": 0,
@@ -4236,10 +4471,11 @@
       },
       "2ee44948-8538-4417-91ed-6befc9532bce": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-05-07",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "unresolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "2f5bb2c8-ef50-410c-89ce-67501b3bdb2b": {
         "attempts": 0,
@@ -4259,10 +4495,11 @@
       },
       "310c1e0e-b267-4055-971d-9d2526d8660c": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-09",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "resolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "32615211-7b13-4dfd-97aa-4e9468834c06": {
         "attempts": 0,
@@ -4362,10 +4599,11 @@
       },
       "3b0e8f01-3fd9-4104-9532-1e4b526ce562": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-09",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "resolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "3b221a54-54b9-435c-a7f3-5cf8e2ce9fb2": {
         "attempts": 0,
@@ -4489,10 +4727,11 @@
       },
       "41cb3323-dc72-4973-aa2c-32b4b74b1b14": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-16",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "unresolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "4245a64e-fdf8-4a6f-b30e-71d8d0ed9a5e": {
         "attempts": 0,
@@ -4512,10 +4751,11 @@
       },
       "43024b74-34df-4520-87f9-a579a4a56db4": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-02",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "resolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "4306a798-e2f8-4192-9a45-2fd41cdae60c": {
         "attempts": 0,
@@ -4599,10 +4839,11 @@
       },
       "4687c208-023c-432d-8169-a22302367f5c": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-02",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "unresolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "4753d607-8b0c-47e6-af55-f1719598d919": {
         "attempts": 0,
@@ -4654,10 +4895,11 @@
       },
       "489cd228-1f63-4658-8fcc-d2a05394e526": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-02",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "unresolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "49018fd2-95ef-4f7e-92bb-813159909314": {
         "attempts": 0,
@@ -4677,10 +4919,11 @@
       },
       "4a6cce80-a98f-42f5-a251-f3243c822691": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-02",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "unresolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "4b2d6a23-034d-4a29-9bb9-d2462796da4e": {
         "attempts": 0,
@@ -4804,10 +5047,11 @@
       },
       "4ef7f186-67b1-4c7f-b517-a2cb8b07f0a2": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-05-14",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "unresolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "50698127-f6f4-4c0c-8010-db98c21100e1": {
         "attempts": 0,
@@ -4899,10 +5143,11 @@
       },
       "5579a23d-c411-4930-987d-ff89d77c1c12": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-30",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "resolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "55c982fc-b8ea-4302-8957-323ca348310c": {
         "attempts": 0,
@@ -4946,10 +5191,11 @@
       },
       "565dfcd0-a0f3-4dd2-bee1-c32624b4a8c6": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-02",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "resolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "58183098-12ed-4624-87c3-6974db326416": {
         "attempts": 0,
@@ -5345,10 +5591,11 @@
       },
       "741984e7-c1e3-4df7-b792-96194633235c": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-02",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "resolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "7436b312-01d5-43e8-9bca-c2d1bbdf6be0": {
         "attempts": 0,
@@ -5448,10 +5695,11 @@
       },
       "7712cbd8-fe80-48b3-89d2-831114d78b17": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-03-26",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "unresolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "771f9ebc-46e5-44cc-a094-33c37fc830c5": {
         "attempts": 0,
@@ -5479,17 +5727,19 @@
       },
       "787e7ec8-6cbb-4a31-8ad3-be14c7f4662e": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-09",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "unresolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "78be0e15-c134-47d2-a368-fb98605da186": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-04",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "unresolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "78d04917-6330-45a8-8051-3401359b20e9": {
         "attempts": 0,
@@ -5605,10 +5855,11 @@
       },
       "82799747-1c25-4df6-92e1-6803e330b7f7": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-05-08",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "unresolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "82d1ee2e-9c13-4404-9750-4b00736b0f9f": {
         "attempts": 0,
@@ -5844,10 +6095,11 @@
       },
       "8f64d6ea-3f6c-408c-b2e0-e5334b28dae9": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-09",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "resolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "8faf5994-6e68-4c13-833b-108eb20295e6": {
         "attempts": 0,
@@ -6371,10 +6623,11 @@
       },
       "b9c0b7eb-4738-4deb-a657-0feee83816ff": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-09",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "resolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "ba147ea0-60c4-4a40-9da6-0d5c2b2e7b03": {
         "attempts": 0,
@@ -6490,10 +6743,11 @@
       },
       "c17f08f4-2542-46fb-97f3-3202d60c225a": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-09",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "resolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "c17f84fd-31d4-4688-8319-ec8a8f01349c": {
         "attempts": 0,
@@ -6673,10 +6927,11 @@
       },
       "cd5a1637-d504-45f9-893a-0128b89d14bd": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-02",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "unresolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "ce20d815-0708-484f-a12a-5e0bf02f8bed": {
         "attempts": 0,
@@ -7136,10 +7391,11 @@
       },
       "e9e02b3f-67d1-42de-9fd4-ef351da13aca": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-02",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "unresolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "ea1752c0-d057-4395-bca3-8fa3448d43b4": {
         "attempts": 0,
@@ -7231,10 +7487,11 @@
       },
       "ee07606a-f44a-4050-bc9b-b89bc098c01a": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-23",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "resolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "ee21da51-510a-4b6b-a91a-20cbe6970bef": {
         "attempts": 0,
@@ -7366,10 +7623,11 @@
       },
       "f4520c7c-e11f-418a-bb60-06f56288e9ed": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-03-27",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "unresolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "f4deccf5-ddfb-4c67-a93d-4a154305eb38": {
         "attempts": 0,
@@ -7413,10 +7671,11 @@
       },
       "f5ca3e16-e407-4b5f-94d0-7610a6c9a6af": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-16",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "resolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "f6121305-462f-4fbb-911e-717b9babd468": {
         "attempts": 0,
@@ -7508,10 +7767,11 @@
       },
       "fd1bf52a-26cb-43c9-b53e-9fdb82bbace1": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-04-02",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "unresolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "fd36f43e-5bd1-488e-b844-0e059250ef78": {
         "attempts": 0,
@@ -7547,10 +7807,11 @@
       },
       "ff084186-8c03-4a84-bdea-039a79b1b2fe": {
         "attempts": 0,
-        "due_at": "2026-12-13T13:03:21.957724+00:00",
+        "checked_at": "2026-12-13T22:23:35.712613+00:00",
+        "due_at": "2027-01-12T22:23:35.712613+00:00",
         "release_date": "2027-03-26",
-        "state": "pending",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "state": "resolved",
+        "updated_at": "2026-12-13T22:23:35.712613+00:00"
       },
       "ff3213d2-d38e-4d39-b67e-1a1b8abc65c3": {
         "attempts": 0,

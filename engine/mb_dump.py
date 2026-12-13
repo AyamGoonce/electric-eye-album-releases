@@ -37,7 +37,7 @@ def scan(lines, start, end, *, max_scanned=5_000_000, max_matches=100_000):
             if limit_reason:
                 break
         except (ValueError,TypeError,KeyError,AttributeError) as exc:
-            if isinstance(exc, json.JSONDecodeError):
+            if isinstance(exc, (json.JSONDecodeError, UnicodeDecodeError)):
                 errors+=1
             else:
                 # A structurally valid but incomplete entity is not a corrupt
@@ -72,7 +72,7 @@ def import_archive(path,start,end, *, max_scanned=5_000_000, max_matches=100_000
         return import_stream(stream, start, end, max_scanned=max_scanned, max_matches=max_matches, max_line_bytes=max_line_bytes)
 
 
-def import_stream(source, start, end, *, max_scanned=20_000_000, max_matches=100_000, max_line_bytes=1_000_000):
+def import_stream(source, start, end, *, max_scanned=20_000_000, max_matches=100_000, max_line_bytes=16_000_000):
     date.fromisoformat(start)
     date.fromisoformat(end)
     if start > end or isinstance(max_line_bytes, bool) or not isinstance(max_line_bytes, int) or max_line_bytes < 1:

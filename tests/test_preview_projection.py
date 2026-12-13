@@ -20,6 +20,18 @@ class PreviewProjectionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "conflicting"):
             group_indistinguishable(rows, export, reviewed_groups=[["one", "two"]])
 
+    def test_reviewed_group_preserves_verified_identity_and_complementary_metadata(self):
+        base = {"artist": "Artist", "title": "Album", "date": "2027-01-29", "genres": [], "labels": [], "artwork_url": None}
+        rows = [dict(base, id="a", date_verified=False), dict(base, id="z", date_verified=True, labels=[{"name": "Label", "url": "https://example.org/"}])]
+        export = {"releases": [{"id": i, "artist_ids": [], "release_type": "album", "edition": "original", "catalogue_numbers": []} for i in ("a", "z")]}
+        out, aliases = group_indistinguishable(rows, export, reviewed_groups=[["a", "z"]])
+        self.assertEqual((out[0]["id"], aliases), ("z", {"a": "z"}))
+        self.assertEqual(out[0]["labels"][0]["name"], "Label")
+        rows[0]["artwork_url"] = "https://example.org/one.jpg"
+        rows[1]["artwork_url"] = "https://example.org/two.jpg"
+        with self.assertRaisesRegex(ValueError, "conflicting metadata"):
+            group_indistinguishable(rows, export, reviewed_groups=[["a", "z"]])
+
     def test_artist_crosswalk_works_without_album_and_rejects_conflict(self):
         release = {"id": "one", "artist_ids": ["id"]}
         apple = {"wikidata_artists": {"id": {"entity": "Q42", "artist_id": 123}}}

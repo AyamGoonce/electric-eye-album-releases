@@ -1,5 +1,37 @@
 # Project status
 
+## MusicBrainz CC0 bulk recovery in progress (2026-12-13)
+
+NOT READY FOR LAUNCH. The original 412-record preview had 360 records still
+future-dated on 2026-12-13; natural expiry does not explain the collapse to
+19 public releases. The permitted MusicBrainz JSON dump is a distinct source
+from ListenBrainz: core fields are CC0; annotation, genres, ratings and tags
+are excluded at ingestion. The hosted MusicBrainz API has a separate
+commercial-use condition, so the scheduled daily refresh no longer calls it.
+
+`engine.mb_bulk_stream` streams the official release-group dump, checks the
+published SHA-256 and writes only whitelisted core rows after full validation.
+`core_bootstrap --bulk-import` reconciles those rows against retained state;
+the preview accepts independently sourced first-release dates without requiring
+release-level API verification. Label/catalogue-number details are not present
+in the release-group dump and have not been fabricated. The release-group file
+for snapshot 20261212-001002 is 1,222,112,024 compressed bytes.
+
+First hosted run 49111455264 streamed for approximately six minutes but failed
+the completeness gate; private state was unchanged. Per-entity malformed-row
+handling and aggregate failure diagnostics were added afterwards. Corrected
+run 49112129303 is in progress at handoff; check its actual status before any
+retry or preview refresh. Automatic bulk scheduling is disabled pending a
+successful hosted import. Synthetic 5,000-record testing measured approximately
+13.8 MB inventory and 12.6 MB export; existing archive size guards may require
+careful scaling if the real result exceeds their bounds. No user-data reset or
+production activation was performed.
+
+Commits 4c0e577, 11e9a5c, fd96f28, 701473a, 72f3ef3 and 154d20b
+contain the bulk path and subsequent guards; the current local suite passes 326
+tests. The 19-record Pure Noise preview and prior private checkpoints remain
+last-known-good until bulk verification and guarded promotion succeed.
+
 ## First independent label release published (2026-12-13)
 
 NOT READY FOR LAUNCH. The Pure Noise RSS feed and bounded official article

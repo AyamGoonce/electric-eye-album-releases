@@ -81,3 +81,37 @@ class DumpTests(unittest.TestCase):
             self.assertFalse(rows[0]["date_verified"])
             with patch("engine.core_bootstrap._fetch",side_effect=AssertionError("unexpected API request")):
                 ingest(["--bulk-import",str(source),"--checkpoint-root",str(path/"checkpoint"),"--bundle-root",str(path/"bundle")])
+
+    def test_bulk_refresh_preserves_independent_official_release(self):
+        from engine.core_bootstrap import main as ingest
+        from engine.checkpoint import load_current
+        from tests.test_official_announcements import OfficialAnnouncementTests
+        with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):
+            path=Path(temp); fixture=OfficialAnnouncementTests(); row=fixture.row()
+            result={"status":"complete","rows":[row],"research":[]}
+            with patch("engine.official_announcements.collect",return_value=result):
+                ingest(["--official","--checkpoint-root",str(path/"checkpoint")])
+            before=load_current(path/"checkpoint")["state"]
+            original=next(iter(before["records"]))
+            data=scan([json.dumps(self.group("2099-01-15"))],"2099-01-01","2099-06-01")
+            source=path/"cc0.json"; source.write_text(json.dumps(data))
+            ingest(["--bulk-import",str(source),"--checkpoint-root",str(path/"checkpoint")])
+            after=load_current(path/"checkpoint")["state"]
+            self.assertIn(original,after["records"])
+            self.assertEqual(len(after["records"]),2)
+
+    def test_snapshot_provenance_is_retained_and_incomplete_provenance_rejected(self):
+        from engine.core_bootstrap import main as ingest
+        from engine.checkpoint import load_current
+        with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):
+            path=Path(temp); source=path/"cc0.json"
+            data=scan([json.dumps(self.group("2099-01-15"))],"2099-01-01","2099-06-01")
+            data.update(snapshot="20261212-001002",archive_sha256="a"*64)
+            source.write_text(json.dumps(data))
+            ingest(["--bulk-import",str(source),"--checkpoint-root",str(path/"checkpoint")])
+            row=next(iter(next(iter(load_current(path/"checkpoint")["state"]["records"].values()))["observations"].values()))
+            self.assertEqual(row["dump_snapshot"],"20261212-001002")
+            self.assertEqual(row["dump_sha256"],"a"*64)
+            del data["archive_sha256"]; source.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError,"provenance"):
+                ingest(["--bulk-import",str(source),"--checkpoint-root",str(path/"checkpoint")])

@@ -41,6 +41,14 @@ def _safe_url(value):
 def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None):
     """Project only independently cleared metadata; never expose provenance."""
     labels = {}
+    # These are the label's own release announcements, not retailer or
+    # distributor attributions. Never infer a label from a genre or provider
+    # name alone, and require the approved official source host.
+    for evidence in release.get("evidence", []):
+        url = _safe_url(evidence.get("source_url"))
+        if (evidence.get("provider") == "Pure Noise" and evidence.get("evidence_type") == "official_announcement" and
+                url and urlsplit(url).hostname == "www.purenoise.net"):
+            labels["Pure Noise Records"] = {"name": "Pure Noise Records", "url": "https://www.purenoise.net/"}
     for item in release.get("label_assignments", []):
         if (item.get("verification_status") != "verified_metadata" or
                 item.get("entity_type") != "record_label" or not item.get("provenance") or

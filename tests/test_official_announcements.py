@@ -45,6 +45,7 @@ class OfficialAnnouncementTests(TestCase):
             payload = json.loads((public / json.loads((public / "current.json").read_text())["asset"]).read_text())
             self.assertEqual([(x["artist"], x["title"]) for x in payload["releases"]], [("Silent Planet", "Infinite Sleep")])
             self.assertTrue(payload["releases"][0]["date_verified"])
+            self.assertEqual(payload["releases"][0]["labels"], [{"name": "Pure Noise Records", "url": "https://www.purenoise.net/"}])
             identifier = payload["releases"][0]["id"]
             with patch("engine.core_bootstrap.collect", return_value=(empty, report)), patch("engine.official_announcements.collect", return_value={"status": "failed", "rows": [], "research": []}):
                 main(args)

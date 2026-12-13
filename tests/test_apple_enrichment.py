@@ -44,6 +44,15 @@ class AppleEnrichmentTests(unittest.TestCase):
         _, second = refresh([self.release], cache, budget=2, now=self.now + timedelta(minutes=5), fetch=failed, pause=lambda _: None)
         self.assertEqual(second["requests"], 0)
 
+    def test_provider_outage_stops_remaining_requests(self):
+        from urllib.error import HTTPError
+        def unavailable(url):
+            raise HTTPError(url, 503, "unavailable", {}, None)
+        other = dict(self.release, id="two")
+        cache, report = refresh([self.release, other], {"schema_version": 1, "records": {}}, budget=10, now=self.now, fetch=unavailable, pause=lambda _: None)
+        self.assertEqual(report["requests"], 1)
+        self.assertEqual(len(cache["failures"]), 1)
+
     def test_oversized_provider_response_is_not_cached_as_negative(self):
         class Response:
             def __enter__(self):

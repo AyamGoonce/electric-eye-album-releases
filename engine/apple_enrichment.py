@@ -222,6 +222,10 @@ def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
         except Exception as exc:
             failures.append({"id": release["id"], "error": type(exc).__name__ + ": " + str(exc)})
             output["failures"][release["id"]] = {"identity": key, "checked_at": now.isoformat()}
+            # Rate limiting or provider-wide unavailability should defer the
+            # rest of the batch rather than repeat the same failed request.
+            if getattr(exc, "code", None) in {429, 503}:
+                break
     return output, {"requests": requests, "failures": failures}
 
 

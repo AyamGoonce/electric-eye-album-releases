@@ -135,6 +135,40 @@ def match(record, cache, wikidata_cache=None):
     return result
 
 
+def match_distinctive(record, cache, wikidata_cache=None):
+    """Resolve an index-backed distinctive exact name without network calls.
+
+    This is presentation identity evidence, not permission to promote genres.
+    Ambiguous names, identifier conflicts and collaborations remain unresolved.
+    """
+    identity = record["identity"]
+    ids = identity.get("artist_ids") or []
+    if len(ids) > 1:
+        return None
+    name = normalize(identity["artist"])
+    words = re.findall(r"[^\W_]+", name, re.UNICODE)
+    if (len(words) < 2 or sum(map(len, words)) < 10 or any(len(w) < 3 for w in words)
+            or re.search(r"[&/+]|\b(?:feat|featuring|with|tribute)\b", identity["artist"], re.I)):
+        return None
+    rows = [r for r in cache["artists"] if name in {
+        normalize(n) for n in [r["name"], *r.get("aliases", []), *r.get("alternate_spellings", [])]}]
+    if len(rows) != 1:
+        return None
+    row = rows[0]
+    if (row.get("ambiguity") != "distinctive" or not row.get("slug") or
+            not row.get("has_direct_articles") or
+            (ids and row.get("musicbrainz_id") and row["musicbrainz_id"] != ids[0])):
+        return None
+    review_url = (row.get("review") or {}).get("evidence_url") or ""
+    review_entity = re.fullmatch(r"https://www\.wikidata\.org/(?:wiki|entity)/(Q[1-9][0-9]*)", review_url)
+    cached = (wikidata_cache or {}).get("artists", {}).get(ids[0], {}) if ids else {}
+    if (review_entity and cached.get("status") == "matched" and
+            cached.get("entity") != "https://www.wikidata.org/entity/" + review_entity.group(1)):
+        return None
+    return {"artist_url": "https://archive.electriceyerock.com/artist/" + quote(row["slug"], safe="") + "/",
+            "match_status": "distinctive_name_confirmed", "evidence": []}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--concert-repo", required=True)

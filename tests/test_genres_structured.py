@@ -11,6 +11,11 @@ class GenreTests(unittest.TestCase):
     def test_multi_genre(self):
         self.assertEqual(classify([self.evidence("Jazz-funk")])["genres"],["funk","jazz"])
         self.assertEqual(classify([self.evidence("Blues Rock")])["genres"],["blues","rock"])
+    def test_reviewed_exact_unmapped_styles(self):
+        for style, family in (("traditional heavy metal", "metal"), ("progressive jazz", "jazz"), ("alternative folk", "folk"), ("rapping", "hip_hop")):
+            self.assertIn(family, classify([self.evidence(style)])["genres"])
+        self.assertEqual(classify([self.evidence("heavy metal inspired artwork")])["genres"], [])
+
     def test_no_substring(self):
         self.assertEqual(classify([self.evidence("metallic pop sculpture")])["genres"],[])
     def test_expanded_exact_taxonomy_keeps_multiple_supported_families(self):

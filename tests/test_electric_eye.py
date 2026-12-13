@@ -2,7 +2,7 @@ import unittest
 import json
 from pathlib import Path
 
-from engine.electric_eye import match, _permitted_styles
+from engine.electric_eye import match, match_distinctive, _permitted_styles
 from engine.editorial import DEFAULT_POLICY
 from engine.enrichment import enrich_state
 from tests import test_enrichment
@@ -65,6 +65,24 @@ class ElectricEyeTests(unittest.TestCase):
         self.row["review"] = {}
         self.row["evidence"][0]["source_url"] = "https://musicbrainz.org/artist/123"
         self.assertEqual([x["label"] for x in match(record, self.cache)["evidence"]], ["folk"])
+
+    def test_distinctive_exact_match_and_collision_safeguards(self):
+        self.row.update(name="Psychedelic Example Band", aliases=["The Example Band"], musicbrainz_id=None)
+        record = {"identity": {"artist": "The Example Band", "artist_ids": ["id"]}}
+        self.assertEqual(match_distinctive(record, self.cache)["artist_url"], "https://archive.electriceyerock.com/artist/the-example/")
+        self.cache["artists"].append(dict(self.row, slug="other", musicbrainz_id="another"))
+        self.assertIsNone(match_distinctive(record, self.cache))
+        self.cache["artists"].pop()
+        self.row["musicbrainz_id"] = "other"
+        self.assertIsNone(match_distinctive(record, self.cache))
+        self.row["musicbrainz_id"] = None
+        self.row["ambiguity"] = "ambiguous"
+        self.assertIsNone(match_distinctive(record, self.cache))
+        self.row.update(name="Knives", aliases=[], ambiguity="distinctive")
+        record["identity"]["artist"] = "Knives"
+        self.assertIsNone(match_distinctive(record, self.cache))
+        record["identity"]["artist"] = "The Example Band feat Someone"
+        self.assertIsNone(match_distinctive(record, self.cache))
 
     def test_committed_snapshot_has_no_musicbrainz_derived_style_notes(self):
         cache = json.loads((Path(__file__).resolve().parents[1] / "data/electric_eye_cache.json").read_text())

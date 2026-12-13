@@ -23,7 +23,7 @@ from engine.identity import normalize as normalize_identity
 from engine.release_metadata import validate_label_mappings
 from engine.runtime_bundle import verify as verify_bundle
 from engine.wikidata_evidence import artist_styles
-from engine.electric_eye import match as match_electric_eye
+from engine.electric_eye import match as match_electric_eye, match_distinctive
 
 
 def _safe_url(value):
@@ -74,9 +74,11 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
     artist_url = _safe_url(release.get("electric_eye_artist_url"))
     if electric_eye_cache is not None:
         candidate = match_electric_eye({"identity": release}, electric_eye_cache, wikidata_cache)
-        if candidate and candidate.get("match_status") == "identifier_confirmed" and candidate.get("artist_url"):
+        if not (candidate and candidate.get("match_status") == "identifier_confirmed" and candidate.get("artist_url")):
+            candidate = match_distinctive({"identity": release}, electric_eye_cache, wikidata_cache)
+        if candidate and candidate.get("match_status") in {"identifier_confirmed", "distinctive_name_confirmed"} and candidate.get("artist_url"):
             match, artist_url = candidate, _safe_url(candidate["artist_url"])
-    if (match.get("match_status") != "identifier_confirmed" or not artist_url or
+    if (match.get("match_status") not in {"identifier_confirmed", "distinctive_name_confirmed"} or not artist_url or
             urlsplit(artist_url).hostname != "archive.electriceyerock.com"):
         artist_url = None
     album_url = None

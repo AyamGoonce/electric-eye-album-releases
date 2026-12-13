@@ -136,6 +136,9 @@ class CoreBootstrapTests(unittest.TestCase):
             self.assertIsNone(json.loads((path / "eye-other" / other_pointer["asset"]).read_text())["releases"][0]["artist_url"])
             with self.assertRaisesRegex(ValueError, "external enrichment"):
                 build(path / "bundle", path / "other", apple_cache={}, core_only=True)
+            with self.assertRaisesRegex(ValueError, "Invalid Apple cache"):
+                build(path / "bundle", path / "invalid-apple", apple_cache={}, core_only=True, allow_apple_promotional=True)
+            build(path / "bundle", path / "empty-apple", apple_cache={"schema_version": 1, "records": {}}, core_only=True, allow_apple_promotional=True)
             # A large inventory reduction is permitted only by the explicit
             # core-only transition; the old immutable asset remains intact.
             import hashlib

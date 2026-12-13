@@ -237,11 +237,17 @@ def group_indistinguishable(rows, export, separate=(), reviewed_groups=()):
     return [row for row in rows if row["id"] not in aliases], aliases
 
 
-def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, separate=(), reviewed_groups=(), *, core_only=False, allow_core_reseed=False):
+def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, separate=(), reviewed_groups=(), *, core_only=False, allow_core_reseed=False, allow_apple_promotional=False):
     if allow_core_reseed and not core_only:
         raise ValueError("Core reseed requires core-only validation")
     if core_only and apple_cache is not None:
-        raise ValueError("Core-only preview cannot use external enrichment caches")
+        if not allow_apple_promotional:
+            raise ValueError("Core-only preview cannot use external enrichment caches without promotional approval")
+        from engine.runtime_bundle import validate_apple_cache
+        validate_apple_cache(apple_cache)
+        # Only the existing identity-checked promotional crosswalks are read;
+        # failure logs, research, genre data and source responses are excluded.
+        apple_cache = {key: apple_cache[key] for key in ("schema_version", "records", "artists", "wikidata_artists") if key in apple_cache}
     if core_only and wikidata_cache is not None:
         from engine.runtime_bundle import validate_wikidata_cache
         if set(wikidata_cache) - {"schema_version", "artists", "maintenance"}:
@@ -383,6 +389,7 @@ if __name__ == "__main__":
     parser.add_argument("--presentation-policy", default="preview/presentation-policy.json")
     parser.add_argument("--core-only", action="store_true", help="reject non-core/non-editorial observations and uncleared external caches")
     parser.add_argument("--allow-core-reseed", action="store_true", help="explicitly permit a reviewed core-only transition from a previous preview")
+    parser.add_argument("--allow-apple-promotional", action="store_true", help="project only identity-verified Apple promotional links and artwork")
     args = parser.parse_args()
     cache = json.loads(Path(args.apple_cache).read_text()) if args.apple_cache else None
     genre_cache = json.loads(Path(args.wikidata_cache).read_text()) if args.wikidata_cache else None
@@ -393,4 +400,4 @@ if __name__ == "__main__":
     policy = json.loads(Path(args.presentation_policy).read_text())
     if not isinstance(policy, dict) or set(policy) - {"schema_version", "separate", "groups"} or policy.get("schema_version") != 1 or not isinstance(policy.get("separate"), list) or any(not isinstance(x, str) or not x for x in policy["separate"]) or not isinstance(policy.get("groups", []), list):
         raise ValueError("Invalid presentation policy")
-    build(args.bundle, args.output, cache, genre_cache, mappings, eye, set(policy["separate"]), policy.get("groups", []), core_only=args.core_only, allow_core_reseed=args.allow_core_reseed)
+    build(args.bundle, args.output, cache, genre_cache, mappings, eye, set(policy["separate"]), policy.get("groups", []), core_only=args.core_only, allow_core_reseed=args.allow_core_reseed, allow_apple_promotional=args.allow_apple_promotional)

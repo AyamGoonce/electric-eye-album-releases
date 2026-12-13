@@ -30,7 +30,7 @@ jobs:
       EE_STATE_RETENTION_APPROVED: '1'
       STATE_REPOSITORY: ${{ inputs.state_repository || 'AyamGoonce/electric-eye-album-releases-state' }}
       CORE_BUDGET: ${{ inputs.budget || '10' }}
-      EE_STATE_RETENTION_POLICY: '{"schema_version":1,"approved_sources":["MusicBrainz core release events","Electric Eye Editorial"],"approved_caches":["cache/apple-cache.json","cache/electric-eye-cache.json","cache/genre-cache.json","cache/genre-queue.json","cache/release-metadata-cache.json","cache/wikidata-genre-cache.json"],"derived_state_reviewed":true,"source_run_metadata_reviewed":true}'
+      EE_STATE_RETENTION_POLICY: ${{ vars.EE_PRIVATE_STATE_RETENTION_POLICY }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -48,8 +48,8 @@ jobs:
         run: |
           [[ "$CORE_BUDGET" =~ ^[0-9]{1,2}$ ]]
           test "$CORE_BUDGET" -ge 1 && test "$CORE_BUDGET" -le 30
-          python -m engine.core_bootstrap --discover --budget "$CORE_BUDGET" --checkpoint-root "$RUNNER_TEMP/restored/checkpoint" --bundle-root "$RUNNER_TEMP/next" > "$RUNNER_TEMP/report.json"
-          jq '{accepted,attempted,no_candidate,errors,error_causes,retry_causes,requests,retries,discovery_failed,inventory,bundle_generation}' "$RUNNER_TEMP/report.json"
+          python -m engine.core_bootstrap --discover --official --budget "$CORE_BUDGET" --checkpoint-root "$RUNNER_TEMP/restored/checkpoint" --bundle-root "$RUNNER_TEMP/next" > "$RUNNER_TEMP/report.json"
+          jq '{accepted,attempted,no_candidate,errors,error_causes,retry_causes,requests,retries,official,discovery_failed,inventory,bundle_generation}' "$RUNNER_TEMP/report.json"
       - name: Guarded private promotion
         id: promotion
         run: |

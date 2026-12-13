@@ -1,0 +1,52 @@
+from datetime import date, datetime, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from unittest.mock import patch
+from contextlib import redirect_stdout
+from io import StringIO
+import json
+
+from engine.official_announcements import extract_article
+from engine.core_bootstrap import main
+from preview.build_preview import build
+
+URL = "https://www.purenoise.net/2026/silent-planet-announces-new-album/"
+NOW = datetime(2026, 12, 13, tzinfo=timezone.utc)
+HTML = '''<p><a href="/artists/silent-planet/">Silent Planet</a> announced their new album
+<a href="/releases/pne496-infinite-sleep/">Infinite Sleep</a>, out on January 29, 2027.</p>'''
+
+
+class OfficialAnnouncementTests(TestCase):
+    def row(self, html=HTML, headline="Silent Planet Announces New Album"):
+        return extract_article(html, URL, headline, today=date(2026, 12, 13), observed_at=NOW.isoformat())
+
+    def test_explicit_album_fact_and_ambiguous_evidence(self):
+        row = self.row()
+        self.assertEqual((row["artist"], row["title"], row["date"]), ("Silent Planet", "Infinite Sleep", "2027-01-29"))
+        self.assertNotIn("release_group_id", row)
+        self.assertIsNone(self.row(HTML.replace("January 29, 2027", "January 29, 2027 and out on February 5, 2027")))
+        self.assertIsNone(self.row(HTML.replace("/artists/silent-planet/", "/artists/unrelated/"), headline="Someone Else Announces New Album"))
+        self.assertIsNone(self.row(HTML.replace("out on January 29, 2027", "on tour January 29, 2027")))
+        self.assertIsNone(self.row(HTML.replace("out on January 29, 2027", "first single is out on January 29, 2027")))
+
+    def test_persistent_reconciliation_and_public_projection_without_musicbrainz(self):
+        batch = {"status": "complete", "rows": [self.row()], "research": []}
+        empty = {"status": "partial", "rows": [], "research": []}
+        report = {"attempted": 0, "accepted": 0}
+        with TemporaryDirectory() as temp, redirect_stdout(StringIO()):
+            path = Path(temp)
+            args = ["--official", "--checkpoint-root", str(path / "checkpoint"), "--bundle-root", str(path / "bundle")]
+            with patch("engine.core_bootstrap.collect", return_value=(empty, report)), patch("engine.official_announcements.collect", return_value=batch):
+                main(args)
+            pointer = path / "bundle" / "CURRENT"
+            build(path / "bundle", path / "public", core_only=True)
+            public = path / "public"
+            payload = json.loads((public / json.loads((public / "current.json").read_text())["asset"]).read_text())
+            self.assertEqual([(x["artist"], x["title"]) for x in payload["releases"]], [("Silent Planet", "Infinite Sleep")])
+            identifier = payload["releases"][0]["id"]
+            with patch("engine.core_bootstrap.collect", return_value=(empty, report)), patch("engine.official_announcements.collect", return_value={"status": "failed", "rows": [], "research": []}):
+                main(args)
+            build(path / "bundle", public, core_only=True)
+            next_payload = json.loads((public / json.loads((public / "current.json").read_text())["asset"]).read_text())
+            self.assertEqual(next_payload["releases"][0]["id"], identifier)

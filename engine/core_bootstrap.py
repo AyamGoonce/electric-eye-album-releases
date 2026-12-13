@@ -203,13 +203,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--group", action="append", default=[], help="canonical MusicBrainz release-group ID; repeat")
     parser.add_argument("--discover", action="store_true", help="use ephemeral discovery pointers, then retrieve MusicBrainz core")
+    parser.add_argument("--official", action="store_true", help="also collect approved official label announcements")
     parser.add_argument("--budget", type=int, default=10)
     parser.add_argument("--checkpoint-root", required=True)
     parser.add_argument("--bundle-root", help="capture a core-only bundle with empty caches")
     args = parser.parse_args(argv)
     now = datetime.now(timezone.utc)
-    if not args.group and not args.discover:
-        parser.error("--group or --discover is required")
+    if not args.group and not args.discover and not args.official:
+        parser.error("--group, --discover or --official is required")
     with _lock(Path(args.checkpoint_root)):
         current = load_current(args.checkpoint_root)
         jobs = list(args.group)
@@ -244,18 +245,27 @@ def main(argv=None):
                 slots = max(1, args.budget // 3)
                 jobs = known[:slots] + jobs
         batch, report = collect(jobs, now=now, budget=args.budget)
+        batches = {SOURCE: batch}
+        if args.official:
+            from engine.official_announcements import PROVIDER, collect as collect_official
+            from engine.shadow_all import fetch
+            official = collect_official(now=now.astimezone(ZoneInfo("Europe/Paris")), read=fetch, pause=sleep)
+            batches[PROVIDER] = official
+            report["official"] = {"checked": official.get("checked", 0), "accepted": len(official["rows"]), "status": official["status"]}
         if discovery_failed:
             batch["status"] = "partial"
         report["discovery_failed"] = discovery_failed
-        if not batch["rows"] and current is None:
+        if not any(item["rows"] for item in batches.values()) and current is None:
             raise SystemExit("No validated core candidates; no checkpoint was written")
-        allowed = {SOURCE, "Electric Eye Editorial"}
+        allowed = {SOURCE, "Electric Eye Editorial", "Pure Noise"}
         if current and any(row.get("provider") not in allowed for record in current["state"]["records"].values() for row in record["observations"].values()):
             raise ValueError("Core bootstrap cannot replace an uncleared mixed-source checkpoint")
         if current and any(row.get("provider") == "Electric Eye Editorial" and row.get("evidence_type") != "manual_editorial" for record in current["state"]["records"].values() for row in record["observations"].values()):
             raise ValueError("Unverified editorial observation")
+        if current and any(row.get("provider") == "Pure Noise" and row.get("evidence_type") != "official_announcement" for record in current["state"]["records"].values() for row in record["observations"].values()):
+            raise ValueError("Unverified official observation")
         state = current["state"] if current else empty_state()
-        state = reconcile_all(state, {SOURCE: batch}, now.isoformat())["state"]
+        state = reconcile_all(state, batches, now.isoformat())["state"]
         if next_cursor is not None:
             state["core_discovery_cursor"] = next_cursor
         state = enrich_state(state, [], policy=load_policy("data/editorial_policy.json"), wikidata_cache={})

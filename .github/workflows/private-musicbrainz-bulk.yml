@@ -1,0 +1,42 @@
+name: Private MusicBrainz CC0 bulk refresh
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: electric-eye-private-runtime-state
+  cancel-in-progress: false
+jobs:
+  bulk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      EE_STATE_TOKEN: ${{ secrets.EE_PRIVATE_STATE_TOKEN }}
+      EE_STATE_RETENTION_APPROVED: '1'
+      EE_STATE_RETENTION_POLICY: ${{ vars.EE_PRIVATE_STATE_RETENTION_POLICY }}
+      STATE_REPOSITORY: AyamGoonce/electric-eye-album-releases-state
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover
+      - name: Recover verified private state
+        run: |
+          python -m engine.github_state status --repository "$STATE_REPOSITORY" > "$RUNNER_TEMP/status.json"
+          python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/previous" > "$RUNNER_TEMP/manifest.json"
+          generation="$(jq -er .generation "$RUNNER_TEMP/manifest.json")"
+          python -m engine.runtime_bundle restore --bundle-root "$RUNNER_TEMP/previous" --generation "$generation" --destination "$RUNNER_TEMP/restored"
+      - name: Stream and verify the official release-group dump
+        run: python -m engine.mb_bulk_stream --output "$RUNNER_TEMP/cc0-groups.json" --days 180
+      - name: Reconcile permitted facts and capture checkpoint
+        run: |
+          python -m engine.core_bootstrap --bulk-import "$RUNNER_TEMP/cc0-groups.json" --checkpoint-root "$RUNNER_TEMP/restored/checkpoint" --cache-directory "$RUNNER_TEMP/restored/cache" --bundle-root "$RUNNER_TEMP/next" > "$RUNNER_TEMP/report.json"
+          jq '{bulk,inventory,bundle_generation}' "$RUNNER_TEMP/report.json"
+      - name: Guarded private promotion
+        run: |
+          generation="$(jq -er .bundle_generation "$RUNNER_TEMP/report.json")"
+          version="$(jq -er .version "$RUNNER_TEMP/status.json")"
+          python -m engine.github_state publish --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/next" --generation "$generation" --expected-version "$version"

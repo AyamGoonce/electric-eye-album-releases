@@ -1,4 +1,7 @@
 import unittest,json,io,tarfile,tempfile
+from hashlib import sha256
+from unittest.mock import patch
+from contextlib import redirect_stdout
 from pathlib import Path
 from engine.mb_dump import scan,import_archive,main
 class DumpTests(unittest.TestCase):
@@ -40,3 +43,41 @@ class DumpTests(unittest.TestCase):
             code=main([str(path),"2026-12-04","2027-06-01",str(output),"--max-line-bytes","512"])
             self.assertEqual(code,1)
             self.assertEqual(output.read_text(),"last known good")
+
+    def test_verified_network_stream_never_writes_mixed_license_data(self):
+        from engine.mb_bulk_stream import download
+        item = self.group("2027-01-15")
+        item.update({"annotation":"restricted", "genres":[{"name":"restricted"}], "rating":{"value":5}})
+        body = json.dumps(item).encode() + b"\n"
+        buffer = io.BytesIO()
+        with tarfile.open(fileobj=buffer,mode="w:xz") as tar:
+            member=tarfile.TarInfo("mbdump/release-group"); member.size=len(body); tar.addfile(member,io.BytesIO(body))
+        raw=buffer.getvalue(); digest=sha256(raw).hexdigest()
+        with tempfile.TemporaryDirectory() as temp:
+            output=Path(temp)/"cc0.json"
+            with patch("engine.mb_bulk_stream._read", side_effect=["20261212-001002\n",digest+" *release-group.tar.xz\n"]), patch("engine.mb_bulk_stream.urlopen",return_value=io.BytesIO(raw)):
+                result=download(output,start="2026-12-13",end="2027-06-11")
+            self.assertEqual(result["matches"],1)
+            document=json.loads(output.read_text())
+            self.assertNotIn("restricted",output.read_text())
+            self.assertEqual(document["rows"][0]["date"],"2027-01-15")
+            with patch("engine.mb_bulk_stream._read", side_effect=["20261212-001002\n","0"*64+" *release-group.tar.xz\n"]), patch("engine.mb_bulk_stream.urlopen",return_value=io.BytesIO(raw)):
+                with self.assertRaisesRegex(ValueError,"checksum"):
+                    download(output,start="2026-12-13",end="2027-06-11")
+            self.assertEqual(json.loads(output.read_text()),document)
+
+    def test_bulk_records_join_persistent_state_and_public_projection(self):
+        from engine.core_bootstrap import main as ingest
+        from preview.build_preview import build
+        with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):
+            path=Path(temp)
+            data=scan([json.dumps(self.group("2099-01-15"))],"2099-01-01","2099-06-01")
+            source=path/"cc0.json"; source.write_text(json.dumps(data))
+            ingest(["--bulk-import",str(source),"--checkpoint-root",str(path/"checkpoint"),"--bundle-root",str(path/"bundle")])
+            build(path/"bundle",path/"public",core_only=True)
+            public=path/"public"; pointer=json.loads((public/"current.json").read_text())
+            rows=json.loads((public/pointer["asset"]).read_text())["releases"]
+            self.assertEqual([(r["artist"],r["title"],r["date"]) for r in rows],[("Artist","Album","2099-01-15")])
+            self.assertFalse(rows[0]["date_verified"])
+            with patch("engine.core_bootstrap._fetch",side_effect=AssertionError("unexpected API request")):
+                ingest(["--bulk-import",str(source),"--checkpoint-root",str(path/"checkpoint"),"--bundle-root",str(path/"bundle")])

@@ -62,7 +62,16 @@ def import_archive(path,start,end, *, max_scanned=5_000_000, max_matches=100_000
     if start>end:raise ValueError("Invalid window")
     if isinstance(max_line_bytes, bool) or not isinstance(max_line_bytes, int) or max_line_bytes < 1:
         raise ValueError("Invalid dump line limit")
-    with tarfile.open(path,mode="r|*") as archive:
+    with open(path, "rb") as stream:
+        return import_stream(stream, start, end, max_scanned=max_scanned, max_matches=max_matches, max_line_bytes=max_line_bytes)
+
+
+def import_stream(source, start, end, *, max_scanned=20_000_000, max_matches=100_000, max_line_bytes=1_000_000):
+    date.fromisoformat(start)
+    date.fromisoformat(end)
+    if start > end or isinstance(max_line_bytes, bool) or not isinstance(max_line_bytes, int) or max_line_bytes < 1:
+        raise ValueError("Invalid dump import bounds")
+    with tarfile.open(fileobj=source,mode="r|*") as archive:
         for member in archive:
             if member.isfile() and member.name.rsplit("/",1)[-1]=="release-group":
                 with archive.extractfile(member) as stream:

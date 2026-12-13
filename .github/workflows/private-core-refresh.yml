@@ -44,11 +44,11 @@ jobs:
           python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/previous" > "$RUNNER_TEMP/recovered.json"
           generation="$(jq -er .generation "$RUNNER_TEMP/recovered.json")"
           python -m engine.runtime_bundle restore --bundle-root "$RUNNER_TEMP/previous" --generation "$generation" --destination "$RUNNER_TEMP/restored"
-      - name: Refresh bounded core-only candidates
+      - name: Refresh approved official announcements
         run: |
           [[ "$CORE_BUDGET" =~ ^[0-9]{1,2}$ ]]
           test "$CORE_BUDGET" -ge 1 && test "$CORE_BUDGET" -le 30
-          python -m engine.core_bootstrap --discover --official --budget "$CORE_BUDGET" --checkpoint-root "$RUNNER_TEMP/restored/checkpoint" --bundle-root "$RUNNER_TEMP/next" > "$RUNNER_TEMP/report.json"
+          python -m engine.core_bootstrap --official --budget "$CORE_BUDGET" --checkpoint-root "$RUNNER_TEMP/restored/checkpoint" --cache-directory "$RUNNER_TEMP/restored/cache" --bundle-root "$RUNNER_TEMP/next" > "$RUNNER_TEMP/report.json"
           jq '{accepted,attempted,no_candidate,errors,error_causes,retry_causes,requests,retries,official,discovery_failed,inventory,bundle_generation}' "$RUNNER_TEMP/report.json"
       - name: Guarded private promotion
         id: promotion

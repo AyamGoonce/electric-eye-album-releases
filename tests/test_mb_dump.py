@@ -12,6 +12,9 @@ class DumpTests(unittest.TestCase):
         self.assertEqual(len(r["rows"]),1)
         self.assertEqual(r["errors"],1)
         self.assertNotIn("tags",r["rows"][0])
+        invalid=self.group("2027-01-16"); invalid["id"]="not-a-uuid"
+        result=scan([json.dumps(invalid),json.dumps(self.group("2027-01-15"))],"2026-12-04","2027-06-01")
+        self.assertEqual((result["status"],result["rejected_malformed"],len(result["rows"])),("complete",1,1))
     def test_archive(self):
         with tempfile.TemporaryDirectory() as root:
             path=Path(root)/"dump.tar.xz"

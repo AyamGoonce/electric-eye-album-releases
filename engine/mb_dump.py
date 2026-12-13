@@ -10,6 +10,7 @@ def scan(lines, start, end, *, max_scanned=5_000_000, max_matches=100_000):
     rows=[]
     seen=set()
     errors=0
+    rejected_malformed=0
     count=0
     limit_reason=None
     for line in lines:
@@ -35,9 +36,14 @@ def scan(lines, start, end, *, max_scanned=5_000_000, max_matches=100_000):
                 seen.add(row["release_group_id"])
             if limit_reason:
                 break
-        except (ValueError,TypeError,KeyError,AttributeError):
-            errors+=1
-    result={"status":"partial" if errors or limit_reason else "complete","rows":rows,"errors":errors,"scanned":count}
+        except (ValueError,TypeError,KeyError,AttributeError) as exc:
+            if isinstance(exc, json.JSONDecodeError):
+                errors+=1
+            else:
+                # A structurally valid but incomplete entity is not a corrupt
+                # stream; reject that candidate without discarding other facts.
+                rejected_malformed+=1
+    result={"status":"partial" if errors or limit_reason else "complete","rows":rows,"errors":errors,"rejected_malformed":rejected_malformed,"scanned":count}
     if limit_reason:
         result["limit_reason"] = limit_reason
     return result

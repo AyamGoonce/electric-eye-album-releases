@@ -224,6 +224,13 @@ def main(argv=None):
             document = json.loads(Path(args.bulk_import).read_text())
             if document.get("status") != "complete" or not isinstance(document.get("rows"), list):
                 raise ValueError("Invalid or incomplete bulk extraction")
+            snapshot, checksum = document.get("snapshot"), document.get("archive_sha256")
+            if (snapshot is None) != (checksum is None):
+                raise ValueError("Incomplete dump provenance")
+            if snapshot is not None:
+                import re
+                if not isinstance(snapshot, str) or not re.fullmatch(r"\d{8}-\d{6}", snapshot) or not isinstance(checksum, str) or not re.fullmatch(r"[a-f0-9]{64}", checksum):
+                    raise ValueError("Invalid dump provenance")
             allowed_fields = {"source", "source_id", "release_group_id", "artist", "title", "date", "artist_ids", "release_type", "verification", "source_url"}
             rows = []
             for item in document["rows"]:
@@ -232,7 +239,10 @@ def main(argv=None):
                 gid = _uuid(item.get("release_group_id"))
                 if item.get("source_id") != gid or item.get("source_url") != "https://musicbrainz.org/release-group/" + gid:
                     raise ValueError("Invalid dump identity")
-                rows.append(normalize_candidate(item, {"name": DUMP_SOURCE}, evidence_type="open_metadata", observed_at=now.isoformat()))
+                row = normalize_candidate(item, {"name": DUMP_SOURCE}, evidence_type="open_metadata", observed_at=now.isoformat())
+                if snapshot is not None:
+                    row.update(dump_snapshot=snapshot, dump_sha256=checksum)
+                rows.append(row)
             batches[DUMP_SOURCE] = {"status": "complete", "rows": rows, "research": []}
             report["bulk"] = {"accepted": len(rows), "snapshot": document.get("snapshot")}
         if args.official:

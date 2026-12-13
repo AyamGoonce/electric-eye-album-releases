@@ -1,5 +1,37 @@
 # Project status
 
+## Launch stabilization (2026-12-13)
+
+NOT READY FOR LAUNCH. Hosted isolated production rehearsal `49114977617`
+recovered private state on one runner, staged 476 records, exercised guarded
+rollback and stale-pointer rejection, then independently verified the asset
+checksum, all 476 preview identities and metadata, and 39 artwork URLs on a
+fresh runner. No production branch or live website was changed. The production
+projector now applies reviewed presentation groups and the validated preview
+genre cache; manual preview publication now enforces the cleared-source gate.
+Local full suite: 328 tests passed. Main commits: `0e8938f`, `f0da7e4`;
+preview workflow safeguard: `2255976`.
+
+The actual trial Blogger renderer showed 476 releases; month/genre filters,
+search and pagination worked, LAUREL artwork rendered at 100px, and Floor
+Jansen linked to Electric Eye while its album linked to Apple Music. The
+renderer checks the pointer and SHA-256, filters expired dates in Paris time,
+warns after 48 hours, and retains verified data in memory on a refresh error;
+its fallback does not survive a fresh page load. Responsive layouts, injected
+failure behavior and Apple presentation conditions still require validation.
+The renderer reads `attributions`, while production emits
+`attribution_sources`: those optional credits are not displayed. Preserve the
+owner's instruction not to display discovery-provider names; review any
+mandatory attribution independently before launch.
+
+Historical mixed-license preview assets remain reachable in public Git history
+(e.g. commit `4e479e2`), despite their removal from current branch tips and
+rollback allowlists. Exposure remediation remains open. The first actual weekly
+bulk schedule (Monday 02:17 UTC) has not yet been observed; manual runs do not
+prove it. Production remains disabled and the renderer's production endpoint
+and mode are unconfigured. The checksum-verified rehearsal is not a production
+deployment or a live frontend production-mode test.
+
 ## CC0 recovery and verified promotional projection (2026-12-13)
 
 NOT READY FOR LAUNCH. The authoritative isolated preview run 49113757546

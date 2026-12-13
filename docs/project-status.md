@@ -1,5 +1,29 @@
 # Project status
 
+## First independent label release published (2026-12-13)
+
+NOT READY FOR LAUNCH. The Pure Noise RSS feed and bounded official article
+extractor independently established Silent Planet / Infinite Sleep / 2027-01-29
+from an official artist link, album link and explicit album date. No article
+text is retained. The official-only record has stable ID
+`7cf2b4bb-5f4a-5127-8128-a7ba764e8fed` and no MusicBrainz release-group ID.
+Private refresh 49110275113 accepted one official record and independently
+recovered the checkpoint; isolated preview 49110413761 published it with
+`date_verified: true`. SHA-256 verified asset:
+`36cad2d77550bb4b3b48c8c705791d6ba4f3bf4628a4f42aacf7d27a9f32f28f`.
+The public generation has 19 releases, four more than the prior 15 (one Pure
+Noise, three MusicBrainz), with six genres and one Electric Eye artist link.
+No albums have public label, Apple or artwork links yet.
+
+Repeat private refresh 49110473104 succeeded; independent recovery of
+generation `4060fb13b2ebac69e7e9403ffac2f801c9c5b77b1caf1f86c3f3effc4a36cd97`
+confirmed the same stable ID, no MusicBrainz ID and Pure Noise provenance.
+Commits 2f0e9c0 and 58016bf implement the bounded official source pipeline;
+preview-branch equivalents are df10a0b and 9446bdf. Full suite: 321 tests.
+This is the first functioning independent source, not a resolution of the
+historic approximately 417-to-19 inventory regression. Further qualified
+sources, enrichment and conservative reconciliation remain essential.
+
 ## Launch resumption (2026-12-13)
 
 NOT READY FOR LAUNCH. The former `/private/tmp` working checkout was partially

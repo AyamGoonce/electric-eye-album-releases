@@ -4,9 +4,21 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:42:12.008719+00:00"
     },
+    "0399582e-6437-4f23-a684-5707d92b32d9": {
+      "artist_id": null,
+      "checked_at": "2026-12-13T22:25:50.018044+00:00"
+    },
+    "06479724-ee7d-471e-a3d4-4554330a0293": {
+      "artist_id": null,
+      "checked_at": "2026-12-13T22:25:50.018044+00:00"
+    },
     "0af8e986-fd90-485e-9a78-7f987d74fc3f": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:38:55.658859+00:00"
+    },
+    "10e2d18c-7a8c-4d26-bb4a-450bb6851cb2": {
+      "artist_id": null,
+      "checked_at": "2026-12-13T22:25:50.018044+00:00"
     },
     "112227ba-6b00-4886-815c-ffdbae24b6a2": {
       "artist_id": null,
@@ -23,6 +35,18 @@
     "1b6768a9-c6ee-4db0-93c2-14195b3cc50f": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:42:12.008719+00:00"
+    },
+    "2076da9a-2437-4694-815a-f58057628115": {
+      "artist_id": null,
+      "checked_at": "2026-12-13T22:25:50.018044+00:00"
+    },
+    "2192ab53-b7f4-4c5c-9ed6-f23ccffedf92": {
+      "artist_id": null,
+      "checked_at": "2026-12-13T22:25:50.018044+00:00"
+    },
+    "233e1021-951d-455d-a85e-3d1cac79850b": {
+      "artist_id": null,
+      "checked_at": "2026-12-13T22:25:50.018044+00:00"
     },
     "23caeef7-b9c1-48aa-9fdb-5ac41dbe8c99": {
       "artist_id": null,
@@ -52,6 +76,10 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:19:42.042640+00:00"
     },
+    "4753d607-8b0c-47e6-af55-f1719598d919": {
+      "artist_id": null,
+      "checked_at": "2026-12-13T22:25:50.018044+00:00"
+    },
     "4d771e79-f29f-46c2-a29c-2624567f5900": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:24:16.464249+00:00"
@@ -64,6 +92,10 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:27:12.139970+00:00"
     },
+    "56507280-58e5-4a3a-8c40-1cd1062ea0b9": {
+      "artist_id": null,
+      "checked_at": "2026-12-13T22:25:50.018044+00:00"
+    },
     "5b9d784c-33eb-4a78-a976-c97b672370fa": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:46:05.518714+00:00"
@@ -72,9 +104,17 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:19:42.042640+00:00"
     },
+    "67404ef7-0377-4377-b21b-48a06ecfb63e": {
+      "artist_id": null,
+      "checked_at": "2026-12-13T22:25:50.018044+00:00"
+    },
     "67c72e4e-8940-4b6c-bb44-74fbbffc7a01": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:20:56.690416+00:00"
+    },
+    "683e2a60-8eef-4a36-8ddd-3056bf2bcf60": {
+      "artist_id": null,
+      "checked_at": "2026-12-13T22:25:50.018044+00:00"
     },
     "6bb86e57-5e85-4669-9d64-210a755a8900": {
       "artist_id": null,
@@ -95,6 +135,10 @@
     "78d04917-6330-45a8-8051-3401359b20e9": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:46:05.518714+00:00"
+    },
+    "7a3fc4e1-bec5-49f4-888a-0c32fee5071f": {
+      "artist_id": null,
+      "checked_at": "2026-12-13T22:25:50.018044+00:00"
     },
     "81084478-5b8b-4d8e-a205-9cba8c33ec2a": {
       "artist_id": null,
@@ -180,6 +224,10 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:46:05.518714+00:00"
     },
+    "d0d25805-3446-49eb-bf6b-b4fa821c3a7f": {
+      "artist_id": null,
+      "checked_at": "2026-12-13T22:25:50.018044+00:00"
+    },
     "d48d7e8d-79ef-4b6f-b1a7-01675ca7b966": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:19:42.042640+00:00"
@@ -199,6 +247,10 @@
     "f25ff0c4-5cb9-472f-86ed-5451964d7bc4": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:20:56.690416+00:00"
+    },
+    "f527fa3e-853a-4c1c-af34-df921d7bd324": {
+      "artist_id": null,
+      "checked_at": "2026-12-13T22:25:50.018044+00:00"
     },
     "f58e17e6-3c99-4a17-969e-fcbb9ee2720e": {
       "artist_id": null,
@@ -1764,6 +1816,70 @@
     }
   },
   "failures": {
+    "006524ed-d2d8-5315-9d26-665aecb41edc": {
+      "checked_at": "2026-12-13T22:25:50.018044+00:00",
+      "identity": {
+        "artist": "Clap Your Hands Say Yeah",
+        "artist_ids": [
+          "4b2d6a23-034d-4a29-9bb9-d2462796da4e"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Burned",
+        "verified_date": null
+      }
+    },
+    "00f65f61-6f7f-5979-ac12-539f3a209e07": {
+      "checked_at": "2026-12-13T22:25:50.018044+00:00",
+      "identity": {
+        "artist": "OVERWERK",
+        "artist_ids": [
+          "67404ef7-0377-4377-b21b-48a06ecfb63e"
+        ],
+        "candidate_dates": [
+          "2027-01-14"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "INDEX",
+        "verified_date": null
+      }
+    },
+    "01f7a26c-31b2-5c56-996a-9ae41434f1e4": {
+      "checked_at": "2026-12-13T22:25:50.018044+00:00",
+      "identity": {
+        "artist": "wormboys",
+        "artist_ids": [
+          "4753d607-8b0c-47e6-af55-f1719598d919"
+        ],
+        "candidate_dates": [
+          "2027-02-12"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Does Someone Have My Music Stuff?",
+        "verified_date": null
+      }
+    },
+    "029f329d-5397-5dfe-8a14-ebe3b05e7198": {
+      "checked_at": "2026-12-13T22:25:50.018044+00:00",
+      "identity": {
+        "artist": "Toria Wooff",
+        "artist_ids": [
+          "2076da9a-2437-4694-815a-f58057628115"
+        ],
+        "candidate_dates": [
+          "2027-01-12"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Aleister",
+        "verified_date": null
+      }
+    },
     "05d0d9c6-c0e7-5fdf-9263-5dd244c472f9": {
       "checked_at": "2026-12-06T11:11:30.516542+00:00",
       "identity": {
@@ -1780,6 +1896,54 @@
         "verified_date": null
       }
     },
+    "061182d7-a85d-5a48-9411-d75b76afc8d2": {
+      "checked_at": "2026-12-13T22:25:50.018044+00:00",
+      "identity": {
+        "artist": "WARGASM",
+        "artist_ids": [
+          "7a3fc4e1-bec5-49f4-888a-0c32fee5071f"
+        ],
+        "candidate_dates": [
+          "2027-03-12"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Right To Remain Violent",
+        "verified_date": null
+      }
+    },
+    "08010639-6086-51e4-9418-de8b4834a90b": {
+      "checked_at": "2026-12-13T22:25:50.018044+00:00",
+      "identity": {
+        "artist": "Bullet for My Valentine",
+        "artist_ids": [
+          "d530dbf9-69b1-404f-98f2-0431104f5a1e"
+        ],
+        "candidate_dates": [
+          "2027-03-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Social Apocalypse",
+        "verified_date": null
+      }
+    },
+    "084ed501-7b67-559b-80ad-a749a66870bd": {
+      "checked_at": "2026-12-13T22:25:50.018044+00:00",
+      "identity": {
+        "artist": "Sex Week",
+        "artist_ids": [
+          "48390dfc-0b93-4b8c-99a1-839181300ca0"
+        ],
+        "candidate_dates": [
+          "2027-02-12"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Ears as an Organ of Touch",
+        "verified_date": null
+      }
+    },
     "090fbd06-7839-5998-a222-e3a642f1b73e": {
       "checked_at": "2026-12-06T11:11:30.516542+00:00",
       "identity": {
@@ -1793,6 +1957,22 @@
         "edition": "original",
         "release_type": "album",
         "title": "Dead Space Enigma",
+        "verified_date": null
+      }
+    },
+    "0be4cad3-44a3-5cd1-84af-1ad8e2d5d131": {
+      "checked_at": "2026-12-13T22:25:50.018044+00:00",
+      "identity": {
+        "artist": "Ando San",
+        "artist_ids": [
+          "5510559c-0999-4498-ac42-d56f7dd3b1b5"
+        ],
+        "candidate_dates": [
+          "2027-03-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "I Wish You Would",
         "verified_date": null
       }
     },
@@ -2134,6 +2314,69 @@
     }
   },
   "records": {
+    "006c2ce3-972e-5145-81f4-efb30c37b54b": {
+      "checked_at": "2026-12-13T22:25:50.018044+00:00",
+      "identity": {
+        "artist": "Gates of Ishtar",
+        "artist_ids": [
+          "56507280-58e5-4a3a-8c40-1cd1062ea0b9"
+        ],
+        "candidate_dates": [
+          "2027-01-21"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Murder the Light",
+        "verified_date": null
+      },
+      "result": {
+        "relation_parser_version": 2,
+        "release_group_checked": "3def1de4-b08c-4ece-94ff-719cb96c200b",
+        "status": "artist_unresolved"
+      }
+    },
+    "01ca7046-0a91-598c-b501-0e0c44a521a5": {
+      "checked_at": "2026-12-13T22:25:50.018044+00:00",
+      "identity": {
+        "artist": "Inferum",
+        "artist_ids": [
+          "683e2a60-8eef-4a36-8ddd-3056bf2bcf60"
+        ],
+        "candidate_dates": [
+          "2027-03-05"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Adversity",
+        "verified_date": null
+      },
+      "result": {
+        "relation_parser_version": 2,
+        "release_group_checked": "46115fd6-bc6f-4af6-939c-ac264f220443",
+        "status": "artist_unresolved"
+      }
+    },
+    "02868869-1f4d-527d-8611-752ce3d39e47": {
+      "checked_at": "2026-12-13T22:25:50.018044+00:00",
+      "identity": {
+        "artist": "Palehound",
+        "artist_ids": [
+          "d0d25805-3446-49eb-bf6b-b4fa821c3a7f"
+        ],
+        "candidate_dates": [
+          "2027-02-05"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "You Sing Like You're Joking",
+        "verified_date": null
+      },
+      "result": {
+        "relation_parser_version": 2,
+        "release_group_checked": "a3d1c61b-3d79-4875-a403-c1410d71c96a",
+        "status": "artist_unresolved"
+      }
+    },
     "03a4890f-98e9-528f-95bc-0792494469c0": {
       "checked_at": "2026-12-06T11:11:30.516542+00:00",
       "identity": {
@@ -2150,6 +2393,27 @@
         "verified_date": null
       },
       "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "05e4fdc8-23f8-53b4-8cd5-fc0223f7a0c1": {
+      "checked_at": "2026-12-13T22:25:50.018044+00:00",
+      "identity": {
+        "artist": "Novanta",
+        "artist_ids": [
+          "233e1021-951d-455d-a85e-3d1cac79850b"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Girls Around Midnight",
+        "verified_date": null
+      },
+      "result": {
+        "relation_parser_version": 2,
+        "release_group_checked": "5826033d-3d1a-4ee9-a0e2-5687e8521ee7",
         "status": "artist_unresolved"
       }
     },
@@ -2200,6 +2464,27 @@
         "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q24413097"
       }
     },
+    "077f27ae-ec9e-53b1-9c46-14a901453193": {
+      "checked_at": "2026-12-13T22:25:50.018044+00:00",
+      "identity": {
+        "artist": "Noga Erez",
+        "artist_ids": [
+          "06479724-ee7d-471e-a3d4-4554330a0293"
+        ],
+        "candidate_dates": [
+          "2027-02-26"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Duck Season",
+        "verified_date": null
+      },
+      "result": {
+        "relation_parser_version": 2,
+        "release_group_checked": "ca21fbc1-3422-4a07-b590-a3a1cdc65275",
+        "status": "artist_unresolved"
+      }
+    },
     "083258a8-3d24-5768-bb08-4a845ce01f9f": {
       "checked_at": "2026-12-06T11:11:30.516542+00:00",
       "identity": {
@@ -2235,6 +2520,27 @@
         "verified_date": null
       },
       "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "089a0482-577f-548e-abf6-8bc81581668d": {
+      "checked_at": "2026-12-13T22:25:50.018044+00:00",
+      "identity": {
+        "artist": "Slowly Slowly",
+        "artist_ids": [
+          "0399582e-6437-4f23-a684-5707d92b32d9"
+        ],
+        "candidate_dates": [
+          "2027-02-05"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Everybody Tells The Truth",
+        "verified_date": null
+      },
+      "result": {
+        "relation_parser_version": 2,
+        "release_group_checked": "05d56cce-270f-4cd0-b65c-e39351ab2904",
         "status": "artist_unresolved"
       }
     },
@@ -2295,6 +2601,27 @@
         "status": "artist_unresolved"
       }
     },
+    "0b6366ab-a275-5361-9212-5b8d6f78c33f": {
+      "checked_at": "2026-12-13T22:25:50.018044+00:00",
+      "identity": {
+        "artist": "Seeker James",
+        "artist_ids": [
+          "f527fa3e-853a-4c1c-af34-df921d7bd324"
+        ],
+        "candidate_dates": [
+          "2027-01-07"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Seeker James & The Family Vol. 1",
+        "verified_date": null
+      },
+      "result": {
+        "relation_parser_version": 2,
+        "release_group_checked": "9f7a6dd4-bc63-4adf-9951-26cea8c7a910",
+        "status": "artist_unresolved"
+      }
+    },
     "0c1d5122-7cdb-58a7-8126-2e8d45459b68": {
       "checked_at": "2026-12-06T11:13:12.489565+00:00",
       "identity": {
@@ -2311,6 +2638,27 @@
         "verified_date": null
       },
       "result": {
+        "status": "artist_unresolved"
+      }
+    },
+    "0c6837f5-9f8b-5344-8b06-1b8296ca0f8b": {
+      "checked_at": "2026-12-13T22:25:50.018044+00:00",
+      "identity": {
+        "artist": "Foam Giant",
+        "artist_ids": [
+          "2192ab53-b7f4-4c5c-9ed6-f23ccffedf92"
+        ],
+        "candidate_dates": [
+          "2027-01-20"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Sticker on the Front of an Aquarium",
+        "verified_date": null
+      },
+      "result": {
+        "relation_parser_version": 2,
+        "release_group_checked": "85afe043-9ab2-4cfe-be54-0ea86bb9e24a",
         "status": "artist_unresolved"
       }
     },

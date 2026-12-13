@@ -130,7 +130,7 @@ def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
         if failure and failure.get("identity") == key:
             try:
                 age = now - datetime.fromisoformat(failure["checked_at"])
-                if timedelta(0) <= age < timedelta(hours=1):
+                if timedelta(0) <= age < (_retry_after(release, failure["status"], now) if failure.get("status") else timedelta(hours=1)):
                     continue
             except (KeyError, ValueError, TypeError):
                 pass
@@ -164,7 +164,11 @@ def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
             else:
                 mb = get("https://musicbrainz.org/ws/2/artist/" + ids[0] + "?inc=url-rels&fmt=json")
                 artist_id = artist_id_from_relations(mb, ids[0])
-                output["artists"][ids[0]] = {"artist_id": artist_id, "checked_at": now.isoformat()}
+                # A temporary absence must not erase a verified crosswalk.
+                if artist_id is None and artist_entry and artist_entry.get("artist_id"):
+                    artist_id = artist_entry["artist_id"]
+                else:
+                    output["artists"][ids[0]] = {"artist_id": artist_id, "checked_at": now.isoformat()}
             if artist_id is None:
                 result = {"status": "artist_unresolved"}
                 group_id = release.get("release_group_id")
@@ -209,8 +213,12 @@ def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
                     result["artist_identity_provenance"] = "https://musicbrainz.org/artist/" + ids[0]
                 # Provider-derived genre is not cleared for public reuse here.
                 result.pop("genre_evidence", None)
-            output["records"][release["id"]] = {"identity": key, "checked_at": now.isoformat(), "result": result}
-            output["failures"].pop(release["id"], None)
+            if (previous and previous.get("identity") == key and
+                    (previous.get("result") or {}).get("status") == "verified" and result.get("status") != "verified"):
+                output["failures"][release["id"]] = {"identity": key, "checked_at": now.isoformat(), "status": result.get("status", "not_found")}
+            else:
+                output["records"][release["id"]] = {"identity": key, "checked_at": now.isoformat(), "result": result}
+                output["failures"].pop(release["id"], None)
         except Exception as exc:
             failures.append({"id": release["id"], "error": type(exc).__name__ + ": " + str(exc)})
             output["failures"][release["id"]] = {"identity": key, "checked_at": now.isoformat()}

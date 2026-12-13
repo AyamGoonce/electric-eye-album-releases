@@ -178,18 +178,37 @@ def group_indistinguishable(rows, export, separate=(), reviewed_groups=()):
                 or len(set(group)) != len(group) or set(group) & (used | set(separate))):
             raise ValueError("Invalid reviewed presentation group")
         used.update(group)
-        members = sorted((visible[x] for x in group if x in visible), key=lambda r: r["id"])
+        members = sorted((visible[x] for x in group if x in visible),
+                         key=lambda r: (not bool(r.get("date_verified")), r["id"]))
         if len(members) < 2:
             continue
         first = members[0]
-        signature = {k: v for k, v in first.items() if k != "id"}
         basis = backend[first["id"]]
         for row in members[1:]:
             record = backend[row["id"]]
-            if ({k: v for k, v in row.items() if k != "id"} != signature or
+            if (normalize_identity(row["artist"]) != normalize_identity(first["artist"]) or
+                    normalize_identity(row["title"]) != normalize_identity(first["title"]) or row["date"] != first["date"] or
                     record["release_type"] != basis["release_type"] or record["edition"] != basis["edition"] or
                     sorted(record.get("catalogue_numbers") or []) != sorted(basis.get("catalogue_numbers") or [])):
                 raise ValueError("Reviewed group contains conflicting presentation or edition")
+            for key, value in row.items():
+                if key in {"id", "artist", "title", "date"}:
+                    continue
+                if key == "date_verified":
+                    first[key] = bool(first.get(key) or value)
+                elif key == "genres":
+                    first[key] = sorted(set(first.get(key) or []) | set(value or []))
+                elif key == "labels":
+                    combined = {item["name"]: item for item in first.get(key) or []}
+                    for item in value or []:
+                        if item["name"] in combined and combined[item["name"]] != item:
+                            raise ValueError("Reviewed group contains conflicting labels")
+                        combined[item["name"]] = item
+                    first[key] = [combined[name] for name in sorted(combined)]
+                elif first.get(key) and value and first[key] != value:
+                    raise ValueError("Reviewed group contains conflicting metadata")
+                elif not first.get(key) and value:
+                    first[key] = value
             aliases[row["id"]] = first["id"]
     groups = {}
     for row in rows:

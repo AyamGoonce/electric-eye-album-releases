@@ -2257,9 +2257,8 @@
       "url": "https://numerogroup.com/",
       "genre": "archival",
       "kind": "label",
-      "status": "adapter_tested",
+      "status": "manual_only",
       "enabled": false,
-      "adapter": "numero_catalogue",
       "label_identity": {
         "name": "Numero Group",
         "official_label_url": "https://numerogroup.com/",
@@ -2271,8 +2270,8 @@
         "territory": "US"
       },
       "audit": {
-        "date": "2026-12-05",
-        "permission_confirmed": true,
+        "date": "2026-12-13",
+        "permission_confirmed": false,
         "cost": 0,
         "endpoint": "https://numerogroup.com/",
         "references": [
@@ -2298,9 +2297,9 @@
           "https://numerogroup.com/agents.md",
           "https://numerogroup.com/policies/terms-of-service"
         ],
-        "notes": "Published agent guidance permits identified read-only public HTML browsing and names product and collection paths. The homepage pre-order carousel exposes exact release date, artist, title, catalogue number, format, product URL and label-hosted artwork. The adapter performs no shopping action and excludes undated or 45-only entries."
+        "notes": "Current agent guidance requires Web Bot Auth for server-to-server agent traffic. The existing diagnostic does not implement it; no further automated collection until compliant access and reuse are established."
       },
-      "notes": "Direct official catalogue integration; US date claims remain territorial and are not promoted to worldwide dates. One homepage request per run, no product-detail requests."
+      "notes": "Adapter exists but is disabled pending compliant Web Bot Auth and source-retention/publication review. US date claims remain territorial."
     },
     {
       "name": "Light in the Attic",

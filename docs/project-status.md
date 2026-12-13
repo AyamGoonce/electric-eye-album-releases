@@ -1,5 +1,39 @@
 # Project status
 
+## Launch resumption (2026-12-13)
+
+NOT READY FOR LAUNCH. The former `/private/tmp` working checkout was partially
+removed by system cleanup; this checkout was recloned from main at 374a11e.
+The uncommitted status-only update from the interrupted execution was lost;
+its substantive state was recovered from hosted workflows. Private scheduled
+refreshes 48094798213, 48368048810, 48631959660, 48874133063 and 49017788695
+succeeded. The last reports 42 backend records, with one final HTTP 503 after
+retry. Scheduled preview 49020889029 failed safely because its percentage
+collapse guard counted already expired releases. The old pointer stayed live.
+
+The guard now compares against prior still-upcoming records; the separate
+identity-loss and metadata-loss gates remain in force. Full suite: 319 tests.
+Manual preview run 49106797836 passed and the public asset SHA-256 verified:
+`1565f63d7472bfaafd73fabb0049f0b593821e7c07cec153412a5aa9589607c4`.
+The preceding 33-record preview had 19 expired and 14 still-upcoming records;
+the new preview has those 14 plus one new record, for 15 total, six genres,
+one Electric Eye artist link and no labels, Apple album links or artwork.
+Genuine scheduled execution after this fix has not yet been observed.
+
+The Numero Group adapter is implemented but not production-cleared. A single
+local diagnostic returned eight dated candidates. Subsequent inspection of
+the current `/agents.md` found that server-to-server agent requests require
+Web Bot Auth; the diagnostic did not implement that requirement. Do not repeat
+it or retain/publish its records until compliant access and reuse are reviewed.
+The registry now disables this source and corrects its permission status. The
+other previously restricted sources remain deferred. No direct-label source
+was newly integrated into the private or public runtime in this batch.
+
+Production remains disabled. Direct-label independent discovery, permission-
+cleared metadata restoration, hosted production validation and historical
+exposure remediation remain outstanding. Prior isolated rehearsal 47958958388
+is not proof of actual production publication or frontend compatibility.
+
 ## Inventory recovery and production staging (2026-12-08)
 
 NOT READY FOR LAUNCH. The former 412-record preview contained four now-expired

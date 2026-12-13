@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "asset": "releases-f44b1669ce71036467b2cbac6eae3c37d1b65e92e4e73cd3b9799f1302e541f9.json",
-  "sha256": "f44b1669ce71036467b2cbac6eae3c37d1b65e92e4e73cd3b9799f1302e541f9",
-  "count": 33,
-  "generated_at": "2026-12-11T20:57:24.873630+00:00"
+  "asset": "releases-1565f63d7472bfaafd73fabb0049f0b593821e7c07cec153412a5aa9589607c4.json",
+  "sha256": "1565f63d7472bfaafd73fabb0049f0b593821e7c07cec153412a5aa9589607c4",
+  "count": 15,
+  "generated_at": "2026-12-12T19:42:54.532826+00:00"
 }

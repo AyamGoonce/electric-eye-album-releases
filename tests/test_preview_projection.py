@@ -49,6 +49,14 @@ class PreviewProjectionTests(unittest.TestCase):
         wiki["artists"]["id"]["status"] = "ambiguous"
         del apple["artists"]
         self.assertIsNone(public_metadata(release, apple, wiki)["artist_url"])
+    def test_distinctive_index_link_precedes_independent_apple_artist(self):
+        release = {"id": "one", "artist": "Example Distinctive", "artist_ids": ["id"]}
+        eye = {"schema_version": 1, "artists": [{"name": "Example Distinctive", "slug": "example-distinctive", "aliases": [], "alternate_spellings": [], "ambiguity": "distinctive", "has_direct_articles": True}]}
+        apple = {"artists": {"id": {"artist_id": 123}}}
+        self.assertEqual(public_metadata(release, apple, electric_eye_cache=eye)["artist_url"], "https://archive.electriceyerock.com/artist/example-distinctive/")
+        eye["artists"][0]["ambiguity"] = "ambiguous"
+        self.assertIn("music.apple.com/fr/artist/id123", public_metadata(release, apple, electric_eye_cache=eye)["artist_url"])
+
     def test_exact_presentation_duplicates_preserve_backend_and_guard(self):
         base = {"artist": "Helpers Street Boys", "title": "I Seed It That Way (Tous nos plus grands classiques)", "date": "2026-12-06", "genres": [], "labels": [], "artwork_url": None}
         rows = [dict(base, id="one"), dict(base, id="two")]

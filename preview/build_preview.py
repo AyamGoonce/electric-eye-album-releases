@@ -288,7 +288,11 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
         old_payload = json.loads(previous_bytes)
         if old_payload.get("count") != previous["count"] or len(old_payload.get("releases", [])) != previous["count"]:
             raise ValueError("Previous preview count mismatch")
-        if len(rows) < previous["count"] * 0.6 and not allow_core_reseed:
+        # Expired releases are expected to leave the calendar. Compare the
+        # candidate against the still-upcoming prior inventory, while the
+        # identity-loss guard below protects each remaining eligible release.
+        previous_upcoming = sum(1 for row in old_payload["releases"] if row.get("date", "") >= today)
+        if len(rows) < previous_upcoming * 0.6 and not allow_core_reseed:
             raise ValueError("Preview inventory collapse; review before publishing")
         candidate_time = dt.datetime.fromisoformat(export["generated_at"])
         previous_time = dt.datetime.fromisoformat(previous["generated_at"])

@@ -1,5 +1,27 @@
 # Project status
 
+## CC0 recovery and verified promotional projection (2026-12-13)
+
+NOT READY FOR LAUNCH. The authoritative isolated preview run 49113757546
+published 476 unique releases in checksum-verified asset
+`f402c2910ceb4c992a6882c518134e1357f21b7146ce810bd9d900eaf394f277`.
+It has 147 genres, 39 Apple album links, 39 Apple artwork URLs, 78 artist
+links (five Electric Eye), and two verified Pure Noise label links. All 112
+Apple links checked use the French storefront, a single `at=1010lScn` and
+`l=en`. Three representative Apple artwork URLs returned HTTP 200 image/jpeg;
+actual Blogger rendering and Apple-compliant presentation remain owner-managed
+and were not tested. No new Apple metadata cache was created: the projector
+uses only existing identity-verified promotional crosswalks, with an explicit
+opt-in, schema validation and provenance/display-condition fields.
+
+The 476 public IDs overlap 357 of 360 records still future-dated from the old
+412-release reference on 2026-12-13. The CC0 full dump run and post-bulk
+official refresh are documented below. Weekly private bulk refresh is
+configured but no actual scheduled bulk run has yet been observed. The
+normal official-only refresh has succeeded with zero MusicBrainz API calls.
+Production remains disabled; label enrichment, artwork and editorial quality,
+hosted production validation and historical exposure remediation remain open.
+
 ## CC0 bulk recovery demonstrated (2026-12-13)
 
 NOT READY FOR LAUNCH. Hosted run 49112129303 streamed and SHA-256 verified

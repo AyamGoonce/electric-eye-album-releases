@@ -51,7 +51,8 @@ def download(output, *, start, end):
     if stream.digest.hexdigest() != matches[0]:
         raise ValueError("Dump checksum mismatch")
     if result["status"] != "complete":
-        raise ValueError("Incomplete dump scan")
+        summary = {k: v for k, v in result.items() if k != "rows"}
+        raise ValueError("Incomplete dump scan: " + json.dumps(summary, sort_keys=True))
     result["snapshot"] = snapshot
     result["archive_sha256"] = matches[0]
     result["compressed_bytes"] = stream.bytes

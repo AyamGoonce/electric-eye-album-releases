@@ -25,7 +25,7 @@ FAMILIES = {
 FAMILIES.update({
     "alternative": "alternative|alternative music|alternative rock|alternative metal|alternative country",
     "indie": "indie|indie music|indie rock|indie pop|indie folk",
-    "electronic": "electronic|electronic music|electronica|electropop|synth pop|dubstep|techno|house music|ambient music|hyperpop|dutch house|big room house|deep house|electro house|electronic dance music|future bass|progressive house",
+    "electronic": "electronic|electronic music|electronica|alternative electronic|chiptune|electropop|synth pop|dubstep|techno|house music|ambient music|hyperpop|dutch house|big room house|deep house|electro house|electronic dance music|future bass|progressive house",
     "americana": "americana|americana music|alt country|alternative country",
     "hip_hop": "hip hop|hip hop music|rap|rap music|rapping|alternative hip hop|pop rap|uk rap",
     # Keep broad classifications distinct rather than inferring a parent

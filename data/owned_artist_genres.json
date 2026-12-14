@@ -1,5 +1,14 @@
 {
   "artists": {
+    "173a516d-1e17-46b6-81a3-90cec79705be": {
+      "identity_evidence": "Reviewed the definite-article variant against the independently identified Blooming album, official artist catalogue and MusicBrainz artist identifier.",
+      "labels": [
+        "psychedelic soul"
+      ],
+      "name": "Lowland Brothers",
+      "reviewed_at": "2026-12-14",
+      "source_url": "https://www.electriceyerock.com/2026/04/the-lowland-brothers-le-trianon-paris.html"
+    },
     "7a3fc4e1-bec5-49f4-888a-0c32fee5071f": {
       "identity_evidence": "Wikidata Q108696271 binds the MusicBrainz identifier and names Milkie Way and Sam Matlock; both are named in the directly indexed Electric Eye article.",
       "labels": [

@@ -1,12 +1,29 @@
 {
-  "schema_version": 1,
   "artists": {
-    "d5765860-abca-4246-9e2b-fc2e55aeed81": {
-      "name": "Ayron Jones",
-      "labels": ["alternative rock", "blues", "hard rock"],
-      "source_url": "https://www.electriceyerock.com/2021/11/ayron-jones-new-morning-paris-november.html",
+    "7a3fc4e1-bec5-49f4-888a-0c32fee5071f": {
+      "identity_evidence": "Wikidata Q108696271 binds the MusicBrainz identifier and names Milkie Way and Sam Matlock; both are named in the directly indexed Electric Eye article.",
+      "labels": [
+        "punk",
+        "nu metal",
+        "metalcore",
+        "rap",
+        "electronic music"
+      ],
+      "name": "WARGASM",
       "reviewed_at": "2026-12-14",
-      "identity_evidence": "Distinctive Electric Eye artist index entry; exact Apple album/date crosswalk agrees with MusicBrainz artist identifier."
+      "source_url": "https://www.electriceyerock.com/2026/06/wargasm-nouveau-casino-paris-june-7th.html"
+    },
+    "d5765860-abca-4246-9e2b-fc2e55aeed81": {
+      "identity_evidence": "Distinctive Electric Eye artist index entry; exact Apple album/date crosswalk agrees with MusicBrainz artist identifier.",
+      "labels": [
+        "alternative rock",
+        "blues",
+        "hard rock"
+      ],
+      "name": "Ayron Jones",
+      "reviewed_at": "2026-12-14",
+      "source_url": "https://www.electriceyerock.com/2021/11/ayron-jones-new-morning-paris-november.html"
     }
-  }
+  },
+  "schema_version": 1
 }

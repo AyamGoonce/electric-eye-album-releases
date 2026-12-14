@@ -1,5 +1,45 @@
 # Project status
 
+## Identity and owned-genre continuation (2026-12-14)
+
+Isolated preview run `49324061166` published 474 releases in verified asset
+`07f1812b59972c3bc05f14dbde6a43b35ce2704e1cd681fd1951067f45bf9087`.
+It contains 174 genre classifications (36.7%), 173 artist links (36.5%,
+171 distinct artists), including 18 Electric Eye and 155 Apple links, and
+115 Apple album links/artwork URLs (24.3%). The baseline was 171 genres,
+170 artist links, 13 Electric Eye links, and 115 albums/artworks. All 18
+artists found in the eligible Electric Eye index are now linked: Wargasm was
+corroborated with independently matched members; Delain and Saxon with
+reviewed discographies; Gans and Knives with distinct artist identifiers,
+owner articles and independently matched factual identity evidence.
+
+Three newly classified releases use identity-bound, manually reviewed owner
+articles (Ayron Jones, Wargasm and Knives); genre fallback respects protected
+editorial overrides. Of 174 classified releases, 170 have mapped Wikidata
+artist evidence, three have reviewed owner-authored artist evidence, and one
+has retained editorial evidence. There are 300 unclassified releases across
+292 artist identities. Overlapping identity groups include 58 with Apple
+links, 50 with Wikidata identities, three with Electric Eye links, 285 with a
+single MusicBrainz core ID and 15 without a sufficiently corroborated identity.
+
+Apple album diagnostics: 115 verified, 153 not attempted, 110 not found in
+search, 64 conflicting/unsupported, 15 identity unresolved and 17 temporary
+failures. The direct album queue has no currently due candidates under its
+retry rules. Artist-only run `49321585805` stopped at MusicBrainz HTTP 503
+on the hosted runner after five requests; one subsequent bounded local batch
+also stopped at MusicBrainz HTTP 503 after three requests, with no identities
+resolved. Sanitized retry outcomes are retained on test-publication. Do not
+repeat provider requests until its circuit-breaker retry interval and health
+are satisfied.
+
+`engine/licensed_genres.py` is a disabled-by-default preparation adapter: it
+performs no network or file I/O and requires an explicit, current commercial
+retention/publication grant and enablement before mapping supplied labels.
+It is not connected to ingestion or publication and no supplementary data
+was imported or retained. The 85% genre and 90% artist-link targets remain
+unmet; 300 releases have no reliable genre and 301 have no artist link.
+Full local suite: 353 tests. Production remains disabled.
+
 ## Bulk metadata recovery (2026-12-14)
 
 The checksum-verified isolated preview run `49320107932` published 474 releases

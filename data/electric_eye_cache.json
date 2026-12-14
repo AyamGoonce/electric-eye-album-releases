@@ -6060,8 +6060,17 @@
       ],
       "evidence": [],
       "has_direct_articles": true,
+      "identity_bridge": {
+        "checked_at": "2026-12-14T15:36:58.409918+00:00",
+        "corroborating_source": "https://www.setlist.fm/setlists/gans-73e46ed1.html",
+        "method": "reviewed_independent_artist_evidence",
+        "musicbrainz_id": "8e5c16ed-5bd1-4614-bede-41f594abf8d8",
+        "notes": "Birmingham duo and two matching song titles",
+        "provider": "https://musicbrainz.org/artist/8e5c16ed-5bd1-4614-bede-41f594abf8d8",
+        "source": "https://www.electriceyerock.com/2026/04/gans-bataclan-paris-april-21st-2026.html"
+      },
       "members": [],
-      "musicbrainz_id": null,
+      "musicbrainz_id": "8e5c16ed-5bd1-4614-bede-41f594abf8d8",
       "name": "Gans",
       "review": null,
       "slug": "gans"
@@ -8870,8 +8879,17 @@
       ],
       "evidence": [],
       "has_direct_articles": true,
+      "identity_bridge": {
+        "checked_at": "2026-12-14T15:36:58.410506+00:00",
+        "corroborating_source": "https://www.setlist.fm/setlists/knives-1bfe75bc.html",
+        "method": "reviewed_independent_artist_evidence",
+        "musicbrainz_id": "9419548f-7322-41e1-813e-8ff8114a2eab",
+        "notes": "Bristol band, debut album Glitter and shared DITZ association",
+        "provider": "https://musicbrainz.org/artist/9419548f-7322-41e1-813e-8ff8114a2eab",
+        "source": "https://www.electriceyerock.com/2025/11/knives-elysee-montmartre-paris-november.html"
+      },
       "members": [],
-      "musicbrainz_id": null,
+      "musicbrainz_id": "9419548f-7322-41e1-813e-8ff8114a2eab",
       "name": "Knives",
       "review": null,
       "slug": "knives"

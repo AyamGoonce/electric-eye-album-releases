@@ -5,6 +5,12 @@
       "name": "Hyperspace Odyssey",
       "status": "insufficient_evidence"
     },
+    "11d94660-1963-4020-8762-4c5907e2ea48": {
+      "checked_at": "2026-12-14T15:59:48.158842+00:00",
+      "name": "Psychedelic Porn Crumpets",
+      "source": "wikidata",
+      "status": "insufficient_evidence"
+    },
     "1a30328b-20b2-48bd-8e56-2884d3b040c0": {
       "checked_at": "2026-12-14T15:14:16.212790+00:00",
       "name": "Wayne Stevenson",
@@ -20,10 +26,52 @@
       "name": "Kristof Bathory",
       "status": "ambiguous"
     },
+    "29c91854-8c45-469b-b36d-a11fb650638b": {
+      "checked_at": "2026-12-14T15:59:48.158842+00:00",
+      "name": "Cloud Nothings",
+      "source": "wikidata",
+      "status": "verified"
+    },
     "369ef23d-1e17-4f43-948b-e134c98b1cdf": {
       "checked_at": "2026-12-14T15:26:25.742471+00:00",
       "name": "Mal Form",
       "status": "insufficient_evidence"
+    },
+    "436ef7cb-ffeb-4516-99df-b160f9b8323c": {
+      "checked_at": "2026-12-14T15:59:48.158842+00:00",
+      "name": "Rizzle Kicks",
+      "source": "wikidata",
+      "status": "verified"
+    },
+    "451da3af-6af1-4445-aeca-499707ddcaa6": {
+      "checked_at": "2026-12-14T15:59:48.158842+00:00",
+      "name": "The Spook School",
+      "source": "wikidata",
+      "status": "insufficient_evidence"
+    },
+    "4bd31567-70a8-4007-9ac6-3c68c7fc3d45": {
+      "checked_at": "2026-12-14T15:59:48.158842+00:00",
+      "name": "Carissa’s Wierd",
+      "source": "wikidata",
+      "status": "not_found"
+    },
+    "6545b2a5-bbdd-408d-9169-3d7aeade8093": {
+      "checked_at": "2026-12-14T15:59:48.158842+00:00",
+      "name": "Kerry King",
+      "source": "wikidata",
+      "status": "ambiguous"
+    },
+    "65f361d1-9337-43a6-a4b9-b44cec633852": {
+      "checked_at": "2026-12-14T15:59:48.158842+00:00",
+      "name": "Dead End Finland",
+      "source": "wikidata",
+      "status": "verified"
+    },
+    "694d9b58-f440-450c-9e2c-212fa69d7fda": {
+      "checked_at": "2026-12-14T15:59:48.158842+00:00",
+      "name": "Impending Doom",
+      "source": "wikidata",
+      "status": "ambiguous"
     },
     "7598f546-01c8-4c84-94a8-2b0b9b62b912": {
       "checked_at": "2026-12-14T15:26:25.742471+00:00",
@@ -34,6 +82,36 @@
       "checked_at": "2026-12-14T15:31:49.881558+00:00",
       "name": "Завтра не предусмотрено",
       "status": "not_found"
+    },
+    "795d12c3-099e-4195-8f40-6764472db494": {
+      "checked_at": "2026-12-14T15:59:48.158842+00:00",
+      "name": "Ryley Walker",
+      "source": "wikidata",
+      "status": "verified"
+    },
+    "82799747-1c25-4df6-92e1-6803e330b7f7": {
+      "checked_at": "2026-12-14T15:59:48.158842+00:00",
+      "name": "The Tabernacle Choir at Temple Square",
+      "source": "wikidata",
+      "status": "ambiguous"
+    },
+    "93882ce0-b677-4886-99fc-78ef9370d03c": {
+      "checked_at": "2026-12-14T15:59:48.158842+00:00",
+      "name": "Bloody Valkyria",
+      "source": "wikidata",
+      "status": "insufficient_evidence"
+    },
+    "af063224-5624-46d9-a2cd-d0374b55382e": {
+      "checked_at": "2026-12-14T15:59:48.158842+00:00",
+      "name": "Point North",
+      "source": "wikidata",
+      "status": "insufficient_evidence"
+    },
+    "c69cce02-933f-434a-b10a-5c1e0b731a1e": {
+      "checked_at": "2026-12-14T15:59:48.158842+00:00",
+      "name": "Sonic Boom",
+      "source": "wikidata",
+      "status": "ambiguous"
     },
     "e3d820d1-5c44-43df-b6b2-53767ac81ef6": {
       "checked_at": "2026-12-14T15:31:49.881558+00:00",
@@ -160,6 +238,12 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:20:56.690416+00:00"
     },
+    "29c91854-8c45-469b-b36d-a11fb650638b": {
+      "artist_id": 377952839,
+      "checked_at": "2026-12-14T15:59:48.158842+00:00",
+      "identity_entity": "https://www.wikidata.org/entity/Q1102645",
+      "method": "two_album_wikidata"
+    },
     "2d058274-5c6d-4dbd-aff3-100ca9ae4c37": {
       "artist_id": 510017380,
       "checked_at": "2026-12-14T15:15:45.676858+00:00",
@@ -217,6 +301,12 @@
       "checked_at": "2026-12-14T15:15:45.676858+00:00",
       "method": "exact_album_date",
       "source_release_id": "5a6eb207-4e2c-5a10-afd5-31e5ae0df490"
+    },
+    "436ef7cb-ffeb-4516-99df-b160f9b8323c": {
+      "artist_id": 435746814,
+      "checked_at": "2026-12-14T15:59:48.158842+00:00",
+      "identity_entity": "https://www.wikidata.org/entity/Q1323653",
+      "method": "two_album_wikidata"
     },
     "4687c208-023c-432d-8169-a22302367f5c": {
       "artist_id": 382655540,
@@ -301,6 +391,12 @@
       "checked_at": "2026-12-14T15:15:45.676858+00:00",
       "method": "exact_album_date",
       "source_release_id": "ec13ab8f-22da-5daa-a5dd-3954b4082f27"
+    },
+    "65f361d1-9337-43a6-a4b9-b44cec633852": {
+      "artist_id": 442966365,
+      "checked_at": "2026-12-14T15:59:48.158842+00:00",
+      "identity_entity": "https://www.wikidata.org/entity/Q60846676",
+      "method": "two_album_wikidata"
     },
     "67404ef7-0377-4377-b21b-48a06ecfb63e": {
       "artist_id": null,
@@ -387,6 +483,12 @@
     "78d04917-6330-45a8-8051-3401359b20e9": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:46:05.518714+00:00"
+    },
+    "795d12c3-099e-4195-8f40-6764472db494": {
+      "artist_id": 717374234,
+      "checked_at": "2026-12-14T15:59:48.158842+00:00",
+      "identity_entity": "https://www.wikidata.org/entity/Q19787209",
+      "method": "two_album_wikidata"
     },
     "7a3fc4e1-bec5-49f4-888a-0c32fee5071f": {
       "artist_id": null,

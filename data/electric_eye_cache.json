@@ -3905,8 +3905,19 @@
       ],
       "evidence": [],
       "has_direct_articles": true,
+      "identity_bridge": {
+        "albums": [
+          "Moonbathers",
+          "We Are the Others"
+        ],
+        "checked_at": "2026-12-14T15:35:12.954228+00:00",
+        "method": "reviewed_discography",
+        "musicbrainz_id": "3b0e8f01-3fd9-4104-9532-1e4b526ce562",
+        "provider": "https://musicbrainz.org/artist/3b0e8f01-3fd9-4104-9532-1e4b526ce562",
+        "source": "https://www.electriceyerock.com/2019/12/delain-cabaret-sauvage-paris-december.html"
+      },
       "members": [],
-      "musicbrainz_id": null,
+      "musicbrainz_id": "3b0e8f01-3fd9-4104-9532-1e4b526ce562",
       "name": "Delain",
       "review": null,
       "slug": "delain"
@@ -13746,8 +13757,19 @@
       ],
       "evidence": [],
       "has_direct_articles": true,
+      "identity_bridge": {
+        "albums": [
+          "Wheels of Steel",
+          "Denim and Leather"
+        ],
+        "checked_at": "2026-12-14T15:35:12.954603+00:00",
+        "method": "reviewed_discography",
+        "musicbrainz_id": "bbd80354-597e-4d53-94e4-92b3a7cb8f2c",
+        "provider": "https://musicbrainz.org/artist/bbd80354-597e-4d53-94e4-92b3a7cb8f2c",
+        "source": "https://www.electriceyerock.com/2025/06/saxon-to-play-entire-wheels-of-steel.html"
+      },
       "members": [],
-      "musicbrainz_id": null,
+      "musicbrainz_id": "bbd80354-597e-4d53-94e4-92b3a7cb8f2c",
       "name": "Saxon",
       "review": {
         "evidence_source": "Reviewed current source and authoritative catalog evidence",

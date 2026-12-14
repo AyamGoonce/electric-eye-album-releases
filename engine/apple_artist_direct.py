@@ -37,7 +37,10 @@ def refresh(releases, cache, *, budget=30, now=None, fetch=None, pause=sleep):
             raw=response.read(2_000_001)
             if len(raw)>2_000_000:raise ValueError('Response too large')
             return json.loads(raw)
+    last_provider = None
     def get(url):
+        nonlocal last_provider
+        last_provider = urlsplit(url).hostname
         if report['requests']:pause(3.1)
         report['requests']+=1
         return (fetch or network)(url)
@@ -69,6 +72,8 @@ def refresh(releases, cache, *, budget=30, now=None, fetch=None, pause=sleep):
             attempts[mbid]={'name':name,'checked_at':now.isoformat(),'status':status}
         except Exception as exc:
             attempts[mbid]={'name':name,'checked_at':now.isoformat(),'status':'error'};report['failure']=type(exc).__name__
+            report['failed_provider'] = last_provider
+            report['http_status'] = getattr(exc, 'code', None)
             if getattr(exc,'code',None) in {429,503} or isinstance(exc,OSError):break
     return out,report
 

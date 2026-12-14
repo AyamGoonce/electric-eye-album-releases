@@ -19,6 +19,16 @@
       "checked_at": "2026-12-14T15:14:16.212790+00:00",
       "name": "Kristof Bathory",
       "status": "ambiguous"
+    },
+    "369ef23d-1e17-4f43-948b-e134c98b1cdf": {
+      "checked_at": "2026-12-14T15:26:25.742471+00:00",
+      "name": "Mal Form",
+      "status": "insufficient_evidence"
+    },
+    "7598f546-01c8-4c84-94a8-2b0b9b62b912": {
+      "checked_at": "2026-12-14T15:26:25.742471+00:00",
+      "name": "Jude Kerr",
+      "status": "error"
     }
   },
   "artists": {

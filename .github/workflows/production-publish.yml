@@ -51,6 +51,7 @@ jobs:
           git fetch origin test-publication:refs/remotes/origin/test-publication
           git show refs/remotes/origin/test-publication:preview/wikidata-genre-cache.json > "$RUNNER_TEMP/wikidata-genre-cache.json"
           git show refs/remotes/origin/test-publication:preview/apple-cache.json > "$RUNNER_TEMP/apple-cache.json"
+          git show refs/remotes/origin/test-publication:data/electric_eye_cache.json > "$RUNNER_TEMP/electric-eye-cache.json"
       - name: Prepare isolated production branch worktree
         run: |
           if git ls-remote --exit-code --heads origin refs/heads/production >/dev/null; then
@@ -68,7 +69,7 @@ jobs:
             python -m preview.production --output "$output" --expected-current "$EXPECTED_CURRENT" --rollback-asset "$ROLLBACK_ASSET"
           else
             if test -f "$output/current.json"; then expected="$(jq -er .asset "$output/current.json")"; else expected=absent; fi
-            python -m preview.production --bundle "$RUNNER_TEMP/runtime" --output "$output" --policy-env EE_STATE_RETENTION_POLICY --expected-current "$expected" --wikidata-cache "$RUNNER_TEMP/wikidata-genre-cache.json" --electric-eye-cache data/electric_eye_cache.json --apple-cache "$RUNNER_TEMP/apple-cache.json" --allow-apple-promotional --presentation-policy preview/presentation-policy.json
+            python -m preview.production --bundle "$RUNNER_TEMP/runtime" --output "$output" --policy-env EE_STATE_RETENTION_POLICY --expected-current "$expected" --wikidata-cache "$RUNNER_TEMP/wikidata-genre-cache.json" --electric-eye-cache "$RUNNER_TEMP/electric-eye-cache.json" --apple-cache "$RUNNER_TEMP/apple-cache.json" --allow-apple-promotional --presentation-policy preview/presentation-policy.json
           fi
         env:
           ROLLBACK_ASSET: ${{ inputs.rollback_asset }}

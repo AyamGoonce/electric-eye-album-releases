@@ -1,0 +1,45 @@
+name: Corroborate indexed artists for isolated preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: album-release-public-preview
+  cancel-in-progress: false
+jobs:
+  maintain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      EE_STATE_TOKEN: ${{ secrets.EE_PRIVATE_STATE_TOKEN }}
+      EE_STATE_RETENTION_APPROVED: '1'
+      EE_STATE_RETENTION_POLICY: ${{ vars.EE_PRIVATE_STATE_RETENTION_POLICY }}
+      STATE_REPOSITORY: AyamGoonce/electric-eye-album-releases-state
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: test-publication
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Recover and audit private inventory
+        run: |
+          python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/runtime" > "$RUNNER_TEMP/manifest.json"
+          generation="$(jq -er .generation "$RUNNER_TEMP/manifest.json")"
+          BUNDLE_ID="$generation" python -c 'import json,os; from engine.retention_audit import audit,enforce; enforce(audit(os.path.join(os.environ["RUNNER_TEMP"],"runtime"),os.environ["BUNDLE_ID"]),json.loads(os.environ["EE_STATE_RETENTION_POLICY"]))'
+          printf '%s\n' "$generation" > "$RUNNER_TEMP/runtime/CURRENT"
+      - name: Corroborate distinctive index identities
+        run: |
+          generation="$(tr -d '\n' < "$RUNNER_TEMP/runtime/CURRENT")"
+          checkpoint="$(jq -er .checkpoint_generation "$RUNNER_TEMP/runtime/$generation/manifest.json")"
+          python -m engine.artist_crosswalk --export "$RUNNER_TEMP/runtime/$generation/checkpoint/$checkpoint/export.json" --cache data/electric_eye_cache.json --max-artists 15
+      - name: Project cleared inventory with existing safeguards
+        run: python -m preview.build_preview --bundle "$RUNNER_TEMP/runtime" --output preview/public --wikidata-cache preview/wikidata-genre-cache.json --apple-cache preview/apple-cache.json --allow-apple-promotional --core-only
+      - name: Commit reviewed identity evidence and isolated preview
+        run: |
+          git add preview/public data/electric_eye_cache.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Corroborate indexed artists in isolated preview"
+          git push origin HEAD:refs/heads/test-publication

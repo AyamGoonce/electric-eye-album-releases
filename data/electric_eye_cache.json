@@ -2335,8 +2335,18 @@
       ],
       "evidence": [],
       "has_direct_articles": true,
+      "identity_bridge": {
+        "checked_at": "2026-12-14T14:42:33.094455+00:00",
+        "members": [
+          "Benjamin Burnley"
+        ],
+        "method": "member_corroboration",
+        "musicbrainz_id": "854a1807-025b-42a8-ba8c-2a39717f1d25",
+        "provider": "https://musicbrainz.org/artist/854a1807-025b-42a8-ba8c-2a39717f1d25",
+        "source": "https://www.electriceyerock.com/2026/06/breaking-benjamin-hellfest-clisson-june.html"
+      },
       "members": [],
-      "musicbrainz_id": null,
+      "musicbrainz_id": "854a1807-025b-42a8-ba8c-2a39717f1d25",
       "name": "Breaking Benjamin",
       "review": null,
       "slug": "breaking-benjamin"
@@ -12456,8 +12466,18 @@
       ],
       "evidence": [],
       "has_direct_articles": true,
+      "identity_bridge": {
+        "checked_at": "2026-12-14T14:42:12.125059+00:00",
+        "members": [
+          "Jack McEwan"
+        ],
+        "method": "member_corroboration",
+        "musicbrainz_id": "11d94660-1963-4020-8762-4c5907e2ea48",
+        "provider": "https://musicbrainz.org/artist/11d94660-1963-4020-8762-4c5907e2ea48",
+        "source": "https://www.electriceyerock.com/2026/03/psychedelic-porn-crumpets-bataclan.html"
+      },
       "members": [],
-      "musicbrainz_id": null,
+      "musicbrainz_id": "11d94660-1963-4020-8762-4c5907e2ea48",
       "name": "Psychedelic Porn Crumpets",
       "review": null,
       "slug": "psychedelic-porn-crumpets"
@@ -47338,24 +47358,48 @@
       "status": "verified"
     },
     "11d94660-1963-4020-8762-4c5907e2ea48": {
-      "checked_at": "2026-12-07T11:15:17.302866+00:00",
-      "status": "error"
+      "checked_at": "2026-12-14T14:42:08.339191+00:00",
+      "status": "verified"
     },
     "1dc9f1ab-3748-46c5-ac64-4a1311680da5": {
       "checked_at": "2026-12-06T16:21:36.673318+00:00",
       "status": "insufficient_evidence"
     },
+    "2334787c-a3d6-4dd2-a9ef-9c02b35e7485": {
+      "checked_at": "2026-12-14T14:42:08.339191+00:00",
+      "status": "error"
+    },
+    "3b0e8f01-3fd9-4104-9532-1e4b526ce562": {
+      "checked_at": "2026-12-14T14:42:08.339191+00:00",
+      "status": "error"
+    },
+    "3fc922d5-b1af-4252-82ae-c6939a220b93": {
+      "checked_at": "2026-12-14T14:42:08.339191+00:00",
+      "status": "error"
+    },
     "4e6e78c6-160f-4e2b-8b25-3227a4ec677f": {
-      "checked_at": "2026-12-07T11:15:17.302866+00:00",
+      "checked_at": "2026-12-14T14:42:08.339191+00:00",
       "status": "error"
     },
     "58a53082-a629-4ff1-a44d-7492d6f6e8fb": {
       "checked_at": "2026-12-06T17:13:48.078003+00:00",
       "status": "verified"
     },
+    "7a3fc4e1-bec5-49f4-888a-0c32fee5071f": {
+      "checked_at": "2026-12-14T14:42:08.339191+00:00",
+      "status": "error"
+    },
+    "854a1807-025b-42a8-ba8c-2a39717f1d25": {
+      "checked_at": "2026-12-14T14:42:08.339191+00:00",
+      "status": "verified"
+    },
     "8c5755b4-2de6-4158-bca9-e354cbf07437": {
       "checked_at": "2026-12-06T17:25:20.175997+00:00",
       "status": "insufficient_evidence"
+    },
+    "8e5c16ed-5bd1-4614-bede-41f594abf8d8": {
+      "checked_at": "2026-12-14T14:42:08.339191+00:00",
+      "status": "error"
     },
     "9419548f-7322-41e1-813e-8ff8114a2eab": {
       "checked_at": "2026-12-06T17:25:20.175997+00:00",
@@ -47370,7 +47414,7 @@
       "status": "insufficient_evidence"
     },
     "d5765860-abca-4246-9e2b-fc2e55aeed81": {
-      "checked_at": "2026-12-07T11:15:17.302866+00:00",
+      "checked_at": "2026-12-14T14:42:08.339191+00:00",
       "status": "error"
     },
     "f3e5d65a-0510-4dd2-8bfb-0d06e86b6035": {
@@ -47380,6 +47424,10 @@
     "f41490ce-fe39-435d-86c0-ab5ce098b423": {
       "checked_at": "2026-12-06T16:54:55.866836+00:00",
       "status": "verified"
+    },
+    "f4eb8346-052d-4a5c-8393-cba3aeadb4d9": {
+      "checked_at": "2026-12-14T14:42:08.339191+00:00",
+      "status": "error"
     }
   },
   "index_revision": "b978aeb0d0a9a75389974b86c41a08a320c668f7",

@@ -11,8 +11,8 @@ class BulkArtistTests(unittest.TestCase):
         def statement(v): return {'mainsnak':{'datavalue':{'value':v}}}
         payload = {'entities': {'Q1':{'id':'Q1','claims':{'P434':[statement(ids[0])], 'P2850':[statement('123')]}}, 'Q2':{'id':'Q2','claims':{'P434':[statement('wrong')], 'P2850':[statement('456')]}}}}
         rows = [{'artist_ids':[i]} for i in ids]
-        cache, report = refresh(rows, {'schema_version':1,'records':{}}, wiki, now=now, fetch=lambda _:payload, pause=lambda _:None)
-        self.assertEqual(report['requests'],1)
+        cache, report = refresh(rows, {'schema_version':1,'records':{}}, wiki, now=now, fetch=lambda url: {'results':[{'wrapperType':'artist','artistId':123,'artistLinkUrl':'https://music.apple.com/fr/artist/example/123'}]} if 'itunes.apple.com' in url else payload, pause=lambda _:None)
+        self.assertEqual(report['requests'],2)
         self.assertEqual(report['verified'],1)
         self.assertEqual(cache['wikidata_artists'][ids[0]]['artist_id'],123)
         self.assertIsNone(cache['wikidata_artists'][ids[1]]['artist_id'])

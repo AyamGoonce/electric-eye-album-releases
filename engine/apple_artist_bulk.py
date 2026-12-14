@@ -11,6 +11,8 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from engine.apple_wikidata import _values
+from engine.apple_match import _apple_url
+from urllib.parse import urlsplit
 from engine.export import validate_export
 from engine.metadata_refresh import USER_AGENT, _atomic_json
 from engine.runtime_bundle import validate_apple_cache, validate_wikidata_cache
@@ -78,6 +80,18 @@ def refresh(releases, apple, wiki, *, budget=4, now=None, fetch=None, pause=slee
                 if previous.get('artist_id') and artist_id and previous['artist_id'] != artist_id:
                     continue
                 staged[mbid] = {'entity': qid, 'artist_id': artist_id, 'checked_at': now.isoformat()}
+            positives = {item['artist_id'] for item in staged.values() if item['artist_id']}
+            if positives:
+                # P2850 denotes an Apple artist but does not establish French
+                # storefront availability. Verify all IDs in one lookup.
+                lookup = urlencode({'id': ','.join(map(str, sorted(positives))), 'country':'fr', 'entity':'musicArtist'})
+                pause(3.1)
+                report['requests'] += 1
+                found = (fetch or network)('https://itunes.apple.com/lookup?' + lookup)
+                if not isinstance(found, dict) or not isinstance(found.get('results'), list):
+                    raise ValueError('Invalid Apple lookup response')
+                verified_ids = {row['artistId'] for row in found['results'] if isinstance(row, dict) and row.get('wrapperType') == 'artist' and isinstance(row.get('artistId'), int) and not isinstance(row['artistId'], bool) and _apple_url(row.get('artistLinkUrl'), 'artist', row['artistId']) and urlsplit(row['artistLinkUrl']).path.strip('/').split('/')[0] == 'fr'}
+                staged = {mbid:item for mbid,item in staged.items() if not item['artist_id'] or item['artist_id'] in verified_ids}
             cross.update(staged)
             report['attempted'] += len(batch)
             report['verified'] += sum(bool(x['artist_id']) for x in staged.values())

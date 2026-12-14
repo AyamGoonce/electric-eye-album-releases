@@ -43,6 +43,18 @@ class ArtistCrosswalkTests(unittest.TestCase):
         self.assertIn("Doro", text); self.assertIn("Pesch", text)
         self.assertNotIn("Wrong Person", text); self.assertNotIn("Bad Name", text); self.assertNotIn("Other Person", text)
 
+    def test_provider_outage_defers_unattempted_artists(self):
+        from urllib.error import HTTPError
+        row2 = dict(self.row, name="Another Artist", slug="another-artist")
+        release = dict(self.release, id="one", artist_ids=["0cdb0359-5698-487d-9aae-a25fb4dcdc4d"], candidate_dates=["2027-01-22"])
+        other = dict(release, id="two", artist="Another Artist", artist_ids=["12345678-9abc-def0-1234-56789abcdef0"])
+        def unavailable(url):
+            raise HTTPError(url, 503, "unavailable", {}, None)
+        cache, report = refresh([release, other], {"schema_version": 1, "artists": [self.row, row2]}, fetch=unavailable, pause=lambda _: None)
+        self.assertEqual(report["processed"], 1)
+        self.assertEqual(report["requests"], 1)
+        self.assertEqual(len(cache["identity_attempts"]), 1)
+
     def test_cached_identity_reused_for_later_releases_without_requests(self):
         identifier = "0cdb0359-5698-487d-9aae-a25fb4dcdc4d"
         self.release.update(id="one", artist_ids=[identifier], candidate_dates=["2027-01-22"])

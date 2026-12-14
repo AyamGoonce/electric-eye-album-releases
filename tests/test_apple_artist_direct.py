@@ -32,3 +32,4 @@ class ArtistDirectTests(unittest.TestCase):
         def unavailable(url):raise HTTPError(url,503,'unavailable',{},None)
         cache, report=refresh([self.row,other],{'schema_version':1,'records':{}},now=self.now,fetch=unavailable,pause=lambda _:None)
         self.assertEqual(report['requests'],1);self.assertEqual(report['failure'],'HTTPError')
+        self.assertEqual(report['failed_provider'],'itunes.apple.com');self.assertEqual(report['http_status'],503)

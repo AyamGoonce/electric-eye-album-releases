@@ -31,6 +31,17 @@ def refresh(releases, cache, *, budget=20, now=None, fetch=None, pause=sleep):
             raw = response.read(2_000_001)
             if len(raw) > 2_000_000: raise ValueError('Response too large')
             return json.loads(raw)
+    # Backfill artist-level crosswalks from previously verified direct albums
+    # without repeating any provider requests.
+    from engine.apple_evidence import verified_match
+    for release in releases:
+        direct = verified_match(release, result, None)
+        ids = release.get('artist_ids') or []
+        if direct and direct.get('identity_provenance') == 'Apple Search API exact album/date match' and len(ids) == 1:
+            known = artists.get(ids[0], {}).get('artist_id')
+            if known is None or known == direct['artist_id']:
+                artists[ids[0]] = {'artist_id':direct['artist_id'], 'checked_at':now.isoformat(),
+                                   'method':'exact_album_date', 'source_release_id':release['id']}
     jobs = []
     for r in releases:
         ids = r.get('artist_ids') or []

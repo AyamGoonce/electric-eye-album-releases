@@ -14,7 +14,9 @@ class DirectAppleTests(unittest.TestCase):
         self.assertEqual(report['verified'],1)
         self.assertIn('at=1010lScn',verified_match(self.release,c,None)['album_url'])
         self.assertIn('/artist/id10', verified_artist(dict(self.release,id='another',title='Another Album'),c,None))
-        _, next_report=refresh([self.release],c,now=self.now,fetch=lambda _: self.fail('unexpected request'))
+        del c['artists'][self.release['artist_ids'][0]]
+        recovered, next_report=refresh([self.release],c,now=self.now,fetch=lambda _: self.fail('unexpected request'))
+        self.assertIn('/artist/id10', verified_artist(self.release,recovered,None))
         self.assertEqual(next_report['requests'],0)
         self.assertIsNone(verified_match(dict(self.release,title='Different'),c,None))
     def test_ambiguous_and_conflicting_rejected(self):

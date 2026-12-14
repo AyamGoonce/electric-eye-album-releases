@@ -93,6 +93,12 @@ class AppleEnrichmentTests(unittest.TestCase):
         _, report = refresh([self.release], refreshed, budget=2, now=self.now + timedelta(days=31, hours=1), fetch=temporarily_absent, pause=lambda _: None)
         self.assertEqual(report["requests"], 0)
 
+    def test_direct_crosswalk_is_not_mislabeled_as_musicbrainz_relationship(self):
+        cache={"schema_version":1,"records":{},"artists":{self.mbid:{"artist_id":10,"method":"two_album_discography","checked_at":self.now.isoformat()}}}
+        result, report=refresh([self.release],cache,budget=2,now=self.now,fetch=lambda _:self.fail("unexpected request"))
+        self.assertEqual(report["requests"],0)
+        self.assertEqual(result["records"],{})
+
     def test_release_group_crosswalk_verifies_album_without_artist_url_relation(self):
         group_id = "12345678-9abc-def0-1234-56789abcdef0"
         self.release["release_group_id"] = group_id

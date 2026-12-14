@@ -148,6 +148,11 @@ def refresh(releases, cache, *, budget=10, now=None, fetch=None, pause=sleep):
             except (KeyError, ValueError, TypeError):
                 pass
         artist_entry = output["artists"].get(ids[0])
+        # This legacy path stamps MusicBrainz relationship provenance. A
+        # crosswalk established by direct catalog evidence must not be
+        # misrepresented as a MusicBrainz URL relationship.
+        if artist_entry and artist_entry.get("method") in {"exact_album_date", "two_album_discography"}:
+            continue
         try:
             artist_age = now - datetime.fromisoformat(artist_entry["checked_at"])
             valid_artist_cache = (timedelta(0) <= artist_age <

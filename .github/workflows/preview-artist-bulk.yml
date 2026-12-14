@@ -1,6 +1,8 @@
 name: Join cached artist identifiers for isolated preview
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * *'
 permissions:
   contents: write
 concurrency:

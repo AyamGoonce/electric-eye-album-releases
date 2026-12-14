@@ -287,6 +287,23 @@
       },
       "status": "rejected"
     },
+    "006c2ce3-972e-5145-81f4-efb30c37b54b": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Gates of Ishtar",
+        "artist_ids": [
+          "56507280-58e5-4a3a-8c40-1cd1062ea0b9"
+        ],
+        "candidate_dates": [
+          "2027-01-21"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Murder the Light",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
     "02868869-1f4d-527d-8611-752ce3d39e47": {
       "checked_at": "2026-12-06T16:54:29.951941+00:00",
       "identity": {
@@ -459,6 +476,23 @@
       },
       "status": "rejected"
     },
+    "0c6837f5-9f8b-5344-8b06-1b8296ca0f8b": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Foam Giant",
+        "artist_ids": [
+          "2192ab53-b7f4-4c5c-9ed6-f23ccffedf92"
+        ],
+        "candidate_dates": [
+          "2027-01-20"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Sticker on the Front of an Aquarium",
+        "verified_date": null
+      },
+      "status": "rejected"
+    },
     "0d828a79-fc7e-5472-944b-470385d1c8d9": {
       "checked_at": "2026-12-06T12:27:40.919214+00:00",
       "identity": {
@@ -475,6 +509,40 @@
         "verified_date": null
       },
       "status": "verified"
+    },
+    "0e1ee708-33f5-5537-93fa-3f0c2c3897fa": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Resin Tomb",
+        "artist_ids": [
+          "7670001b-1929-4c5c-b181-c8976caf510e"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Fetid Existence",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
+    "0e308804-8e29-5610-9bd2-d84ba4e65079": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Raven Hale",
+        "artist_ids": [
+          "fc64e6bb-e63a-44a3-9bf4-adbee03d2967"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Wurzeln",
+        "verified_date": null
+      },
+      "status": "absent"
     },
     "1105d1f1-622f-5200-851b-e12c5aa5a016": {
       "checked_at": "2026-12-06T16:54:29.951941+00:00",
@@ -590,6 +658,40 @@
       "rejection_counts": {},
       "status": "absent"
     },
+    "1b26fdf1-0a76-56aa-946a-572e8887b93c": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "This Frontier Needs Heroes",
+        "artist_ids": [
+          "66eccc3a-d9ec-40b6-bfcd-dab49cb07383"
+        ],
+        "candidate_dates": [
+          "2027-01-20"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Homage to Catalonia",
+        "verified_date": null
+      },
+      "status": "rejected"
+    },
+    "1b4b9640-66b3-5507-9440-5c6a20d45e78": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Cigarette Stereo",
+        "artist_ids": [
+          "f3ea24f5-4c32-4b9f-90d2-2711cabb901a"
+        ],
+        "candidate_dates": [
+          "2027-01-23"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Valentina",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
     "1ebe8235-b230-5ccb-93dd-7ad9f6605fd6": {
       "checked_at": "2026-12-14T15:02:19.058458+00:00",
       "identity": {
@@ -603,6 +705,23 @@
         "edition": "original",
         "release_type": "album",
         "title": "Inside the Merry Loop",
+        "verified_date": null
+      },
+      "status": "rejected"
+    },
+    "1eecd64a-0209-54d6-bff7-7c409293cae7": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Blue Bendy",
+        "artist_ids": [
+          "734e5ba9-f148-4d93-9e3d-526bf172ceb6"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "One Day This Will All Be Lore",
         "verified_date": null
       },
       "status": "rejected"
@@ -661,6 +780,23 @@
       },
       "status": "absent"
     },
+    "241b6222-a126-5bc3-93b7-1828a4b798e9": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Collective Fear",
+        "artist_ids": [
+          "07879d35-c1af-4455-907f-49d7a835c224"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Doomed to Repeat",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
     "241f2064-3300-5192-9943-44a8a57b9139": {
       "checked_at": "2026-12-06T16:56:04.802631+00:00",
       "identity": {
@@ -680,6 +816,23 @@
         "incorrect_artist": 17
       },
       "status": "rejected"
+    },
+    "245a4b5e-4eb3-5cf4-bbdc-7386ce5df029": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Jonah Yano",
+        "artist_ids": [
+          "86da1981-9d9a-49d5-b2f2-f968132e2a46"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Spin",
+        "verified_date": null
+      },
+      "status": "verified"
     },
     "26f877b2-f622-54b2-a762-1c3f301c5a70": {
       "checked_at": "2026-12-06T16:56:04.802631+00:00",
@@ -732,6 +885,74 @@
         "verified_date": null
       },
       "status": "verified"
+    },
+    "2b22dd96-df03-51d4-a228-7537981be0f1": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Erick the Architect",
+        "artist_ids": [
+          "dbfff37c-146d-4415-b765-9a76d48c749c"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "AFTERBURNER",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
+    "2bc84efa-4a52-5d9d-a831-e31b3b08e3db": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Sons of Arrakis",
+        "artist_ids": [
+          "5209d9e0-7368-4939-aaca-ddff451c5860"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Volume III",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
+    "2d221488-14f6-566a-850a-184f246ad214": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Dirty Honey",
+        "artist_ids": [
+          "de7ecc1f-487c-4ef9-8a0c-c18146c309c4"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Catch my Butterfly",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
+    "2e218280-d54d-5848-8bdd-5d398ee558c7": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Sinj Clarke",
+        "artist_ids": [
+          "ec4315c3-133d-448e-a61a-e93a723f3af6"
+        ],
+        "candidate_dates": [
+          "2027-01-19"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "The Apartment",
+        "verified_date": null
+      },
+      "status": "rejected"
     },
     "2f7d44bb-acc0-5205-9706-89848ccf3f51": {
       "checked_at": "2026-12-06T16:54:29.951941+00:00",
@@ -788,6 +1009,23 @@
       },
       "status": "absent"
     },
+    "31d88a52-f99b-5e60-8358-f5ad7893fc97": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Painted Vein",
+        "artist_ids": [
+          "ea1752c0-d057-4395-bca3-8fa3448d43b4"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Sinners' Paradise",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
     "325322f2-e742-5220-a6d0-c925541782f2": {
       "checked_at": "2026-12-14T15:02:19.058458+00:00",
       "identity": {
@@ -804,6 +1042,23 @@
         "verified_date": null
       },
       "status": "absent"
+    },
+    "32c1bf9b-ea0f-596b-955e-9757d43eef68": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "This Eternal Decay",
+        "artist_ids": [
+          "cc1338de-250a-4f62-ac40-85eac256ea49"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Amigdala",
+        "verified_date": null
+      },
+      "status": "verified"
     },
     "32f076d4-2577-578f-a822-a8c26e755297": {
       "checked_at": "2026-12-06T16:54:29.951941+00:00",
@@ -920,6 +1175,23 @@
       },
       "status": "verified"
     },
+    "3b92e79e-e5b2-5457-9529-ea29c755c43c": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "The Joy Hotel",
+        "artist_ids": [
+          "73b8bacb-a128-4544-915a-7ba88183b2d5"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Consume",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
     "3ca57a36-2344-5741-881a-effc8138bf33": {
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "identity": {
@@ -950,6 +1222,40 @@
         "edition": "original",
         "release_type": "album",
         "title": "CRT Visions",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
+    "3d6f55c7-6677-5b8e-a176-b9a178015a15": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Blue Mena",
+        "artist_ids": [
+          "e34848d3-83cd-427a-976d-4c40ed6f18f5"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Pure Luck",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
+    "3e1a1975-50cd-5e3b-9efe-b7aa036d9b8f": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Little Grandad",
+        "artist_ids": [
+          "4d60a679-0156-43c2-8bcd-fc19fb99060c"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Speak Softly, Son",
         "verified_date": null
       },
       "status": "absent"
@@ -1065,6 +1371,74 @@
       },
       "status": "verified"
     },
+    "491e7493-5843-584d-911d-b93d10a87b6f": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Sam Nera",
+        "artist_ids": [
+          "70a6a8fd-2ae7-4a1a-a457-846b65d68eb3"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Space Between",
+        "verified_date": null
+      },
+      "status": "rejected"
+    },
+    "49d42054-6ac0-5a9a-92cf-9c32930aafc9": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "or best offer",
+        "artist_ids": [
+          "450cbe7f-b4e8-49e7-9f14-4fbf7cea7b19"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "It Will Appear",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
+    "4a067505-6f3c-505f-a30a-1624809cb570": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Kenneth James Gibson",
+        "artist_ids": [
+          "7a1d28be-3e8c-4abd-a53d-deffb81750d9"
+        ],
+        "candidate_dates": [
+          "2027-01-20"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Liturgies of Erosion and Return",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
+    "4be41151-cc0f-5167-ab76-eab693ccb4ae": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "The Westerlies",
+        "artist_ids": [
+          "ab926775-85a9-4b30-a712-87a8818ba2c6"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Stand Up, Sit Down: The Music of Bill Frisell, Vol. 2",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
     "50b9cebd-42e5-5a73-b69d-e97b8206cd0c": {
       "checked_at": "2026-12-14T15:02:19.058458+00:00",
       "identity": {
@@ -1081,6 +1455,23 @@
         "verified_date": null
       },
       "status": "absent"
+    },
+    "53760ba3-fcc3-55ee-966f-763a85972198": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "The Golden Dregs",
+        "artist_ids": [
+          "a7b01341-d18b-43a2-a8f4-534d4d9bce2c"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "UK Gothic",
+        "verified_date": null
+      },
+      "status": "verified"
     },
     "53bb3e2a-b4e4-5e93-a0ca-abf707d65de5": {
       "checked_at": "2026-12-06T16:52:23.748488+00:00",
@@ -1210,6 +1601,40 @@
       },
       "status": "absent"
     },
+    "5e004ac0-bb59-5631-bab1-31a88498c999": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Avery Cochrane",
+        "artist_ids": [
+          "50a378bf-0d48-4215-afac-fd369521fdd6"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Vengeance Through My Omnipresence",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
+    "5e13e3bf-7db2-539a-a4d1-7ff0a20e4f5e": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "The Twang",
+        "artist_ids": [
+          "701260ad-d629-49b7-8cf0-931fb3a391dd"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Bring Yourself",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
     "5ee4f179-530d-5db4-9d07-0f2cd011490d": {
       "checked_at": "2026-12-06T16:56:04.802631+00:00",
       "identity": {
@@ -1304,6 +1729,40 @@
         "eligible": 1,
         "incorrect_artist": 14,
         "title_variation": 1
+      },
+      "status": "verified"
+    },
+    "6a499462-3dbe-5f60-be3a-19162959236a": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Mòlo Sâyat",
+        "artist_ids": [
+          "d6129781-ca23-4a65-ac98-31840aff469f"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Ġhalas",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
+    "6b6f5a4e-5408-5aff-b24f-12fa71a5c0e2": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Andrea Accorsi",
+        "artist_ids": [
+          "516870e4-f4fd-4719-8627-ceafa4a1adfb"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "In Silentio",
+        "verified_date": null
       },
       "status": "verified"
     },
@@ -1469,6 +1928,23 @@
       "rejection_counts": {},
       "status": "absent"
     },
+    "7a9d1005-2f45-508b-a4a6-2d470e46248e": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Seven Kingdoms",
+        "artist_ids": [
+          "98a4bfb0-178e-43ff-a72c-222bdfa6129b"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Sono Sola",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
     "7ac72a0a-4879-5086-ae76-3b256efedf3b": {
       "checked_at": "2026-12-06T16:37:36.469293+00:00",
       "identity": {
@@ -1524,6 +2000,91 @@
       },
       "status": "absent"
     },
+    "8262d900-1772-5ea3-beac-c601572430c6": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Enemy Inside",
+        "artist_ids": [
+          "4a52bf10-cd01-464d-9040-35f2da35eb87"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "R.I.P.",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
+    "82b7fc1c-21f4-5a6c-81a4-47980c26a035": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Venin Carmin",
+        "artist_ids": [
+          "ecaa324b-792a-4c9a-8b5e-1d4cf76bc45e"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Of Saints And Vermin",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
+    "84b6ac90-c2f7-57c3-aff6-176f0d1f3f0d": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "The Gentle Lurch",
+        "artist_ids": [
+          "f0cbc955-f737-4656-82f4-0d9281245772"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Stillnesses",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
+    "86d7c2d9-822d-519f-b323-5f57759dbbcb": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Mei Semones",
+        "artist_ids": [
+          "68aaf52d-c2bf-4a2f-9779-8afa07664153"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Howl",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
+    "89f2b736-7a1c-5040-9f88-9cf06a14f2cc": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Olivia Wolf",
+        "artist_ids": [
+          "5995da4c-1448-446e-8747-4adf14eb145f"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Snake of Diamonds",
+        "verified_date": null
+      },
+      "status": "verified"
+    },
     "8a1d51c2-d934-5e11-8a31-fb4859b85c74": {
       "checked_at": "2026-12-06T16:28:36.131867+00:00",
       "identity": {
@@ -1557,6 +2118,23 @@
         "verified_date": null
       },
       "status": "absent"
+    },
+    "8b2dff21-2a32-512f-b844-47c9acf83ff4": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Madra Salach",
+        "artist_ids": [
+          "83d40c8f-6940-4510-864e-6126644a44f3"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Gorta",
+        "verified_date": null
+      },
+      "status": "verified"
     },
     "8d6e8c59-6a0f-59b2-97f6-450a63416122": {
       "checked_at": "2026-12-14T15:02:19.058458+00:00",
@@ -1626,6 +2204,23 @@
       },
       "status": "verified"
     },
+    "940ed3ad-72d2-5d16-b7b8-48d11d466340": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Pesadilla Eterna",
+        "artist_ids": [
+          "4c07b732-f782-4824-9e98-8dfc24e8e3c4"
+        ],
+        "candidate_dates": [
+          "2027-01-12"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "La Prisión Encantada",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
     "94293637-30a8-5864-95c2-b9cd25c07c31": {
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "identity": {
@@ -1642,6 +2237,74 @@
         "verified_date": null
       },
       "status": "absent"
+    },
+    "953c385f-3e37-54bd-86b6-53a88bb99b71": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Monster Rally",
+        "artist_ids": [
+          "ba934f3d-4e53-482a-a632-6848935de50c"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Midnight on the Dunes",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
+    "966e8aeb-bc72-5cb2-ac3a-98e3ea57d1cc": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Alpha du Centaure",
+        "artist_ids": [
+          "ee21da51-510a-4b6b-a91a-20cbe6970bef"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Laughfall",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
+    "9698cb06-9551-5144-91e1-098aaafd322e": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Chris Ballew",
+        "artist_ids": [
+          "e9176878-2030-40f2-a854-7382ef6f191d"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Pain Killer",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
+    "96e99cbf-401c-5c13-a08d-cd5453f2ce1c": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Mia Joy",
+        "artist_ids": [
+          "ea57de56-4689-4957-8dbe-7794922b454e"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Star Echo Heavy Dove",
+        "verified_date": null
+      },
+      "status": "verified"
     },
     "9707e169-7ca0-5608-9de4-69e00f47e8eb": {
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
@@ -1712,6 +2375,57 @@
       },
       "status": "absent"
     },
+    "9efb71be-d203-5824-b03b-e34eb67a0e38": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "SOUL GLO",
+        "artist_ids": [
+          "d10d6441-dcc1-4202-93bf-0c0acf72913a"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "NA I'M GON GRAB ALLAT",
+        "verified_date": null
+      },
+      "status": "rejected"
+    },
+    "9f3fdb78-d2f7-5e10-af3e-ce77b14c095b": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Winona Fighter",
+        "artist_ids": [
+          "18696c37-c6b4-47c0-898b-5db77305b6a7"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "BRUTAL & EXTREMELY UNDERRATED",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
+    "9fdbc7f5-c92f-5ad6-805d-5a2cc3541a3f": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Righteous Rooster",
+        "artist_ids": [
+          "3cee7bee-c2dd-4790-b998-b717a4c0fcd6"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Here Come The Millions",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
     "9ff166d1-6b18-50e7-9b5b-3a6c8623e3be": {
       "checked_at": "2026-12-06T16:56:04.802631+00:00",
       "identity": {
@@ -1731,6 +2445,23 @@
         "incorrect_artist": 1
       },
       "status": "rejected"
+    },
+    "a1048ae6-65a8-5f7f-acb3-6e2fc7344d89": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Amoeba Split",
+        "artist_ids": [
+          "677dbda0-ec10-4335-87ed-7b8b01ae354a"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Bright as Silence",
+        "verified_date": null
+      },
+      "status": "absent"
     },
     "a12bc5f9-8616-5955-abe3-da2d0e25ddd1": {
       "checked_at": "2026-12-06T16:52:23.748488+00:00",
@@ -1767,6 +2498,23 @@
       },
       "rejection_counts": {
         "incorrect_artist": 5
+      },
+      "status": "rejected"
+    },
+    "a482616c-a05c-5a0d-a36b-32e1440896c4": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Sasha Cay",
+        "artist_ids": [
+          "771f9ebc-46e5-44cc-a094-33c37fc830c5"
+        ],
+        "candidate_dates": [
+          "2027-01-17"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Will Tell Trick",
+        "verified_date": null
       },
       "status": "rejected"
     },
@@ -2179,6 +2927,23 @@
       },
       "status": "rejected"
     },
+    "cce0c14d-3faa-5cc5-960b-29059e5a2b49": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Youth Fountain",
+        "artist_ids": [
+          "06aeaca5-c65b-46df-ac4d-fe8820ddcf8e"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "If We Could Make The World A Better Place",
+        "verified_date": null
+      },
+      "status": "rejected"
+    },
     "cda1a3a9-f797-5a5e-8cf3-e52bc05cb4ed": {
       "checked_at": "2026-12-14T15:02:19.058458+00:00",
       "identity": {
@@ -2195,6 +2960,23 @@
         "verified_date": null
       },
       "status": "absent"
+    },
+    "d2cb0cbd-fc0e-5e97-94f2-0b441361e785": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Caiden Ward",
+        "artist_ids": [
+          "67733bf6-a06a-49a4-810f-cf584bc3a346"
+        ],
+        "candidate_dates": [
+          "2027-01-23"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Wanna Dance?",
+        "verified_date": null
+      },
+      "status": "verified"
     },
     "d3a28af1-1dba-50e6-8ad6-5b8cc4e237ba": {
       "checked_at": "2026-12-14T15:02:19.058458+00:00",
@@ -2280,6 +3062,23 @@
         "verified_date": null
       },
       "status": "rejected"
+    },
+    "d9e7ff51-09f2-5e51-be7c-2e5fc22c42d2": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Lowland Brothers",
+        "artist_ids": [
+          "173a516d-1e17-46b6-81a3-90cec79705be"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Blooming",
+        "verified_date": null
+      },
+      "status": "absent"
     },
     "d9ebf67c-a274-514b-8f8c-3205153ec10a": {
       "checked_at": "2026-12-14T15:02:19.058458+00:00",
@@ -2516,6 +3315,23 @@
       },
       "status": "verified"
     },
+    "ecd7a617-590a-506a-bb57-1d0b4d91be9f": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Citizen Above Suspicion",
+        "artist_ids": [
+          "9e0b09a2-60ff-4c48-b6f4-6e44aafad76f"
+        ],
+        "candidate_dates": [
+          "2027-01-26"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "As Above So Below",
+        "verified_date": null
+      },
+      "status": "rejected"
+    },
     "eeeee6b6-9167-59c5-bddf-baada9d85e9f": {
       "checked_at": "2026-12-06T17:18:38.107284+00:00",
       "identity": {
@@ -2589,6 +3405,40 @@
         "verified_date": null
       },
       "rejection_counts": {},
+      "status": "absent"
+    },
+    "f7268386-66d7-5392-95ab-a598b12126d1": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Words of Farewell",
+        "artist_ids": [
+          "0fbad259-8ff2-41d7-b139-ed3ecef46dc5"
+        ],
+        "candidate_dates": [
+          "2027-01-21"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Heirs to Apathy",
+        "verified_date": null
+      },
+      "status": "absent"
+    },
+    "f8614c1e-b7de-5680-b850-6130f43bbcc5": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Kora Puckett",
+        "artist_ids": [
+          "9d2af97a-103c-4f03-ae26-1362e3c34457"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "That High Lonesome Sound",
+        "verified_date": null
+      },
       "status": "absent"
     },
     "f8c90eae-6a23-5213-9c65-b235f9a339b0": {
@@ -3165,7 +4015,7 @@
   },
   "records": {
     "006c2ce3-972e-5145-81f4-efb30c37b54b": {
-      "checked_at": "2026-12-13T22:25:50.018044+00:00",
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
       "identity": {
         "artist": "Gates of Ishtar",
         "artist_ids": [
@@ -3180,9 +4030,20 @@
         "verified_date": null
       },
       "result": {
-        "relation_parser_version": 2,
-        "release_group_checked": "3def1de4-b08c-4ece-94ff-719cb96c200b",
-        "status": "artist_unresolved"
+        "album_id": 6810895387,
+        "album_url": "https://music.apple.com/fr/album/murder-the-light/6810895387?uo=4&l=en&at=1010lScn",
+        "artist_id": 1206521179,
+        "artist_url": "https://music.apple.com/fr/artist/gates-of-ishtar/1206521179?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/74/05/15/7405155f-dda4-c642-d182-7de0a126533a/artwork.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "Gates of Ishtar",
+          "date": "2027-01-21",
+          "title": "Murder the Light"
+        },
+        "status": "verified",
+        "storefront": "fr"
       }
     },
     "01ca7046-0a91-598c-b501-0e0c44a521a5": {
@@ -3540,6 +4401,38 @@
         "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q24828"
       }
     },
+    "0e1ee708-33f5-5537-93fa-3f0c2c3897fa": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Resin Tomb",
+        "artist_ids": [
+          "7670001b-1929-4c5c-b181-c8976caf510e"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Fetid Existence",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6813156374,
+        "album_url": "https://music.apple.com/fr/album/fetid-existence/6813156374?uo=4&l=en&at=1010lScn",
+        "artist_id": 1518737451,
+        "artist_url": "https://music.apple.com/fr/artist/resin-tomb/1518737451?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/04/99/2e/04992eea-c63c-6e53-26e8-7bf1f3a4641d/612789666980.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "Resin Tomb",
+          "date": "2027-01-15",
+          "title": "Fetid Existence"
+        },
+        "status": "verified",
+        "storefront": "fr"
+      }
+    },
     "1105d1f1-622f-5200-851b-e12c5aa5a016": {
       "checked_at": "2026-12-06T16:54:29.951941+00:00",
       "identity": {
@@ -3777,6 +4670,38 @@
         "status": "artist_unresolved"
       }
     },
+    "245a4b5e-4eb3-5cf4-bbdc-7386ce5df029": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Jonah Yano",
+        "artist_ids": [
+          "86da1981-9d9a-49d5-b2f2-f968132e2a46"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Spin",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6802495967,
+        "album_url": "https://music.apple.com/fr/album/spin/6802495967?uo=4&l=en&at=1010lScn",
+        "artist_id": 1237016701,
+        "artist_url": "https://music.apple.com/fr/artist/jonah-yano/1237016701?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d0/07/3c/d0073c1e-5190-a974-b886-a3c5dffa12e5/810874028310_Cover.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "Jonah Yano",
+          "date": "2027-01-29",
+          "title": "Spin"
+        },
+        "status": "verified",
+        "storefront": "fr"
+      }
+    },
     "2663e047-e5c5-591b-a3cd-cb71b45cd3e4": {
       "checked_at": "2026-12-06T11:17:51.670047+00:00",
       "identity": {
@@ -3881,6 +4806,38 @@
         "status": "artist_unresolved"
       }
     },
+    "2d221488-14f6-566a-850a-184f246ad214": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Dirty Honey",
+        "artist_ids": [
+          "de7ecc1f-487c-4ef9-8a0c-c18146c309c4"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Catch my Butterfly",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6802340122,
+        "album_url": "https://music.apple.com/fr/album/catch-my-butterfly/6802340122?uo=4&l=en&at=1010lScn",
+        "artist_id": 1437873183,
+        "artist_url": "https://music.apple.com/fr/artist/dirty-honey/1437873183?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e1/b9/37/e1b937e7-a59c-5446-f495-0b81650440af/885288291421.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "Dirty Honey",
+          "date": "2027-01-15",
+          "title": "Catch my Butterfly"
+        },
+        "status": "verified",
+        "storefront": "fr"
+      }
+    },
     "32260e42-f3b2-590c-ab6d-83916da34609": {
       "checked_at": "2026-12-06T11:17:51.670047+00:00",
       "identity": {
@@ -3917,6 +4874,38 @@
       },
       "result": {
         "status": "artist_unresolved"
+      }
+    },
+    "32c1bf9b-ea0f-596b-955e-9757d43eef68": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "This Eternal Decay",
+        "artist_ids": [
+          "cc1338de-250a-4f62-ac40-85eac256ea49"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Amigdala",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6841708179,
+        "album_url": "https://music.apple.com/fr/album/amigdala/6841708179?uo=4&l=en&at=1010lScn",
+        "artist_id": 1438092177,
+        "artist_url": "https://music.apple.com/fr/artist/this-eternal-decay/1438092177?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b4/f0/b6/b4f0b61e-5aab-3571-8bfd-26253224c61f/713400044863.png/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "This Eternal Decay",
+          "date": "2027-01-15",
+          "title": "Amigdala"
+        },
+        "status": "verified",
+        "storefront": "fr"
       }
     },
     "32f076d4-2577-578f-a822-a8c26e755297": {
@@ -4061,6 +5050,38 @@
         "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q15059510"
       }
     },
+    "3b92e79e-e5b2-5457-9529-ea29c755c43c": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "The Joy Hotel",
+        "artist_ids": [
+          "73b8bacb-a128-4544-915a-7ba88183b2d5"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Consume",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6796310155,
+        "album_url": "https://music.apple.com/fr/album/consume/6796310155?uo=4&l=en&at=1010lScn",
+        "artist_id": 1738275197,
+        "artist_url": "https://music.apple.com/fr/artist/the-joy-hotel/1738275197?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/28/58/d3/2858d325-458c-5f01-46b0-35210123dc98/822166004667_cover.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "The Joy Hotel",
+          "date": "2027-01-29",
+          "title": "Consume"
+        },
+        "status": "verified",
+        "storefront": "fr"
+      }
+    },
     "3ca57a36-2344-5741-881a-effc8138bf33": {
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
       "identity": {
@@ -4087,6 +5108,38 @@
         "status": "verified",
         "storefront": "fr",
         "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q780588"
+      }
+    },
+    "3d6f55c7-6677-5b8e-a176-b9a178015a15": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Blue Mena",
+        "artist_ids": [
+          "e34848d3-83cd-427a-976d-4c40ed6f18f5"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Pure Luck",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6812432015,
+        "album_url": "https://music.apple.com/fr/album/pure-luck/6812432015?uo=4&l=en&at=1010lScn",
+        "artist_id": 1580529388,
+        "artist_url": "https://music.apple.com/fr/artist/blue-mena/1580529388?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/19/be/52/19be5262-8fd8-31bc-a4da-f05e0d5495b0/8721554664327.png/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "Blue Mena",
+          "date": "2027-01-22",
+          "title": "Pure Luck"
+        },
+        "status": "verified",
+        "storefront": "fr"
       }
     },
     "3ddba278-c793-5181-91f6-5a0055a44fb0": {
@@ -4300,6 +5353,38 @@
         "status": "artist_unresolved"
       }
     },
+    "4be41151-cc0f-5167-ab76-eab693ccb4ae": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "The Westerlies",
+        "artist_ids": [
+          "ab926775-85a9-4b30-a712-87a8818ba2c6"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Stand Up, Sit Down: The Music of Bill Frisell, Vol. 2",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6825398005,
+        "album_url": "https://music.apple.com/fr/album/stand-up-sit-down-the-music-of-bill-frisell-vol-2/6825398005?uo=4&l=en&at=1010lScn",
+        "artist_id": 539463539,
+        "artist_url": "https://music.apple.com/fr/artist/the-westerlies/539463539?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8b/eb/d2/8bebd2f9-3806-8570-c5be-3ee7cb65f1e4/711641051763.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "The Westerlies",
+          "date": "2027-01-15",
+          "title": "Stand Up, Sit Down: The Music of Bill Frisell, Vol. 2"
+        },
+        "status": "verified",
+        "storefront": "fr"
+      }
+    },
     "4ddceb0c-9f4d-5637-9063-1f2adf350b65": {
       "checked_at": "2026-12-06T11:34:22.187364+00:00",
       "identity": {
@@ -4376,6 +5461,38 @@
       },
       "result": {
         "status": "artist_unresolved"
+      }
+    },
+    "53760ba3-fcc3-55ee-966f-763a85972198": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "The Golden Dregs",
+        "artist_ids": [
+          "a7b01341-d18b-43a2-a8f4-534d4d9bce2c"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "UK Gothic",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6820583453,
+        "album_url": "https://music.apple.com/fr/album/uk-gothic/6820583453?uo=4&l=en&at=1010lScn",
+        "artist_id": 1228150158,
+        "artist_url": "https://music.apple.com/fr/artist/the-golden-dregs/1228150158?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/49/89/8c/49898c54-fbd7-f23a-779f-459f919ce279/cover.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "The Golden Dregs",
+          "date": "2027-01-29",
+          "title": "UK Gothic"
+        },
+        "status": "verified",
+        "storefront": "fr"
       }
     },
     "53bb3e2a-b4e4-5e93-a0ca-abf707d65de5": {
@@ -4500,6 +5617,38 @@
         "status": "artist_unresolved"
       }
     },
+    "5e13e3bf-7db2-539a-a4d1-7ff0a20e4f5e": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "The Twang",
+        "artist_ids": [
+          "701260ad-d629-49b7-8cf0-931fb3a391dd"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Bring Yourself",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6814277449,
+        "album_url": "https://music.apple.com/fr/album/bring-yourself/6814277449?uo=4&l=en&at=1010lScn",
+        "artist_id": 203235189,
+        "artist_url": "https://music.apple.com/fr/artist/the-twang/203235189?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e9/c6/04/e9c604da-1925-60c9-fdf5-dba37713386c/130011.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "The Twang",
+          "date": "2027-01-22",
+          "title": "Bring Yourself"
+        },
+        "status": "verified",
+        "storefront": "fr"
+      }
+    },
     "60cd98b1-ef02-55ff-9cd1-153d9b13be9d": {
       "checked_at": "2026-12-06T16:52:23.748488+00:00",
       "identity": {
@@ -4611,6 +5760,38 @@
       },
       "result": {
         "status": "artist_unresolved"
+      }
+    },
+    "6b6f5a4e-5408-5aff-b24f-12fa71a5c0e2": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Andrea Accorsi",
+        "artist_ids": [
+          "516870e4-f4fd-4719-8627-ceafa4a1adfb"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "In Silentio",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6828500288,
+        "album_url": "https://music.apple.com/fr/album/in-silentio/6828500288?uo=4&l=en&at=1010lScn",
+        "artist_id": 1242338147,
+        "artist_url": "https://music.apple.com/fr/artist/andrea-accorsi/1242338147?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/45/d1/2d/45d12d07-1acb-23a4-d6bb-49e10b50e4ba/b41513a7-1954-4a82-94c2-64b4f065543e.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "Andrea Accorsi",
+          "date": "2027-01-22",
+          "title": "In Silentio"
+        },
+        "status": "verified",
+        "storefront": "fr"
       }
     },
     "6ec6b81d-02fa-5375-a67d-22db79369796": {
@@ -4775,6 +5956,38 @@
         "status": "artist_unresolved"
       }
     },
+    "7a9d1005-2f45-508b-a4a6-2d470e46248e": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Seven Kingdoms",
+        "artist_ids": [
+          "98a4bfb0-178e-43ff-a72c-222bdfa6129b"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Sono Sola",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6812030372,
+        "album_url": "https://music.apple.com/fr/album/sono-sola/6812030372?uo=4&l=en&at=1010lScn",
+        "artist_id": 269540019,
+        "artist_url": "https://music.apple.com/fr/artist/seven-kingdoms/269540019?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f3/38/13/f3381390-fb49-117a-970f-63a0cbffa957/4251981721187.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "Seven Kingdoms",
+          "date": "2027-01-29",
+          "title": "Sono Sola"
+        },
+        "status": "verified",
+        "storefront": "fr"
+      }
+    },
     "7ac72a0a-4879-5086-ae76-3b256efedf3b": {
       "checked_at": "2026-12-06T16:37:36.469293+00:00",
       "identity": {
@@ -4843,6 +6056,102 @@
         "status": "artist_unresolved"
       }
     },
+    "8262d900-1772-5ea3-beac-c601572430c6": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Enemy Inside",
+        "artist_ids": [
+          "4a52bf10-cd01-464d-9040-35f2da35eb87"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "R.I.P.",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6817868726,
+        "album_url": "https://music.apple.com/fr/album/r-i-p/6817868726?uo=4&l=en&at=1010lScn",
+        "artist_id": 1416766637,
+        "artist_url": "https://music.apple.com/fr/artist/enemy-inside/1416766637?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ce/28/99/ce2899cb-a0ec-bd5c-ac2c-e328f14b5925/4251981715957.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "Enemy Inside",
+          "date": "2027-01-15",
+          "title": "R.I.P."
+        },
+        "status": "verified",
+        "storefront": "fr"
+      }
+    },
+    "86d7c2d9-822d-519f-b323-5f57759dbbcb": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Mei Semones",
+        "artist_ids": [
+          "68aaf52d-c2bf-4a2f-9779-8afa07664153"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Howl",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6810880784,
+        "album_url": "https://music.apple.com/fr/album/howl/6810880784?uo=4&l=en&at=1010lScn",
+        "artist_id": 1502896956,
+        "artist_url": "https://music.apple.com/fr/artist/mei-semones/1502896956?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/08/9f/91/089f9157-814d-c976-0021-7fd583146934/26UM1IM14863.rgb.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "Mei Semones",
+          "date": "2027-01-15",
+          "title": "Howl"
+        },
+        "status": "verified",
+        "storefront": "fr"
+      }
+    },
+    "89f2b736-7a1c-5040-9f88-9cf06a14f2cc": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Olivia Wolf",
+        "artist_ids": [
+          "5995da4c-1448-446e-8747-4adf14eb145f"
+        ],
+        "candidate_dates": [
+          "2027-01-22"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Snake of Diamonds",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6803187670,
+        "album_url": "https://music.apple.com/fr/album/snake-of-diamonds/6803187670?uo=4&l=en&at=1010lScn",
+        "artist_id": 1530523288,
+        "artist_url": "https://music.apple.com/fr/artist/olivia-wolf/1530523288?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8d/c0/94/8dc0948d-790b-3b7c-28a2-129a9a41222a/885288320886.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "Olivia Wolf",
+          "date": "2027-01-22",
+          "title": "Snake of Diamonds"
+        },
+        "status": "verified",
+        "storefront": "fr"
+      }
+    },
     "8a1d51c2-d934-5e11-8a31-fb4859b85c74": {
       "checked_at": "2026-12-06T16:28:36.131867+00:00",
       "identity": {
@@ -4889,6 +6198,38 @@
       "result": {
         "release_group_checked": "bedd9db9-cc5a-4b44-ae46-6cc7fb6fc0b9",
         "status": "artist_unresolved"
+      }
+    },
+    "8b2dff21-2a32-512f-b844-47c9acf83ff4": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Madra Salach",
+        "artist_ids": [
+          "83d40c8f-6940-4510-864e-6126644a44f3"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Gorta",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6819358113,
+        "album_url": "https://music.apple.com/fr/album/gorta/6819358113?uo=4&l=en&at=1010lScn",
+        "artist_id": 1840194470,
+        "artist_url": "https://music.apple.com/fr/artist/madra-salach/1840194470?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fb/4f/d0/fb4fd0a7-6875-42a7-6523-fdf41ad479db/26UM1IM27859.rgb.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "Madra Salach",
+          "date": "2027-01-15",
+          "title": "Gorta"
+        },
+        "status": "verified",
+        "storefront": "fr"
       }
     },
     "8d6e8c59-6a0f-59b2-97f6-450a63416122": {
@@ -5021,6 +6362,38 @@
       "result": {
         "release_group_checked": "3829152e-a0d2-4a5d-aade-3418545accf9",
         "status": "artist_unresolved"
+      }
+    },
+    "96e99cbf-401c-5c13-a08d-cd5453f2ce1c": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Mia Joy",
+        "artist_ids": [
+          "ea57de56-4689-4957-8dbe-7794922b454e"
+        ],
+        "candidate_dates": [
+          "2027-01-15"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Star Echo Heavy Dove",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6808342446,
+        "album_url": "https://music.apple.com/fr/album/star-echo-heavy-dove/6808342446?uo=4&l=en&at=1010lScn",
+        "artist_id": 1381317778,
+        "artist_url": "https://music.apple.com/fr/artist/mia-joy/1381317778?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3a/1c/75/3a1c7540-3583-3064-e3f3-20a9eaeb4d6c/129686.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "Mia Joy",
+          "date": "2027-01-15",
+          "title": "Star Echo Heavy Dove"
+        },
+        "status": "verified",
+        "storefront": "fr"
       }
     },
     "9707e169-7ca0-5608-9de4-69e00f47e8eb": {
@@ -5621,6 +6994,38 @@
         "relation_parser_version": 2,
         "release_group_checked": "cc0c5388-ddd8-4c23-bf74-a06746e4b8a9",
         "status": "artist_unresolved"
+      }
+    },
+    "d2cb0cbd-fc0e-5e97-94f2-0b441361e785": {
+      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "identity": {
+        "artist": "Caiden Ward",
+        "artist_ids": [
+          "67733bf6-a06a-49a4-810f-cf584bc3a346"
+        ],
+        "candidate_dates": [
+          "2027-01-23"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Wanna Dance?",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6821491286,
+        "album_url": "https://music.apple.com/fr/album/wanna-dance/6821491286?uo=4&l=en&at=1010lScn",
+        "artist_id": 1587487478,
+        "artist_url": "https://music.apple.com/fr/artist/caiden-ward/1587487478?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ac/6a/52/ac6a5246-5b3d-1054-2d03-082cd4364153/1509137.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "Caiden Ward",
+          "date": "2027-01-23",
+          "title": "Wanna Dance?"
+        },
+        "status": "verified",
+        "storefront": "fr"
       }
     },
     "d3a28af1-1dba-50e6-8ad6-5b8cc4e237ba": {

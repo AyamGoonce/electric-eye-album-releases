@@ -15,9 +15,9 @@ inventory was retained. The starting baseline was 169 genres, 84 artist links,
 Bulk identifier run `49315532667` queried 143 eligible cached Wikidata
 identities in three requests, found 23 Apple IDs and published 21 new artist
 links. A separate bounded French-storefront lookup returned all 21 published
-IDs. Future bulk joins require French storefront verification. Four subsequent
-direct Apple Search runs `49316337516`, `49317178381`, `49318068509` and
-`49320107932` processed 244 candidates at 3.1-second minimum spacing and
+IDs. Future bulk joins require French storefront verification. Five subsequent
+direct Apple Search runs `49316337516`, `49317178381`, `49318068509`,
+`49319285447` and `49320107932` processed 244 candidates at 3.1-second minimum spacing and
 verified 76 exact artist/title/date album matches, retaining existing metadata.
 An initial attempt `49316050625` failed before provider search on a transient
 GitHub private-state HTTP 503; retry succeeded. Direct results are stored as

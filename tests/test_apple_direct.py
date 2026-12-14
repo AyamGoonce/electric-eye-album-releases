@@ -19,6 +19,14 @@ class DirectAppleTests(unittest.TestCase):
         self.assertIn('/artist/id10', verified_artist(self.release,recovered,None))
         self.assertEqual(next_report['requests'],0)
         self.assertIsNone(verified_match(dict(self.release,title='Different'),c,None))
+    def test_existing_artist_provenance_is_not_overwritten(self):
+        mbid=self.release['artist_ids'][0]
+        existing={'artist_id':10,'checked_at':self.now.isoformat(),'method':'two_album_discography'}
+        cache={'schema_version':1,'records':{},'artists':{mbid:existing}}
+        result,report=refresh([self.release],cache,now=self.now,fetch=lambda _: {'results':[self.album]})
+        self.assertEqual(report['verified'],1)
+        self.assertEqual(result['artists'][mbid],existing)
+
     def test_ambiguous_and_conflicting_rejected(self):
         other=dict(self.album,artistId=11,collectionId=21,collectionViewUrl='https://music.apple.com/fr/album/album/21')
         c, report=refresh([self.release],{'schema_version':1,'records':{}},now=self.now,fetch=lambda _: {'results':[self.album,other]})

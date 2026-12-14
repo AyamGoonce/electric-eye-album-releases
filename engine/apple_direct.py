@@ -18,7 +18,7 @@ from engine.metadata_refresh import USER_AGENT, _atomic_json
 from engine.runtime_bundle import validate_apple_cache
 
 
-def refresh(releases, cache, *, budget=20, now=None, fetch=None, pause=sleep):
+def refresh(releases, cache, *, wiki=None, budget=20, now=None, fetch=None, pause=sleep):
     validate_apple_cache(cache)
     if isinstance(budget, bool) or not isinstance(budget, int) or not 1 <= budget <= 50:
         raise ValueError('Invalid request budget')
@@ -75,7 +75,17 @@ def refresh(releases, cache, *, budget=20, now=None, fetch=None, pause=sleep):
             matches = [match_album(r, rows, verified_apple_artist_id=i, storefront=APPLE_STOREFRONT) for i in ids]
             matches = [x for x in matches if x.get('status') == 'verified']
             if len(matches) == 1:
-                match = matches[0]; match.pop('genre_evidence',None)
+                match = matches[0]
+                mbid = r['artist_ids'][0]
+                known = artists.get(mbid, {}).get('artist_id')
+                wd = (wiki or {}).get('artists', {}).get(mbid, {})
+                cross = result.get('wikidata_artists', {}).get(mbid, {})
+                wd_id = cross.get('artist_id') if (wd.get('status') == 'matched' and wd.get('entity') == 'https://www.wikidata.org/entity/' + str(cross.get('entity'))) else None
+                if any(value and value != match['artist_id'] for value in (known, wd_id)):
+                    attempts[r['id']] = {'identity':identity,'checked_at':now.isoformat(),'status':'rejected'}
+                    report['ambiguous_or_rejected'] += 1
+                    continue
+                match.pop('genre_evidence',None)
                 match['album_url'] = affiliate_url(match['album_url'])
                 if match.get('artist_url'): match['artist_url'] = affiliate_url(match['artist_url'])
                 match['direct_album_identity'] = {'artist':r['artist'], 'title':r['title'], 'date':(r.get('verified_date') or r['candidate_dates'][0])}
@@ -101,14 +111,15 @@ def refresh(releases, cache, *, budget=20, now=None, fetch=None, pause=sleep):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--export',required=True);parser.add_argument('--cache',required=True)
-    parser.add_argument('--eligible-preview',required=True);parser.add_argument('--budget',type=int,default=20)
+    parser.add_argument('--eligible-preview',required=True);parser.add_argument('--wikidata-cache');parser.add_argument('--budget',type=int,default=20)
     args=parser.parse_args();root=Path(args.eligible_preview);p=json.loads((root/'current.json').read_bytes())
     if p['asset'] != 'releases-'+p['sha256']+'.json': raise ValueError('Invalid pointer')
     raw=(root/p['asset']).read_bytes()
     if sha256(raw).hexdigest()!=p['sha256']: raise ValueError('Checksum mismatch')
     eligible={r['id'] for r in json.loads(raw)['releases']}
     releases=validate_export(json.loads(Path(args.export).read_bytes()))['releases']
-    updated,report=refresh([r for r in releases if r['id'] in eligible],json.loads(Path(args.cache).read_bytes()),budget=args.budget)
+    wiki=json.loads(Path(args.wikidata_cache).read_bytes()) if args.wikidata_cache else None
+    updated,report=refresh([r for r in releases if r['id'] in eligible],json.loads(Path(args.cache).read_bytes()),wiki=wiki,budget=args.budget)
     _atomic_json(args.cache,updated);print(json.dumps(report,sort_keys=True))
 
 if __name__ == '__main__': main()

@@ -34,6 +34,18 @@ class DirectAppleTests(unittest.TestCase):
         self.assertEqual(c['records'],{})
         self.album['releaseDate']='2027-01-16T00:00:00Z'
         self.assertEqual(refresh([self.release],{'schema_version':1,'records':{}},now=self.now,fetch=lambda _: {'results':[self.album]})[1]['verified'],0)
+    def test_conflicting_verified_artist_identity_blocks_album_match(self):
+        mbid=self.release['artist_ids'][0]
+        cache={'schema_version':1,'records':{},'artists':{mbid:{'artist_id':99,'checked_at':self.now.isoformat()}}}
+        result,report=refresh([self.release],cache,now=self.now,fetch=lambda _: {'results':[self.album]})
+        self.assertEqual(report['verified'],0)
+        self.assertEqual(result['records'],{})
+        cache={'schema_version':1,'records':{},'wikidata_artists':{mbid:{'entity':'Q42','artist_id':99,'checked_at':self.now.isoformat()}}}
+        wiki={'artists':{mbid:{'status':'matched','entity':'https://www.wikidata.org/entity/Q42'}}}
+        result,report=refresh([self.release],cache,wiki=wiki,now=self.now,fetch=lambda _: {'results':[self.album]})
+        self.assertEqual(report['verified'],0)
+        self.assertEqual(result['records'],{})
+
     def test_single_name_and_collaboration_not_searched(self):
         for name in ('Cancer','Artist One & Artist Two'):
             r=dict(self.release,artist=name)

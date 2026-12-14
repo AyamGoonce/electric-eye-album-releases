@@ -34,7 +34,7 @@ jobs:
         run: |
           generation="$(tr -d '\n' < "$RUNNER_TEMP/runtime/CURRENT")"
           checkpoint="$(jq -er .checkpoint_generation "$RUNNER_TEMP/runtime/$generation/manifest.json")"
-          python -m engine.apple_direct --export "$RUNNER_TEMP/runtime/$generation/checkpoint/$checkpoint/export.json" --cache preview/apple-cache.json --eligible-preview preview/public --budget 50
+          python -m engine.apple_direct --export "$RUNNER_TEMP/runtime/$generation/checkpoint/$checkpoint/export.json" --cache preview/apple-cache.json --wikidata-cache preview/wikidata-genre-cache.json --eligible-preview preview/public --budget 50
           python -c 'import json; from engine.runtime_bundle import validate_apple_cache; validate_apple_cache(json.load(open("preview/apple-cache.json")))'
       - name: Project cleared inventory and protect previous publication
         run: python -m preview.build_preview --bundle "$RUNNER_TEMP/runtime" --output preview/public --wikidata-cache preview/wikidata-genre-cache.json --apple-cache preview/apple-cache.json --allow-apple-promotional --core-only

@@ -111,7 +111,9 @@ def refresh(releases, cache, *, max_artists=5, fetch=None, pause=sleep):
         if calls: pause(1.1)
         calls += 1
         return (fetch or network)(url)
+    processed = 0
     for release, row in ordered:
+        processed += 1
         try:
             mbid = release["artist_ids"][0]
             provider = get("https://musicbrainz.org/ws/2/artist/" + mbid + "?inc=artist-rels&fmt=json")
@@ -131,7 +133,9 @@ def refresh(releases, cache, *, max_artists=5, fetch=None, pause=sleep):
         except Exception as exc:
             failures.append({"artist": row["name"], "error": type(exc).__name__})
             attempts[release["artist_ids"][0]] = {"status": "error", "checked_at": now.isoformat()}
-    return result, {"candidates": len(candidates), "processed": len(ordered), "requests": calls, "resolved": resolved, "failures": failures}
+            if getattr(exc, "code", None) in {429, 503}:
+                break
+    return result, {"candidates": len(candidates), "processed": processed, "requests": calls, "resolved": resolved, "failures": failures}
 
 
 def main():

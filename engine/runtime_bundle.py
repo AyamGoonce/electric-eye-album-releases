@@ -33,7 +33,7 @@ def _time(value):
 def validate_apple_cache(value):
     if not isinstance(value, dict) or value.get("schema_version") != 1 or not isinstance(value.get("records"), dict):
         raise ValueError("Invalid Apple cache")
-    for collection in ("records", "artists", "failures", "wikidata_artists", "direct_attempts"):
+    for collection in ("records", "artists", "failures", "wikidata_artists", "direct_attempts", "artist_attempts"):
         entries = value.get(collection, {})
         if not isinstance(entries, dict):
             raise ValueError("Invalid Apple cache collection")
@@ -45,6 +45,8 @@ def validate_apple_cache(value):
                 raise ValueError("Invalid Apple cache result")
             if collection in {"failures", "direct_attempts"} and not isinstance(entry.get("identity"), dict):
                 raise ValueError("Invalid Apple cache identity")
+            if collection == "artist_attempts" and (not isinstance(entry.get("name"), str) or not entry["name"].strip() or entry.get("status") not in {"verified", "not_found", "ambiguous", "insufficient_evidence", "error"}):
+                raise ValueError("Invalid artist attempt")
             if collection == "direct_attempts" and not isinstance(entry.get("status"), str):
                 raise ValueError("Invalid Apple cache status")
             if collection in {"artists", "wikidata_artists"} and (entry.get("artist_id") is not None and (isinstance(entry["artist_id"], bool) or not isinstance(entry["artist_id"], int) or entry["artist_id"] < 1)):

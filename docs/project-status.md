@@ -1,5 +1,40 @@
 # Project status
 
+## Launch sprint and guarded recovery (2026-12-14)
+
+The weekly bulk workflow is active on default branch `main`, cron Monday 02:17
+UTC, but its scheduled-run history remains empty; no cause was established.
+Guarded manual run `49311705413` verified the 20261212-001002 dump, retained
+505 private inventory records and promoted generation `8e4e12c7...`. The
+post-bulk incremental refresh and independent recovery `49312942799` promoted
+`f86fc874...`, retaining 505 inventory records. Preview run `49313139557`
+published 474 current releases in checksum-verified asset
+`83266a521e4b19fdda009881484da793ba36c53c8ddeec1063dc389d1822c969`.
+The only two IDs absent from yesterday's 476 were dated December 13 and have
+expired; 474 surviving IDs, 169 genres, 84 artist links, 13 Electric Eye links,
+39 Apple albums/artworks and two official label links were retained.
+
+The production code now reads the same three enrichment caches as preview.
+Because this materially changed the production inputs, isolated rehearsal
+`49313347659` staged 474 releases and independently verified checksum,
+preview identities, metadata and guarded rollback. Production remains disabled.
+Two existing Electric Eye links gained stronger member evidence in artist run
+`49312066804`; eight provider errors blocked additional corroboration. A
+circuit breaker now stops further attempts on 429/503. Five indexed single-word
+artists still require corroboration.
+
+A code-only backup in the private state repository was independently cloned
+and checksum verified; the independently recovered runtime remains separate.
+It does not include data or old Git history. Historical cleanup targets and
+remaining specific rewrite approvals are recorded in
+`docs/production-contract-and-remediation.md`. Historical exposure does not
+by itself invalidate the independently cleared current projection. Before
+activation, the owner must resolve applicable Apple promotional presentation
+conditions (or omit that optional metadata), configure the separately managed
+frontend and explicitly authorize production. Scheduler reliability and
+historical cleanup continue independently; direct Apple matching and broader
+genre/label enrichment remain future improvements.
+
 ## Enrichment restructuring progress (2026-12-13)
 
 NOT READY FOR LAUNCH. The checksum-verified isolated preview run `49172594268`

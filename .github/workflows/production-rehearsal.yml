@@ -37,20 +37,22 @@ jobs:
           jq -er .generation "$RUNNER_TEMP/manifest.json" > "$RUNNER_TEMP/runtime/CURRENT"
           git fetch origin test-publication:refs/remotes/origin/test-publication
           git show refs/remotes/origin/test-publication:preview/wikidata-genre-cache.json > "$RUNNER_TEMP/wikidata-genre-cache.json"
+          git show refs/remotes/origin/test-publication:preview/apple-cache.json > "$RUNNER_TEMP/apple-cache.json"
+          git show refs/remotes/origin/test-publication:data/electric_eye_cache.json > "$RUNNER_TEMP/electric-eye-cache.json"
       - name: Stage two production generations and exercise guarded rollback
         run: |
           out="$RUNNER_TEMP/production-public"
-          common=(--bundle "$RUNNER_TEMP/runtime" --output "$out" --policy-env EE_STATE_RETENTION_POLICY --wikidata-cache "$RUNNER_TEMP/wikidata-genre-cache.json" --electric-eye-cache data/electric_eye_cache.json --presentation-policy preview/presentation-policy.json)
+          common=(--bundle "$RUNNER_TEMP/runtime" --output "$out" --policy-env EE_STATE_RETENTION_POLICY --wikidata-cache "$RUNNER_TEMP/wikidata-genre-cache.json" --electric-eye-cache "$RUNNER_TEMP/electric-eye-cache.json" --presentation-policy preview/presentation-policy.json)
           python -m preview.production "${common[@]}" --expected-current absent
           first="$(jq -er .asset "$out/current.json")"
-          python -m preview.production "${common[@]}" --apple-cache preview/apple-cache.json --allow-apple-promotional --expected-current "$first"
+          python -m preview.production "${common[@]}" --apple-cache "$RUNNER_TEMP/apple-cache.json" --allow-apple-promotional --expected-current "$first"
           second="$(jq -er .asset "$out/current.json")"
           test "$first" != "$second"
           if python -m preview.production --output "$out" --expected-current "$first" --rollback-asset "$first"; then exit 1; fi
           test "$(jq -er .asset "$out/current.json")" = "$second"
           python -m preview.production --output "$out" --expected-current "$second" --rollback-asset "$first"
           test "$(jq -er .asset "$out/current.json")" = "$first"
-          python -m preview.production "${common[@]}" --apple-cache preview/apple-cache.json --allow-apple-promotional --expected-current "$first"
+          python -m preview.production "${common[@]}" --apple-cache "$RUNNER_TEMP/apple-cache.json" --allow-apple-promotional --expected-current "$first"
           test "$(jq -er .asset "$out/current.json")" = "$second"
       - name: Transfer cleared production projection for independent verification
         uses: actions/upload-artifact@v4

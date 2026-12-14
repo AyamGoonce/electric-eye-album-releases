@@ -29,6 +29,16 @@
       "checked_at": "2026-12-14T15:26:25.742471+00:00",
       "name": "Jude Kerr",
       "status": "error"
+    },
+    "77ab3cbc-fe31-43d5-940d-689686206d8c": {
+      "checked_at": "2026-12-14T15:31:49.881558+00:00",
+      "name": "Завтра не предусмотрено",
+      "status": "not_found"
+    },
+    "e3d820d1-5c44-43df-b6b2-53767ac81ef6": {
+      "checked_at": "2026-12-14T15:31:49.881558+00:00",
+      "name": "Funkool Orchestra",
+      "status": "error"
     }
   },
   "artists": {

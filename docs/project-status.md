@@ -1,5 +1,57 @@
 # Project status
 
+## Bulk metadata recovery (2026-12-14)
+
+The checksum-verified isolated preview run `49320107932` published 474 releases
+in `releases-61261fd490644d5f40824c380f30d5b3a53f84c169137802b5e700d7ed6d1f3b.json`.
+It contains 171 genre classifications (36.1%), 170 artist links (35.9%),
+including 13 Electric Eye and 157 Apple links; 115 Apple album links and 115
+artwork URLs (24.3% each); and two official label links. These correspond to
+168 distinct linked artists out of 464 distinct artists. All Apple links in
+the published asset have a single affiliate token and `l=en`. The 474-release
+inventory was retained. The starting baseline was 169 genres, 84 artist links,
+13 Electric Eye links, and 39 Apple album links/artworks.
+
+Bulk identifier run `49315532667` queried 143 eligible cached Wikidata
+identities in three requests, found 23 Apple IDs and published 21 new artist
+links. A separate bounded French-storefront lookup returned all 21 published
+IDs. Future bulk joins require French storefront verification. Four subsequent
+direct Apple Search runs `49316337516`, `49317178381`, `49318068509` and
+`49320107932` processed 244 candidates at 3.1-second minimum spacing and
+verified 76 exact artist/title/date album matches, retaining existing metadata.
+An initial attempt `49316050625` failed before provider search on a transient
+GitHub private-state HTTP 503; retry succeeded. Direct results are stored as
+minimal identity and promotional metadata, not raw responses. They require a
+single exact French album with matching artist and date; ambiguous candidates,
+conflicting known IDs, and unsafe single-name/collaboration matches are
+rejected. Verified artist IDs are reused for future releases. Separate daily
+bounded artist-identity and direct-album workflows are configured but their
+first scheduled runs have not yet been observed.
+
+Artist-only run `49318959911` stopped at a provider HTTP error after seven
+requests; four artists were attempted and none resolved. It does not
+establish absence. The independent pathway requires two exact historical
+MusicBrainz core/Apple album titles and years and does not require the upcoming
+album to exist. Its later diagnostics identify the failed provider and status.
+The current snapshot has 18 distinct artists present in the Electric Eye index;
+13 are linked. Delain, Gans, Knives, Saxon and Wargasm remain unresolved.
+
+Apple album diagnostics across the 474 releases: 115 verified, 153 not
+attempted, 110 not found, 64 conflicting or unsupported, 15 artist identity
+unresolved and 17 temporary failures. The genre maintenance queue has 184
+resolved and 327 unresolved artist entries across its whole cache, not all
+current releases. Two exact electronic taxonomy additions published two new
+classifications. Missing genre evidence is not fabricated; 303 releases still
+lack genres. A reproducible permitted estimate of MusicBrainz supplementary
+tag yield is unavailable; `docs/genre-licensing-assessment.md` records the
+licensing conditions and the upper bound rather than asserting an estimate.
+The 85% genre and 90% artist-link objectives remain substantially unmet.
+
+Main commits `1354e88` through `4c76350` implement the bulk join, direct
+matching, scheduled maintenance, evidence reuse and identity conflict guards.
+Full local suite: 346 tests. No production activation, Blogger change or
+concert-calendar modification occurred.
+
 ## Launch sprint and guarded recovery (2026-12-14)
 
 The weekly bulk workflow is active on default branch `main`, cron Monday 02:17

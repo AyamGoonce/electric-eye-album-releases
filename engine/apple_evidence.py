@@ -48,6 +48,11 @@ def verified_match(release, apple_cache, wikidata_cache):
     direct = result.get("direct_album_identity") or {}
     dates = {release["verified_date"]} if release.get("verified_date") else set(release.get("candidate_dates") or [])
     direct_proof = bool(direct == {"artist": release.get("artist"), "title": release.get("title"), "date": next(iter(dates)) if len(dates) == 1 else None})
+    if direct_proof and len(ids) == 1:
+        known = (apple_cache or {}).get("artists", {}).get(ids[0], {}).get("artist_id")
+        wiki_artist = wd_apple.get("artist_id") if (wd_entry.get("status") == "matched" and wd_entry.get("entity") == "https://www.wikidata.org/entity/" + str(qid)) else None
+        if any(value and value != result.get("artist_id") for value in (known, wiki_artist)):
+            direct_proof = False
     if not (entry.get("identity") == identity and len(ids) == 1 and
             result.get("status") == "verified" and result.get("storefront") == APPLE_STOREFRONT and
             (artist_proof or group_proof or wiki_proof or direct_proof)):

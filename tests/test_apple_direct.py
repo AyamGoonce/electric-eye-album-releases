@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timezone
 from engine.apple_direct import refresh
-from engine.apple_evidence import verified_match
+from engine.apple_evidence import verified_match, verified_artist
 
 
 class DirectAppleTests(unittest.TestCase):
@@ -13,6 +13,7 @@ class DirectAppleTests(unittest.TestCase):
         c, report=refresh([self.release],{'schema_version':1,'records':{}},now=self.now,fetch=lambda _: {'results':[self.album]})
         self.assertEqual(report['verified'],1)
         self.assertIn('at=1010lScn',verified_match(self.release,c,None)['album_url'])
+        self.assertIn('/artist/id10', verified_artist(dict(self.release,id='another',title='Another Album'),c,None))
         _, next_report=refresh([self.release],c,now=self.now,fetch=lambda _: self.fail('unexpected request'))
         self.assertEqual(next_report['requests'],0)
         self.assertIsNone(verified_match(dict(self.release,title='Different'),c,None))

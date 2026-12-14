@@ -25,6 +25,7 @@ def refresh(releases, cache, *, budget=20, now=None, fetch=None, pause=sleep):
     now = now or datetime.now(timezone.utc)
     result = deepcopy(cache)
     records = result['records']; attempts = result.setdefault('direct_attempts', {})
+    artists = result.setdefault('artists', {})
     def network(url):
         with urlopen(Request(url, headers={'User-Agent': USER_AGENT, 'Accept':'application/json'}), timeout=20) as response:
             raw = response.read(2_000_001)
@@ -67,6 +68,11 @@ def refresh(releases, cache, *, budget=20, now=None, fetch=None, pause=sleep):
                 match['album_url'] = affiliate_url(match['album_url'])
                 if match.get('artist_url'): match['artist_url'] = affiliate_url(match['artist_url'])
                 match['direct_album_identity'] = {'artist':r['artist'], 'title':r['title'], 'date':(r.get('verified_date') or r['candidate_dates'][0])}
+                mbid = r['artist_ids'][0]
+                known = artists.get(mbid, {}).get('artist_id')
+                if known is None or known == match['artist_id']:
+                    artists[mbid] = {'artist_id':match['artist_id'], 'checked_at':now.isoformat(),
+                                     'method':'exact_album_date', 'source_release_id':r['id']}
                 records[r['id']] = {'identity':identity,'checked_at':now.isoformat(),'result':match}
                 attempts[r['id']] = {'identity':identity,'checked_at':now.isoformat(),'status':'verified'}
                 report['verified'] += 1

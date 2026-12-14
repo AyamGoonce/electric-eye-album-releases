@@ -15,7 +15,13 @@ def verified_artist(release, apple_cache, wikidata_cache):
     candidates = set()
     relation = (cache.get("artists") or {}).get(mbid, {})
     relation_id = relation.get("artist_id")
-    if isinstance(relation_id, int) and not isinstance(relation_id, bool) and relation_id > 0:
+    relation_valid = True
+    if relation.get("method") == "two_album_wikidata":
+        entry = (wikidata_cache or {}).get("artists", {}).get(mbid, {})
+        entity = relation.get("identity_entity")
+        matches = sum(other.get("status") == "matched" and other.get("entity") == entity for other in (wikidata_cache or {}).get("artists", {}).values())
+        relation_valid = entry.get("status") == "matched" and entry.get("entity") == entity and matches == 1
+    if relation_valid and isinstance(relation_id, int) and not isinstance(relation_id, bool) and relation_id > 0:
         candidates.add(relation_id)
     cross = (cache.get("wikidata_artists") or {}).get(mbid, {})
     wiki = (wikidata_cache or {}).get("artists", {}).get(mbid, {})

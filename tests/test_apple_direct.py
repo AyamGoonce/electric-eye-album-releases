@@ -19,6 +19,8 @@ class DirectAppleTests(unittest.TestCase):
         self.assertIn('/artist/id10', verified_artist(self.release,recovered,None))
         self.assertEqual(next_report['requests'],0)
         self.assertIsNone(verified_match(dict(self.release,title='Different'),c,None))
+        recovered['artists'][self.release['artist_ids'][0]]['artist_id'] = 999
+        self.assertIsNone(verified_match(self.release,recovered,None))
     def test_existing_artist_provenance_is_not_overwritten(self):
         mbid=self.release['artist_ids'][0]
         existing={'artist_id':10,'checked_at':self.now.isoformat(),'method':'two_album_discography'}

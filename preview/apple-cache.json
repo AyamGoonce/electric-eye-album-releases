@@ -1,4 +1,26 @@
 {
+  "artist_attempts": {
+    "105c643b-0380-4778-9695-841e4f0bb166": {
+      "checked_at": "2026-12-14T15:14:16.212790+00:00",
+      "name": "Hyperspace Odyssey",
+      "status": "insufficient_evidence"
+    },
+    "1a30328b-20b2-48bd-8e56-2884d3b040c0": {
+      "checked_at": "2026-12-14T15:14:16.212790+00:00",
+      "name": "Wayne Stevenson",
+      "status": "not_found"
+    },
+    "21b69dfa-97c0-42d0-baab-41906b578e43": {
+      "checked_at": "2026-12-14T15:14:16.212790+00:00",
+      "name": "James Shinra",
+      "status": "error"
+    },
+    "2658e382-d40a-4580-9b84-27334da4d06c": {
+      "checked_at": "2026-12-14T15:14:16.212790+00:00",
+      "name": "Kristof Bathory",
+      "status": "ambiguous"
+    }
+  },
   "artists": {
     "01ffb2fb-566e-400e-91fb-905b3d86ba4b": {
       "artist_id": null,

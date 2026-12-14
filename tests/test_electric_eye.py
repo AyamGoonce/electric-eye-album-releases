@@ -86,7 +86,7 @@ class ElectricEyeTests(unittest.TestCase):
 
     def test_reviewed_discography_bridges_and_homonym_rejection(self):
         cache=json.loads((Path(__file__).resolve().parents[1]/"data/electric_eye_cache.json").read_text())
-        for name,identifier in (("Delain","3b0e8f01-3fd9-4104-9532-1e4b526ce562"),("Saxon","bbd80354-597e-4d53-94e4-92b3a7cb8f2c")):
+        for name,identifier in (("Delain","3b0e8f01-3fd9-4104-9532-1e4b526ce562"),("Saxon","bbd80354-597e-4d53-94e4-92b3a7cb8f2c"),("GANS","8e5c16ed-5bd1-4614-bede-41f594abf8d8"),("Knives","9419548f-7322-41e1-813e-8ff8114a2eab")):
             record={"identity":{"artist":name,"artist_ids":[identifier]}}
             self.assertTrue(match(record,cache)["artist_url"])
             record["identity"]["artist_ids"]=["12345678-9abc-def0-1234-56789abcdef0"]

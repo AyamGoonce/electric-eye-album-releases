@@ -39,7 +39,7 @@ def refresh(releases, cache, *, budget=20, now=None, fetch=None, pause=sleep):
         ids = release.get('artist_ids') or []
         if direct and direct.get('identity_provenance') == 'Apple Search API exact album/date match' and len(ids) == 1:
             known = artists.get(ids[0], {}).get('artist_id')
-            if known is None or known == direct['artist_id']:
+            if known is None:
                 artists[ids[0]] = {'artist_id':direct['artist_id'], 'checked_at':now.isoformat(),
                                    'method':'exact_album_date', 'source_release_id':release['id']}
     jobs = []
@@ -81,7 +81,7 @@ def refresh(releases, cache, *, budget=20, now=None, fetch=None, pause=sleep):
                 match['direct_album_identity'] = {'artist':r['artist'], 'title':r['title'], 'date':(r.get('verified_date') or r['candidate_dates'][0])}
                 mbid = r['artist_ids'][0]
                 known = artists.get(mbid, {}).get('artist_id')
-                if known is None or known == match['artist_id']:
+                if known is None:
                     artists[mbid] = {'artist_id':match['artist_id'], 'checked_at':now.isoformat(),
                                      'method':'exact_album_date', 'source_release_id':r['id']}
                 records[r['id']] = {'identity':identity,'checked_at':now.isoformat(),'result':match}

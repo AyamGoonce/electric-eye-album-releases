@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "artists": {
+    "d5765860-abca-4246-9e2b-fc2e55aeed81": {
+      "name": "Ayron Jones",
+      "labels": ["alternative rock", "blues", "hard rock"],
+      "source_url": "https://www.electriceyerock.com/2021/11/ayron-jones-new-morning-paris-november.html",
+      "reviewed_at": "2026-12-14",
+      "identity_evidence": "Distinctive Electric Eye artist index entry; exact Apple album/date crosswalk agrees with MusicBrainz artist identifier."
+    }
+  }
+}

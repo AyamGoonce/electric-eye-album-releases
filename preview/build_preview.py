@@ -24,6 +24,7 @@ from engine.release_metadata import validate_label_mappings
 from engine.runtime_bundle import verify as verify_bundle
 from engine.wikidata_evidence import artist_styles
 from engine.electric_eye import match as match_electric_eye, match_distinctive
+from engine.reviewed_artist_genres import styles as owned_artist_styles, validate as validate_owned_genres
 
 
 def _safe_url(value):
@@ -38,7 +39,7 @@ def _safe_url(value):
         return None
 
 
-def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None):
+def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, owned_genres=None):
     """Project only independently cleared metadata; never expose provenance."""
     labels = {}
     # These are the label's own release announcements, not retailer or
@@ -110,7 +111,7 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
                             "genres" in item.get("manual_protected_fields", [])
                             for item in release.get("evidence", []))
     if not manual_genre_lock:
-        for item in artist_styles(ids, wikidata_cache):
+        for item in [*artist_styles(ids, wikidata_cache), *owned_artist_styles(release, owned_genres)]:
             genres.update(STYLE_MAP.get(normalize_genre(item["label"]), set()))
     for item in release.get("genre_classifications", []):
         if (item.get("scope") == "album" and item.get("status") == "confirmed" and
@@ -245,7 +246,9 @@ def validate_presentation_policy(policy):
     return policy
 
 
-def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, separate=(), reviewed_groups=(), *, core_only=False, allow_core_reseed=False, allow_apple_promotional=False):
+def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, separate=(), reviewed_groups=(), *, core_only=False, allow_core_reseed=False, allow_apple_promotional=False, owned_genres=None):
+    if owned_genres is not None:
+        validate_owned_genres(owned_genres)
     if allow_core_reseed and not core_only:
         raise ValueError("Core reseed requires core-only validation")
     if core_only and apple_cache is not None:
@@ -316,7 +319,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
         if date < today or not r["artist"].strip() or not r["title"].strip():
             continue
         rows.append({"id": r["id"], "artist": r["artist"], "title": r["title"],
-                     "date": date, **public_metadata(r, apple_cache, wikidata_cache, label_mappings, electric_eye_cache),
+                     "date": date, **public_metadata(r, apple_cache, wikidata_cache, label_mappings, electric_eye_cache, owned_genres),
                      "source": "", "source_url": "",
                      "date_verified": bool(official and not protected_manual)})
     rows.sort(key=lambda r: (r["date"], r["artist"].casefold(), r["title"].casefold(), r["id"]))
@@ -395,6 +398,7 @@ if __name__ == "__main__":
     parser.add_argument("--label-mappings", default="data/label_mappings.json")
     parser.add_argument("--electric-eye-cache", default="data/electric_eye_cache.json")
     parser.add_argument("--presentation-policy", default="preview/presentation-policy.json")
+    parser.add_argument("--owned-genres", default="data/owned_artist_genres.json")
     parser.add_argument("--core-only", action="store_true", help="reject non-core/non-editorial observations and uncleared external caches")
     parser.add_argument("--allow-core-reseed", action="store_true", help="explicitly permit a reviewed core-only transition from a previous preview")
     parser.add_argument("--allow-apple-promotional", action="store_true", help="project only identity-verified Apple promotional links and artwork")
@@ -407,4 +411,5 @@ if __name__ == "__main__":
     eye = json.loads(Path(args.electric_eye_cache).read_text())
     policy = json.loads(Path(args.presentation_policy).read_text())
     validate_presentation_policy(policy)
-    build(args.bundle, args.output, cache, genre_cache, mappings, eye, set(policy["separate"]), policy.get("groups", []), core_only=args.core_only, allow_core_reseed=args.allow_core_reseed, allow_apple_promotional=args.allow_apple_promotional)
+    owned = validate_owned_genres(json.loads(Path(args.owned_genres).read_text()))
+    build(args.bundle, args.output, cache, genre_cache, mappings, eye, set(policy["separate"]), policy.get("groups", []), core_only=args.core_only, allow_core_reseed=args.allow_core_reseed, allow_apple_promotional=args.allow_apple_promotional, owned_genres=owned)

@@ -45,9 +45,12 @@ def verified_match(release, apple_cache, wikidata_cache):
                       wd_entry.get("entity") == "https://www.wikidata.org/entity/" + qid and
                       wd_apple.get("artist_id") == result.get("artist_id") and
                       result.get("wikidata_identity_provenance") == "https://www.wikidata.org/wiki/" + qid)
+    direct = result.get("direct_album_identity") or {}
+    dates = {release["verified_date"]} if release.get("verified_date") else set(release.get("candidate_dates") or [])
+    direct_proof = bool(direct == {"artist": release.get("artist"), "title": release.get("title"), "date": next(iter(dates)) if len(dates) == 1 else None})
     if not (entry.get("identity") == identity and len(ids) == 1 and
             result.get("status") == "verified" and result.get("storefront") == APPLE_STOREFRONT and
-            (artist_proof or group_proof or wiki_proof)):
+            (artist_proof or group_proof or wiki_proof or direct_proof)):
         return None
     album_id, artist_id = result.get("album_id"), result.get("artist_id")
     if not (isinstance(album_id, int) and not isinstance(album_id, bool) and album_id > 0 and
@@ -62,7 +65,7 @@ def verified_match(release, apple_cache, wikidata_cache):
     if not (artwork and result.get("artwork_usage") == "apple_promotional_badge_required" and result.get("artwork_provenance") == "Apple Search API"):
         artwork = None
     proof = (result.get("artist_identity_provenance") if artist_proof else
-             result.get("release_identity_provenance") if group_proof else result["wikidata_identity_provenance"])
+             result.get("release_identity_provenance") if group_proof else result.get("wikidata_identity_provenance", "Apple Search API exact album/date match"))
     return {"identity": identity, "release_group_id": group_id, "album_id": album_id,
             "artist_id": artist_id, "album_url": affiliate_url(result["album_url"]),
             "artist_url": affiliate_url(artist_url) if artist_url else None,

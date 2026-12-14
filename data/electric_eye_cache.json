@@ -18297,8 +18297,19 @@
       ],
       "evidence": [],
       "has_direct_articles": true,
+      "identity_bridge": {
+        "checked_at": "2026-12-14T15:33:39.446093+00:00",
+        "members": [
+          "Milkie Way",
+          "Sam Matlock"
+        ],
+        "method": "reviewed_wikidata_members",
+        "musicbrainz_id": "7a3fc4e1-bec5-49f4-888a-0c32fee5071f",
+        "provider": "https://www.wikidata.org/wiki/Q108696271",
+        "source": "https://www.electriceyerock.com/2026/06/wargasm-nouveau-casino-paris-june-7th.html"
+      },
       "members": [],
-      "musicbrainz_id": null,
+      "musicbrainz_id": "7a3fc4e1-bec5-49f4-888a-0c32fee5071f",
       "name": "Wargasm",
       "review": null,
       "slug": "wargasm"

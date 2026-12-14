@@ -20,3 +20,14 @@ class ReviewedArtistGenreTests(unittest.TestCase):
         with self.assertRaises(ValueError):validate(self.value)
         item['source_url']='https://www.electriceyerock.com/2021/11/example.html';item['labels']=['unknown fabricated style']
         with self.assertRaises(ValueError):validate(self.value)
+    def test_reviewed_member_corroboration_retains_index_precedence(self):
+        import json
+        from pathlib import Path
+        root=Path(__file__).resolve().parents[1]
+        eye=json.loads((root/'data/electric_eye_cache.json').read_text())
+        reviewed=validate(json.loads((root/'data/owned_artist_genres.json').read_text()))
+        release={'artist':'WARGASM','artist_ids':['7a3fc4e1-bec5-49f4-888a-0c32fee5071f']}
+        result=public_metadata(release,electric_eye_cache=eye,owned_genres=reviewed)
+        self.assertIn('archive.electriceyerock.com/artist/',result['artist_url'])
+        self.assertTrue({'metal','punk','hip_hop'} <= set(result['genres']))
+        self.assertEqual(public_metadata(dict(release,artist_ids=['12345678-9abc-def0-1234-56789abcdef0']),electric_eye_cache=eye,owned_genres=reviewed)['genres'],[])

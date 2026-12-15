@@ -13,6 +13,12 @@ from engine.metadata_refresh import USER_AGENT
 from engine.runtime_bundle import validate_apple_cache
 
 
+def eligible_name(name):
+    words=re.findall(r'[^\W_]+',normalize(name),re.UNICODE)
+    return (len(words)>=2 and sum(len(w)>=3 for w in words)>=2 and
+            not re.search(r'[&/+]|\b(?:feat|featuring|with|tribute)\b',name,re.I))
+
+
 def refresh(releases, cache, *, discographies=None, budget=30, now=None, fetch=None, pause=sleep):
     validate_apple_cache(cache)
     if isinstance(budget, bool) or not isinstance(budget, int) or not 1 <= budget <= 90:
@@ -21,8 +27,8 @@ def refresh(releases, cache, *, discographies=None, budget=30, now=None, fetch=N
     out = deepcopy(cache); artists=out.setdefault('artists',{}); attempts=out.setdefault('artist_attempts',{})
     jobs={}
     for r in releases:
-        ids=r.get('artist_ids') or [];name=r.get('artist') or '';words=re.findall(r'[^\W_]+',normalize(name),re.UNICODE)
-        if len(ids)!=1 or len(words)<2 or sum(len(w)>=3 for w in words)<2 or re.search(r'[&/+]|\b(?:feat|featuring|with|tribute)\b',name,re.I): continue
+        ids=r.get('artist_ids') or [];name=r.get('artist') or ''
+        if len(ids)!=1 or not eligible_name(name): continue
         mbid=ids[0]
         if discographies is not None and (mbid not in discographies or len(discographies[mbid].get('albums',[]))<2):continue
         if artists.get(mbid,{}).get('artist_id'): continue
@@ -107,7 +113,28 @@ def main():
     discs=None;source_report=None
     if args.wikidata_discography:
         from engine.wikidata_discography import collect
+        now=datetime.now(timezone.utc);negative=cache.setdefault('wikidata_discography_attempts',{})
+        pending=[]
+        for row in rows:
+            ids=row.get('artist_ids') or []
+            if len(ids)!=1 or not eligible_name(row.get('artist') or ''):continue
+            mbid=ids[0]; old=negative.get(mbid,{}); artist_attempt=cache.get('artist_attempts',{}).get(mbid,{})
+            try:
+                age=now-datetime.fromisoformat(old['checked_at'])
+                if old.get('entity')==wiki.get('artists',{}).get(mbid,{}).get('entity') and timedelta(0)<=age<timedelta(days=30):continue
+            except (ValueError,TypeError,KeyError):pass
+            try:
+                age=now-datetime.fromisoformat(artist_attempt['checked_at'])
+                delay=timedelta(hours=1) if artist_attempt.get('status')=='error' else timedelta(days=14)
+                reconsider=artist_attempt.get('status')=='insufficient_evidence' and artist_attempt.get('source')!='wikidata'
+                if artist_attempt.get('name')==row['artist'] and timedelta(0)<=age<delay and not reconsider:continue
+            except (ValueError,TypeError,KeyError):pass
+            pending.append(row)
+        rows=pending
         discs,source_report=collect(rows,wiki)
+        for mbid in source_report.pop('checked_ids'):
+            if mbid not in discs:
+                negative[mbid]={'entity':wiki['artists'][mbid]['entity'],'checked_at':now.isoformat(),'status':'no_two_albums'}
     result,report=refresh(rows,cache,discographies=discs,budget=args.budget)
     if source_report is not None:report['wikidata_discography']=source_report
     _atomic_json(args.cache,result);print(json.dumps(report,sort_keys=True))

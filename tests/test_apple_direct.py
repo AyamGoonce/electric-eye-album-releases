@@ -34,6 +34,7 @@ class DirectAppleTests(unittest.TestCase):
         c, report=refresh([self.release],{'schema_version':1,'records':{}},now=self.now,fetch=lambda _: {'results':[self.album,other]})
         self.assertEqual(report['verified'],0)
         self.assertEqual(c['records'],{})
+        self.assertEqual(c['direct_attempts']['one']['status'],'ambiguous')
         self.album['releaseDate']='2027-01-16T00:00:00Z'
         self.assertEqual(refresh([self.release],{'schema_version':1,'records':{}},now=self.now,fetch=lambda _: {'results':[self.album]})[1]['verified'],0)
     def test_conflicting_verified_artist_identity_blocks_album_match(self):

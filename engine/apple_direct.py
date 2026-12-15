@@ -72,8 +72,8 @@ def refresh(releases, cache, *, wiki=None, budget=20, now=None, fetch=None, paus
             rows = payload['results']
             if not isinstance(rows,list): raise ValueError('Invalid response')
             ids = {x.get('artistId') for x in rows if isinstance(x,dict) and normalize(x.get('artistName') or '') == normalize(r['artist']) and isinstance(x.get('artistId'),int) and not isinstance(x['artistId'],bool) and x['artistId']>0}
-            matches = [match_album(r, rows, verified_apple_artist_id=i, storefront=APPLE_STOREFRONT) for i in ids]
-            matches = [x for x in matches if x.get('status') == 'verified']
+            evaluations = [match_album(r, rows, verified_apple_artist_id=i, storefront=APPLE_STOREFRONT) for i in ids]
+            matches = [x for x in evaluations if x.get('status') == 'verified']
             if len(matches) == 1:
                 match = matches[0]
                 mbid = r['artist_ids'][0]
@@ -98,12 +98,14 @@ def refresh(releases, cache, *, wiki=None, budget=20, now=None, fetch=None, paus
                 attempts[r['id']] = {'identity':identity,'checked_at':now.isoformat(),'status':'verified'}
                 report['verified'] += 1
             else:
-                status = 'absent' if not rows else 'rejected'
+                status = 'absent' if not rows else 'ambiguous' if len(matches) > 1 or any(x.get('status') == 'ambiguous' for x in evaluations) else 'rejected'
                 attempts[r['id']] = {'identity':identity,'checked_at':now.isoformat(),'status':status}
                 report['absent' if not rows else 'ambiguous_or_rejected'] += 1
         except Exception as exc:
-            attempts[r['id']] = {'identity':identity,'checked_at':now.isoformat(),'status':'error'}
+            attempts[r['id']] = {'identity':identity,'checked_at':now.isoformat(),'status':'error', 'provider':'itunes.apple.com', 'http_status':getattr(exc, 'code', None)}
             report['failure'] = type(exc).__name__
+            report['failed_provider'] = 'itunes.apple.com'
+            report['http_status'] = getattr(exc, 'code', None)
             if getattr(exc,'code',None) in {429,503} or isinstance(exc,OSError): break
     return result, report
 

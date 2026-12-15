@@ -31,6 +31,15 @@ class DiscographyTests(unittest.TestCase):
         self.assertEqual(result,{})
         self.assertEqual(report['checked_ids'],[])
 
+    def test_persistent_negative_entry_is_strictly_validated(self):
+        from engine.runtime_bundle import validate_apple_cache
+        mb='12345678-9abc-def0-1234-56789abcdef0'
+        entry={'entity':'https://www.wikidata.org/entity/Q42','checked_at':'2026-12-15T00:00:00+00:00','status':'no_two_albums'}
+        cache={'schema_version':1,'records':{},'wikidata_discography_attempts':{mb:entry}}
+        validate_apple_cache(cache)
+        entry['entity']='https://example.test/Q42'
+        with self.assertRaises(ValueError):validate_apple_cache(cache)
+
     def test_duplicate_entity_is_ambiguous(self):
         wiki={'artists':{'one':{'status':'matched','entity':'https://www.wikidata.org/entity/Q42'},'two':{'status':'matched','entity':'https://www.wikidata.org/entity/Q42'}}}
         result,report=collect([{'artist_ids':['one']}],wiki,fetch=lambda _:self.fail('collision queried'))

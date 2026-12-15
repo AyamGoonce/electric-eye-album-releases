@@ -20,7 +20,7 @@ def collect(releases, wiki, *, budget=4, fetch=None, pause=sleep):
         item=artists.get(ids[0],{});entity=item.get('entity') or ''
         if item.get('status')=='matched' and entities[entity]==1 and re.fullmatch(r'https://www\.wikidata\.org/entity/Q[1-9][0-9]*',entity):
             candidates[ids[0]]=entity
-    pairs=sorted(candidates.items());output={};report={'eligible_artists':len(pairs),'requests':0,'artists_with_two_albums':0,'failure':None}
+    pairs=sorted(candidates.items());output={};report={'eligible_artists':len(pairs),'requests':0,'artists_with_two_albums':0,'failure':None,'checked_ids':[]}
     def network(url):
         with urlopen(Request(url,headers={'User-Agent':USER_AGENT,'Accept':'application/sparql-results+json'}),timeout=40) as response:
             raw=response.read(2_000_001)
@@ -43,6 +43,7 @@ def collect(releases, wiki, *, budget=4, fetch=None, pause=sleep):
                 album=(row.get('album') or {}).get('value','');label=(row.get('albumLabel') or {}).get('value','');stamp=(row.get('date') or {}).get('value','')
                 if artist not in entities_to_ids or not re.fullmatch(r'https?://www\.wikidata\.org/entity/Q[1-9][0-9]*',album):raise ValueError('Invalid album identity')
                 if isinstance(label,str) and label.strip() and not re.fullmatch(r'Q\d+',label) and re.match(r'^\d{4}-',stamp):groups[entities_to_ids[artist]].add((label.strip(),stamp[:4]))
+            if len(rows) < 500: report['checked_ids'].extend(mbid for mbid,_ in batch)
             for mbid,entity in batch:
                 albums=groups[mbid]
                 if len(albums)>=2:output[mbid]={'entity':entity,'albums':sorted(albums)}

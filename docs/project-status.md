@@ -1,5 +1,46 @@
 # Project status
 
+## Independent artist resolution and genre evidence audit (2026-12-15)
+
+The latest verified isolated preview asset is
+`releases-3be0b493831041a689cdb1edd79a7f0c94bb2375200ef65f33f5f73efa429622.json`:
+474 releases, 175 genre classifications (36.9%), 180 artist links (38.0%;
+178 distinct artists), 18 Electric Eye links, 115 Apple album links/artwork
+URLs, and two official label links. The prior baseline was 174 genres, 173
+artist links/171 distinct, and the same album/artwork coverage. Apple links
+retain French storefront URLs, a single affiliate token and `l=en`.
+
+The previously interrupted run `49328845986` used existing identity-bound
+Wikidata discographies instead of the unavailable MusicBrainz API: 20 artists
+had two albums across 88 queried identities, 13 were searched and four
+verified. Follow-up run `49487290153` used two bounded Wikidata queries and
+six Apple requests, verifying three more artists without MusicBrainz. Negative
+Wikidata discography results now have validated 30-day retry state; truncated
+responses never establish a negative. Artist identity conflicts, album/title
+corroboration and Electric Eye precedence remain guarded. Album retry run
+`49487767336` searched the eight due candidates, found none and retained all
+published metadata. Genre schema validation run `49488051555` passed.
+
+The owner-controlled archive feed audit examined 1,615 returned titles out of
+its reported 1,663 posts; feed pagination returned fewer items than requested
+on some pages, so it is not a complete archive audit. It identified one
+additional identity-corroborated genre: Lowland Brothers, from an owner-authored
+article and independently checked album/artist evidence. Loose title matches
+such as Delivery and Stone were rejected. Reviewed artist evidence now records
+source, scope, classification and confidence; editorial locks still take
+precedence. The temporary private diagnostic copies were removed after use.
+
+The direct MusicBrainz artist API returned HTTP 503 on hosted and local
+batches. A CC0 Discogs-derived third-party dataset benchmark returned four
+exact-name candidates among unclassified artists, but no sufficient stable
+identity proof; no matches were published. The official Discogs dump landing
+page returned HTTP 403, and a documented independent CC0 API timed out; no
+access restriction was bypassed. The MusicBrainz supplementary provider
+remains disabled and disconnected until an explicit, applicable license is
+received. The 85% genre target remains unmet: 299 releases have no public
+genre; 294 releases have no artist link. Source permissions, provider
+availability and lack of identity-safe evidence remain material limitations.
+
 ## Identity and owned-genre continuation (2026-12-14)
 
 Isolated preview run `49324061166` published 474 releases in verified asset

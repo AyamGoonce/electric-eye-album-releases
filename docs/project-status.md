@@ -1,5 +1,20 @@
 # Project status
 
+## Automatic enrichment check (2026-12-15)
+
+The scheduled bulk, incremental and preview chain succeeded on December 14
+(runs `49350488450`, `49390979819`, `49400306496`). The three enrichment
+workflows are active at 03:23, 03:31 and 03:39 UTC daily, share the preview
+publication lock and commit validated cache and preview changes together.
+Their first scheduled executions have not yet appeared in GitHub history.
+Manual validations `49490697745`, `49490807172` and `49490305372` succeeded;
+no work was due and the preview remained at 474 releases, 175 genres,
+180 artist links and 115 Apple albums/artworks. Production remains disabled.
+The artist route uses identity-bound Wikidata discographies without requiring
+MusicBrainz; the production workflow reads the current preview caches.
+Diagnostics now distinguish artist search outcomes and new ambiguous album
+matches; older rejected entries cannot be retroactively disambiguated.
+
 ## Independent artist resolution and genre evidence audit (2026-12-15)
 
 The latest verified isolated preview asset is

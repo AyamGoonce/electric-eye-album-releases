@@ -49,6 +49,21 @@ class DirectAppleTests(unittest.TestCase):
         self.assertEqual(report['verified'],0)
         self.assertEqual(result['records'],{})
 
+    def test_provider_outage_is_distinct_and_backs_off(self):
+        from datetime import timedelta
+        from urllib.error import HTTPError
+        other=dict(self.release,id='two',artist='Another Artist',artist_ids=['01234567-89ab-cdef-0123-456789abcdef'])
+        def unavailable(url):raise HTTPError(url,503,'unavailable',{},None)
+        cache, report=refresh([self.release,other],{'schema_version':1,'records':{}},now=self.now,fetch=unavailable,pause=lambda _:None)
+        self.assertEqual(report['requests'],1)
+        self.assertEqual(report['http_status'],503)
+        failure=next(iter(cache['direct_attempts'].values()))
+        self.assertEqual(failure['provider'],'itunes.apple.com')
+        self.assertEqual(failure['http_status'],503)
+        attempted=next(r for r in (self.release,other) if r['artist']==failure['identity']['artist'])
+        _, retry=refresh([attempted],cache,now=self.now+timedelta(minutes=30),fetch=lambda _:self.fail('retried before backoff'))
+        self.assertEqual(retry['requests'],0)
+
     def test_single_name_and_collaboration_not_searched(self):
         for name in ('Cancer','Artist One & Artist Two'):
             r=dict(self.release,artist=name)

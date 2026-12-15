@@ -38,6 +38,11 @@ jobs:
           python -c 'import json; from engine.runtime_bundle import validate_apple_cache; validate_apple_cache(json.load(open("preview/apple-cache.json")))'
       - name: Project cleared inventory and protect previous publication
         run: python -m preview.build_preview --bundle "$RUNNER_TEMP/runtime" --output preview/public --wikidata-cache preview/wikidata-genre-cache.json --apple-cache preview/apple-cache.json --allow-apple-promotional --core-only
+      - name: Report artist and album matching outcomes
+        run: |
+          generation="$(tr -d '\n' < "$RUNNER_TEMP/runtime/CURRENT")"
+          checkpoint="$(jq -er .checkpoint_generation "$RUNNER_TEMP/runtime/$generation/manifest.json")"
+          python -m engine.enrichment_diagnostics --preview preview/public --eye data/electric_eye_cache.json --apple preview/apple-cache.json --wiki preview/wikidata-genre-cache.json --export "$RUNNER_TEMP/runtime/$generation/checkpoint/$checkpoint/export.json"
       - name: Publish isolated preview and sanitized cache
         run: |
           git add preview/public preview/apple-cache.json

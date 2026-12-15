@@ -117,6 +117,24 @@
       "checked_at": "2026-12-14T15:31:49.881558+00:00",
       "name": "Funkool Orchestra",
       "status": "error"
+    },
+    "eea85c38-427d-438a-8c59-6036e1c05d0e": {
+      "checked_at": "2026-12-15T07:22:00.176634+00:00",
+      "name": "Aidan Baker",
+      "source": "wikidata",
+      "status": "verified"
+    },
+    "fcb6b8af-028a-415c-a4d6-01ddb47dbaff": {
+      "checked_at": "2026-12-15T07:22:00.176634+00:00",
+      "name": "Dutch Uncles",
+      "source": "wikidata",
+      "status": "verified"
+    },
+    "ff084186-8c03-4a84-bdea-039a79b1b2fe": {
+      "checked_at": "2026-12-15T07:22:00.176634+00:00",
+      "name": "Sami Yusuf",
+      "source": "wikidata",
+      "status": "verified"
     }
   },
   "artists": {
@@ -806,6 +824,12 @@
       "method": "exact_album_date",
       "source_release_id": "907ac045-06b3-56ec-848a-6b96b458a0d6"
     },
+    "eea85c38-427d-438a-8c59-6036e1c05d0e": {
+      "artist_id": 128281686,
+      "checked_at": "2026-12-15T07:22:00.176634+00:00",
+      "identity_entity": "https://www.wikidata.org/entity/Q403873",
+      "method": "two_album_wikidata"
+    },
     "efae29b4-8d16-4ff7-98ba-ccd9ab6ef98f": {
       "artist_id": 1271278287,
       "checked_at": "2026-12-14T15:15:45.676858+00:00",
@@ -842,6 +866,12 @@
       "method": "exact_album_date",
       "source_release_id": "ed732d35-aa11-55f8-9c7f-96b22a8737f2"
     },
+    "fcb6b8af-028a-415c-a4d6-01ddb47dbaff": {
+      "artist_id": 289974870,
+      "checked_at": "2026-12-15T07:22:00.176634+00:00",
+      "identity_entity": "https://www.wikidata.org/entity/Q5317407",
+      "method": "two_album_wikidata"
+    },
     "fd049277-b590-4678-81ef-bf2aced1482b": {
       "artist_id": null,
       "checked_at": "2026-12-06T11:36:25.178356+00:00"
@@ -851,6 +881,12 @@
       "checked_at": "2026-12-14T15:19:40.386022+00:00",
       "method": "exact_album_date",
       "source_release_id": "a61ab2e4-f79a-5a0d-97ec-9718e1fecef1"
+    },
+    "ff084186-8c03-4a84-bdea-039a79b1b2fe": {
+      "artist_id": 74457348,
+      "checked_at": "2026-12-15T07:22:00.176634+00:00",
+      "identity_entity": "https://www.wikidata.org/entity/Q558226",
+      "method": "two_album_wikidata"
     }
   },
   "direct_attempts": {
@@ -12954,6 +12990,118 @@
       "artist_id": null,
       "checked_at": "2026-12-14T14:58:30.651892+00:00",
       "entity": "Q142104078"
+    }
+  },
+  "wikidata_discography_attempts": {
+    "0399582e-6437-4f23-a684-5707d92b32d9": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q66793591",
+      "status": "no_two_albums"
+    },
+    "0fbad259-8ff2-41d7-b139-ed3ecef46dc5": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q21013339",
+      "status": "no_two_albums"
+    },
+    "258bc482-9d02-4baa-885f-2968405d931e": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q142179748",
+      "status": "no_two_albums"
+    },
+    "32fccc0d-2e88-47da-b9be-d9584cd23333": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q41446287",
+      "status": "no_two_albums"
+    },
+    "3944b36f-0ec2-4972-bab4-c45477b7b8f1": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q66828953",
+      "status": "no_two_albums"
+    },
+    "39540957-25e5-42b7-b183-48c1a269908f": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q26856928",
+      "status": "no_two_albums"
+    },
+    "3cdc4cd7-daf8-4d4a-a6c4-460bc4b3e925": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q7750806",
+      "status": "no_two_albums"
+    },
+    "4ef7f186-67b1-4c7f-b517-a2cb8b07f0a2": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q115517413",
+      "status": "no_two_albums"
+    },
+    "5209d9e0-7368-4939-aaca-ddff451c5860": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q135209376",
+      "status": "no_two_albums"
+    },
+    "6e802495-4381-4e6a-bdb0-cfe9ccb80873": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q29654664",
+      "status": "no_two_albums"
+    },
+    "7436b312-01d5-43e8-9bca-c2d1bbdf6be0": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q126720598",
+      "status": "no_two_albums"
+    },
+    "7a1d28be-3e8c-4abd-a53d-deffb81750d9": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q6390261",
+      "status": "no_two_albums"
+    },
+    "849a5e80-67d6-46b0-b986-657b13faaa10": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q3481675",
+      "status": "no_two_albums"
+    },
+    "98a986b6-0aa4-49d8-9f24-77893afef2ae": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q124301327",
+      "status": "no_two_albums"
+    },
+    "bbdc77fc-1ef2-4a91-b829-0f7047c62104": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q116312065",
+      "status": "no_two_albums"
+    },
+    "ce20d815-0708-484f-a12a-5e0bf02f8bed": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q142391864",
+      "status": "no_two_albums"
+    },
+    "d10d6441-dcc1-4202-93bf-0c0acf72913a": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q113714552",
+      "status": "no_two_albums"
+    },
+    "da9e976f-6808-4f1b-950b-e4ffbf933ada": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q6147028",
+      "status": "no_two_albums"
+    },
+    "dbfff37c-146d-4415-b765-9a76d48c749c": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q25095016",
+      "status": "no_two_albums"
+    },
+    "e9176878-2030-40f2-a854-7382ef6f191d": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q5105802",
+      "status": "no_two_albums"
+    },
+    "ecaa324b-792a-4c9a-8b5e-1d4cf76bc45e": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q119724567",
+      "status": "no_two_albums"
+    },
+    "ff4d8f86-9910-44b9-af31-dca51a6638a1": {
+      "checked_at": "2026-12-15T07:21:57.580806+00:00",
+      "entity": "https://www.wikidata.org/entity/Q60463503",
+      "status": "no_two_albums"
     }
   }
 }

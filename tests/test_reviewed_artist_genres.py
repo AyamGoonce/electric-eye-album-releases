@@ -5,7 +5,7 @@ from preview.build_preview import public_metadata
 class ReviewedArtistGenreTests(unittest.TestCase):
     def setUp(self):
         self.identifier='d5765860-abca-4246-9e2b-fc2e55aeed81'
-        self.value={'schema_version':1,'artists':{self.identifier:{'name':'Ayron Jones','labels':['alternative rock','blues'],'source_url':'https://www.electriceyerock.com/2021/11/example.html','reviewed_at':'2026-12-14','identity_evidence':'Reviewed artist identity'}}}
+        self.value={'schema_version':1,'artists':{self.identifier:{'name':'Ayron Jones','labels':['alternative rock','blues'],'source_url':'https://www.electriceyerock.com/2021/11/example.html','reviewed_at':'2026-12-14','identity_evidence':'Reviewed artist identity','scope':'artist','confidence':'strongly_supported'}}}
         self.release={'artist':'Ayron Jones','artist_ids':[self.identifier]}
     def test_exact_identity_and_provenance(self):
         validate(self.value)

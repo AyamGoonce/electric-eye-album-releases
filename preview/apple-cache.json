@@ -146,6 +146,12 @@
       "artist_id": null,
       "checked_at": "2026-12-13T22:25:50.018044+00:00"
     },
+    "042f03ce-bf49-4626-ab2f-ba8ae81faec3": {
+      "artist_id": 1682180345,
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
+      "method": "exact_album_date",
+      "source_release_id": "e3130326-9bcd-507b-b216-2afc3edb3ed0"
+    },
     "06479724-ee7d-471e-a3d4-4554330a0293": {
       "artist_id": 1166657901,
       "checked_at": "2026-12-14T15:15:45.676858+00:00",
@@ -943,7 +949,7 @@
       "status": "absent"
     },
     "029f329d-5397-5dfe-8a14-ebe3b05e7198": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Toria Wooff",
         "artist_ids": [
@@ -960,7 +966,7 @@
       "status": "rejected"
     },
     "03a4890f-98e9-528f-95bc-0792494469c0": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Ancestral Maloence",
         "artist_ids": [
@@ -994,7 +1000,7 @@
       "status": "rejected"
     },
     "060af248-69b9-5832-9945-c33d4576ebf0": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Los Cruzados",
         "artist_ids": [
@@ -1148,7 +1154,7 @@
       "status": "rejected"
     },
     "0b6366ab-a275-5361-9212-5b8d6f78c33f": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Seeker James",
         "artist_ids": [
@@ -1182,7 +1188,7 @@
       "status": "rejected"
     },
     "0c6837f5-9f8b-5344-8b06-1b8296ca0f8b": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Foam Giant",
         "artist_ids": [
@@ -1250,7 +1256,7 @@
       "status": "verified"
     },
     "0e308804-8e29-5610-9bd2-d84ba4e65079": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Raven Hale",
         "artist_ids": [
@@ -1516,7 +1522,7 @@
       "status": "absent"
     },
     "1b26fdf1-0a76-56aa-946a-572e8887b93c": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "This Frontier Needs Heroes",
         "artist_ids": [
@@ -1533,7 +1539,7 @@
       "status": "rejected"
     },
     "1b4b9640-66b3-5507-9440-5c6a20d45e78": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Cigarette Stereo",
         "artist_ids": [
@@ -1550,7 +1556,7 @@
       "status": "absent"
     },
     "1ebe8235-b230-5ccb-93dd-7ad9f6605fd6": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Matt Holubowski",
         "artist_ids": [
@@ -1567,7 +1573,7 @@
       "status": "rejected"
     },
     "1eecd64a-0209-54d6-bff7-7c409293cae7": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Blue Bendy",
         "artist_ids": [
@@ -1740,7 +1746,7 @@
       "status": "rejected"
     },
     "241b6222-a126-5bc3-93b7-1828a4b798e9": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Collective Fear",
         "artist_ids": [
@@ -1913,7 +1919,7 @@
       "status": "verified"
     },
     "2b22dd96-df03-51d4-a228-7537981be0f1": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Erick the Architect",
         "artist_ids": [
@@ -1930,7 +1936,7 @@
       "status": "absent"
     },
     "2bc84efa-4a52-5d9d-a831-e31b3b08e3db": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Sons of Arrakis",
         "artist_ids": [
@@ -1998,7 +2004,7 @@
       "status": "absent"
     },
     "2e218280-d54d-5848-8bdd-5d398ee558c7": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Sinj Clarke",
         "artist_ids": [
@@ -2066,7 +2072,7 @@
       "status": "absent"
     },
     "310f6d3f-4971-5722-b6bc-e0547466f418": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Tashaki Miyaki",
         "artist_ids": [
@@ -2083,7 +2089,7 @@
       "status": "absent"
     },
     "31d88a52-f99b-5e60-8358-f5ad7893fc97": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Painted Vein",
         "artist_ids": [
@@ -2385,7 +2391,7 @@
       "status": "verified"
     },
     "3e1a1975-50cd-5e3b-9efe-b7aa036d9b8f": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Little Grandad",
         "artist_ids": [
@@ -2575,7 +2581,7 @@
       "status": "verified"
     },
     "491e7493-5843-584d-911d-b93d10a87b6f": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Sam Nera",
         "artist_ids": [
@@ -2609,7 +2615,7 @@
       "status": "rejected"
     },
     "49d42054-6ac0-5a9a-92cf-9c32930aafc9": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "or best offer",
         "artist_ids": [
@@ -2626,7 +2632,7 @@
       "status": "absent"
     },
     "4a067505-6f3c-505f-a30a-1624809cb570": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Kenneth James Gibson",
         "artist_ids": [
@@ -2711,7 +2717,7 @@
       "status": "verified"
     },
     "50b9cebd-42e5-5a73-b69d-e97b8206cd0c": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Magnetik Slaughter Enterprise",
         "artist_ids": [
@@ -2975,7 +2981,7 @@
       "status": "absent"
     },
     "5e004ac0-bb59-5631-bab1-31a88498c999": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Avery Cochrane",
         "artist_ids": [
@@ -3063,7 +3069,7 @@
       "status": "absent"
     },
     "5f656f86-2213-5748-a300-f92be3afb9ac": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Man The Van",
         "artist_ids": [
@@ -3243,7 +3249,7 @@
       "status": "absent"
     },
     "6d677494-787e-5ec5-9eb1-c9cfca4d3d8c": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Kid$tar",
         "artist_ids": [
@@ -3311,7 +3317,7 @@
       "status": "absent"
     },
     "7007dd4c-ab25-5bac-ba51-60b1a794d2ee": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Nik Martin",
         "artist_ids": [
@@ -3492,7 +3498,7 @@
       "status": "verified"
     },
     "7f6cb89b-1811-5faa-8be7-fb3f5d869ab5": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Carissa’s Wierd",
         "artist_ids": [
@@ -3594,7 +3600,7 @@
       "status": "verified"
     },
     "84b6ac90-c2f7-57c3-aff6-176f0d1f3f0d": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "The Gentle Lurch",
         "artist_ids": [
@@ -3917,7 +3923,7 @@
       "status": "verified"
     },
     "940ed3ad-72d2-5d16-b7b8-48d11d466340": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Pesadilla Eterna",
         "artist_ids": [
@@ -3951,7 +3957,7 @@
       "status": "absent"
     },
     "953c385f-3e37-54bd-86b6-53a88bb99b71": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Monster Rally",
         "artist_ids": [
@@ -3968,7 +3974,7 @@
       "status": "absent"
     },
     "966e8aeb-bc72-5cb2-ac3a-98e3ea57d1cc": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Alpha du Centaure",
         "artist_ids": [
@@ -3985,7 +3991,7 @@
       "status": "absent"
     },
     "9698cb06-9551-5144-91e1-098aaafd322e": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Chris Ballew",
         "artist_ids": [
@@ -4122,7 +4128,7 @@
       "status": "absent"
     },
     "9efb71be-d203-5824-b03b-e34eb67a0e38": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "SOUL GLO",
         "artist_ids": [
@@ -4139,7 +4145,7 @@
       "status": "rejected"
     },
     "9f3fdb78-d2f7-5e10-af3e-ce77b14c095b": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Winona Fighter",
         "artist_ids": [
@@ -4156,7 +4162,7 @@
       "status": "absent"
     },
     "9fdbc7f5-c92f-5ad6-805d-5a2cc3541a3f": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Righteous Rooster",
         "artist_ids": [
@@ -4244,7 +4250,7 @@
       "status": "verified"
     },
     "a1048ae6-65a8-5f7f-acb3-6e2fc7344d89": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Amoeba Split",
         "artist_ids": [
@@ -4366,7 +4372,7 @@
       "status": "rejected"
     },
     "a482616c-a05c-5a0d-a36b-32e1440896c4": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Sasha Cay",
         "artist_ids": [
@@ -4556,7 +4562,7 @@
       "status": "absent"
     },
     "b3b3a5e5-b3b2-5628-9d44-4b9883413354": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Banana Pitch Club",
         "artist_ids": [
@@ -4678,7 +4684,7 @@
       "status": "verified"
     },
     "ba9e420a-aa80-5d0b-85dc-7286eb749b7f": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "The Meanies",
         "artist_ids": [
@@ -4692,7 +4698,7 @@
         "title": "Yikesville!!",
         "verified_date": null
       },
-      "status": "absent"
+      "status": "rejected"
     },
     "baf9fc43-4cf2-5d1b-9a52-83c4b8574934": {
       "checked_at": "2026-12-14T15:15:45.676858+00:00",
@@ -5144,7 +5150,7 @@
       "status": "absent"
     },
     "cc5ba6dc-d5f8-5d43-95f3-714c2a3e8fe6": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "ICE NINE KILLERS",
         "artist_ids": [
@@ -5161,7 +5167,7 @@
       "status": "rejected"
     },
     "cce0c14d-3faa-5cc5-960b-29059e5a2b49": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Youth Fountain",
         "artist_ids": [
@@ -5280,7 +5286,7 @@
       "status": "rejected"
     },
     "d3f64f81-0c91-5229-9cc3-8468826ad804": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Collin Snow",
         "artist_ids": [
@@ -5297,7 +5303,7 @@
       "status": "rejected"
     },
     "d42dd309-1140-5cc1-98c3-908b69ccb093": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Cascade Effect",
         "artist_ids": [
@@ -5382,7 +5388,7 @@
       "status": "rejected"
     },
     "d9e7ff51-09f2-5e51-be7c-2e5fc22c42d2": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Lowland Brothers",
         "artist_ids": [
@@ -5399,7 +5405,7 @@
       "status": "absent"
     },
     "d9ebf67c-a274-514b-8f8c-3205153ec10a": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Ensamble XalArpa",
         "artist_ids": [
@@ -5416,7 +5422,7 @@
       "status": "absent"
     },
     "da66fd4e-db41-55af-ae13-6b0d68fadfae": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Minus Pilots",
         "artist_ids": [
@@ -5572,7 +5578,7 @@
       "status": "rejected"
     },
     "e0ff814c-9ea0-5d88-b1fa-8373c20d078f": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Dutch Uncles",
         "artist_ids": [
@@ -5627,7 +5633,7 @@
       "status": "absent"
     },
     "e3130326-9bcd-507b-b216-2afc3edb3ed0": {
-      "checked_at": "2026-12-14T15:02:19.058458+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "True Summit",
         "artist_ids": [
@@ -5641,7 +5647,7 @@
         "title": "The Leviathan I Feed Myself To",
         "verified_date": null
       },
-      "status": "absent"
+      "status": "verified"
     },
     "e3bef040-b636-5d03-ab67-c3c122834fca": {
       "checked_at": "2026-12-14T15:10:15.690686+00:00",
@@ -5851,7 +5857,7 @@
       "status": "verified"
     },
     "ecd7a617-590a-506a-bb57-1d0b4d91be9f": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Citizen Above Suspicion",
         "artist_ids": [
@@ -6058,7 +6064,7 @@
       "status": "verified"
     },
     "f7268386-66d7-5392-95ab-a598b12126d1": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Words of Farewell",
         "artist_ids": [
@@ -6075,7 +6081,7 @@
       "status": "absent"
     },
     "f8614c1e-b7de-5680-b850-6130f43bbcc5": {
-      "checked_at": "2026-12-14T15:06:20.413442+00:00",
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
       "identity": {
         "artist": "Kora Puckett",
         "artist_ids": [
@@ -11367,6 +11373,38 @@
         "status": "verified",
         "storefront": "fr",
         "wikidata_identity_provenance": "https://www.wikidata.org/wiki/Q313779"
+      }
+    },
+    "e3130326-9bcd-507b-b216-2afc3edb3ed0": {
+      "checked_at": "2026-12-18T09:59:01.350522+00:00",
+      "identity": {
+        "artist": "True Summit",
+        "artist_ids": [
+          "042f03ce-bf49-4626-ab2f-ba8ae81faec3"
+        ],
+        "candidate_dates": [
+          "2027-01-08"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "The Leviathan I Feed Myself To",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6848636639,
+        "album_url": "https://music.apple.com/fr/album/the-leviathan-i-feed-myself-to/6848636639?uo=4&l=en&at=1010lScn",
+        "artist_id": 1682180345,
+        "artist_url": "https://music.apple.com/fr/artist/true-summit/1682180345?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/84/30/d9/8430d95b-9865-e612-476b-485876cbe471/artwork.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "True Summit",
+          "date": "2027-01-08",
+          "title": "The Leviathan I Feed Myself To"
+        },
+        "status": "verified",
+        "storefront": "fr"
       }
     },
     "e45fbdae-62ed-5131-b53c-0b14d1bc9e82": {

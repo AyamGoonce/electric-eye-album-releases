@@ -3755,6 +3755,279 @@
       "status": "matched"
     }
   },
+  "historical": {
+    "0399582e-6437-4f23-a684-5707d92b32d9": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q66793591"
+    },
+    "1174419f-7eb7-4fe3-8489-3309eb767029": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q142243176"
+    },
+    "2334787c-a3d6-4dd2-a9ef-9c02b35e7485": {
+      "albums": [
+        {
+          "entity": "https://www.wikidata.org/entity/Q3087487",
+          "labels": [
+            "pop music"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q4727430",
+          "labels": [
+            "pop music"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q5158037",
+          "labels": [
+            "pop music"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q5428317",
+          "labels": [
+            "pop music"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q6159802",
+          "labels": [
+            "pop music"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q7418951",
+          "labels": [
+            "pop music"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q8076472",
+          "labels": [
+            "pop music"
+          ]
+        }
+      ],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q235645"
+    },
+    "258bc482-9d02-4baa-885f-2968405d931e": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q142179748"
+    },
+    "2e1c52f0-71c4-47fe-a1a4-fc025b083672": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q134139331"
+    },
+    "32fccc0d-2e88-47da-b9be-d9584cd23333": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q41446287"
+    },
+    "3944b36f-0ec2-4972-bab4-c45477b7b8f1": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q66828953"
+    },
+    "3bfbe43b-dfb7-4e6a-bdee-1a554f168f1c": {
+      "albums": [
+        {
+          "entity": "https://www.wikidata.org/entity/Q123019990",
+          "labels": [
+            "art pop"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q123020002",
+          "labels": [
+            "art pop"
+          ]
+        }
+      ],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q26758113"
+    },
+    "40bc5461-eefe-4eb8-be6b-7011ff2bd28e": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q121793155"
+    },
+    "4d802853-4a6e-47d6-b574-11f8e5b0c53e": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q119056086"
+    },
+    "59a86277-44a0-4e69-b784-77b93f35c1fe": {
+      "albums": [
+        {
+          "entity": "https://www.wikidata.org/entity/Q133850445",
+          "labels": [
+            "death metal",
+            "doom metal"
+          ]
+        }
+      ],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q11855872"
+    },
+    "5b468602-86b9-433e-bf80-d7aac2c20b2f": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q140050330"
+    },
+    "5c46a235-aa88-4f83-b0ed-1cd5129664fa": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q132360430"
+    },
+    "65ad35f7-604f-467e-b38a-f9bad15fbb34": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q124219242"
+    },
+    "6e802495-4381-4e6a-bdb0-cfe9ccb80873": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q29654664"
+    },
+    "6fc10cdb-04ce-412c-993f-fea0f4e6b95f": {
+      "albums": [
+        {
+          "entity": "https://www.wikidata.org/entity/Q113159053",
+          "labels": [
+            "stage and screen"
+          ]
+        }
+      ],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q4767345"
+    },
+    "7436b312-01d5-43e8-9bca-c2d1bbdf6be0": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q126720598"
+    },
+    "7621d315-cc2e-40c5-ac86-9a62fa8accb0": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q133185729"
+    },
+    "767a65bb-00b6-4d04-a26c-26454e9140f3": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q52586487"
+    },
+    "812c46e5-3d65-4e80-ada8-269450c5621b": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q55583815"
+    },
+    "817950ac-6f64-471f-8e36-c45ecf4471d9": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q112980141"
+    },
+    "83ad497d-a191-4f68-b5a4-dd9ac046ac28": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q104879313"
+    },
+    "87a9bf1f-d4ff-4bd8-9aed-2d5c09598177": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q55634020"
+    },
+    "8c529e79-0914-4883-9661-95d6e829a576": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q113039251"
+    },
+    "a4db26ab-42e0-4015-9bd6-495637fbe5a7": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q9358375"
+    },
+    "aafe3816-2d68-4528-adda-d68514c940d4": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q50825678"
+    },
+    "af8f7fdc-60f2-47f4-96c8-aa99bcbf2174": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q117405093"
+    },
+    "afe148c6-63ed-43c7-9db1-36fb7c87a44f": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q105758249"
+    },
+    "bbdc77fc-1ef2-4a91-b829-0f7047c62104": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q116312065"
+    },
+    "bc36faef-aa44-4758-9263-002091f22b0c": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q115805740"
+    },
+    "bf73a036-9ced-4de5-b686-aecc12ddf0fc": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q141727288"
+    },
+    "c645c6cf-08a5-4067-90a0-941e532c4ed2": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q57303582"
+    },
+    "ce20d815-0708-484f-a12a-5e0bf02f8bed": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q142391864"
+    },
+    "cf4e6105-7184-4d36-ac48-a0f07f1b49df": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q130651162"
+    },
+    "d0d25805-3446-49eb-bf6b-b4fa821c3a7f": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q24060890"
+    },
+    "d393c207-0e06-4496-a663-1cea48c91176": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q41256249"
+    },
+    "d9fccd7c-a14c-4c1a-8a3b-17d05b2f549c": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q33093645"
+    },
+    "ec80bc0a-c081-40bf-b65c-472651a40783": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q123507632"
+    },
+    "f1d9fd6c-b5fc-497f-ac0f-37ad0e39f90c": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q141884624"
+    },
+    "f8eee948-327e-4aa5-82d6-529fd2fdde3b": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:54:38.311711+00:00",
+      "entity": "https://www.wikidata.org/entity/Q99691950"
+    }
+  },
   "maintenance": {
     "artists": {
       "01ffb2fb-566e-400e-91fb-905b3d86ba4b": {

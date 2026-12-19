@@ -1,5 +1,6 @@
 """Read-only, identity-bound genre evidence from the persistent Wikidata cache."""
 import re
+from collections import Counter
 
 from engine.genre_cache import VARIOUS_ARTISTS
 
@@ -28,6 +29,15 @@ def artist_styles(artist_ids, cache):
     if sum(other.get("status") == "matched" and other.get("entity") == entity
            for other in (cache or {}).get("artists", {}).values()) != 1:
         return []
-    return [{"label": style_label(label), "scope": "artist", "audited": True,
-             "source_url": entity} for label in labels
-            if isinstance(label, str) and label.strip()]
+    evidence = [{"label": style_label(label), "scope": "artist", "audited": True,
+                 "source_url": entity} for label in labels
+                if isinstance(label, str) and label.strip()]
+    historical = (cache or {}).get("historical", {}).get(artist_ids[0], {})
+    if historical.get("entity") == entity:
+        albums = historical.get("albums", [])
+        # Two distinct solo albums must independently support the same exact
+        # genre. Historical evidence remains artist-level, never album-level.
+        counts = Counter(label for album in albums for label in set(album.get("labels", [])))
+        evidence.extend({"label": style_label(label), "scope": "artist", "audited": True,
+                         "source_url": entity} for label, count in counts.items() if count >= 2)
+    return evidence

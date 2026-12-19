@@ -90,6 +90,22 @@ def validate_wikidata_cache(value):
                 raise ValueError("Invalid Wikidata entity")
         elif entry.get("entity") is not None or entry["labels"]:
             raise ValueError("Invalid unresolved Wikidata entry")
+    if "historical" in value:
+        if not isinstance(value["historical"], dict):
+            raise ValueError("Invalid historical genre cache")
+        for identifier, item in value["historical"].items():
+            try:
+                if str(UUID(identifier)) != identifier or not isinstance(item, dict): raise ValueError
+                if set(item) != {"entity", "checked_at", "albums"} or not re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", item["entity"]): raise ValueError
+                _time(item["checked_at"])
+                if not isinstance(item["albums"], list) or len(item["albums"]) > 500: raise ValueError
+                seen = set()
+                for album in item["albums"]:
+                    if not isinstance(album, dict) or set(album) != {"entity", "labels"} or not re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", album["entity"]) or album["entity"] in seen: raise ValueError
+                    if not isinstance(album["labels"], list) or any(not isinstance(x, str) or not x.strip() or len(x) > 200 for x in album["labels"]): raise ValueError
+                    seen.add(album["entity"])
+            except (ValueError, KeyError, TypeError, AttributeError) as exc:
+                raise ValueError("Invalid historical genre evidence") from exc
     if "maintenance" in value:
         from engine.genre_maintenance import validate_queue
         validate_queue(value["maintenance"])

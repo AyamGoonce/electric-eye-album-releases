@@ -58,6 +58,8 @@ class HistoricalGenreTests(unittest.TestCase):
         release = [{'artist': 'Point North', 'artist_ids': [ID], 'candidate_dates': ['2027-01-29']}]
         updated, _ = refresh(release, CACHE, now=NOW, fetch=lambda _: payload(rows))
         self.assertEqual(artist_styles([ID], updated, 'Point North'), [])
+        updated['artists'][ID]['labels'] = ['art pop']
+        self.assertEqual(artist_styles([ID], updated, 'Point North'), [])
 
     def test_legacy_history_is_not_used_without_name_confirmation(self):
         updated, _ = refresh(RELEASES, CACHE, now=NOW, fetch=lambda _: payload([row('Q1', 'art pop'), row('Q2', 'art pop')]))

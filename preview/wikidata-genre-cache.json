@@ -4127,7 +4127,9 @@
     "af063224-5624-46d9-a2cd-d0374b55382e": {
       "albums": [],
       "checked_at": "2026-12-19T14:59:04.954842+00:00",
-      "entity": "https://www.wikidata.org/entity/Q28403902"
+      "entity": "https://www.wikidata.org/entity/Q28403902",
+      "identity_name": "Point North",
+      "wikidata_name": "Points North"
     },
     "af8f7fdc-60f2-47f4-96c8-aa99bcbf2174": {
       "albums": [],

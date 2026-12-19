@@ -96,8 +96,9 @@ def validate_wikidata_cache(value):
         for identifier, item in value["historical"].items():
             try:
                 if str(UUID(identifier)) != identifier or not isinstance(item, dict): raise ValueError
-                if set(item) != {"entity", "checked_at", "albums"} or not re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", item["entity"]): raise ValueError
+                if set(item) not in ({"entity", "checked_at", "albums"}, {"entity", "checked_at", "albums", "identity_name", "wikidata_name"}) or not re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", item["entity"]): raise ValueError
                 _time(item["checked_at"])
+                if "identity_name" in item and (not isinstance(item["identity_name"], str) or not item["identity_name"].strip() or (item["wikidata_name"] is not None and (not isinstance(item["wikidata_name"], str) or not item["wikidata_name"].strip()))): raise ValueError
                 if not isinstance(item["albums"], list) or len(item["albums"]) > 500: raise ValueError
                 seen = set()
                 for album in item["albums"]:

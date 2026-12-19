@@ -8,6 +8,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from engine.genres import STYLE_MAP, normalize
+from engine.identity import normalize as normalize_artist
 from engine.metadata_refresh import USER_AGENT
 from engine.wikidata_evidence import style_label
 
@@ -27,6 +28,7 @@ def refresh(releases, cache, *, budget=20, now=None, fetch=None):
     artists = result['artists']
     counts = Counter(x.get('entity') for x in artists.values() if x.get('status') == 'matched')
     candidates = {}
+    ambiguous = set()
     for row in releases:
         ids = row.get('artist_ids') or []
         if len(ids) != 1:
@@ -39,16 +41,23 @@ def refresh(releases, cache, *, budget=20, now=None, fetch=None):
         if any(normalize(style_label(label)) in STYLE_MAP for label in current.get('labels', [])):
             continue
         previous = history.get(identifier)
-        if previous and previous['entity'] == entity and now - datetime.fromisoformat(previous['checked_at']) < timedelta(days=30):
+        if previous and previous['entity'] == entity and 'identity_name' in previous and now - datetime.fromisoformat(previous['checked_at']) < timedelta(days=30):
             continue
         dates = [d for d in (row.get('candidate_dates') or []) if isinstance(d, str)]
-        candidates[identifier] = (entity, min(dates, default='9999-12-31'))
+        name = row.get('artist')
+        if not isinstance(name, str) or not name.strip():
+            continue
+        if identifier in candidates and normalize_artist(candidates[identifier][2]) != normalize_artist(name):
+            ambiguous.add(identifier)
+        candidates[identifier] = (entity, min(dates, default='9999-12-31'), name)
+    for identifier in ambiguous:
+        candidates.pop(identifier, None)
     chosen = sorted(candidates, key=lambda x: (history.get(x, {}).get('checked_at', ''), candidates[x][1], x))[:budget]
     if not chosen:
         return result, {'requested_artists': 0, 'artists_with_supported_genres': 0}
     mapping = {candidates[identifier][0]: identifier for identifier in chosen}
     values = ' '.join('wd:' + candidates[i][0].rsplit('/', 1)[-1] for i in chosen)
-    query = ('SELECT ?artist ?album ?genreLabel WHERE { VALUES ?artist { ' + values + ' } '
+    query = ('SELECT ?artist ?artistLabel ?album ?genreLabel WHERE { VALUES ?artist { ' + values + ' } '
              '?album wdt:P175 ?artist; wdt:P31 wd:Q482994; wdt:P136 ?genre; wdt:P577 ?date. '
              'FILTER(?date < NOW()) FILTER NOT EXISTS { ?album wdt:P175 ?other. FILTER(?other != ?artist) } '
              'SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } } LIMIT 500')
@@ -64,17 +73,29 @@ def refresh(releases, cache, *, budget=20, now=None, fetch=None):
         if not isinstance(rows, list) or len(rows) >= 500:
             raise ValueError('Incomplete historical genre response')
         grouped = {identifier: defaultdict(set) for identifier in chosen}
+        identity_labels = {identifier: set() for identifier in chosen}
         for row in rows:
             entity = row['artist']['value'].replace('http://', 'https://')
             album = row['album']['value'].replace('http://', 'https://')
             label = row['genreLabel']['value']
+            artist_label = row['artistLabel']['value']
             if entity not in mapping or not ENTITY.fullmatch(album) or not isinstance(label, str) or not label.strip() or len(label) > 200:
                 raise ValueError('Invalid historical genre evidence')
-            grouped[mapping[entity]][album].add(label.strip())
+            if not isinstance(artist_label, str) or not artist_label.strip():
+                raise ValueError('Missing artist label')
+            identifier = mapping[entity]
+            identity_labels[identifier].add(artist_label.strip())
+            if normalize_artist(artist_label) == normalize_artist(candidates[identifier][2]):
+                grouped[identifier][album].add(label.strip())
         supported = 0
         for identifier in chosen:
             albums = [{'entity': album, 'labels': sorted(labels)} for album, labels in sorted(grouped[identifier].items())]
-            history[identifier] = {'entity': candidates[identifier][0], 'checked_at': now.isoformat(), 'albums': albums}
+            labels = identity_labels[identifier]
+            wiki_name = next(iter(labels)) if len(labels) == 1 else None
+            if not wiki_name or normalize_artist(wiki_name) != normalize_artist(candidates[identifier][2]):
+                albums = []
+            history[identifier] = {'entity': candidates[identifier][0], 'checked_at': now.isoformat(), 'albums': albums,
+                                   'identity_name': candidates[identifier][2], 'wikidata_name': wiki_name}
             counts_by_style = Counter(normalize(style_label(label)) for a in albums for label in set(a['labels']))
             supported += any(count >= 2 and style in STYLE_MAP for style, count in counts_by_style.items())
         validate_wikidata_cache(result)

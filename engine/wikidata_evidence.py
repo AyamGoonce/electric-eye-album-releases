@@ -3,6 +3,7 @@ import re
 from collections import Counter
 
 from engine.genre_cache import VARIOUS_ARTISTS
+from engine.identity import normalize as normalize_artist
 
 # Wikidata sometimes returns a bare Q identifier when label resolution fails.
 # This reviewed mapping applies only to Wikidata genre evidence, never names or
@@ -14,7 +15,7 @@ def style_label(value):
     return CONCEPT_LABELS.get(value, value)
 
 
-def artist_styles(artist_ids, cache):
+def artist_styles(artist_ids, cache, artist_name=None):
     if not isinstance(artist_ids, list) or len(artist_ids) != 1 or artist_ids[0] == VARIOUS_ARTISTS:
         return []
     entry = (cache or {}).get("artists", {}).get(artist_ids[0], {})
@@ -33,7 +34,9 @@ def artist_styles(artist_ids, cache):
                  "source_url": entity} for label in labels
                 if isinstance(label, str) and label.strip()]
     historical = (cache or {}).get("historical", {}).get(artist_ids[0], {})
-    if historical.get("entity") == entity:
+    if (historical.get("entity") == entity and isinstance(artist_name, str) and
+            isinstance(historical.get("identity_name"), str) and isinstance(historical.get("wikidata_name"), str) and
+            normalize_artist(artist_name) == normalize_artist(historical["identity_name"]) == normalize_artist(historical["wikidata_name"])):
         albums = historical.get("albums", [])
         # Two distinct solo albums must independently support the same exact
         # genre. Historical evidence remains artist-level, never album-level.

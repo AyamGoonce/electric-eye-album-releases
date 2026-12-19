@@ -4073,20 +4073,7 @@
       "entity": "https://www.wikidata.org/entity/Q50825678"
     },
     "af063224-5624-46d9-a2cd-d0374b55382e": {
-      "albums": [
-        {
-          "entity": "https://www.wikidata.org/entity/Q28452389",
-          "labels": [
-            "instrumental rock"
-          ]
-        },
-        {
-          "entity": "https://www.wikidata.org/entity/Q28452390",
-          "labels": [
-            "instrumental rock"
-          ]
-        }
-      ],
+      "albums": [],
       "checked_at": "2026-12-19T14:59:04.954842+00:00",
       "entity": "https://www.wikidata.org/entity/Q28403902"
     },

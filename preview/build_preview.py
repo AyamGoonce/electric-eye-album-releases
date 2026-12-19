@@ -39,7 +39,7 @@ def _safe_url(value):
         return None
 
 
-def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, owned_genres=None):
+def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, owned_genres=None, core_cover=None):
     """Project only independently cleared metadata; never expose provenance."""
     labels = {}
     # These are the label's own release announcements, not retailer or
@@ -75,6 +75,19 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
     artwork_provenance = next((p.get("provider") for p in (artwork_item or {}).get("provenance", [])
                                if isinstance(p.get("provider"), str) and p["provider"].strip()), None)
     artwork_usage = artwork_item.get("usage_rights") if artwork_item else None
+    artwork_release_id = artwork_release_group_id = artwork_rights_status = artwork_usage_basis = None
+    manual_artwork_lock = any(item.get("provider") == "Electric Eye Editorial" and
+                              item.get("evidence_type") == "manual_editorial" and
+                              "artwork" in item.get("manual_protected_fields", [])
+                              for item in release.get("evidence", []))
+    if core_cover and not artwork and not manual_artwork_lock:
+        artwork = core_cover["url"]
+        artwork_provenance = "Cover Art Archive"
+        artwork_usage = "cover_art_archive_editorial"
+        artwork_release_id = core_cover["release_id"]
+        artwork_release_group_id = release.get("release_group_id")
+        artwork_rights_status = core_cover["rights_status"]
+        artwork_usage_basis = core_cover["usage_basis"]
     match = release.get("electric_eye_artist_match") or {}
     artist_url = _safe_url(release.get("electric_eye_artist_url"))
     if electric_eye_cache is not None:
@@ -88,6 +101,7 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
         artist_url = None
     album_url = None
     ids = release.get("artist_ids") or []
+    artwork_alternatives = []
     apple = verified_match(release, apple_cache, wikidata_cache)
     if not apple and valid_stored_match(release, release.get("apple_music")):
         apple = release["apple_music"]
@@ -95,10 +109,8 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
         album_url = apple["album_url"]
         if not artist_url:
             artist_url = apple["artist_url"]
-        manual_artwork_lock = any(item.get("provider") == "Electric Eye Editorial" and
-                                  item.get("evidence_type") == "manual_editorial" and
-                                  "artwork" in item.get("manual_protected_fields", [])
-                                  for item in release.get("evidence", []))
+        if apple["artwork_url"] and not manual_artwork_lock and artwork and artwork != apple["artwork_url"]:
+            artwork_alternatives.append({"url": apple["artwork_url"], "provenance": apple["artwork_provenance"], "usage": apple["artwork_usage"]})
         if apple["artwork_url"] and not manual_artwork_lock and not artwork:
             artwork = apple["artwork_url"]
             artwork_provenance = apple["artwork_provenance"]
@@ -128,17 +140,22 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
     return {"labels": [labels[n] for n in sorted(labels)], "artwork_url": artwork,
             "artist_url": artist_url, "album_url": album_url,
             "artwork_provenance": artwork_provenance, "artwork_usage": artwork_usage,
+            "artwork_release_id": artwork_release_id, "artwork_release_group_id": artwork_release_group_id, "artwork_rights_status": artwork_rights_status,
+            "artwork_usage_basis": artwork_usage_basis, "artwork_alternatives": artwork_alternatives,
             "genres": sorted(genres),
             "genre_scope": ("album_and_artist" if album_genres and artist_genres else "album" if album_genres else "artist" if artist_genres else None),
             "genre_status": ("confirmed" if album_genres and not artist_genres else "strongly_supported" if genres else None)}
 
 
-def reject_metadata_loss(rows, previous_rows):
+def reject_metadata_loss(rows, previous_rows, *, excluded_groups=(), excluded_images=()):
     old_by_id = {row["id"]: row for row in previous_rows}
     for row in rows:
         old = old_by_id.get(row["id"], {})
         for field in ("artwork_url", "artist_url", "album_url"):
-            if old.get(field) and not row.get(field):
+            excluded_art = (field == "artwork_url" and old.get("artwork_provenance") == "Cover Art Archive" and
+                            (old.get("artwork_release_group_id") in excluded_groups or
+                             old.get("artwork_url") in excluded_images))
+            if old.get(field) and not row.get(field) and not excluded_art:
                 raise ValueError("Preview metadata loss: " + field + " for " + row["id"])
         if not set(old.get("genres", [])) <= set(row.get("genres", [])):
             raise ValueError("Preview genre loss: " + row["id"])
@@ -333,8 +350,16 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
             if key and key.endswith("|" + date) and not locked:
                 projected = dict(r, label_assignments=[*(r.get("label_assignments") or []),
                                                        *label_cache["records"].get(key, {}).get("labels", [])])
+        core_cover = None
+        if label_cache is not None and key_for(r) and key_for(r).endswith("|" + date):
+            group = r.get("release_group_id")
+            cover = label_cache.get("cover_art", {}).get(group)
+            exclusions = label_cache.get("cover_art_exclusions", {"release_groups": [], "images": []})
+            if (cover and group not in exclusions["release_groups"] and
+                    cover["release_id"] + "/" + cover["image_id"] not in exclusions["images"]):
+                core_cover = cover
         rows.append({"id": r["id"], "artist": r["artist"], "title": r["title"],
-                     "date": date, **public_metadata(projected, apple_cache, wikidata_cache, label_mappings, electric_eye_cache, owned_genres),
+                     "date": date, **public_metadata(projected, apple_cache, wikidata_cache, label_mappings, electric_eye_cache, owned_genres, core_cover),
                      "source": "", "source_url": "",
                      "date_verified": bool(official and not protected_manual)})
     rows.sort(key=lambda r: (r["date"], r["artist"].casefold(), r["title"].casefold(), r["id"]))
@@ -368,7 +393,9 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
             raise ValueError("Older checkpoint cannot replace preview")
         if not allow_core_reseed:
             reject_upcoming_identity_loss(rows, old_payload["releases"], export, today, presentation_aliases)
-            reject_metadata_loss(rows, old_payload["releases"])
+            exclusions = (label_cache or {}).get("cover_art_exclusions", {"release_groups": [], "images": []})
+            excluded_urls = {"https://coverartarchive.org/release/" + image + "-500.jpg" for image in exclusions["images"]}
+            reject_metadata_loss(rows, old_payload["releases"], excluded_groups=exclusions["release_groups"], excluded_images=excluded_urls)
     payload = {"schema_version": 1, "mode": "public-test", "generated_at": export["generated_at"],
                "count": len(rows), "backend_count": len(export["releases"]),
                "attribution": "", "presentation_aliases": presentation_aliases,
@@ -389,6 +416,8 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
                 not isinstance(approvals["assets"], list) or any(not isinstance(x, str) or not re.fullmatch(r"releases-[a-f0-9]{64}\.json", x) for x in approvals["assets"]) or
                 len(set(approvals["assets"])) != len(approvals["assets"])):
             raise ValueError("Invalid preview rollback approvals")
+        from preview.artwork_exclusions import prune
+        approvals = prune(output, approvals, (label_cache or {}).get("cover_art_exclusions", {}))
         if asset not in approvals["assets"]:
             approvals["assets"].append(asset)
         _atomic_write(approval_path, _encoded(approvals))

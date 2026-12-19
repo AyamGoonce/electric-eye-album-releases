@@ -1,0 +1,52 @@
+import unittest
+from copy import deepcopy
+from datetime import datetime, timezone
+from engine.wikidata_historical_genres import refresh
+from engine.wikidata_evidence import artist_styles
+from engine.genres import STYLE_MAP, normalize
+
+ID = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+ENTITY = 'https://www.wikidata.org/entity/Q123'
+NOW = datetime(2026, 12, 19, tzinfo=timezone.utc)
+CACHE = {'schema_version': 1, 'artists': {ID: {'status': 'matched', 'entity': ENTITY, 'labels': [], 'checked_at': NOW.isoformat()}}}
+RELEASES = [{'artist_ids': [ID], 'candidate_dates': ['2027-01-29']}]
+
+def row(album, genre, artist=ENTITY):
+    return {'artist': {'value': artist}, 'album': {'value': 'https://www.wikidata.org/entity/' + album}, 'genreLabel': {'value': genre}}
+
+def payload(rows):
+    return {'results': {'bindings': rows}}
+
+class HistoricalGenreTests(unittest.TestCase):
+    def test_two_distinct_solo_albums_and_cache_reuse(self):
+        data = payload([row('Q1', 'art pop'), row('Q1', 'art pop'), row('Q2', 'art pop')])
+        updated, report = refresh(RELEASES, CACHE, now=NOW, fetch=lambda _: data)
+        self.assertEqual(report['artists_with_supported_genres'], 1)
+        evidence = artist_styles([ID], updated)
+        self.assertEqual(evidence[0]['label'], 'art pop')
+        self.assertEqual(evidence[0]['scope'], 'artist')
+        self.assertEqual(STYLE_MAP[normalize(evidence[0]['label'])], {'pop'})
+        again, report = refresh(RELEASES, updated, now=NOW, fetch=lambda _: self.fail('unexpected request'))
+        self.assertEqual(again, updated)
+        self.assertEqual(report['requested_artists'], 0)
+
+    def test_one_album_or_colliding_artist_never_classified(self):
+        updated, _ = refresh(RELEASES, CACHE, now=NOW, fetch=lambda _: payload([row('Q1', 'art pop')]))
+        self.assertEqual(artist_styles([ID], updated), [])
+        collision = deepcopy(updated)
+        collision['artists']['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'] = deepcopy(CACHE['artists'][ID])
+        self.assertEqual(artist_styles([ID], collision), [])
+
+    def test_failure_does_not_replace_old_evidence(self):
+        def fail(_): raise OSError('unavailable')
+        updated, report = refresh(RELEASES, CACHE, now=NOW, fetch=fail)
+        self.assertEqual(updated, CACHE)
+        self.assertEqual(report['failure'], 'OSError')
+        updated, report = refresh(RELEASES, CACHE, now=NOW, fetch=lambda _: payload([row('Q1', 'art pop')] * 500))
+        self.assertEqual(updated, CACHE)
+        self.assertEqual(report['failure'], 'ValueError')
+
+    def test_historical_evidence_requires_same_current_identity(self):
+        updated, _ = refresh(RELEASES, CACHE, now=NOW, fetch=lambda _: payload([row('Q1', 'art pop'), row('Q2', 'art pop')]))
+        updated['artists'][ID]['entity'] = 'https://www.wikidata.org/entity/Q999'
+        self.assertEqual(artist_styles([ID], updated), [])

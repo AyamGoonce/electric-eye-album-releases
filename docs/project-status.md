@@ -1,5 +1,19 @@
 # Project status
 
+## Identity-bound historical Wikidata genres (2026-12-19)
+
+A bounded Wikidata CC0 query checked 40 uniquely identified artists with
+unclassified upcoming releases. Two or more past solo albums sharing an exact
+mapped genre now supply reusable artist-level evidence; album identities and
+labels are retained, ambiguous artist crosswalks are rejected, and query
+failures or truncated responses never overwrite evidence. The 30-day cache is
+maintained through the existing scheduled preview workflow, with at most 40
+artists per request. Initial preview: 450 releases, 173 genres (up from 171),
+two labels, 115 artwork URLs, with no identity or metadata loss. Axelle Red
+and Helena Deland gained the broad classification pop. This is artist-level
+historical evidence, not an album-specific classification. Four focused
+historical identity and retry tests and the full suite passed.
+
 ## Hosted label workflow and artwork handoff (2026-12-19)
 
 Private refresh and independent recovery `50494742346` passed 367 tests;

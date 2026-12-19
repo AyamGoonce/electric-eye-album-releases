@@ -142,6 +142,7 @@ def main():
     parser.add_argument("--cache", required=True)
     parser.add_argument("--eligible-preview")
     parser.add_argument("--budget", type=int, default=20)
+    parser.add_argument("--historical-budget", type=int, default=0, help="CC0 historical artist-album genre budget")
     parser.add_argument("--wikipedia-budget", type=int, default=0,
                         help="optional research-only Wikipedia artist budget (0 disables)")
     parser.add_argument("--itunes-budget", type=int, default=0,
@@ -166,6 +167,10 @@ def main():
     path = Path(args.cache)
     cache = json.loads(path.read_text()) if path.exists() else {"schema_version": 1, "artists": {}}
     updated, report = maintain([row for row in export["releases"] if row["id"] in eligible], cache, budget=args.budget)
+    if args.historical_budget:
+        from engine.wikidata_historical_genres import refresh as historical_refresh
+        updated, report["historical"] = historical_refresh(
+            [row for row in export["releases"] if row["id"] in eligible], updated, budget=args.historical_budget)
     if args.wikipedia_budget:
         from engine.wikipedia_genre import refresh as wikipedia_refresh
         updated, report["wikipedia"] = wikipedia_refresh(

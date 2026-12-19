@@ -50,7 +50,7 @@ jobs:
         run: |
           generation="$(tr -d '\n' < "$RUNNER_TEMP/runtime/CURRENT")"
           checkpoint="$(jq -er .checkpoint_generation "$RUNNER_TEMP/runtime/$generation/manifest.json")"
-          python -m engine.genre_maintenance --export "$RUNNER_TEMP/runtime/$generation/checkpoint/$checkpoint/export.json" --cache preview/wikidata-genre-cache.json --eligible-preview preview/public --budget 50
+          python -m engine.genre_maintenance --export "$RUNNER_TEMP/runtime/$generation/checkpoint/$checkpoint/export.json" --cache preview/wikidata-genre-cache.json --eligible-preview preview/public --budget 50 --historical-budget 40
           args=(--core-only)
           if [ "$ALLOW_CORE_RESEED" = true ]; then args+=(--allow-core-reseed); fi
           python -m preview.build_preview --bundle "$RUNNER_TEMP/runtime" --output preview/public --wikidata-cache preview/wikidata-genre-cache.json --apple-cache preview/apple-cache.json --allow-apple-promotional "${args[@]}"

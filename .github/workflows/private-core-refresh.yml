@@ -90,7 +90,7 @@ jobs:
             git show "refs/remotes/origin/test-publication:preview/public/$asset" > "$RUNNER_TEMP/preview/$asset"
             args=(--preview-root "$RUNNER_TEMP/preview")
           fi
-          python -m engine.core_artwork_refresh --export "$RUNNER_TEMP/restored/checkpoint/$checkpoint/export.json" --cache "$RUNNER_TEMP/restored/cache/release-metadata-cache.json" --budget 20 "${args[@]}"
+          python -m engine.core_artwork_refresh --export "$RUNNER_TEMP/restored/checkpoint/$checkpoint/export.json" --cache "$RUNNER_TEMP/restored/cache/release-metadata-cache.json" --budget 50 "${args[@]}"
       - name: Refresh approved official announcements
         run: |
           [[ "$CORE_BUDGET" =~ ^[0-9]{1,2}$ ]]

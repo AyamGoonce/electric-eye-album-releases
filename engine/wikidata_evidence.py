@@ -30,10 +30,15 @@ def artist_styles(artist_ids, cache, artist_name=None):
     if sum(other.get("status") == "matched" and other.get("entity") == entity
            for other in (cache or {}).get("artists", {}).values()) != 1:
         return []
+    historical = (cache or {}).get("historical", {}).get(artist_ids[0], {})
+    if (historical.get("entity") == entity and isinstance(artist_name, str) and
+            isinstance(historical.get("identity_name"), str) and isinstance(historical.get("wikidata_name"), str) and
+            normalize_artist(artist_name) == normalize_artist(historical["identity_name"]) and
+            normalize_artist(artist_name) != normalize_artist(historical["wikidata_name"])):
+        return []
     evidence = [{"label": style_label(label), "scope": "artist", "audited": True,
                  "source_url": entity} for label in labels
                 if isinstance(label, str) and label.strip()]
-    historical = (cache or {}).get("historical", {}).get(artist_ids[0], {})
     if (historical.get("entity") == entity and isinstance(artist_name, str) and
             isinstance(historical.get("identity_name"), str) and isinstance(historical.get("wikidata_name"), str) and
             normalize_artist(artist_name) == normalize_artist(historical["identity_name"]) == normalize_artist(historical["wikidata_name"])):

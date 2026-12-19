@@ -39,10 +39,12 @@ existing error fallback. The renderer must respect the site's separate
 editorial rights decision; this field does not assert permission from the
 copyright holder.
 
-Exclusions are made in the private metadata cache using
-`python -m engine.core_artwork_refresh --cache PATH --exclude-group UUID` or
-`--exclude-image RELEASE-UUID/IMAGE-ID`; use `--restore-group` or
-`--restore-image` to reverse an exclusion. Run these operations inside the
-existing guarded private-state workflow and republish. An exclusion removes
-conflicting generations from rollback approval. Immutable historical assets
+Dispatch the existing `private-core-refresh.yml` workflow with exactly one of
+`caa_exclude_group`, `caa_restore_group`, `caa_exclude_image`, or
+`caa_restore_image`. Group values are release-group UUIDs; image values are
+`RELEASE-UUID/IMAGE-ID`. The workflow applies the change to guarded private
+state. Then run the existing preview and production publication workflows.
+The equivalent local command is `python -m engine.core_artwork_refresh --cache
+PATH --exclude-group UUID` (or `--restore-group`, `--exclude-image`, or
+`--restore-image`). An exclusion removes conflicting generations from rollback approval. Immutable historical assets
 and external archive copies can still exist; an exclusion is not erasure.

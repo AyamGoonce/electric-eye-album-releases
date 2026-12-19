@@ -42,6 +42,9 @@ class ProductionPreviewTests(unittest.TestCase):
             aux = {p.name: p for p in (restored / "cache").iterdir()}
             capture(path / "bundle2", restored / "checkpoint", aux)
             output = path / "out"
+            denied = dict(policy, approved_caches=[x for x in policy["approved_caches"] if "#cover-art-archive" not in x])
+            with self.assertRaisesRegex(ValueError, "Retention approval"):
+                publish(path / "bundle2", output, denied, expected_current="absent")
             with redirect_stdout(StringIO()):
                 first = publish(path / "bundle2", output, policy, expected_current="absent")
             release = json.loads((output / first['asset']).read_text())['releases'][0]

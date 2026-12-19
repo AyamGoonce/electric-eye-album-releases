@@ -11,7 +11,14 @@ retry intervals and provider backoff. Per-group and per-image exclusions are
 reversible; matching older public assets are removed from rollback approvals.
 Manual artwork locks and independent/Apple artwork are preserved. The public
 field contract and owner-managed renderer changes are in
-`docs/cover-art-contract.md`. Publication and measured live yield are pending.
+`docs/cover-art-contract.md`. A bounded real pass found 15 covers among 20
+records without artwork; a five-record Apple-artwork sample found two archive
+alternatives. Private cache generation `5c646d4da1eef08b65ab836493a7929ab60f8d45b9d37af66d98227216f2bbf9` was promoted with the guarded pointer. Preview runs `50505757298` and
+`50506040722` passed; production runs `50505830931` and `50506108428` publish
+the same validated state. Expected coverage is 130/450 primary artworks:
+17 archive and 113 Apple, with two Apple alternatives retained. Publication
+does not establish copyright permission; the owner-directed editorial usage
+basis and unresolved permission are explicit in each archive record.
 
 ## Historical artist identity correction (2026-12-19)
 

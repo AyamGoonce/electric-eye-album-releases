@@ -14,6 +14,22 @@ on:
         required: false
         default: '10'
         type: string
+      caa_exclude_group:
+        description: Optional release-group UUID to exclude from archive artwork
+        required: false
+        type: string
+      caa_restore_group:
+        description: Optional excluded release-group UUID to restore
+        required: false
+        type: string
+      caa_exclude_image:
+        description: Optional release-UUID/image-ID to exclude
+        required: false
+        type: string
+      caa_restore_image:
+        description: Optional excluded release-UUID/image-ID to restore
+        required: false
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -31,6 +47,10 @@ jobs:
       STATE_REPOSITORY: ${{ inputs.state_repository || 'AyamGoonce/electric-eye-album-releases-state' }}
       CORE_BUDGET: ${{ inputs.budget || '10' }}
       EE_STATE_RETENTION_POLICY: ${{ vars.EE_PRIVATE_STATE_RETENTION_POLICY }}
+      CAA_EXCLUDE_GROUP: ${{ inputs.caa_exclude_group || '' }}
+      CAA_RESTORE_GROUP: ${{ inputs.caa_restore_group || '' }}
+      CAA_EXCLUDE_IMAGE: ${{ inputs.caa_exclude_image || '' }}
+      CAA_RESTORE_IMAGE: ${{ inputs.caa_restore_image || '' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -48,6 +68,16 @@ jobs:
         run: |
           checkpoint="$(cat "$RUNNER_TEMP/restored/checkpoint/CURRENT")"
           python -m engine.core_label_refresh --export "$RUNNER_TEMP/restored/checkpoint/$checkpoint/export.json" --cache "$RUNNER_TEMP/restored/cache/release-metadata-cache.json" --budget 20
+      - name: Apply optional Cover Art Archive exclusion
+        run: |
+          args=()
+          if [ -n "$CAA_EXCLUDE_GROUP" ]; then args+=(--exclude-group "$CAA_EXCLUDE_GROUP"); fi
+          if [ -n "$CAA_RESTORE_GROUP" ]; then args+=(--restore-group "$CAA_RESTORE_GROUP"); fi
+          if [ -n "$CAA_EXCLUDE_IMAGE" ]; then args+=(--exclude-image "$CAA_EXCLUDE_IMAGE"); fi
+          if [ -n "$CAA_RESTORE_IMAGE" ]; then args+=(--restore-image "$CAA_RESTORE_IMAGE"); fi
+          if [ "${#args[@]}" -gt 0 ]; then
+            python -m engine.core_artwork_refresh --cache "$RUNNER_TEMP/restored/cache/release-metadata-cache.json" "${args[@]}"
+          fi
       - name: Refresh bounded Cover Art Archive metadata
         run: |
           checkpoint="$(cat "$RUNNER_TEMP/restored/checkpoint/CURRENT")"

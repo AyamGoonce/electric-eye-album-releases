@@ -57,6 +57,10 @@ class CoreArtworkTests(unittest.TestCase):
         self.assertEqual(report['stopped'], 'HTTP 503')
         self.assertEqual(after['cover_art'][GROUP], cache['cover_art'][GROUP])
         self.assertEqual(after['cover_art_maintenance'][GROUP]['status'], 'error')
+        self.assertIn('cover_art_backoff_until', after)
+        _, blocked = refresh(export, after, now=NOW, fetch=lambda _: self.fail('provider backoff'))
+        self.assertEqual(blocked['stopped'], 'provider_backoff')
+        after.pop('cover_art_backoff_until')
         after['cover_art_exclusions']['release_groups'].append(GROUP)
         after['cover_art_maintenance'][GROUP]['retry_after'] = '2026-01-01T00:00:00+00:00'
         _, report = refresh(export, after, now=NOW, fetch=lambda _: self.fail('excluded'))

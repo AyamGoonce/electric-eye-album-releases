@@ -15,10 +15,14 @@ field contract and owner-managed renderer changes are in
 records without artwork; a five-record Apple-artwork sample found two archive
 alternatives. Private cache generation `5c646d4da1eef08b65ab836493a7929ab60f8d45b9d37af66d98227216f2bbf9` was promoted with the guarded pointer. Preview runs `50505757298` and
 `50506040722` passed; production runs `50505830931` and `50506108428` publish
-the same validated state. Expected coverage is 130/450 primary artworks:
-17 archive and 113 Apple, with two Apple alternatives retained. Publication
-does not establish copyright permission; the owner-directed editorial usage
-basis and unresolved permission are explicit in each archive record.
+the first validated state. Hosted private refresh `50506244572` then checked
+20 more release groups and found 14 additional archive covers; independent
+recovery succeeded. Preview `50506509309` and production `50506559242`
+publish 144/450 primary artworks: 31 archive and 113 Apple, with two Apple
+alternatives retained. A concurrent MusicBrainz core label refresh increased
+label coverage from two to four. Publication does not establish copyright permission;
+the owner-directed editorial usage basis and unresolved permission are
+explicit in each archive record.
 
 ## Historical artist identity correction (2026-12-19)
 

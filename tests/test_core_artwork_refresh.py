@@ -67,6 +67,21 @@ class CoreArtworkTests(unittest.TestCase):
         self.assertEqual(report['attempted'], 0)
         validate(after)
 
+    def test_exclusion_cli_is_reversible_without_network(self):
+        import json, tempfile
+        from pathlib import Path
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from unittest.mock import patch
+        from engine.core_artwork_refresh import main
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'cache.json'; path.write_text(json.dumps(CACHE))
+            with patch('engine.core_artwork_refresh.urlopen', side_effect=AssertionError('unexpected network')), redirect_stdout(StringIO()):
+                main(['--cache', str(path), '--exclude-image', RID + '/123'])
+                self.assertIn(RID + '/123', json.loads(path.read_text())['cover_art_exclusions']['images'])
+                main(['--cache', str(path), '--restore-image', RID + '/123'])
+            self.assertEqual(json.loads(path.read_text())['cover_art_exclusions']['images'], [])
+
     def test_404_is_cached_and_manual_lock_is_respected(self):
         def missing(_): raise HTTPError('https://coverartarchive.org', 404, 'missing', {}, None)
         cache, report = refresh({'releases': [ROW]}, CACHE, now=NOW, fetch=missing)

@@ -119,7 +119,10 @@ def refresh(export, cache, *, budget=20, fetch=None, pause=sleep, now=None):
             maintenance[key] = now.isoformat()
             attempted += 1
             matched += bool(entry['labels'])
-        except (HTTPError, URLError, TimeoutError, OSError, ValueError, TypeError) as exc:
+        except HTTPError as exc:
+            stopped = f"HTTP {exc.code}"
+            break
+        except (URLError, TimeoutError, OSError, ValueError, TypeError) as exc:
             stopped = type(exc).__name__
             break
         if attempted < min(len(targets), budget):

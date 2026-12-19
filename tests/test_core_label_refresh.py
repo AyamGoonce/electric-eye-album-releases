@@ -1,4 +1,5 @@
 import unittest
+from urllib.error import HTTPError
 from datetime import datetime, timezone
 from copy import deepcopy
 from engine.core_label_refresh import refresh, validate, key_for
@@ -27,6 +28,14 @@ class CoreLabelRefreshTest(unittest.TestCase):
         locked = dict(ROW, evidence=[{'provider': 'Electric Eye Editorial', 'manual_protected_fields': ['labels']}])
         _, report = refresh({'releases': [locked]}, CACHE, now=NOW, fetch=lambda _: self.fail('locked'))
         self.assertEqual(report['due'], 0)
+
+    def test_provider_http_failure_is_reported_without_caching_a_negative(self):
+        def unavailable(_):
+            raise HTTPError('https://musicbrainz.org/', 503, 'unavailable', {}, None)
+        cache, report = refresh({'releases': [ROW]}, CACHE, now=NOW, fetch=unavailable)
+        self.assertEqual(report['stopped'], 'HTTP 503')
+        self.assertFalse(cache['records'])
+        self.assertFalse(cache['maintenance'])
 
     def test_uncleared_content_rejected(self):
         cache, _ = refresh({'releases': [ROW]}, CACHE, now=NOW, fetch=lambda _: {'release-count': 1, 'releases': [RELEASE]})

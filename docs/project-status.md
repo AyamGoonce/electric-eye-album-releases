@@ -1,5 +1,24 @@
 # Project status
 
+## Hosted label workflow and artwork handoff (2026-12-19)
+
+Private refresh and independent recovery `50494742346` passed 367 tests;
+two of 450 due MusicBrainz groups were examined, with no labels, before the
+provider returned an HTTP error. One independent health request returned 503;
+known cache facts were preserved. `50499819087` published the preview and
+`50499898017` published production. Both independently verified assets contain
+450 releases, 171 genres, two labels, and 115 Apple artwork URLs with identical
+record IDs and metadata. No label or genre coverage gain is claimed.
+
+One bounded Wikidata P436/P136 query found no genre-bearing matches among 40
+unclassified release groups. A historical-discography query for 20 verified
+artist identities found genre facts for two; this small benchmark was not
+imported or generalized into artist labels. Search API lookup for one Apple
+album did not establish pre-add eligibility; MusicKit `playParams` indicates
+some playable tracks but does not itself confirm pre-add. No availability is
+invented. The owner-managed renderer patch is in
+`docs/blogger-artwork-patch.md`; the live Blogger page was not edited.
+
 ## Targeted core label and artwork projection (2026-12-19)
 
 The scheduled private refresh now has a bounded (20 requests/day) MusicBrainz

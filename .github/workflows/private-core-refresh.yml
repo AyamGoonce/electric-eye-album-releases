@@ -44,6 +44,10 @@ jobs:
           python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/previous" > "$RUNNER_TEMP/recovered.json"
           generation="$(jq -er .generation "$RUNNER_TEMP/recovered.json")"
           python -m engine.runtime_bundle restore --bundle-root "$RUNNER_TEMP/previous" --generation "$generation" --destination "$RUNNER_TEMP/restored"
+      - name: Refresh bounded MusicBrainz core label facts
+        run: |
+          checkpoint="$(cat "$RUNNER_TEMP/restored/checkpoint/CURRENT")"
+          python -m engine.core_label_refresh --export "$RUNNER_TEMP/restored/checkpoint/$checkpoint/export.json" --cache "$RUNNER_TEMP/restored/cache/release-metadata-cache.json" --budget 20
       - name: Refresh approved official announcements
         run: |
           [[ "$CORE_BUDGET" =~ ^[0-9]{1,2}$ ]]

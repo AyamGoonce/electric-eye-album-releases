@@ -1,5 +1,28 @@
 # Project status
 
+## Targeted core label and artwork projection (2026-12-19)
+
+The scheduled private refresh now has a bounded (20 requests/day) MusicBrainz
+release-group browse step. It joins only existing original inventory records
+with one known date to official releases on that exact date, retains CC0 label
+and catalogue facts in the private metadata cache, and preserves existing
+facts and protected editorial labels. Empty and successful matches retry after
+30 days; provider errors or incomplete responses stop the batch without
+poisoning retry state. Core-only preview/production reads the verified bundle
+cache and the retention gate distinguishes this narrowly validated CC0 cache
+from arbitrary nonempty metadata. Production use requires the specific
+`cache/release-metadata-cache.json#musicbrainz-core-labels` retention approval.
+A local MusicBrainz attempt returned HTTP error before processing any record;
+no live label gains have been verified yet. A synthetic end-to-end test covers
+private bundle capture, retention enforcement and production projection.
+
+Independently licensed/public-domain artwork now retains its usage condition
+and provenance in the projection and is preferred over Apple artwork. Apple
+artwork remains subject to its promotional badge condition. Apple documents
+`playParams` for streaming availability in its authenticated MusicKit API,
+but this is not proof of pre-add eligibility; no date-based pre-add inference
+is made. Badge availability automation and renderer integration remain open.
+
 ## Release-level label dump join (2026-12-19)
 
 `engine.mb_release_dump` streams an existing, SHA-256-verified MusicBrainz

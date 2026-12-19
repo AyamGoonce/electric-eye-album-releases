@@ -15,6 +15,41 @@ from tests import test_core_bootstrap as fixture_module
 
 
 class ProductionPreviewTests(unittest.TestCase):
+    def test_cc0_label_cache_projects_through_private_bundle(self):
+        from engine.core_label_refresh import refresh
+        from engine.runtime_bundle import restore, capture
+        fixture = fixture_module.CoreBootstrapTests(); fixture.setUp()
+        fixture.releases["releases"][0]["release-events"][0]["date"] = "2099-01-29"
+        row = candidate(fixture_module.GROUP, fixture.group, fixture.releases, observed_at=fixture_module.NOW.isoformat(), today=date(2098, 12, 8))
+        batch = {"status": "complete", "rows": [row], "research": []}
+        policy = {"schema_version": 1, "approved_sources": ["MusicBrainz core release events"],
+                  "approved_caches": ["cache/apple-cache.json", "cache/electric-eye-cache.json", "cache/genre-cache.json", "cache/genre-queue.json", "cache/release-metadata-cache.json", "cache/release-metadata-cache.json#musicbrainz-core-labels", "cache/wikidata-genre-cache.json"],
+                  "derived_state_reviewed": True, "source_run_metadata_reviewed": True}
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            with patch("engine.core_bootstrap.collect", return_value=(batch, {"accepted": 1})), redirect_stdout(StringIO()):
+                main(["--group", fixture_module.GROUP, "--checkpoint-root", str(path / "checkpoint"), "--bundle-root", str(path / "bundle")])
+            generation = (path / "bundle" / "CURRENT").read_text().strip()
+            restored = path / "restored"
+            restore(path / "bundle", generation, restored)
+            cp = (restored / "checkpoint" / "CURRENT").read_text().strip()
+            export = json.loads((restored / "checkpoint" / cp / "export.json").read_text())
+            cache_path = restored / "cache" / "release-metadata-cache.json"
+            cache = json.loads(cache_path.read_text())
+            payload = {"release-count": 1, "releases": [{"id": "cccccccc-cccc-4ccc-8ccc-cccccccccccc", "date": "2099-01-29", "country": "FR", "status": "Official", "label-info": [{"label": {"name": "Qualified Label"}}]}]}
+            cache, report = refresh(export, cache, now=fixture_module.NOW, fetch=lambda _: payload)
+            self.assertEqual(report["matched"], 1)
+            cache_path.write_text(json.dumps(cache))
+            aux = {p.name: p for p in (restored / "cache").iterdir()}
+            capture(path / "bundle2", restored / "checkpoint", aux)
+            with redirect_stdout(StringIO()):
+                pointer = publish(path / "bundle2", path / "out", policy, expected_current="absent")
+            release = json.loads((path / "out" / pointer["asset"]).read_text())["releases"][0]
+            self.assertIn({"name": "Qualified Label"}, release["labels"])
+            denied = dict(policy, approved_caches=[x for x in policy["approved_caches"] if "#musicbrainz" not in x])
+            with self.assertRaisesRegex(ValueError, "Retention approval"):
+                publish(path / "bundle2", path / "out2", denied, expected_current="absent")
+
     def test_local_publication_rollback_and_failure_guard(self):
         fixture = fixture_module.CoreBootstrapTests(); fixture.setUp()
         fixture.releases["releases"][0]["release-events"][0]["date"] = "2099-01-29"

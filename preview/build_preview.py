@@ -68,9 +68,13 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
                     break
         if url:
             labels[name]["url"] = url
-    artwork = next((_safe_url(item.get("url")) for item in release.get("artwork", [])
-                    if item.get("usage_rights") in {"licensed", "public_domain"}
-                    and _safe_url(item.get("url"))), None)
+    artwork_item = next((item for item in release.get("artwork", [])
+                         if item.get("usage_rights") in {"licensed", "public_domain"}
+                         and _safe_url(item.get("url"))), None)
+    artwork = _safe_url(artwork_item.get("url")) if artwork_item else None
+    artwork_provenance = next((p.get("provider") for p in (artwork_item or {}).get("provenance", [])
+                               if isinstance(p.get("provider"), str) and p["provider"].strip()), None)
+    artwork_usage = artwork_item.get("usage_rights") if artwork_item else None
     match = release.get("electric_eye_artist_match") or {}
     artist_url = _safe_url(release.get("electric_eye_artist_url"))
     if electric_eye_cache is not None:
@@ -84,7 +88,6 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
         artist_url = None
     album_url = None
     ids = release.get("artist_ids") or []
-    artwork_provenance = artwork_usage = None
     apple = verified_match(release, apple_cache, wikidata_cache)
     if not apple and valid_stored_match(release, release.get("apple_music")):
         apple = release["apple_music"]
@@ -96,7 +99,7 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
                                   item.get("evidence_type") == "manual_editorial" and
                                   "artwork" in item.get("manual_protected_fields", [])
                                   for item in release.get("evidence", []))
-        if apple["artwork_url"] and not manual_artwork_lock:
+        if apple["artwork_url"] and not manual_artwork_lock and not artwork:
             artwork = apple["artwork_url"]
             artwork_provenance = apple["artwork_provenance"]
             artwork_usage = apple["artwork_usage"]
@@ -274,6 +277,10 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
     if export_path not in manifest["files"]:
         raise ValueError("Export is not covered by manifest")
     export = json.loads((base / export_path).read_text())
+    label_cache = None
+    if "cache/release-metadata-cache.json" in manifest["files"]:
+        from engine.core_label_refresh import validate as validate_core_labels
+        label_cache = validate_core_labels(json.loads((base / "cache/release-metadata-cache.json").read_text()))
     if export["schema_version"] not in {6, 7} or export["counts"]["releases"] != len(export["releases"]):
         raise ValueError("Unexpected export schema or count")
     ids = [r["id"] for r in export["releases"]]
@@ -318,8 +325,16 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
         date = dates.pop()
         if date < today or not r["artist"].strip() or not r["title"].strip():
             continue
+        projected = r
+        if label_cache is not None:
+            from engine.core_label_refresh import key_for
+            key = key_for(r)
+            locked = any("labels" in e.get("manual_protected_fields", []) for e in manual)
+            if key and key.endswith("|" + date) and not locked:
+                projected = dict(r, label_assignments=[*(r.get("label_assignments") or []),
+                                                       *label_cache["records"].get(key, {}).get("labels", [])])
         rows.append({"id": r["id"], "artist": r["artist"], "title": r["title"],
-                     "date": date, **public_metadata(r, apple_cache, wikidata_cache, label_mappings, electric_eye_cache, owned_genres),
+                     "date": date, **public_metadata(projected, apple_cache, wikidata_cache, label_mappings, electric_eye_cache, owned_genres),
                      "source": "", "source_url": "",
                      "date_verified": bool(official and not protected_manual)})
     rows.sort(key=lambda r: (r["date"], r["artist"].casefold(), r["title"].casefold(), r["id"]))

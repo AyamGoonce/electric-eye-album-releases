@@ -172,7 +172,7 @@ def enrich_state(state, registry, *, evidence=None, policy, metadata_cache=None,
         if wikidata_cache is None and previous.get("wikidata_artist_ids") == artist_ids:
             styles.extend(deepcopy(previous.get("wikidata_styles") or []))
         else:
-            styles.extend(artist_styles(artist_ids, wikidata_cache))
+            styles.extend(artist_styles(artist_ids, wikidata_cache, record["identity"].get("artist")))
         electric_eye = match_electric_eye(record, electric_eye_cache, wikidata_cache) if electric_eye_cache is not None else None
         if electric_eye:
             for item in deepcopy(electric_eye["evidence"]):

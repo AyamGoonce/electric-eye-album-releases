@@ -114,7 +114,7 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
                             "genres" in item.get("manual_protected_fields", [])
                             for item in release.get("evidence", []))
     if not manual_genre_lock:
-        for item in [*artist_styles(ids, wikidata_cache), *owned_artist_styles(release, owned_genres)]:
+        for item in [*artist_styles(ids, wikidata_cache, release.get("artist")), *owned_artist_styles(release, owned_genres)]:
             genres.update(STYLE_MAP.get(normalize_genre(item["label"]), set()))
     for item in release.get("genre_classifications", []):
         if (item.get("scope") == "album" and item.get("status") == "confirmed" and

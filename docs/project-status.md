@@ -1,5 +1,18 @@
 # Project status
 
+## Historical artist identity correction (2026-12-19)
+
+The first hosted maintenance batch incorrectly matched Point North to the
+historical recordings of Points North through an erroneous Wikidata identifier
+crosswalk. The affected preview and production generations were rolled back
+(`50502157440` for production), and the genre was removed. Historical
+classifications now additionally require the inventory artist name to match
+Wikidata's artist label exactly after canonical normalization; old unverified
+historical cache entries are ignored until refreshed. Axelle Red and Helena
+Deland were revalidated and remain classified. The Point North/Points North
+collision and legacy-cache behavior have explicit regression tests. No
+name-only classification or fabricated aliases are accepted.
+
 ## Identity-bound historical Wikidata genres (2026-12-19)
 
 A bounded Wikidata CC0 query checked 40 uniquely identified artists with

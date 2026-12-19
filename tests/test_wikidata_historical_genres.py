@@ -9,10 +9,10 @@ ID = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
 ENTITY = 'https://www.wikidata.org/entity/Q123'
 NOW = datetime(2026, 12, 19, tzinfo=timezone.utc)
 CACHE = {'schema_version': 1, 'artists': {ID: {'status': 'matched', 'entity': ENTITY, 'labels': [], 'checked_at': NOW.isoformat()}}}
-RELEASES = [{'artist_ids': [ID], 'candidate_dates': ['2027-01-29']}]
+RELEASES = [{'artist': 'Example Artist', 'artist_ids': [ID], 'candidate_dates': ['2027-01-29']}]
 
 def row(album, genre, artist=ENTITY):
-    return {'artist': {'value': artist}, 'album': {'value': 'https://www.wikidata.org/entity/' + album}, 'genreLabel': {'value': genre}}
+    return {'artist': {'value': artist}, 'artistLabel': {'value': 'Example Artist'}, 'album': {'value': 'https://www.wikidata.org/entity/' + album}, 'genreLabel': {'value': genre}}
 
 def payload(rows):
     return {'results': {'bindings': rows}}
@@ -22,7 +22,7 @@ class HistoricalGenreTests(unittest.TestCase):
         data = payload([row('Q1', 'art pop'), row('Q1', 'art pop'), row('Q2', 'art pop')])
         updated, report = refresh(RELEASES, CACHE, now=NOW, fetch=lambda _: data)
         self.assertEqual(report['artists_with_supported_genres'], 1)
-        evidence = artist_styles([ID], updated)
+        evidence = artist_styles([ID], updated, 'Example Artist')
         self.assertEqual(evidence[0]['label'], 'art pop')
         self.assertEqual(evidence[0]['scope'], 'artist')
         self.assertEqual(STYLE_MAP[normalize(evidence[0]['label'])], {'pop'})
@@ -32,10 +32,10 @@ class HistoricalGenreTests(unittest.TestCase):
 
     def test_one_album_or_colliding_artist_never_classified(self):
         updated, _ = refresh(RELEASES, CACHE, now=NOW, fetch=lambda _: payload([row('Q1', 'art pop')]))
-        self.assertEqual(artist_styles([ID], updated), [])
+        self.assertEqual(artist_styles([ID], updated, 'Example Artist'), [])
         collision = deepcopy(updated)
         collision['artists']['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'] = deepcopy(CACHE['artists'][ID])
-        self.assertEqual(artist_styles([ID], collision), [])
+        self.assertEqual(artist_styles([ID], collision, 'Example Artist'), [])
 
     def test_failure_does_not_replace_old_evidence(self):
         def fail(_): raise OSError('unavailable')
@@ -46,7 +46,26 @@ class HistoricalGenreTests(unittest.TestCase):
         self.assertEqual(updated, CACHE)
         self.assertEqual(report['failure'], 'ValueError')
 
+    def test_wikidata_name_collision_is_not_accepted(self):
+        rows = [row('Q1', 'art pop'), row('Q2', 'art pop')]
+        for item in rows:
+            item['artistLabel']['value'] = 'Examples Artist'
+        updated, report = refresh(RELEASES, CACHE, now=NOW, fetch=lambda _: payload(rows))
+        self.assertEqual(report['artists_with_supported_genres'], 0)
+        self.assertEqual(artist_styles([ID], updated, 'Example Artist'), [])
+        for item in rows:
+            item['artistLabel']['value'] = 'Points North'
+        release = [{'artist': 'Point North', 'artist_ids': [ID], 'candidate_dates': ['2027-01-29']}]
+        updated, _ = refresh(release, CACHE, now=NOW, fetch=lambda _: payload(rows))
+        self.assertEqual(artist_styles([ID], updated, 'Point North'), [])
+
+    def test_legacy_history_is_not_used_without_name_confirmation(self):
+        updated, _ = refresh(RELEASES, CACHE, now=NOW, fetch=lambda _: payload([row('Q1', 'art pop'), row('Q2', 'art pop')]))
+        del updated['historical'][ID]['identity_name']
+        del updated['historical'][ID]['wikidata_name']
+        self.assertEqual(artist_styles([ID], updated, 'Example Artist'), [])
+
     def test_historical_evidence_requires_same_current_identity(self):
         updated, _ = refresh(RELEASES, CACHE, now=NOW, fetch=lambda _: payload([row('Q1', 'art pop'), row('Q2', 'art pop')]))
         updated['artists'][ID]['entity'] = 'https://www.wikidata.org/entity/Q999'
-        self.assertEqual(artist_styles([ID], updated), [])
+        self.assertEqual(artist_styles([ID], updated, 'Example Artist'), [])

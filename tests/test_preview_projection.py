@@ -49,6 +49,14 @@ class PreviewProjectionTests(unittest.TestCase):
         wiki["artists"]["id"]["status"] = "ambiguous"
         del apple["artists"]
         self.assertIsNone(public_metadata(release, apple, wiki)["artist_url"])
+    def test_distinctive_index_link_precedes_independent_apple_artist(self):
+        release = {"id": "one", "artist": "Example Distinctive", "artist_ids": ["id"]}
+        eye = {"schema_version": 1, "artists": [{"name": "Example Distinctive", "slug": "example-distinctive", "aliases": [], "alternate_spellings": [], "ambiguity": "distinctive", "has_direct_articles": True}]}
+        apple = {"artists": {"id": {"artist_id": 123}}}
+        self.assertEqual(public_metadata(release, apple, electric_eye_cache=eye)["artist_url"], "https://archive.electriceyerock.com/artist/example-distinctive/")
+        eye["artists"][0]["ambiguity"] = "ambiguous"
+        self.assertIn("music.apple.com/fr/artist/id123", public_metadata(release, apple, electric_eye_cache=eye)["artist_url"])
+
     def test_exact_presentation_duplicates_preserve_backend_and_guard(self):
         base = {"artist": "Helpers Street Boys", "title": "I Seed It That Way (Tous nos plus grands classiques)", "date": "2026-12-06", "genres": [], "labels": [], "artwork_url": None}
         rows = [dict(base, id="one"), dict(base, id="two")]
@@ -93,17 +101,31 @@ class PreviewProjectionTests(unittest.TestCase):
 
     def test_only_cleared_artwork_and_verified_internal_link(self):
         release = {"artwork": [{"url": "https://example.test/a.jpg", "usage_rights": "link_only"},
-                               {"url": "https://example.test/b.jpg", "usage_rights": "licensed"}],
+                               {"url": "https://example.test/b.jpg", "usage_rights": "licensed", "provenance": [{"provider": "Electric Eye Editorial"}]}],
                    "electric_eye_artist_match": {"match_status": "identifier_confirmed"},
                    "electric_eye_artist_url": "https://archive.electriceyerock.com/artist/example/"}
         result = public_metadata(release)
         self.assertEqual(result["artwork_url"], "https://example.test/b.jpg")
+        self.assertEqual(result["artwork_provenance"], "Electric Eye Editorial")
+        self.assertEqual(result["artwork_usage"], "licensed")
         self.assertEqual(result["artist_url"], release["electric_eye_artist_url"])
         release["electric_eye_artist_match"]["match_status"] = "provisional_name"
         self.assertIsNone(public_metadata(release)["artist_url"])
         release["electric_eye_artist_match"]["match_status"] = "identifier_confirmed"
         release["electric_eye_artist_url"] = "https://archive.electriceyerock.com.evil.test/artist/example/"
         self.assertIsNone(public_metadata(release)["artist_url"])
+
+    def test_independent_artwork_survives_apple_match(self):
+        release = {"artwork": [{"url": "https://example.test/cover.jpg", "usage_rights": "public_domain", "provenance": [{"provider": "Electric Eye Editorial"}]}]}
+        apple = {"album_url": "https://music.apple.com/fr/album/id1", "artist_url": None,
+                 "artwork_url": "https://example.test/apple.jpg", "artwork_provenance": "Apple Search API",
+                 "artwork_usage": "apple_promotional_badge_required"}
+        with patch("preview.build_preview.verified_match", return_value=apple):
+            result = public_metadata(release)
+        self.assertEqual(result["album_url"], apple["album_url"])
+        self.assertEqual(result["artwork_url"], "https://example.test/cover.jpg")
+        self.assertEqual(result["artwork_usage"], "public_domain")
+        self.assertEqual(result["artwork_provenance"], "Electric Eye Editorial")
 
     def test_label_url_requires_verified_metadata_and_hides_provenance(self):
         release = {"label_assignments": [{"name": "Label", "entity_type": "record_label",

@@ -38,8 +38,16 @@ def audit(root, generation):
         # Approving an empty cache container must not silently approve data
         # inserted into that cache by a future workflow or provider.
         if any(isinstance(value, (dict, list)) and value for value in payload.values()):
-            cache[name + "#nonempty"] = {"collection_counts": cache[name]["collection_counts"],
-                                          "retention_permission": "not_established"}
+            suffix = "#nonempty"
+            if name == "cache/release-metadata-cache.json":
+                try:
+                    from engine.core_label_refresh import validate as validate_core_labels
+                    validate_core_labels(payload)
+                    suffix = "#musicbrainz-core-labels"
+                except ValueError:
+                    pass
+            cache[name + suffix] = {"collection_counts": cache[name]["collection_counts"],
+                                    "retention_permission": "not_established"}
         if name == "cache/wikidata-genre-cache.json" and payload.get("wikipedia"):
             cache[name + "#wikipedia"] = {"collection_counts": {"artists": len(payload["wikipedia"])},
                                           "retention_permission": "not_established"}

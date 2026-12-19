@@ -4,8 +4,11 @@ This patch may be applied now for independently licensed artwork. The backend
 does not yet supply independently verified Apple `availability` values, so
 unknown remains unknown and Apple artwork remains hidden until an eligible
 badge can be selected. Apple artwork retains its promotional badge condition.
-The following changes are for the existing shared `EEAppleBadges` helper and
-require no changes to the helper itself.
+Before enabling Apple artwork, verify the specific badge and linking conditions
+that apply to the Search API artwork: its published terms specify proximity to
+an approved Download on iTunes or Download on App Store badge. Do not assume a
+Pre-add or Listen badge alone satisfies those terms. The following changes are
+for the existing shared `EEAppleBadges` helper and require no changes to it.
 
 1. In `normalizeRow`, immediately before its `return`, add:
 

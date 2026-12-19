@@ -3857,10 +3857,25 @@
       "checked_at": "2026-12-19T14:54:38.311711+00:00",
       "entity": "https://www.wikidata.org/entity/Q121793155"
     },
+    "4687c208-023c-432d-8169-a22302367f5c": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:59:04.954842+00:00",
+      "entity": "https://www.wikidata.org/entity/Q15978692"
+    },
+    "4a6cce80-a98f-42f5-a251-f3243c822691": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:59:04.954842+00:00",
+      "entity": "https://www.wikidata.org/entity/Q85768032"
+    },
     "4d802853-4a6e-47d6-b574-11f8e5b0c53e": {
       "albums": [],
       "checked_at": "2026-12-19T14:54:38.311711+00:00",
       "entity": "https://www.wikidata.org/entity/Q119056086"
+    },
+    "4ef7f186-67b1-4c7f-b517-a2cb8b07f0a2": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:59:04.954842+00:00",
+      "entity": "https://www.wikidata.org/entity/Q115517413"
     },
     "59a86277-44a0-4e69-b784-77b93f35c1fe": {
       "albums": [
@@ -3922,6 +3937,11 @@
       "checked_at": "2026-12-19T14:54:38.311711+00:00",
       "entity": "https://www.wikidata.org/entity/Q52586487"
     },
+    "7a3fc4e1-bec5-49f4-888a-0c32fee5071f": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:59:04.954842+00:00",
+      "entity": "https://www.wikidata.org/entity/Q108696271"
+    },
     "812c46e5-3d65-4e80-ada8-269450c5621b": {
       "albums": [],
       "checked_at": "2026-12-19T14:54:38.311711+00:00",
@@ -3931,6 +3951,96 @@
       "albums": [],
       "checked_at": "2026-12-19T14:54:38.311711+00:00",
       "entity": "https://www.wikidata.org/entity/Q112980141"
+    },
+    "82799747-1c25-4df6-92e1-6803e330b7f7": {
+      "albums": [
+        {
+          "entity": "https://www.wikidata.org/entity/Q120403804",
+          "labels": [
+            "classical music"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q16845156",
+          "labels": [
+            "Christmas music"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q18346191",
+          "labels": [
+            "Christmas music"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q28419586",
+          "labels": [
+            "Christmas music"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q30641648",
+          "labels": [
+            "Christian music"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q48726992",
+          "labels": [
+            "Christmas music"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q5566187",
+          "labels": [
+            "Christmas music"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q5571550",
+          "labels": [
+            "Christian music"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q7091805",
+          "labels": [
+            "Christmas music"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q7310564",
+          "labels": [
+            "Christmas music"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q7522577",
+          "labels": [
+            "Christmas music"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q7752387",
+          "labels": [
+            "Christmas music"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q7775639",
+          "labels": [
+            "Christmas music"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q7786033",
+          "labels": [
+            "Christian music"
+          ]
+        }
+      ],
+      "checked_at": "2026-12-19T14:59:04.954842+00:00",
+      "entity": "https://www.wikidata.org/entity/Q1052606"
     },
     "83ad497d-a191-4f68-b5a4-dd9ac046ac28": {
       "albums": [],
@@ -3947,6 +4057,11 @@
       "checked_at": "2026-12-19T14:54:38.311711+00:00",
       "entity": "https://www.wikidata.org/entity/Q113039251"
     },
+    "98a986b6-0aa4-49d8-9f24-77893afef2ae": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:59:04.954842+00:00",
+      "entity": "https://www.wikidata.org/entity/Q124301327"
+    },
     "a4db26ab-42e0-4015-9bd6-495637fbe5a7": {
       "albums": [],
       "checked_at": "2026-12-19T14:54:38.311711+00:00",
@@ -3956,6 +4071,24 @@
       "albums": [],
       "checked_at": "2026-12-19T14:54:38.311711+00:00",
       "entity": "https://www.wikidata.org/entity/Q50825678"
+    },
+    "af063224-5624-46d9-a2cd-d0374b55382e": {
+      "albums": [
+        {
+          "entity": "https://www.wikidata.org/entity/Q28452389",
+          "labels": [
+            "instrumental rock"
+          ]
+        },
+        {
+          "entity": "https://www.wikidata.org/entity/Q28452390",
+          "labels": [
+            "instrumental rock"
+          ]
+        }
+      ],
+      "checked_at": "2026-12-19T14:59:04.954842+00:00",
+      "entity": "https://www.wikidata.org/entity/Q28403902"
     },
     "af8f7fdc-60f2-47f4-96c8-aa99bcbf2174": {
       "albums": [],
@@ -4011,6 +4144,11 @@
       "albums": [],
       "checked_at": "2026-12-19T14:54:38.311711+00:00",
       "entity": "https://www.wikidata.org/entity/Q33093645"
+    },
+    "e9e02b3f-67d1-42de-9fd4-ef351da13aca": {
+      "albums": [],
+      "checked_at": "2026-12-19T14:59:04.954842+00:00",
+      "entity": "https://www.wikidata.org/entity/Q138829483"
     },
     "ec80bc0a-c081-40bf-b65c-472651a40783": {
       "albums": [],

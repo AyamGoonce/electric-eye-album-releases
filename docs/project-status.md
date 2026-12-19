@@ -1,5 +1,26 @@
 # Project status
 
+## Release-level label dump join (2026-12-19)
+
+`engine.mb_release_dump` streams an existing, SHA-256-verified MusicBrainz
+release JSON archive, joins release-group IDs and exact inventory dates, and
+retains only official releases and CC0 label/catalogue fields. It preserves
+existing cache entries and rejects malformed scans, mismatched dates, bootlegs,
+distributors and non-original inventory editions. A bounded live core API
+check for Clap Your Hands Say Yeah — Burned matched US label CYHSY; this is a
+parser demonstration, not published enrichment. The 2026-12-16 release dump
+is 23.4 GB compressed, so a complete scan has not been run. This standalone
+join is not wired into private state or core-only public projection: that path
+currently rejects MusicBrainz-derived label assignments, and must be extended
+with identity, permissions and retention guards before any publication.
+
+MusicBrainz documents core JSON dump data as CC0, with annotations, genres,
+ratings and tags excluded. Discogs directs data-dump licensing to its dump
+landing page, which was inaccessible; general service terms cannot establish
+commercial reuse rights for dump genre/style fields. No Discogs data was used.
+Production baseline on 2026-12-19: 450 releases, 171 with genres, two with
+labels and 115 with artwork; the new join has not changed those figures.
+
 ## Automatic enrichment check (2026-12-15)
 
 The scheduled bulk, incremental and preview chain succeeded on December 14

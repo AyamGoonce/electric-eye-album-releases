@@ -62,6 +62,8 @@ def validate(cache):
             raise ValueError('Invalid label maintenance attempt')
         if datetime.fromisoformat(attempt).tzinfo is None:
             raise ValueError('Invalid label maintenance timestamp')
+    from engine.core_artwork_refresh import validate as validate_cover_art
+    validate_cover_art(cache)
     return cache
 
 

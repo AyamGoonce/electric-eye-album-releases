@@ -77,6 +77,10 @@ def publish(bundle, output, policy, *, expected_current, wikidata_cache=None, el
         digest = sha256(raw).hexdigest()
         asset = "releases-" + digest + ".json"
         _atomic_write(output / asset, raw, immutable=True)
+        from preview.artwork_exclusions import prune
+        cache_path = bundle / generation / "cache" / "release-metadata-cache.json"
+        cache = json.loads(cache_path.read_bytes())
+        approvals = prune(output, approvals, cache.get("cover_art_exclusions", {}))
         if asset not in approvals["assets"]: approvals["assets"].append(asset)
         _atomic_write(output / "approved-assets.json", _encoded(approvals))
         pointer = {"schema_version": 1, "asset": asset, "sha256": digest,

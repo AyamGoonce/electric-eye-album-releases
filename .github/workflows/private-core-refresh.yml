@@ -48,6 +48,19 @@ jobs:
         run: |
           checkpoint="$(cat "$RUNNER_TEMP/restored/checkpoint/CURRENT")"
           python -m engine.core_label_refresh --export "$RUNNER_TEMP/restored/checkpoint/$checkpoint/export.json" --cache "$RUNNER_TEMP/restored/cache/release-metadata-cache.json" --budget 20
+      - name: Refresh bounded Cover Art Archive metadata
+        run: |
+          checkpoint="$(cat "$RUNNER_TEMP/restored/checkpoint/CURRENT")"
+          args=()
+          if git fetch origin test-publication:refs/remotes/origin/test-publication; then
+            mkdir -p "$RUNNER_TEMP/preview"
+            git show refs/remotes/origin/test-publication:preview/public/current.json > "$RUNNER_TEMP/preview/current.json"
+            asset="$(jq -er .asset "$RUNNER_TEMP/preview/current.json")"
+            [[ "$asset" =~ ^releases-[0-9a-f]{64}\.json$ ]]
+            git show "refs/remotes/origin/test-publication:preview/public/$asset" > "$RUNNER_TEMP/preview/$asset"
+            args=(--preview-root "$RUNNER_TEMP/preview")
+          fi
+          python -m engine.core_artwork_refresh --export "$RUNNER_TEMP/restored/checkpoint/$checkpoint/export.json" --cache "$RUNNER_TEMP/restored/cache/release-metadata-cache.json" --budget 20 "${args[@]}"
       - name: Refresh approved official announcements
         run: |
           [[ "$CORE_BUDGET" =~ ^[0-9]{1,2}$ ]]

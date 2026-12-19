@@ -48,6 +48,11 @@ def audit(root, generation):
                     pass
             cache[name + suffix] = {"collection_counts": cache[name]["collection_counts"],
                                     "retention_permission": "not_established"}
+        if name == "cache/release-metadata-cache.json" and any(payload.get(k) for k in ("cover_art", "cover_art_maintenance", "cover_art_exclusions")):
+            from engine.core_artwork_refresh import validate as validate_cover_art
+            validate_cover_art(payload)
+            cache[name + "#cover-art-archive"] = {"collection_counts": cache[name]["collection_counts"],
+                                                  "retention_permission": "not_established"}
         if name == "cache/wikidata-genre-cache.json" and payload.get("wikipedia"):
             cache[name + "#wikipedia"] = {"collection_counts": {"artists": len(payload["wikipedia"])},
                                           "retention_permission": "not_established"}

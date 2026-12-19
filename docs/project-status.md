@@ -1,5 +1,18 @@
 # Project status
 
+## Cover Art Archive enrichment (2026-12-19)
+
+The existing daily private refresh now checks a bounded batch of existing
+release-group IDs against the official Cover Art Archive. It accepts a unique
+community-approved front cover and its 500px URL, retains the actual source
+release ID, and marks copyright permission as not established rather than
+claiming a licence. Positives, negatives and temporary failures have bounded
+retry intervals and provider backoff. Per-group and per-image exclusions are
+reversible; matching older public assets are removed from rollback approvals.
+Manual artwork locks and independent/Apple artwork are preserved. The public
+field contract and owner-managed renderer changes are in
+`docs/cover-art-contract.md`. Publication and measured live yield are pending.
+
 ## Historical artist identity correction (2026-12-19)
 
 The first hosted maintenance batch incorrectly matched Point North to the

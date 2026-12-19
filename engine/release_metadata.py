@@ -50,7 +50,7 @@ def validate_metadata_cache(document):
     if document is None:
         return {"schema_version": 1, "release_groups": {}, "wikidata": {}, "records": {}}
     required = {"schema_version", "release_groups", "wikidata", "records"}
-    if (not isinstance(document, dict) or not required <= set(document) or set(document) - required - {"maintenance"}
+    if (not isinstance(document, dict) or not required <= set(document) or set(document) - required - {"maintenance", "cover_art", "cover_art_maintenance", "cover_art_exclusions", "cover_art_backoff_until"}
             or document["schema_version"] != 1
             or any(not isinstance(document[field], dict) for field in required - {"schema_version"})):
         raise ValueError("Invalid release metadata cache")

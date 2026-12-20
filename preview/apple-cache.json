@@ -240,6 +240,12 @@
       "artist_id": null,
       "checked_at": "2026-12-06T11:31:52.744126+00:00"
     },
+    "23d8426c-18c7-46e6-a51d-7395bd43c641": {
+      "artist_id": 10507,
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
+      "method": "exact_album_date",
+      "source_release_id": "c5015db8-49e4-5570-b4c5-791028b96680"
+    },
     "25a757f1-9fbe-4c52-be2e-1a5294fb25b9": {
       "artist_id": 47806310,
       "checked_at": "2026-12-14T15:15:45.676858+00:00",
@@ -897,7 +903,7 @@
   },
   "direct_attempts": {
     "006524ed-d2d8-5315-9d26-665aecb41edc": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Clap Your Hands Say Yeah",
         "artist_ids": [
@@ -1051,7 +1057,7 @@
       "status": "verified"
     },
     "08010639-6086-51e4-9418-de8b4834a90b": {
-      "checked_at": "2026-12-14T15:15:45.676858+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Bullet for My Valentine",
         "artist_ids": [
@@ -1171,7 +1177,7 @@
       "status": "rejected"
     },
     "0be4cad3-44a3-5cd1-84af-1ad8e2d5d131": {
-      "checked_at": "2026-12-14T15:15:45.676858+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Ando San",
         "artist_ids": [
@@ -1471,7 +1477,7 @@
       "status": "absent"
     },
     "1a4c0a21-eb46-5233-a623-1b29a5778eb6": {
-      "checked_at": "2026-12-14T15:15:45.676858+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Gang of Youths",
         "artist_ids": [
@@ -1505,7 +1511,7 @@
       "status": "verified"
     },
     "1adc9b71-eb49-53ee-89db-575d8443195d": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Charlotte Cardin",
         "artist_ids": [
@@ -1641,7 +1647,7 @@
       "status": "verified"
     },
     "205296f4-bb86-53c3-ad91-645c9f8b3c77": {
-      "checked_at": "2026-12-17T10:26:19.607017+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "DJD (Tokyo)",
         "artist_ids": [
@@ -1729,7 +1735,7 @@
       "status": "rejected"
     },
     "23d31099-2b27-5f5b-8fa2-5dbcd42fbf50": {
-      "checked_at": "2026-12-14T15:15:45.676858+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Benjamin Ingrosso",
         "artist_ids": [
@@ -1834,7 +1840,7 @@
       "status": "absent"
     },
     "26f877b2-f622-54b2-a762-1c3f301c5a70": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Hurray for the Riff Raff",
         "artist_ids": [
@@ -1987,7 +1993,7 @@
       "status": "verified"
     },
     "2dda2a80-2da3-580a-a65a-03e30800194c": {
-      "checked_at": "2026-12-14T15:15:45.676858+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Point North",
         "artist_ids": [
@@ -2038,7 +2044,7 @@
       "status": "verified"
     },
     "2f7d44bb-acc0-5205-9706-89848ccf3f51": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Death From Above 1979",
         "artist_ids": [
@@ -2251,7 +2257,7 @@
       "status": "absent"
     },
     "3745d494-0313-502b-9bcd-3fabc15f7d41": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Lambrini Girls",
         "artist_ids": [
@@ -2268,7 +2274,7 @@
       "status": "absent"
     },
     "3785c3cc-0424-5da1-93c1-ed23b15b4544": {
-      "checked_at": "2026-12-14T15:15:45.676858+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Field Guide",
         "artist_ids": [
@@ -2459,7 +2465,7 @@
       "status": "absent"
     },
     "3fb8b80a-7c1d-54bf-869d-d7397070e3d4": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Joseph Kamel",
         "artist_ids": [
@@ -2476,7 +2482,7 @@
       "status": "rejected"
     },
     "4149b354-d977-5054-b2df-d36d15ce99b0": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Caoilfhionn Rose",
         "artist_ids": [
@@ -2734,7 +2740,7 @@
       "status": "absent"
     },
     "52ed87c9-b5a9-5c10-bc10-8974d2d4550a": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Sophia Bel",
         "artist_ids": [
@@ -2823,7 +2829,7 @@
       "status": "verified"
     },
     "5726016a-8f24-543f-9710-c772116a4568": {
-      "checked_at": "2026-12-17T10:26:19.607017+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Doctor YUSUF safi",
         "artist_ids": [
@@ -2912,7 +2918,7 @@
       "status": "verified"
     },
     "5a891071-0617-5b78-a105-8df248b00325": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Sami Yusuf",
         "artist_ids": [
@@ -3052,7 +3058,7 @@
       "status": "rejected"
     },
     "5f41e026-5bd0-5b66-b606-7d0c51720f10": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Baby Berserk",
         "artist_ids": [
@@ -3107,7 +3113,7 @@
       "status": "verified"
     },
     "62b5133f-ca99-5390-9c39-de4e2446d179": {
-      "checked_at": "2026-12-14T15:15:45.676858+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Public Universal Friend",
         "artist_ids": [
@@ -3124,7 +3130,7 @@
       "status": "absent"
     },
     "6397e039-4639-5019-b9a3-e4b4be40712e": {
-      "checked_at": "2026-12-17T10:26:19.607017+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Vibe Your Reality",
         "artist_ids": [
@@ -3141,7 +3147,7 @@
       "status": "rejected"
     },
     "67467ba2-13ce-5b4b-a726-a0b0e511e0aa": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "CUNT KRUSHER",
         "artist_ids": [
@@ -3266,7 +3272,7 @@
       "status": "rejected"
     },
     "6ec6b81d-02fa-5375-a67d-22db79369796": {
-      "checked_at": "2026-12-17T10:26:19.607017+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Jake Zimkiewicz",
         "artist_ids": [
@@ -3300,7 +3306,7 @@
       "status": "verified"
     },
     "6f8300f3-6e91-5e41-b76e-95c9d1f9bb18": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Hamish Hawk",
         "artist_ids": [
@@ -3409,7 +3415,7 @@
       "status": "verified"
     },
     "7a7f9a48-6eb3-53e0-a252-d1dc930d8c1f": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Tash Sultana",
         "artist_ids": [
@@ -3515,7 +3521,7 @@
       "status": "absent"
     },
     "80bbc62a-df0a-5e93-a012-6c45b066a26f": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Helena Deland",
         "artist_ids": [
@@ -3770,7 +3776,7 @@
       "status": "verified"
     },
     "8a29f419-e21d-5b61-ab08-91bfa1356bfd": {
-      "checked_at": "2026-12-17T10:26:19.607017+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "yutaka hirasaka",
         "artist_ids": [
@@ -3872,7 +3878,7 @@
       "status": "verified"
     },
     "903a6abc-f043-5c3d-815d-f8b775a40d19": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Flower Face",
         "artist_ids": [
@@ -4199,7 +4205,7 @@
       "status": "rejected"
     },
     "a0314d31-a159-53f6-a196-5eb0c496f0e0": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "To The Lighthouse",
         "artist_ids": [
@@ -4267,7 +4273,7 @@
       "status": "absent"
     },
     "a12bc5f9-8616-5955-abe3-da2d0e25ddd1": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Danimal Cannon",
         "artist_ids": [
@@ -4318,7 +4324,7 @@
       "status": "rejected"
     },
     "a2a24270-f722-53a5-9bee-90ca57dfa437": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Paul Parking",
         "artist_ids": [
@@ -4335,7 +4341,7 @@
       "status": "absent"
     },
     "a38008e2-b7c8-57a1-8a84-bb06b4c2a618": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Izzy Outerspace",
         "artist_ids": [
@@ -4494,7 +4500,7 @@
       "status": "verified"
     },
     "ae047308-a998-5eee-b815-9125f12cba0f": {
-      "checked_at": "2026-12-17T10:26:19.607017+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Crematorium Dysfunctional Organism",
         "artist_ids": [
@@ -4769,7 +4775,7 @@
       "status": "verified"
     },
     "bc7f342a-4106-5cbd-ae05-1dd38316079c": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Black Coast",
         "artist_ids": [
@@ -4786,7 +4792,7 @@
       "status": "rejected"
     },
     "bce66a3d-b008-5c34-82f9-f6dc2f27ef61": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Kacey Musgraves",
         "artist_ids": [
@@ -4823,7 +4829,7 @@
       "status": "verified"
     },
     "bde2ade4-ae1f-53e4-8bd8-a68bf868b89e": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Kate Nash",
         "artist_ids": [
@@ -5010,7 +5016,7 @@
       "status": "verified"
     },
     "c5015db8-49e4-5570-b4c5-791028b96680": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Tangerine Dream",
         "artist_ids": [
@@ -5024,7 +5030,7 @@
         "title": "Level",
         "verified_date": null
       },
-      "status": "rejected"
+      "status": "verified"
     },
     "c57e5898-c5cf-59f1-9054-3d22c91bfd86": {
       "checked_at": "2026-12-06T17:13:17.848336+00:00",
@@ -5133,7 +5139,7 @@
       "status": "verified"
     },
     "cae18be0-1e25-5a96-8bbc-f5c3c04390ff": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Raven Hale",
         "artist_ids": [
@@ -5320,7 +5326,7 @@
       "status": "absent"
     },
     "d71187f7-3721-51c0-9ac8-c5abc7c01023": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Hans Luchs",
         "artist_ids": [
@@ -5354,7 +5360,7 @@
       "status": "absent"
     },
     "d82d4f81-08de-527b-b479-c3c6e9ca0e3c": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Cigarette Stereo",
         "artist_ids": [
@@ -5616,7 +5622,7 @@
       "status": "verified"
     },
     "e2ba7367-c8f0-5984-b9cb-3070db8eac8b": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Cloudy June",
         "artist_ids": [
@@ -5684,7 +5690,7 @@
       "status": "verified"
     },
     "e4be2f08-1e6b-5540-aa8e-adff15529fc3": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Gen and the Degenerates",
         "artist_ids": [
@@ -5735,7 +5741,7 @@
       "status": "rejected"
     },
     "e710b0cf-b15b-500a-8205-e4dffeac93a9": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "The Tabernacle Choir at Temple Square",
         "artist_ids": [
@@ -5786,7 +5792,7 @@
       "status": "verified"
     },
     "e99197bc-1405-5d27-a102-901a4359ce14": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Julia Rocka",
         "artist_ids": [
@@ -5925,7 +5931,7 @@
       "status": "verified"
     },
     "eeeee6b6-9167-59c5-bddf-baada9d85e9f": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "The Chats",
         "artist_ids": [
@@ -5979,7 +5985,7 @@
       "status": "verified"
     },
     "f1e5fa6f-c94b-5d1d-a423-b156f89ea3e8": {
-      "checked_at": "2026-12-17T10:26:19.607017+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Sister Pearl",
         "artist_ids": [
@@ -5996,7 +6002,7 @@
       "status": "rejected"
     },
     "f2e2d86d-215b-5cd0-9d80-39b54e030547": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Sistema Nervioso",
         "artist_ids": [
@@ -6013,7 +6019,7 @@
       "status": "absent"
     },
     "f4038a64-dbab-58db-9b74-3796ebe312ef": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "James Marriott",
         "artist_ids": [
@@ -6098,7 +6104,7 @@
       "status": "absent"
     },
     "f8c90eae-6a23-5213-9c65-b235f9a339b0": {
-      "checked_at": "2026-12-17T10:26:19.607017+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Claire George",
         "artist_ids": [
@@ -6188,7 +6194,7 @@
       "status": "absent"
     },
     "fe3c4f40-8f51-570a-87bf-6cbd53da0212": {
-      "checked_at": "2026-12-14T15:19:40.386022+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Seeker James",
         "artist_ids": [
@@ -6205,7 +6211,7 @@
       "status": "rejected"
     },
     "fef37c6c-87fb-534b-876c-4ecec89f45c1": {
-      "checked_at": "2026-12-17T10:26:19.607017+00:00",
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
       "identity": {
         "artist": "Alain Rabiat",
         "artist_ids": [
@@ -10891,6 +10897,38 @@
           "artist": "Breaking Benjamin",
           "date": "2027-03-19",
           "title": "Endless"
+        },
+        "status": "verified",
+        "storefront": "fr"
+      }
+    },
+    "c5015db8-49e4-5570-b4c5-791028b96680": {
+      "checked_at": "2026-12-20T09:42:11.329902+00:00",
+      "identity": {
+        "artist": "Tangerine Dream",
+        "artist_ids": [
+          "23d8426c-18c7-46e6-a51d-7395bd43c641"
+        ],
+        "candidate_dates": [
+          "2027-01-29"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Level",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6839813791,
+        "album_url": "https://music.apple.com/fr/album/level/6839813791?uo=4&l=en&at=1010lScn",
+        "artist_id": 10507,
+        "artist_url": "https://music.apple.com/fr/artist/tangerine-dream/10507?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f9/59/ee/f959ee67-ff9f-a80e-1dc4-dbdafbae70d1/802644457567.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "Tangerine Dream",
+          "date": "2027-01-29",
+          "title": "Level"
         },
         "status": "verified",
         "storefront": "fr"

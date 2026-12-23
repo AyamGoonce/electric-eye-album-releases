@@ -1,5 +1,18 @@
 # Project status
 
+## Electric Eye published-index synchronization (2026-12-23)
+
+The daily preview refresh now reads the concert calendar source and published
+artist-index revisions without writing to that repository. Snapshot validation
+preserves compatible reviewed identity bridges and retains the last valid
+snapshot on failure. For exact, unique indexed artists, a high-confidence
+published article payload can corroborate an already verified Apple artist ID;
+only the compact identity proof is retained. The projection rechecks every
+upcoming release, including Apple-linked artists, and rejects loss of an
+existing Electric Eye link. A local projection against published index
+`49bc42420e93ffccef711454f60ee63f69e056c6` corrected four artist links with
+no other release metadata changes. Hosted validation remains pending.
+
 ## Discogs targeted genre optimization (2026-12-23)
 
 The existing daily Discogs maintenance now accepts a unique, explicit

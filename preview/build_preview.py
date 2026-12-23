@@ -188,6 +188,10 @@ def reject_metadata_loss(rows, previous_rows, *, excluded_groups=(), excluded_im
                              old.get("artwork_url") in excluded_images))
             if old.get(field) and not row.get(field) and not excluded_art:
                 raise ValueError("Preview metadata loss: " + field + " for " + row["id"])
+        old_artist = urlsplit(old.get("artist_url") or "")
+        new_artist = urlsplit(row.get("artist_url") or "")
+        if old_artist.hostname == "archive.electriceyerock.com" and new_artist.hostname != "archive.electriceyerock.com":
+            raise ValueError("Preview Electric Eye artist link loss: " + row["id"])
         if not set(old.get("genres", [])) <= set(row.get("genres", [])):
             raise ValueError("Preview genre loss: " + row["id"])
         old_labels = {item["name"] for item in old.get("labels", [])}

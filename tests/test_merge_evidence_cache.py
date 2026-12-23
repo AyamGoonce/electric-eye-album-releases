@@ -37,3 +37,9 @@ class CacheMergeTests(unittest.TestCase):
         right = {"schema_version": 1, "records": {"one": unresolved}}
         self.assertEqual(merge(left, right, "apple")["records"]["one"], positive)
         self.assertEqual(merge(right, left, "apple")["records"]["one"], positive)
+
+    def test_electric_eye_merge_retains_payload_retry_state(self):
+        base={'schema_version':1,'source_revision':'a','index_revision':'b','artists':[]}
+        incoming={'schema_version':1,'source_revision':'a','index_revision':'b','artists':[], 'payload_identity_attempts':{'id':{'checked_at':'2026-12-23T12:00:00+00:00','status':'unresolved'}}}
+        result=merge(base,incoming,'electric-eye')
+        self.assertEqual(result['payload_identity_attempts']['id']['status'],'unresolved')

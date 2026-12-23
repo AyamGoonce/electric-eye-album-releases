@@ -29,11 +29,13 @@ def merge(base, incoming, kind):
             if not old_id and new_id and isinstance(bridge, dict) and bridge.get("musicbrainz_id") == new_id:
                 target["musicbrainz_id"] = new_id
                 target["identity_bridge"] = deepcopy(bridge)
-        attempts = result.setdefault("identity_attempts", {})
-        for key, candidate in (incoming.get("identity_attempts") or {}).items():
-            old = attempts.get(key)
-            if old is None or datetime.fromisoformat(candidate["checked_at"]) > datetime.fromisoformat(old["checked_at"]):
-                attempts[key] = deepcopy(candidate)
+        for collection in ("identity_attempts", "payload_identity_attempts"):
+            if collection not in incoming: continue
+            attempts = result.setdefault(collection, {})
+            for key, candidate in (incoming.get(collection) or {}).items():
+                old = attempts.get(key)
+                if old is None or datetime.fromisoformat(candidate["checked_at"]) > datetime.fromisoformat(old["checked_at"]):
+                    attempts[key] = deepcopy(candidate)
         return result
     if kind == "apple":
         validator = validate_apple_cache

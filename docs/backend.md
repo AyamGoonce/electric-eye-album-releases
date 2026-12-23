@@ -212,9 +212,17 @@ per-source contribution and retained-observation health. Supply
 Genre counts are overlapping, and source counts are not additive because a
 release may have observations from multiple sources.
 
-Electric Eye artist evidence comes from a committed, read-only snapshot of the
-concert project's reviewed mappings, identity overrides and published artist
-index. Refresh it explicitly with:
+Electric Eye artist evidence comes from a read-only snapshot of the concert
+project's reviewed mappings, identity overrides and published artist index.
+The daily preview workflow resolves both branch tips, fetches commit-pinned
+source documents and refreshes the snapshot before enrichment. Validation or
+network failures retain the previous snapshot, and reviewed identity bridges
+and retry state survive compatible updates. A published direct-article Apple
+payload can independently corroborate a verified Apple artist ID; only a
+unique, distinctive subject with a high-confidence exact match is accepted.
+The existing projection reevaluates all forthcoming releases, including those
+with Apple links. No concert-calendar files are written. A manual offline
+snapshot remains available with:
 
 ```sh
 python -m engine.electric_eye --concert-repo /path/to/idf_concert_calendar \
@@ -225,8 +233,10 @@ The cache records both commit hashes and reviewed evidence. Exact names and
 index aliases require a unique match; conflicting MusicBrainz IDs and ambiguous
 identities are rejected. Name-only matches and their styles are provisional
 hints, while matching MusicBrainz IDs can support an artist classification.
-An Electric Eye artist URL is exported only when that identifier is confirmed
-and the published index records a direct or reviewed article association.
+An Electric Eye artist URL is exported for a confirmed identifier or the
+existing conservative distinctive-name rule when the published index records
+a direct or reviewed article association. Published-payload identity bridges
+require a matching verified Apple artist identifier and a single exact subject.
 Combined concert-display genre buckets are not split into invented genres.
 Schema 6 exports the Electric Eye artist URL when present, match details and
 genre classifications with album/artist scope, source and confidence level.

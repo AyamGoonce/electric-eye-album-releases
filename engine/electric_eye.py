@@ -46,6 +46,13 @@ def snapshot(repo, source_ref, index_ref):
     mappings = read(source_sha, "concert_calendar/genre_mappings.json")
     overrides = read(source_sha, "concert_calendar/artist_identity_overrides.json")
     index = read(index_sha, "proof/artist-index.json")
+    return snapshot_documents(mappings, overrides, index, source_sha, index_sha)
+
+
+def snapshot_documents(mappings, overrides, index, source_sha, index_sha):
+    """Construct the same filtered snapshot from commit-pinned documents."""
+    if not all(re.fullmatch(r"[0-9a-f]{40}", str(x)) for x in (source_sha, index_sha)):
+        raise ValueError("Invalid Electric Eye source revision")
     if mappings.get("version") != 1 or overrides.get("schemaVersion") != 1 or index.get("schemaVersion") != 1:
         raise ValueError("Unsupported Electric Eye source schema")
     mapping_by_name = {}

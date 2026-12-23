@@ -344,7 +344,11 @@ def refresh_facts(releases, cache, *, budget=20, now=None, fetch=None, pause=sle
     def get(host, params):
         report['requests'] += 1; params['maxlag'] = 5
         response = (fetch or _network)(host + '?' + urlencode(params))
-        if response.get('error'): raise ValueError('MediaWiki API error')
+        if response.get('error'):
+            error = response['error']
+            code = error.get('code') if isinstance(error, dict) else None
+            report['provider_error_code'] = code if isinstance(code, str) and re.fullmatch(r'[A-Za-z0-9_-]{1,60}', code) else 'unknown'
+            raise ValueError('MediaWiki API error')
         return response
     try:
         qids = [candidates[i][0].rsplit('/', 1)[-1] for i in jobs]
@@ -406,5 +410,7 @@ def refresh_facts(releases, cache, *, budget=20, now=None, fetch=None, pause=sle
         for i in jobs:
             attempts[i] = {'entity': candidates[i][0], 'status': 'provider_error', 'checked_at': now.isoformat(), 'retry_after': (now + delay).isoformat()}
         result['wikipedia_facts_backoff_until'] = (now + delay).isoformat()
-        return result, {**report, 'resolved': 0, 'failure': type(exc).__name__}
+        failure = {**report, 'resolved': 0, 'failure': type(exc).__name__}
+        if isinstance(getattr(exc, 'code', None), int): failure['http_status'] = exc.code
+        return result, failure
     return result, report

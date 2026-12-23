@@ -52,7 +52,7 @@ jobs:
           checkpoint="$(jq -er .checkpoint_generation "$RUNNER_TEMP/runtime/$generation/manifest.json")"
           export_file="$RUNNER_TEMP/runtime/$generation/checkpoint/$checkpoint/export.json"
           python -m engine.discogs_index_refresh --export "$export_file" --preview preview/public --index preview/discogs-index.json --state preview/discogs-index-state.json
-          python -m engine.genre_maintenance --export "$export_file" --cache preview/wikidata-genre-cache.json --eligible-preview preview/public --budget 50 --historical-budget 40 --apple-cache preview/apple-cache.json --wikipedia-reviewed-identities data/reviewed_wikipedia_identities.json --wikipedia-identity-budget 40 --wikipedia-facts-budget 20 --wikipedia-album-facts-budget 20 --discogs-index preview/discogs-index.json --discogs-budget 10
+          python -m engine.genre_maintenance --export "$export_file" --cache preview/wikidata-genre-cache.json --eligible-preview preview/public --budget 50 --historical-budget 40 --apple-cache preview/apple-cache.json --wikipedia-reviewed-identities data/reviewed_wikipedia_identities.json --wikipedia-identity-budget 40 --wikipedia-facts-budget 20 --wikipedia-album-facts-budget 20 --discogs-index preview/discogs-index.json --discogs-budget 10 --discogs-core-budget 15
           args=(--core-only)
           if [ "$ALLOW_CORE_RESEED" = true ]; then args+=(--allow-core-reseed); fi
           python -m preview.build_preview --bundle "$RUNNER_TEMP/runtime" --output preview/public --wikidata-cache preview/wikidata-genre-cache.json --apple-cache preview/apple-cache.json --allow-apple-promotional "${args[@]}"

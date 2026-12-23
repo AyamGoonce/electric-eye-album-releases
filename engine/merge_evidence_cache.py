@@ -45,7 +45,7 @@ def merge(base, incoming, kind):
         raise ValueError("Unknown evidence cache")
     validator(base)
     validator(incoming)
-    extra = {"maintenance", "wikipedia", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "wikipedia_reviewed_identities", "discogs", "discogs_attempts", "discogs_backoff_until"} if kind == "wikidata" else {"genre_research"}
+    extra = {"maintenance", "wikipedia", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "wikipedia_reviewed_identities", "discogs", "discogs_attempts", "discogs_backoff_until", "discogs_core", "discogs_core_attempts", "discogs_core_backoff_until"} if kind == "wikidata" else {"genre_research"}
     if (set(base) | set(incoming)) - ({"schema_version"} | set(collections) | extra):
         raise ValueError("Unknown cache field")
     result = deepcopy(base)
@@ -78,7 +78,7 @@ def merge(base, incoming, kind):
             elif candidate["updated_at"] == old["updated_at"] and candidate != old:
                 raise ValueError("Conflicting genre maintenance entries")
     if kind == "wikidata":
-        for collection in ("historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "discogs_attempts"):
+        for collection in ("historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "discogs_attempts", "discogs_core", "discogs_core_attempts"):
             target = result.setdefault(collection, {})
             for key, candidate in incoming.get(collection, {}).items():
                 old = target.get(key)
@@ -109,6 +109,9 @@ def merge(base, incoming, kind):
                     target["artists"][key] = entry
                 elif entry["checked_at"] == old["checked_at"] and entry != old:
                     raise ValueError("Conflicting Discogs evidence")
+    if kind == "wikidata" and incoming.get("discogs_core_backoff_until"):
+        if not result.get("discogs_core_backoff_until") or datetime.fromisoformat(incoming["discogs_core_backoff_until"]) > datetime.fromisoformat(result["discogs_core_backoff_until"]):
+            result["discogs_core_backoff_until"] = incoming["discogs_core_backoff_until"]
     if kind == "wikidata" and incoming.get("discogs_backoff_until"):
         if not result.get("discogs_backoff_until") or datetime.fromisoformat(incoming["discogs_backoff_until"]) > datetime.fromisoformat(result["discogs_backoff_until"]):
             result["discogs_backoff_until"] = incoming["discogs_backoff_until"]

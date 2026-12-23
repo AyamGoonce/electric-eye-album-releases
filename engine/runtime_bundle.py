@@ -97,11 +97,24 @@ def validate_wikidata_cache(value):
         if not isinstance(attempts, dict): raise ValueError("Invalid Discogs attempts")
         for identifier, item in attempts.items():
             try:
-                if str(UUID(identifier)) != identifier or set(item) != {"status", "checked_at", "retry_after", "dataset_date", "apple_artist_id"}: raise ValueError
+                if str(UUID(identifier)) != identifier or set(item) not in ({"status", "checked_at", "retry_after", "dataset_date", "apple_artist_id"}, {"status", "checked_at", "retry_after", "dataset_date", "apple_artist_id", "policy_revision"}): raise ValueError
+                if "policy_revision" in item and item["policy_revision"] != 2: raise ValueError
                 if item["status"] not in {"matched", "unresolved", "ambiguous", "provider_error"} or not re.fullmatch(r"20\d{6}", item["dataset_date"]): raise ValueError
                 if isinstance(item["apple_artist_id"], bool) or not isinstance(item["apple_artist_id"], int) or item["apple_artist_id"] < 1: raise ValueError
                 _time(item["checked_at"]); _time(item["retry_after"])
             except (ValueError, KeyError, TypeError, AttributeError) as exc: raise ValueError("Invalid Discogs attempt") from exc
+    if "discogs_core" in value:
+        from engine.discogs_genre import validate_core
+        validate_core(value["discogs_core"])
+    if "discogs_core_backoff_until" in value: _time(value["discogs_core_backoff_until"])
+    if "discogs_core_attempts" in value:
+        if not isinstance(value["discogs_core_attempts"], dict): raise ValueError("Invalid Discogs core attempts")
+        for identifier, item in value["discogs_core_attempts"].items():
+            try:
+                if str(UUID(identifier)) != identifier or set(item) != {"status", "checked_at", "retry_after", "dataset_date"}: raise ValueError
+                if item["status"] not in {"matched", "unresolved", "ambiguous", "provider_error"} or not re.fullmatch(r"20\d{6}", item["dataset_date"]): raise ValueError
+                _time(item["checked_at"]); _time(item["retry_after"])
+            except (ValueError, KeyError, TypeError, AttributeError) as exc: raise ValueError("Invalid Discogs core attempt") from exc
     if "discogs" in value:
         from engine.discogs_genre import validate_cache
         validate_cache(value["discogs"])

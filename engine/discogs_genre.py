@@ -71,12 +71,7 @@ def corroborate(artist_name, apple_artist_id, apple_results, masters):
 
 
 def consensus(masters, artist_id, *, before_year=None):
-    """Artist genres supported by at least two distinct, mostly agreeing masters.
-
-    Deduplicate titles across editions and reissues. Conflicting same-title
-    records are removed instead of mixing them. Specific mapped styles take
-    precedence over umbrellas on each master.
-    """
+    """Classify consistent solo masters, using broad genres as a fallback."""
     groups = defaultdict(list)
     for row in masters:
         if row.get('artist_id') != artist_id:
@@ -85,16 +80,37 @@ def consensus(masters, artist_id, *, before_year=None):
         if not key or not year or (before_year is not None and int(year) >= before_year):
             continue
         styles = set().union(*(STYLE_MAP.get(genre_key(x), set()) for x in row.get('styles', []) if isinstance(x, str)))
-        genres = set().union(*(STYLE_MAP.get(genre_key(x), set()) for x in row.get('genres', []) if isinstance(x, str)))
-        groups[key].append(styles or genres)
-    counts = Counter()
-    total = 0
+        broad = set().union(*(STYLE_MAP.get(genre_key(x), set()) for x in row.get('genres', []) if isinstance(x, str)))
+        groups[key].append((styles or broad, broad, styles))
+    eligible = []
+    conflicted = False
     for variants in groups.values():
         if not variants or any(v != variants[0] for v in variants[1:]):
+            conflicted = True
             continue
-        total += 1
-        counts.update(variants[0])
-    return sorted(label for label, count in counts.items() if count >= 2 and count * 5 >= total * 3)
+        eligible.append(variants[0])
+    if len(eligible) == 1:
+        if conflicted: return []
+        chosen, broad, styles = eligible[0]
+        # A single record is evidence only when its mapped style and broad
+        # genre do not contradict one another; unrecognized broad labels are
+        # never converted into guesses.
+        compatible = set(styles)
+        if styles & {'punk', 'metal', 'alternative', 'indie'}: compatible.add('rock')
+        if broad and styles and broad.isdisjoint(compatible):
+            return []
+        return sorted(chosen)
+    counts = Counter(); broad_counts = Counter()
+    for chosen, broad, styles in eligible:
+        counts.update(chosen)
+        compatible = set(styles)
+        if styles & {'punk', 'metal', 'alternative', 'indie'}: compatible.add('rock')
+        broad_counts.update(label for label in broad if not styles or label in compatible)
+    total = len(eligible)
+    strong = sorted(label for label, count in counts.items() if count >= 2 and count * 5 >= total * 3)
+    if strong:
+        return strong
+    return sorted(label for label, count in broad_counts.items() if count >= 2 and count * 5 >= total * 3)
 
 
 def validate_cache(value):
@@ -223,3 +239,38 @@ def album_evidence(release, cache, apple_cache):
     genres = set().union(*(STYLE_MAP.get(genre_key(x), set()) for x in row['genres']))
     labels = sorted(styles or genres)
     return {'genres':labels,'master_id':row['id']} if labels else None
+
+
+def validate_core(entries):
+    """Validate compact MusicBrainz-core-to-Discogs crosswalk evidence."""
+    from uuid import UUID
+    from engine.discogs_maintenance import validate_index
+    if not isinstance(entries, dict): raise ValueError('Invalid Discogs core crosswalk')
+    for key, item in entries.items():
+        try:
+            if str(UUID(key)) != key or set(item) != {'identity_name','discogs_artist_id','checked_at','dataset_date','dataset_sha256','masters','identity_url','relationship_url'}: raise ValueError
+            if not name_key(item['identity_name']) or isinstance(item['discogs_artist_id'],bool) or not isinstance(item['discogs_artist_id'],int) or item['discogs_artist_id']<1: raise ValueError
+            if item['identity_url'] != 'https://musicbrainz.org/artist/'+key or item['relationship_url'] != 'https://www.discogs.com/artist/'+str(item['discogs_artist_id']): raise ValueError
+            if datetime.fromisoformat(item['checked_at']).tzinfo is None: raise ValueError
+            if any(row.get('artist_id') != item['discogs_artist_id'] for row in item['masters']): raise ValueError
+            validate_index({'schema_version':1,'dataset_date':item['dataset_date'],'dataset_sha256':item['dataset_sha256'],'candidates':{name_key(item['identity_name']):item['masters']}})
+        except (ValueError,TypeError,KeyError,AttributeError) as exc: raise ValueError('Invalid Discogs core identity') from exc
+    return entries
+
+
+def core_evidence(release, cache):
+    ids=release.get('artist_ids') or []
+    if len(ids)!=1:return None
+    identifier=ids[0]; entries=(cache or {}).get('discogs_core',{}); item=entries.get(identifier)
+    if not item or name_key(release.get('artist'))!=name_key(item['identity_name']):return None
+    if sum(other.get('discogs_artist_id')==item['discogs_artist_id'] for other in entries.values())!=1:return None
+    apple_item=(cache or {}).get('discogs',{}).get('artists',{}).get(identifier)
+    if apple_item and apple_item.get('discogs_artist_id')!=item['discogs_artist_id']:return None
+    other_apple=(cache or {}).get('discogs',{}).get('artists',{})
+    if any(key!=identifier and other.get('discogs_artist_id')==item['discogs_artist_id'] for key,other in other_apple.items()):return None
+    dates=release.get('candidate_dates') or []
+    years=[int(str(date)[:4]) for date in dates if _year(str(date)[:4])]
+    if not years:return None
+    genres=consensus(item['masters'],item['discogs_artist_id'],before_year=min(years))
+    if not genres:return None
+    return {'genres':genres,'source':{'provider':'Discogs data dump','licence':'CC0-1.0','dataset_date':item['dataset_date'],'artist_url':item['relationship_url'],'identity_url':item['identity_url'],'scope':'artist'}}

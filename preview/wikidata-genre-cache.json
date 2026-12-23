@@ -5247,7 +5247,7 @@
       "albums": [],
       "checked_at": "2026-12-21T12:23:56.572992+00:00",
       "entity": "https://www.wikidata.org/entity/Q20038377",
-      "identity_name": "\u3042\u3044\u307f\u3087\u3093",
+      "identity_name": "あいみょん",
       "wikidata_name": "Aimyon"
     },
     "91e3da82-b593-443e-9819-3f2a985f542f": {
@@ -5359,7 +5359,7 @@
       "albums": [],
       "checked_at": "2026-12-21T12:23:56.572992+00:00",
       "entity": "https://www.wikidata.org/entity/Q3355262",
-      "identity_name": "Orchestre national d\u2019Auvergne",
+      "identity_name": "Orchestre national d’Auvergne",
       "wikidata_name": null
     },
     "d9fccd7c-a14c-4c1a-8a3b-17d05b2f549c": {
@@ -5401,7 +5401,7 @@
       "albums": [],
       "checked_at": "2026-12-19T15:02:35.116110+00:00",
       "entity": "https://www.wikidata.org/entity/Q141884624",
-      "identity_name": "NIHLN\u00d8THING",
+      "identity_name": "NIHLNØTHING",
       "wikidata_name": null
     },
     "f8eee948-327e-4aa5-82d6-529fd2fdde3b": {
@@ -9922,7 +9922,108 @@
     "schema_version": 1
   },
   "schema_version": 1,
-  "wikipedia_album_attempts": {},
+  "wikipedia_album_attempts": {
+    "04a57e6d-1f2c-42fa-8201-3687fe38bc69": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "05d56cce-270f-4cd0-b65c-e39351ab2904": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "0a637467-24e0-474d-9a22-267abd69f09c": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "2ef36b1f-1501-46f6-9983-9b9f5d0668fb": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "33d251a6-8c67-4a68-8341-b5a2fa088228": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "465ea22c-b01d-4157-b2ab-af3c071fcfd2": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "4ab5184f-6da7-4144-adcd-4a494fee41d1": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "5145651c-9a45-4d57-bdb9-7957832a7088": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "566bd413-4021-4744-9de5-36214d95e770": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "578c1e11-8492-4bc9-b672-6132bbd4368f": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "634ca67a-e661-4b49-ab15-d95a33b2d630": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "65d96fe3-6bf5-43ee-9b46-5b89061d50f1": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "8a1c7056-9f8f-4ebe-8b30-ae2f6fc46eb7": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "8f748187-f6d8-494e-8abb-290fc2353ddf": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "8f9e51ba-c7e5-46b3-8191-d175afa1f5c6": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "952ad34a-06a9-43a1-b383-d11322b32140": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "a9129ca2-6478-4a89-b4e1-d530a458b7e1": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "bfdf12dd-0bf6-40f7-ba2d-bb5196f02fb4": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "f7e794c4-de7f-4a41-9919-5a90ed5ad760": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "fc1d7863-d316-40fb-afa7-7c2cdf360ce6": {
+      "checked_at": "2026-12-23T18:04:28.026382+00:00",
+      "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    }
+  },
   "wikipedia_album_facts": {},
   "wikipedia_facts": {
     "0399582e-6437-4f23-a684-5707d92b32d9": {
@@ -9982,6 +10083,64 @@
       "entity": "https://www.wikidata.org/entity/Q66793591",
       "identity_name": "Slowly Slowly",
       "wikidata_name": "Slowly Slowly"
+    },
+    "09aa5de0-f295-497e-8308-63b7a9653e6d": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "es": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
+      "entity": "https://www.wikidata.org/entity/Q54915105",
+      "identity_name": "Murry Hammond",
+      "wikidata_name": "Murry Hammond"
     },
     "285f428a-efdc-4944-9007-b8fcaab3c12f": {
       "articles": {
@@ -10167,6 +10326,187 @@
       "identity_name": "Key",
       "wikidata_name": "Key"
     },
+    "3944b36f-0ec2-4972-bab4-c45477b7b8f1": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [
+            "bedroom pop",
+            "Indie pop"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 1388673248,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Left+at+London&oldid=1388673248",
+          "status": "resolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
+      "entity": "https://www.wikidata.org/entity/Q66828953",
+      "identity_name": "Left At London",
+      "wikidata_name": "Left at London"
+    },
+    "4d802853-4a6e-47d6-b574-11f8e5b0c53e": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "es": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
+      "entity": "https://www.wikidata.org/entity/Q119056086",
+      "identity_name": "Brimheim",
+      "wikidata_name": "Brimheim"
+    },
+    "59a86277-44a0-4e69-b784-77b93f35c1fe": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [
+            "doom metal",
+            "gothic metal",
+            "melodic death metal"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 1383711781,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Dawn+of+Solace&oldid=1383711781",
+          "status": "resolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
+      "entity": "https://www.wikidata.org/entity/Q11855872",
+      "identity_name": "Dawn of Solace",
+      "wikidata_name": "Dawn of Solace"
+    },
     "5b468602-86b9-433e-bf80-d7aac2c20b2f": {
       "articles": {
         "de": {
@@ -10224,6 +10564,72 @@
       "entity": "https://www.wikidata.org/entity/Q140050330",
       "identity_name": "smush",
       "wikidata_name": "Smush"
+    },
+    "5c46a235-aa88-4f83-b0ed-1cd5129664fa": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [
+            "dream pop",
+            "Folk",
+            "jazz"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 1370227208,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Caoilfhionn+Rose&oldid=1370227208",
+          "status": "resolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [
+            "dream pop",
+            "folk",
+            "jazz"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 242006497,
+          "scope": "artist",
+          "source_url": "https://fr.wikipedia.org/w/index.php?title=Caoilfhionn+Rose&oldid=242006497",
+          "status": "resolved"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
+      "entity": "https://www.wikidata.org/entity/Q132360430",
+      "identity_name": "Caoilfhionn Rose",
+      "wikidata_name": "Caoilfhionn Rose"
     },
     "65ad35f7-604f-467e-b38a-f9bad15fbb34": {
       "articles": {
@@ -10345,6 +10751,301 @@
       "identity_name": "Matt Holubowski",
       "wikidata_name": "Matt Holubowski"
     },
+    "6fc10cdb-04ce-412c-993f-fea0f4e6b95f": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [
+            "experimental"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 1388378636,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Anna+Meredith&oldid=1388378636",
+          "status": "resolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 176227122,
+          "scope": "artist",
+          "source_url": "https://es.wikipedia.org/w/index.php?title=Anna+Meredith&oldid=176227122",
+          "status": "unresolved"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 241107850,
+          "scope": "artist",
+          "source_url": "https://fr.wikipedia.org/w/index.php?title=Anna+Meredith&oldid=241107850",
+          "status": "unresolved"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
+      "entity": "https://www.wikidata.org/entity/Q4767345",
+      "identity_name": "Anna Meredith",
+      "wikidata_name": "Anna Meredith"
+    },
+    "767a65bb-00b6-4d04-a26c-26454e9140f3": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 1390298882,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Tusks+%28musician%29&oldid=1390298882",
+          "status": "unresolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
+      "entity": "https://www.wikidata.org/entity/Q52586487",
+      "identity_name": "Tusks",
+      "wikidata_name": "Tusks"
+    },
+    "817950ac-6f64-471f-8e36-c45ecf4471d9": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "es": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
+      "entity": "https://www.wikidata.org/entity/Q112980141",
+      "identity_name": "Julia Rocka",
+      "wikidata_name": "Julia Rocka"
+    },
+    "83ad497d-a191-4f68-b5a4-dd9ac046ac28": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [
+            "Indie rock",
+            "jazz rock"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 1382884194,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Mamalarky&oldid=1382884194",
+          "status": "resolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
+      "entity": "https://www.wikidata.org/entity/Q104879313",
+      "identity_name": "Mamalarky",
+      "wikidata_name": "Mamalarky"
+    },
+    "86da1981-9d9a-49d5-b2f2-f968132e2a46": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 1381207797,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Jonah+Yano&oldid=1381207797",
+          "status": "unresolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
+      "entity": "https://www.wikidata.org/entity/Q98456990",
+      "identity_name": "Jonah Yano",
+      "wikidata_name": "Jonah Yano"
+    },
     "8c529e79-0914-4883-9661-95d6e829a576": {
       "articles": {
         "de": {
@@ -10460,8 +11161,8 @@
       },
       "checked_at": "2026-12-23T14:07:16.472179+00:00",
       "entity": "https://www.wikidata.org/entity/Q20038377",
-      "identity_name": "\u3042\u3044\u307f\u3087\u3093",
-      "wikidata_name": "\u3042\u3044\u307f\u3087\u3093"
+      "identity_name": "あいみょん",
+      "wikidata_name": "あいみょん"
     },
     "91e3da82-b593-443e-9819-3f2a985f542f": {
       "articles": {
@@ -10581,6 +11282,247 @@
       "entity": "https://www.wikidata.org/entity/Q105758249",
       "identity_name": "James Marriott",
       "wikidata_name": "James Marriott"
+    },
+    "bbdc77fc-1ef2-4a91-b829-0f7047c62104": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 1374884878,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Bonny+Doon+%28band%29&oldid=1374884878",
+          "status": "unresolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
+      "entity": "https://www.wikidata.org/entity/Q116312065",
+      "identity_name": "Bonny Doon",
+      "wikidata_name": "Bonny Doon"
+    },
+    "ce20d815-0708-484f-a12a-5e0bf02f8bed": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 1390309235,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Tony+Njoku&oldid=1390309235",
+          "status": "unresolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
+      "entity": "https://www.wikidata.org/entity/Q142391864",
+      "identity_name": "Tony Njoku",
+      "wikidata_name": "Tony Njoku"
+    },
+    "cf4e6105-7184-4d36-ac48-a0f07f1b49df": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [
+            "folk pop",
+            "Indie folk"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 1391817836,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Bess+Atwell&oldid=1391817836",
+          "status": "resolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
+      "entity": "https://www.wikidata.org/entity/Q130651162",
+      "identity_name": "Bess Atwell",
+      "wikidata_name": "Bess Atwell"
+    },
+    "d0d25805-3446-49eb-bf6b-b4fa821c3a7f": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [
+            "alternative",
+            "Rock"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 1389987005,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Palehound&oldid=1389987005",
+          "status": "resolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [
+            "alternative",
+            "Rock"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 242513559,
+          "scope": "artist",
+          "source_url": "https://fr.wikipedia.org/w/index.php?title=Palehound&oldid=242513559",
+          "status": "resolved"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T18:04:24.020025+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
+      "entity": "https://www.wikidata.org/entity/Q24060890",
+      "identity_name": "Palehound",
+      "wikidata_name": "Palehound"
     },
     "d393c207-0e06-4496-a663-1cea48c91176": {
       "articles": {
@@ -10764,76 +11706,82 @@
   },
   "wikipedia_facts_attempts": {
     "09aa5de0-f295-497e-8308-63b7a9653e6d": {
-      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
       "entity": "https://www.wikidata.org/entity/Q54915105",
-      "retry_after": "2026-12-23T15:13:34.390879+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "processed"
     },
     "1174419f-7eb7-4fe3-8489-3309eb767029": {
-      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
       "entity": "https://www.wikidata.org/entity/Q142243176",
-      "retry_after": "2026-12-23T15:13:34.390879+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "identity_conflict"
     },
     "258bc482-9d02-4baa-885f-2968405d931e": {
-      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
       "entity": "https://www.wikidata.org/entity/Q142179748",
-      "retry_after": "2026-12-23T15:13:34.390879+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "identity_conflict"
     },
     "3944b36f-0ec2-4972-bab4-c45477b7b8f1": {
-      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
       "entity": "https://www.wikidata.org/entity/Q66828953",
-      "retry_after": "2026-12-23T15:13:34.390879+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "processed"
     },
     "4d802853-4a6e-47d6-b574-11f8e5b0c53e": {
-      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
       "entity": "https://www.wikidata.org/entity/Q119056086",
-      "retry_after": "2026-12-23T15:13:34.390879+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "processed"
     },
     "59a86277-44a0-4e69-b784-77b93f35c1fe": {
-      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
       "entity": "https://www.wikidata.org/entity/Q11855872",
-      "retry_after": "2026-12-23T15:13:34.390879+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "processed"
     },
     "5c46a235-aa88-4f83-b0ed-1cd5129664fa": {
-      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
       "entity": "https://www.wikidata.org/entity/Q132360430",
-      "retry_after": "2026-12-23T15:13:34.390879+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "processed"
     },
     "6fc10cdb-04ce-412c-993f-fea0f4e6b95f": {
-      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
       "entity": "https://www.wikidata.org/entity/Q4767345",
-      "retry_after": "2026-12-23T15:13:34.390879+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "processed"
     },
     "7436b312-01d5-43e8-9bca-c2d1bbdf6be0": {
-      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
       "entity": "https://www.wikidata.org/entity/Q126720598",
-      "retry_after": "2026-12-23T15:13:34.390879+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "identity_conflict"
     },
     "767a65bb-00b6-4d04-a26c-26454e9140f3": {
-      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
       "entity": "https://www.wikidata.org/entity/Q52586487",
-      "retry_after": "2026-12-23T15:13:34.390879+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "processed"
     },
     "817950ac-6f64-471f-8e36-c45ecf4471d9": {
-      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
       "entity": "https://www.wikidata.org/entity/Q112980141",
-      "retry_after": "2026-12-23T15:13:34.390879+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "processed"
     },
     "83ad497d-a191-4f68-b5a4-dd9ac046ac28": {
-      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
       "entity": "https://www.wikidata.org/entity/Q104879313",
-      "retry_after": "2026-12-23T15:13:34.390879+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "processed"
+    },
+    "86da1981-9d9a-49d5-b2f2-f968132e2a46": {
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
+      "entity": "https://www.wikidata.org/entity/Q98456990",
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "processed"
     },
     "a4db26ab-42e0-4015-9bd6-495637fbe5a7": {
       "checked_at": "2026-12-23T14:13:34.390879+00:00",
@@ -10842,50 +11790,259 @@
       "status": "provider_error"
     },
     "bbdc77fc-1ef2-4a91-b829-0f7047c62104": {
-      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
       "entity": "https://www.wikidata.org/entity/Q116312065",
-      "retry_after": "2026-12-23T15:13:34.390879+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "processed"
     },
     "c645c6cf-08a5-4067-90a0-941e532c4ed2": {
-      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
       "entity": "https://www.wikidata.org/entity/Q57303582",
-      "retry_after": "2026-12-23T15:13:34.390879+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "identity_conflict"
     },
     "ce20d815-0708-484f-a12a-5e0bf02f8bed": {
-      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
       "entity": "https://www.wikidata.org/entity/Q142391864",
-      "retry_after": "2026-12-23T15:13:34.390879+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "processed"
     },
     "cf4e6105-7184-4d36-ac48-a0f07f1b49df": {
-      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
       "entity": "https://www.wikidata.org/entity/Q130651162",
-      "retry_after": "2026-12-23T15:13:34.390879+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "processed"
     },
     "d0d25805-3446-49eb-bf6b-b4fa821c3a7f": {
-      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
       "entity": "https://www.wikidata.org/entity/Q24060890",
-      "retry_after": "2026-12-23T15:13:34.390879+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "processed"
     },
     "d87a86cb-6e57-45fa-abbc-b82259927b06": {
-      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
       "entity": "https://www.wikidata.org/entity/Q3355262",
-      "retry_after": "2026-12-23T15:13:34.390879+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "identity_conflict"
     },
     "e601a215-1921-4ec6-b88e-b21868a35d6a": {
-      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "checked_at": "2026-12-23T18:04:24.020025+00:00",
       "entity": "https://www.wikidata.org/entity/Q23984530",
-      "retry_after": "2026-12-23T15:13:34.390879+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T18:04:24.020025+00:00",
+      "status": "identity_conflict"
     }
   },
   "wikipedia_facts_backoff_until": "2026-12-23T15:13:34.390879+00:00",
-  "wikipedia_identity_attempts": {},
-  "wikipedia_identity_crosswalks": {},
+  "wikipedia_identity_attempts": {
+    "005fa26f-2c57-468b-b53e-f4bcc8abab5e": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "00da9825-11b7-4976-bce2-9b969e478db4": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "042f03ce-bf49-4626-ab2f-ba8ae81faec3": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "0ee5c6f2-0be1-4695-ad9a-42ca4addcf2d": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "12937c9d-5439-47b1-add9-3d018e63e75f": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "146c4bdb-df14-4468-baa8-c624cda7b6e3": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "21db5853-8622-4eb7-b318-2dacdb65ba78": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "2673f767-9ec6-4b3b-8d7f-8b997c42388b": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "27a1f2ee-2e1e-47cb-9f34-68c9c50b01c7": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "30e46d35-274b-41e3-8559-75b21e69c042": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "512e1173-0a0b-4936-9357-b2cc8649b677": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "516870e4-f4fd-4719-8627-ceafa4a1adfb": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "5473e666-9dba-45bb-a6f1-bfc5f8e3fc5f": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "5995da4c-1448-446e-8747-4adf14eb145f": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "6070307a-f85b-4669-b3f0-3f128cb9a153": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "6160beca-4623-4b31-999e-431a229883e8": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "67733bf6-a06a-49a4-810f-cf584bc3a346": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "6ec0420f-62db-4ce5-91c1-c2dfb5efadf1": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "7282032b-59cd-4020-9cfd-caeeb341888a": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "72b50d21-ed92-4c4c-b5bf-4d9629352904": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "73b8bacb-a128-4544-915a-7ba88183b2d5": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "7670001b-1929-4c5c-b181-c8976caf510e": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "823cea05-6c21-4ea8-bcc7-b1650ede4669": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "86da1981-9d9a-49d5-b2f2-f968132e2a46": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "matched"
+    },
+    "8a524041-b8b2-413c-a575-653b29d6dff0": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "8e45dc89-496e-4ff2-9218-3720f96b05d6": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "97e7df49-bc34-47ae-835a-bff9ebe254bd": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "a7b01341-d18b-43a2-a8f4-534d4d9bce2c": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "ab926775-85a9-4b30-a712-87a8818ba2c6": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "ac469e81-a30c-4d59-89f0-334e71a7b648": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "b419823b-b64c-4684-8835-a7458e81891c": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "c56c7010-8b8a-446b-b993-45e93dba4d97": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "cc1338de-250a-4f62-ac40-85eac256ea49": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "d2701090-06bd-4159-8048-403bac1231d6": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "d2f8f2de-5d5e-4970-97c8-9bd973edc932": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "dd482c74-9727-4c68-9fbc-60f17089e5dd": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "e34848d3-83cd-427a-976d-4c40ed6f18f5": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "ea57de56-4689-4957-8dbe-7794922b454e": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "ec871330-d2ce-4ae8-b0bc-55f4e4b2974b": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "ed3cb034-c5f8-4148-8769-5e8105b0f602": {
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    }
+  },
+  "wikipedia_identity_crosswalks": {
+    "86da1981-9d9a-49d5-b2f2-f968132e2a46": {
+      "apple_artist_id": 1237016701,
+      "checked_at": "2026-12-23T18:04:23.786128+00:00",
+      "entity": "https://www.wikidata.org/entity/Q98456990",
+      "identity_name": "Jonah Yano",
+      "wikidata_name": "Jonah Yano"
+    }
+  },
   "wikipedia_reviewed_identities": {}
 }

@@ -125,7 +125,12 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
                             item.get("evidence_type") == "manual_editorial" and
                             "genres" in item.get("manual_protected_fields", [])
                             for item in release.get("evidence", []))
+    wikipedia_evidence = []
     if not manual_genre_lock:
+        from engine.wikipedia_genre import factual_artist_evidence
+        wikipedia_evidence = factual_artist_evidence(release, wikidata_cache)
+        for item in wikipedia_evidence:
+            genres.update(STYLE_MAP.get(normalize_genre(item["label"]), set()))
         for item in [*artist_styles(ids, wikidata_cache, release.get("artist")), *owned_artist_styles(release, owned_genres)]:
             genres.update(STYLE_MAP.get(normalize_genre(item["label"]), set()))
     for item in release.get("genre_classifications", []):
@@ -143,6 +148,7 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
             "artwork_release_id": artwork_release_id, "artwork_release_group_id": artwork_release_group_id, "artwork_rights_status": artwork_rights_status,
             "artwork_usage_basis": artwork_usage_basis, "artwork_alternatives": artwork_alternatives,
             "genres": sorted(genres),
+            "genre_attribution": [{"source_url": x["source_url"], "language": x["language"], "revision_id": x["revision_id"], "scope": "artist"} for x in wikipedia_evidence],
             "genre_scope": ("album_and_artist" if album_genres and artist_genres else "album" if album_genres else "artist" if artist_genres else None),
             "genre_status": ("confirmed" if album_genres and not artist_genres else "strongly_supported" if genres else None)}
 
@@ -281,7 +287,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
         apple_cache = {key: apple_cache[key] for key in ("schema_version", "records", "artists", "wikidata_artists") if key in apple_cache}
     if core_only and wikidata_cache is not None:
         from engine.runtime_bundle import validate_wikidata_cache
-        if set(wikidata_cache) - {"schema_version", "artists", "maintenance", "historical"}:
+        if set(wikidata_cache) - {"schema_version", "artists", "maintenance", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until"}:
             raise ValueError("Core-only preview rejects non-Wikidata research")
         validate_wikidata_cache(wikidata_cache)
     bundle = Path(bundle)
@@ -400,6 +406,9 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
                "count": len(rows), "backend_count": len(export["releases"]),
                "attribution": "", "presentation_aliases": presentation_aliases,
                "releases": rows}
+    credits = sorted({(x["source_url"], x["language"]) for row in rows for x in row.get("genre_attribution", [])})
+    if credits:
+        payload["attributions"] = [{"text": "Wikipedia (" + lang + ") — CC BY-SA 4.0", "url": url} for url, lang in credits]
     encoded = (json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
     digest = hashlib.sha256(encoded).hexdigest()
     asset = "releases-" + digest + ".json"

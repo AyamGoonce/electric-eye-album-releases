@@ -110,6 +110,20 @@ def validate_wikidata_cache(value):
     if "maintenance" in value:
         from engine.genre_maintenance import validate_queue
         validate_queue(value["maintenance"])
+    if "wikipedia_facts_backoff_until" in value:
+        _time(value["wikipedia_facts_backoff_until"])
+    if "wikipedia_facts_attempts" in value:
+        attempts = value["wikipedia_facts_attempts"]
+        if not isinstance(attempts, dict): raise ValueError("Invalid Wikipedia factual retry queue")
+        for identifier, item in attempts.items():
+            try:
+                if str(UUID(identifier)) != identifier or set(item) != {"entity", "status", "checked_at", "retry_after"}: raise ValueError
+                if not re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", item["entity"]) or item["status"] not in {"processed", "identity_conflict", "provider_error"}: raise ValueError
+                _time(item["checked_at"]); _time(item["retry_after"])
+            except (ValueError, KeyError, TypeError, AttributeError) as exc: raise ValueError("Invalid Wikipedia factual retry entry") from exc
+    if "wikipedia_facts" in value:
+        from engine.wikipedia_genre import validate_facts
+        validate_facts(value["wikipedia_facts"])
     if "wikipedia" in value:
         from urllib.parse import urlsplit, parse_qs
         entries = value["wikipedia"]

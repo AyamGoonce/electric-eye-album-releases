@@ -9237,5 +9237,843 @@
     },
     "schema_version": 1
   },
-  "schema_version": 1
+  "schema_version": 1,
+  "wikipedia_facts": {
+    "0399582e-6437-4f23-a684-5707d92b32d9": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 1386895048,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Slowly+Slowly+%28band%29&oldid=1386895048",
+          "status": "unresolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T14:07:16.472179+00:00",
+      "entity": "https://www.wikidata.org/entity/Q66793591",
+      "identity_name": "Slowly Slowly",
+      "wikidata_name": "Slowly Slowly"
+    },
+    "285f428a-efdc-4944-9007-b8fcaab3c12f": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [
+            "alternative rock",
+            "Hard rock",
+            "pop rock"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 1386682942,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Diamante+%28musician%29&oldid=1386682942",
+          "status": "resolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 236161040,
+          "scope": "artist",
+          "source_url": "https://fr.wikipedia.org/w/index.php?title=Diamante+%28chanteuse%29&oldid=236161040",
+          "status": "unresolved"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T14:07:16.472179+00:00",
+      "entity": "https://www.wikidata.org/entity/Q60387911",
+      "identity_name": "DIAMANTE",
+      "wikidata_name": "Diamante"
+    },
+    "32fccc0d-2e88-47da-b9be-d9584cd23333": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [
+            "dream pop",
+            "indie rock",
+            "psychedelic folk",
+            "punk",
+            "shoegaze"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 1329186980,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Tashaki+Miyaki&oldid=1329186980",
+          "status": "resolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T14:07:16.472179+00:00",
+      "entity": "https://www.wikidata.org/entity/Q41446287",
+      "identity_name": "Tashaki Miyaki",
+      "wikidata_name": "Tashaki Miyaki"
+    },
+    "38b0abeb-edf7-4f7b-b487-db74925eabd2": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 273006577,
+          "scope": "artist",
+          "source_url": "https://de.wikipedia.org/w/index.php?title=Key+%28Spieleentwickler%29&oldid=273006577",
+          "status": "unresolved"
+        },
+        "en": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 1390432877,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Key+%28company%29&oldid=1390432877",
+          "status": "unresolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 174578663,
+          "scope": "artist",
+          "source_url": "https://es.wikipedia.org/w/index.php?title=Key&oldid=174578663",
+          "status": "unresolved"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 235271263,
+          "scope": "artist",
+          "source_url": "https://fr.wikipedia.org/w/index.php?title=Key+%28entreprise%29&oldid=235271263",
+          "status": "unresolved"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 112227684,
+          "scope": "artist",
+          "source_url": "https://ja.wikipedia.org/w/index.php?title=Key+%28%E3%82%B2%E3%83%BC%E3%83%A0%E3%83%96%E3%83%A9%E3%83%B3%E3%83%89%29&oldid=112227684",
+          "status": "unresolved"
+        }
+      },
+      "checked_at": "2026-12-23T14:07:16.472179+00:00",
+      "entity": "https://www.wikidata.org/entity/Q1143528",
+      "identity_name": "Key",
+      "wikidata_name": "Key"
+    },
+    "5b468602-86b9-433e-bf80-d7aac2c20b2f": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 1390340483,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Smush+%28band%29&oldid=1390340483",
+          "status": "unresolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T14:07:16.472179+00:00",
+      "entity": "https://www.wikidata.org/entity/Q140050330",
+      "identity_name": "smush",
+      "wikidata_name": "Smush"
+    },
+    "65ad35f7-604f-467e-b38a-f9bad15fbb34": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [
+            "folk"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 1374117975,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Joseph+Kamel&oldid=1374117975",
+          "status": "resolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [
+            "Pop"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 241748329,
+          "scope": "artist",
+          "source_url": "https://fr.wikipedia.org/w/index.php?title=Joseph+Kamel&oldid=241748329",
+          "status": "resolved"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T14:07:16.472179+00:00",
+      "entity": "https://www.wikidata.org/entity/Q124219242",
+      "identity_name": "Joseph Kamel",
+      "wikidata_name": "Joseph Kamel"
+    },
+    "6e802495-4381-4e6a-bdb0-cfe9ccb80873": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 1387540163,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Matt+Holubowski&oldid=1387540163",
+          "status": "unresolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 235476632,
+          "scope": "artist",
+          "source_url": "https://fr.wikipedia.org/w/index.php?title=Matt+Holubowski&oldid=235476632",
+          "status": "unresolved"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T14:07:16.472179+00:00",
+      "entity": "https://www.wikidata.org/entity/Q29654664",
+      "identity_name": "Matt Holubowski",
+      "wikidata_name": "Matt Holubowski"
+    },
+    "8c529e79-0914-4883-9661-95d6e829a576": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [
+            "Indie rock"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 1382895551,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Runnner&oldid=1382895551",
+          "status": "resolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T14:07:16.472179+00:00",
+      "entity": "https://www.wikidata.org/entity/Q113039251",
+      "identity_name": "Runnner",
+      "wikidata_name": "Runnner"
+    },
+    "908d9ac2-5187-4b9e-b281-601c6afb0791": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 1388067791,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Aimyon&oldid=1388067791",
+          "status": "unresolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 241371886,
+          "scope": "artist",
+          "source_url": "https://fr.wikipedia.org/w/index.php?title=Aimyon&oldid=241371886",
+          "status": "unresolved"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 112239879,
+          "scope": "artist",
+          "source_url": "https://ja.wikipedia.org/w/index.php?title=%E3%81%82%E3%81%84%E3%81%BF%E3%82%87%E3%82%93&oldid=112239879",
+          "status": "unresolved"
+        }
+      },
+      "checked_at": "2026-12-23T14:07:16.472179+00:00",
+      "entity": "https://www.wikidata.org/entity/Q20038377",
+      "identity_name": "あいみょん",
+      "wikidata_name": "あいみょん"
+    },
+    "91e3da82-b593-443e-9819-3f2a985f542f": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 233846393,
+          "scope": "artist",
+          "source_url": "https://de.wikipedia.org/w/index.php?title=Sarah+Lancman&oldid=233846393",
+          "status": "unresolved"
+        },
+        "en": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "es": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 242221271,
+          "scope": "artist",
+          "source_url": "https://fr.wikipedia.org/w/index.php?title=Sarah+Lancman&oldid=242221271",
+          "status": "unresolved"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T14:07:16.472179+00:00",
+      "entity": "https://www.wikidata.org/entity/Q30727150",
+      "identity_name": "Sarah Lancman",
+      "wikidata_name": "Sarah Lancman"
+    },
+    "afe148c6-63ed-43c7-9db1-36fb7c87a44f": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 272814460,
+          "scope": "artist",
+          "source_url": "https://de.wikipedia.org/w/index.php?title=James+Marriott&oldid=272814460",
+          "status": "unresolved"
+        },
+        "en": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [
+            "indie pop",
+            "Indie rock"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 1391777426,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=James+Marriott&oldid=1391777426",
+          "status": "resolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 169231656,
+          "scope": "artist",
+          "source_url": "https://es.wikipedia.org/w/index.php?title=James+Marriott&oldid=169231656",
+          "status": "unresolved"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T14:07:16.472179+00:00",
+      "entity": "https://www.wikidata.org/entity/Q105758249",
+      "identity_name": "James Marriott",
+      "wikidata_name": "James Marriott"
+    },
+    "d393c207-0e06-4496-a663-1cea48c91176": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 1387241373,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Ralph+%28singer%29&oldid=1387241373",
+          "status": "unresolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T14:07:16.472179+00:00",
+      "entity": "https://www.wikidata.org/entity/Q41256249",
+      "identity_name": "Ralph",
+      "wikidata_name": "Ralph"
+    },
+    "d9fccd7c-a14c-4c1a-8a3b-17d05b2f549c": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 267217758,
+          "scope": "artist",
+          "source_url": "https://de.wikipedia.org/w/index.php?title=Warhaus&oldid=267217758",
+          "status": "unresolved"
+        },
+        "en": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "es": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T14:07:16.472179+00:00",
+      "entity": "https://www.wikidata.org/entity/Q33093645",
+      "identity_name": "Warhaus",
+      "wikidata_name": "Warhaus"
+    },
+    "e9ec4424-2d6f-4332-b969-6c07caedf371": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 1378509874,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=General+Elektriks&oldid=1378509874",
+          "status": "unresolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [
+            "Electropop",
+            "jazz",
+            "rock",
+            "soul"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 242184788,
+          "scope": "artist",
+          "source_url": "https://fr.wikipedia.org/w/index.php?title=General+Elektriks&oldid=242184788",
+          "status": "resolved"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T14:07:16.472179+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T14:07:16.472179+00:00",
+      "entity": "https://www.wikidata.org/entity/Q3100494",
+      "identity_name": "General Elektriks",
+      "wikidata_name": "General Elektriks"
+    }
+  }
 }

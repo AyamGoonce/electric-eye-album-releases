@@ -5454,7 +5454,7 @@
               "Darkwave",
               "Synth-pop"
             ],
-            "title": "Absølutiøn",
+            "title": "Abs\u00f8luti\u00f8n",
             "year": "2023"
           },
           {
@@ -5468,7 +5468,7 @@
               "Darkwave",
               "Synth-pop"
             ],
-            "title": "Nocturnæ",
+            "title": "Nocturn\u00e6",
             "year": "2022"
           },
           {
@@ -5502,7 +5502,7 @@
         ],
         "matches": [
           {
-            "title": "ABSØLUTIØN",
+            "title": "ABS\u00d8LUTI\u00d8N",
             "year": "2023"
           },
           {
@@ -5518,7 +5518,7 @@
             "year": "2020"
           },
           {
-            "title": "NOCTURNÆ",
+            "title": "NOCTURN\u00c6",
             "year": "2022"
           }
         ]
@@ -5951,6 +5951,211 @@
       "status": "unresolved"
     }
   },
+  "discogs_core": {
+    "e601a215-1921-4ec6-b88e-b21868a35d6a": {
+      "checked_at": "2026-12-23T19:10:29.466042+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 3374257,
+      "identity_name": "El Huervo",
+      "identity_url": "https://musicbrainz.org/artist/e601a215-1921-4ec6-b88e-b21868a35d6a",
+      "masters": [
+        {
+          "artist_id": 3374257,
+          "genres": [
+            "Electronic",
+            "Jazz"
+          ],
+          "id": 849915,
+          "styles": [
+            "Acid Jazz"
+          ],
+          "title": "Rust",
+          "year": "2015"
+        },
+        {
+          "artist_id": 3374257,
+          "genres": [
+            "Electronic",
+            "Hip Hop"
+          ],
+          "id": 849931,
+          "styles": [
+            "Trip Hop",
+            "Chiptune",
+            "Downtempo",
+            "Ambient"
+          ],
+          "title": "Turf",
+          "year": "2014"
+        },
+        {
+          "artist_id": 3374257,
+          "genres": [
+            "Electronic",
+            "Hip Hop"
+          ],
+          "id": 849937,
+          "styles": [
+            "Trip Hop",
+            "Chiptune",
+            "Downtempo",
+            "Ambient",
+            "Disco"
+          ],
+          "title": "Daisuke",
+          "year": "2014"
+        },
+        {
+          "artist_id": 3374257,
+          "genres": [
+            "Electronic"
+          ],
+          "id": 961434,
+          "styles": [
+            "Chiptune",
+            "Darkwave",
+            "Vaporwave"
+          ],
+          "title": "World's End",
+          "year": "2015"
+        },
+        {
+          "artist_id": 3374257,
+          "genres": [
+            "Electronic",
+            "Hip Hop"
+          ],
+          "id": 969279,
+          "styles": [
+            "Instrumental"
+          ],
+          "title": "Vandereer",
+          "year": "2016"
+        },
+        {
+          "artist_id": 3374257,
+          "genres": [
+            "Electronic"
+          ],
+          "id": 996952,
+          "styles": [
+            "Chiptune"
+          ],
+          "title": "To Stop You Must Die",
+          "year": "2011"
+        },
+        {
+          "artist_id": 3374257,
+          "genres": [
+            "Electronic"
+          ],
+          "id": 1035701,
+          "styles": [
+            "Chiptune"
+          ],
+          "title": ".\u200b.\u200b. Where You Must Rest Your Weary Bones",
+          "year": "2012"
+        },
+        {
+          "artist_id": 3374257,
+          "genres": [
+            "Electronic",
+            "Hip Hop"
+          ],
+          "id": 1035759,
+          "styles": [
+            "Ambient",
+            "Downtempo",
+            "Chiptune",
+            "Trip Hop"
+          ],
+          "title": "Do Not Lay Waste To Homes\u200b.\u200b.\u200b.",
+          "year": "2012"
+        },
+        {
+          "artist_id": 3374257,
+          "genres": [
+            "Electronic"
+          ],
+          "id": 1037086,
+          "styles": [
+            "Chiptune",
+            "Chillwave",
+            "Glitch",
+            "Vaporwave"
+          ],
+          "title": "Do Not Lay Waste To Homes Where You Must Rest Your Weary Bones",
+          "year": "2012"
+        },
+        {
+          "artist_id": 3374257,
+          "genres": [
+            "Electronic",
+            "Hip Hop",
+            "Rock"
+          ],
+          "id": 1290878,
+          "styles": [
+            "Instrumental",
+            "Experimental"
+          ],
+          "title": "Le Temps",
+          "year": "2017"
+        },
+        {
+          "artist_id": 3374257,
+          "genres": [
+            "Electronic",
+            "Hip Hop"
+          ],
+          "id": 1893474,
+          "styles": [
+            "Ambient",
+            "Downtempo",
+            "Instrumental",
+            "Experimental"
+          ],
+          "title": "A Thing With Feathers",
+          "year": "2020"
+        },
+        {
+          "artist_id": 3374257,
+          "genres": [
+            "Electronic",
+            "Hip Hop"
+          ],
+          "id": 2491843,
+          "styles": [
+            "Ambient",
+            "Downtempo",
+            "Experimental",
+            "Instrumental"
+          ],
+          "title": "Flammarion",
+          "year": "2021"
+        },
+        {
+          "artist_id": 3374257,
+          "genres": [
+            "Electronic",
+            "Hip Hop"
+          ],
+          "id": 2532691,
+          "styles": [
+            "Instrumental",
+            "Experimental",
+            "Trip Hop",
+            "Ambient"
+          ],
+          "title": "The Setup",
+          "year": "2018"
+        }
+      ],
+      "relationship_url": "https://www.discogs.com/artist/3374257"
+    }
+  },
+  "discogs_core_backoff_until": "2026-12-23T19:25:17.278994+00:00",
   "historical": {
     "0399582e-6437-4f23-a684-5707d92b32d9": {
       "albums": [],
@@ -6376,7 +6581,7 @@
       "albums": [],
       "checked_at": "2026-12-21T12:23:56.572992+00:00",
       "entity": "https://www.wikidata.org/entity/Q20038377",
-      "identity_name": "あいみょん",
+      "identity_name": "\u3042\u3044\u307f\u3087\u3093",
       "wikidata_name": "Aimyon"
     },
     "91e3da82-b593-443e-9819-3f2a985f542f": {
@@ -6488,7 +6693,7 @@
       "albums": [],
       "checked_at": "2026-12-21T12:23:56.572992+00:00",
       "entity": "https://www.wikidata.org/entity/Q3355262",
-      "identity_name": "Orchestre national d’Auvergne",
+      "identity_name": "Orchestre national d\u2019Auvergne",
       "wikidata_name": null
     },
     "d9fccd7c-a14c-4c1a-8a3b-17d05b2f549c": {
@@ -6530,7 +6735,7 @@
       "albums": [],
       "checked_at": "2026-12-19T15:02:35.116110+00:00",
       "entity": "https://www.wikidata.org/entity/Q141884624",
-      "identity_name": "NIHLNØTHING",
+      "identity_name": "NIHLN\u00d8THING",
       "wikidata_name": null
     },
     "f8eee948-327e-4aa5-82d6-529fd2fdde3b": {
@@ -12290,8 +12495,8 @@
       },
       "checked_at": "2026-12-23T14:07:16.472179+00:00",
       "entity": "https://www.wikidata.org/entity/Q20038377",
-      "identity_name": "あいみょん",
-      "wikidata_name": "あいみょん"
+      "identity_name": "\u3042\u3044\u307f\u3087\u3093",
+      "wikidata_name": "\u3042\u3044\u307f\u3087\u3093"
     },
     "91e3da82-b593-443e-9819-3f2a985f542f": {
       "articles": {

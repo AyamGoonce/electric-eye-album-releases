@@ -10200,5 +10200,7 @@
       "status": "provider_error"
     }
   },
-  "wikipedia_facts_backoff_until": "2026-12-23T15:13:34.390879+00:00"
+  "wikipedia_facts_backoff_until": "2026-12-23T15:13:34.390879+00:00",
+  "wikipedia_identity_attempts": {},
+  "wikipedia_identity_crosswalks": {}
 }

@@ -4138,6 +4138,690 @@
       "status": "matched"
     }
   },
+  "discogs": {
+    "artists": {
+      "12937c9d-5439-47b1-add9-3d018e63e75f": {
+        "apple_artist_id": 1197487622,
+        "checked_at": "2026-12-23T16:35:00.676120+00:00",
+        "discogs_artist_id": 5539639,
+        "identity_name": "Ishmael Ensemble",
+        "masters": [
+          {
+            "artist_id": 5539639,
+            "genres": [
+              "Electronic",
+              "Jazz"
+            ],
+            "id": 1315100,
+            "styles": [
+              "Contemporary Jazz"
+            ],
+            "title": "Songs For Knotty",
+            "year": "2017"
+          },
+          {
+            "artist_id": 5539639,
+            "genres": [
+              "Electronic",
+              "Jazz"
+            ],
+            "id": 1625930,
+            "styles": [
+              "House",
+              "Ambient",
+              "Contemporary Jazz"
+            ],
+            "title": "A State Of Flow",
+            "year": "2019"
+          },
+          {
+            "artist_id": 5539639,
+            "genres": [
+              "Electronic",
+              "Jazz"
+            ],
+            "id": 2269570,
+            "styles": [
+              "Contemporary Jazz"
+            ],
+            "title": "Visions Of Light",
+            "year": "2021"
+          },
+          {
+            "artist_id": 5539639,
+            "genres": [
+              "Electronic",
+              "Hip Hop",
+              "Jazz"
+            ],
+            "id": 2814608,
+            "styles": [
+              "Contemporary Jazz",
+              "Downtempo",
+              "Conscious"
+            ],
+            "title": "Versions Of Light",
+            "year": "2022"
+          },
+          {
+            "artist_id": 5539639,
+            "genres": [
+              "Electronic",
+              "Jazz"
+            ],
+            "id": 3595922,
+            "styles": [
+              "Avant-garde Jazz"
+            ],
+            "title": "Rituals",
+            "year": "2024"
+          }
+        ],
+        "matches": [
+          {
+            "title": "A State of Flow",
+            "year": "2019"
+          },
+          {
+            "title": "Versions of Light",
+            "year": "2022"
+          },
+          {
+            "title": "Rituals",
+            "year": "2024"
+          },
+          {
+            "title": "Visions of Light",
+            "year": "2021"
+          }
+        ]
+      },
+      "146c4bdb-df14-4468-baa8-c624cda7b6e3": {
+        "apple_artist_id": 279098502,
+        "checked_at": "2026-12-23T16:35:00.676305+00:00",
+        "discogs_artist_id": 927129,
+        "identity_name": "Sui Zhen",
+        "masters": [
+          {
+            "artist_id": 927129,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 792175,
+            "styles": [
+              "Downtempo"
+            ],
+            "title": "Female Basic",
+            "year": "2014"
+          },
+          {
+            "artist_id": 927129,
+            "genres": [
+              "Rock"
+            ],
+            "id": 935156,
+            "styles": [],
+            "title": "Two Seas",
+            "year": "2012"
+          },
+          {
+            "artist_id": 927129,
+            "genres": [
+              "Electronic",
+              "Pop"
+            ],
+            "id": 1020027,
+            "styles": [
+              "Synth-pop",
+              "Indie Pop"
+            ],
+            "title": "Secretly Susan",
+            "year": "2015"
+          },
+          {
+            "artist_id": 927129,
+            "genres": [
+              "Electronic",
+              "Pop"
+            ],
+            "id": 1614507,
+            "styles": [
+              "Indie Pop",
+              "Bossanova",
+              "Synth-pop",
+              "Downtempo"
+            ],
+            "title": "Losing, Linda",
+            "year": "2019"
+          }
+        ],
+        "matches": [
+          {
+            "title": "Secretly Susan",
+            "year": "2015"
+          },
+          {
+            "title": "Two Seas",
+            "year": "2012"
+          },
+          {
+            "title": "Losing, Linda",
+            "year": "2019"
+          }
+        ]
+      },
+      "59a86277-44a0-4e69-b784-77b93f35c1fe": {
+        "apple_artist_id": 338125520,
+        "checked_at": "2026-12-23T16:35:00.676850+00:00",
+        "discogs_artist_id": 1279816,
+        "identity_name": "Dawn of Solace",
+        "masters": [
+          {
+            "artist_id": 1279816,
+            "genres": [
+              "Rock"
+            ],
+            "id": 386988,
+            "styles": [
+              "Melodic Death Metal",
+              "Doom Metal"
+            ],
+            "title": "The Darkness",
+            "year": "2006"
+          },
+          {
+            "artist_id": 1279816,
+            "genres": [
+              "Rock"
+            ],
+            "id": 1857546,
+            "styles": [
+              "Doom Metal"
+            ],
+            "title": "Waves ",
+            "year": "2020"
+          },
+          {
+            "artist_id": 1279816,
+            "genres": [
+              "Rock"
+            ],
+            "id": 2566787,
+            "styles": [
+              "Gothic Metal",
+              "Doom Metal",
+              "Melodic Death Metal"
+            ],
+            "title": "Flames Of Perdition",
+            "year": "2022"
+          },
+          {
+            "artist_id": 1279816,
+            "genres": [
+              "Rock"
+            ],
+            "id": 3752397,
+            "styles": [
+              "Doom Metal",
+              "Gothic Metal",
+              "Death Metal"
+            ],
+            "title": "Affliction Vortex",
+            "year": "2025"
+          }
+        ],
+        "matches": [
+          {
+            "title": "Affliction Vortex",
+            "year": "2025"
+          },
+          {
+            "title": "Waves",
+            "year": "2020"
+          },
+          {
+            "title": "The Darkness",
+            "year": "2006"
+          }
+        ]
+      },
+      "8f361989-206b-458e-b472-4f6d87bf1175": {
+        "apple_artist_id": 1080057736,
+        "checked_at": "2026-12-23T16:35:00.676765+00:00",
+        "discogs_artist_id": 5434536,
+        "identity_name": "Luna Shadows",
+        "masters": [
+          {
+            "artist_id": 5434536,
+            "genres": [
+              "Electronic",
+              "Pop"
+            ],
+            "id": 3333541,
+            "styles": [
+              "Indie Pop"
+            ],
+            "title": "Digital Pacific",
+            "year": "2021"
+          },
+          {
+            "artist_id": 5434536,
+            "genres": [
+              "Pop"
+            ],
+            "id": 3543307,
+            "styles": [
+              "Indie Pop"
+            ],
+            "title": "Bathwater",
+            "year": "2024"
+          }
+        ],
+        "matches": [
+          {
+            "title": "Digital Pacific",
+            "year": "2021"
+          },
+          {
+            "title": "bathwater",
+            "year": "2024"
+          }
+        ]
+      },
+      "c56c7010-8b8a-446b-b993-45e93dba4d97": {
+        "apple_artist_id": 1095335882,
+        "checked_at": "2026-12-23T16:35:00.676653+00:00",
+        "discogs_artist_id": 4649584,
+        "identity_name": "Adeline Hotel",
+        "masters": [
+          {
+            "artist_id": 4649584,
+            "genres": [
+              "Rock",
+              "Pop",
+              "Folk, World, & Country"
+            ],
+            "id": 2025736,
+            "styles": [
+              "Indie Rock"
+            ],
+            "title": "It's Alright Just The Same",
+            "year": "2016"
+          },
+          {
+            "artist_id": 4649584,
+            "genres": [
+              "Folk, World, & Country"
+            ],
+            "id": 2728589,
+            "styles": [
+              "Folk"
+            ],
+            "title": "Solid Love",
+            "year": "2020"
+          },
+          {
+            "artist_id": 4649584,
+            "genres": [
+              "Folk, World, & Country"
+            ],
+            "id": 2728619,
+            "styles": [
+              "Folk"
+            ],
+            "title": "Good Timing",
+            "year": "2021"
+          },
+          {
+            "artist_id": 4649584,
+            "genres": [
+              "Folk, World, & Country"
+            ],
+            "id": 3320818,
+            "styles": [
+              "Folk"
+            ],
+            "title": "Hot Fruit",
+            "year": "2023"
+          },
+          {
+            "artist_id": 4649584,
+            "genres": [
+              "Rock",
+              "Folk, World, & Country"
+            ],
+            "id": 3639801,
+            "styles": [
+              "Indie Rock",
+              "Folk"
+            ],
+            "title": "Whodunnit",
+            "year": "2024"
+          }
+        ],
+        "matches": [
+          {
+            "title": "It's Alright, Just The Same",
+            "year": "2016"
+          },
+          {
+            "title": "Solid Love",
+            "year": "2020"
+          },
+          {
+            "title": "Hot Fruit",
+            "year": "2023"
+          },
+          {
+            "title": "Good Timing",
+            "year": "2021"
+          },
+          {
+            "title": "Whodunnit",
+            "year": "2024"
+          }
+        ]
+      },
+      "cf4e6105-7184-4d36-ac48-a0f07f1b49df": {
+        "apple_artist_id": 1074167187,
+        "checked_at": "2026-12-23T16:35:00.676933+00:00",
+        "discogs_artist_id": 5188620,
+        "identity_name": "Bess Atwell",
+        "masters": [
+          {
+            "artist_id": 5188620,
+            "genres": [
+              "Folk, World, & Country"
+            ],
+            "id": 1084958,
+            "styles": [
+              "Folk"
+            ],
+            "title": "Hold Your Mind",
+            "year": "2016"
+          },
+          {
+            "artist_id": 5188620,
+            "genres": [
+              "Pop"
+            ],
+            "id": 2071537,
+            "styles": [
+              "Indie Pop"
+            ],
+            "title": "Big Blue",
+            "year": "2019"
+          },
+          {
+            "artist_id": 5188620,
+            "genres": [
+              "Pop"
+            ],
+            "id": 2316949,
+            "styles": [
+              "Indie Pop"
+            ],
+            "title": "Already, Always",
+            "year": "2021"
+          },
+          {
+            "artist_id": 5188620,
+            "genres": [
+              "Pop"
+            ],
+            "id": 3497973,
+            "styles": [
+              "Indie Pop"
+            ],
+            "title": "Light Sleeper",
+            "year": "2024"
+          }
+        ],
+        "matches": [
+          {
+            "title": "Light Sleeper",
+            "year": "2024"
+          },
+          {
+            "title": "Already, Always",
+            "year": "2021"
+          },
+          {
+            "title": "Hold Your Mind",
+            "year": "2016"
+          }
+        ]
+      },
+      "ed3cb034-c5f8-4148-8769-5e8105b0f602": {
+        "apple_artist_id": 919344595,
+        "checked_at": "2026-12-23T16:35:00.677079+00:00",
+        "discogs_artist_id": 4092922,
+        "identity_name": "USA Nails",
+        "masters": [
+          {
+            "artist_id": 4092922,
+            "genres": [
+              "Rock"
+            ],
+            "id": 909223,
+            "styles": [
+              "Punk",
+              "Krautrock",
+              "Noise Rock"
+            ],
+            "title": "No Pleasure",
+            "year": "2015"
+          },
+          {
+            "artist_id": 4092922,
+            "genres": [
+              "Rock"
+            ],
+            "id": 962099,
+            "styles": [
+              "Punk",
+              "Alternative Rock",
+              "Hardcore",
+              "Noise Rock"
+            ],
+            "title": "Sonic Moist",
+            "year": "2014"
+          },
+          {
+            "artist_id": 4092922,
+            "genres": [
+              "Rock"
+            ],
+            "id": 1130641,
+            "styles": [
+              "Noise Rock",
+              "Punk"
+            ],
+            "title": "Stuck For Inspiration",
+            "year": "2016"
+          },
+          {
+            "artist_id": 4092922,
+            "genres": [
+              "Rock"
+            ],
+            "id": 1200825,
+            "styles": [
+              "Punk",
+              "Noise Rock"
+            ],
+            "title": "Shame Spiral",
+            "year": "2017"
+          },
+          {
+            "artist_id": 4092922,
+            "genres": [
+              "Rock"
+            ],
+            "id": 1307750,
+            "styles": [
+              "Punk",
+              "Noise"
+            ],
+            "title": "Live 2014",
+            "year": "2014"
+          },
+          {
+            "artist_id": 4092922,
+            "genres": [
+              "Rock"
+            ],
+            "id": 1550230,
+            "styles": [
+              "Post-Punk",
+              "Noise Rock"
+            ],
+            "title": "Life Cinema",
+            "year": "2019"
+          },
+          {
+            "artist_id": 4092922,
+            "genres": [
+              "Rock"
+            ],
+            "id": 1828610,
+            "styles": [
+              "Noise Rock"
+            ],
+            "title": "Character Stop",
+            "year": "2020"
+          },
+          {
+            "artist_id": 4092922,
+            "genres": [
+              "Rock"
+            ],
+            "id": 2504860,
+            "styles": [
+              "Noise",
+              "Punk"
+            ],
+            "title": "Work Work Work",
+            "year": "2018"
+          },
+          {
+            "artist_id": 4092922,
+            "genres": [
+              "Rock"
+            ],
+            "id": 3437990,
+            "styles": [
+              "Noise Rock"
+            ],
+            "title": "Feel Worse",
+            "year": "2024"
+          }
+        ],
+        "matches": [
+          {
+            "title": "Feel Worse",
+            "year": "2024"
+          },
+          {
+            "title": "Life Cinema",
+            "year": "2019"
+          },
+          {
+            "title": "Character Stop",
+            "year": "2020"
+          },
+          {
+            "title": "Sonic Moist",
+            "year": "2014"
+          },
+          {
+            "title": "Shame Spiral",
+            "year": "2017"
+          }
+        ]
+      },
+      "f8eee948-327e-4aa5-82d6-529fd2fdde3b": {
+        "apple_artist_id": 1174719296,
+        "checked_at": "2026-12-23T16:35:00.677164+00:00",
+        "discogs_artist_id": 6774330,
+        "identity_name": "Amaro Freitas",
+        "masters": [
+          {
+            "artist_id": 6774330,
+            "genres": [
+              "Jazz"
+            ],
+            "id": 1513578,
+            "styles": [],
+            "title": "Rasif",
+            "year": "2018"
+          },
+          {
+            "artist_id": 6774330,
+            "genres": [
+              "Jazz"
+            ],
+            "id": 1762177,
+            "styles": [
+              "Contemporary Jazz",
+              "Smooth Jazz"
+            ],
+            "title": "Sangue Negro",
+            "year": "2016"
+          },
+          {
+            "artist_id": 6774330,
+            "genres": [
+              "Jazz"
+            ],
+            "id": 2204335,
+            "styles": [
+              "Contemporary Jazz",
+              "Avant-garde Jazz"
+            ],
+            "title": "Sankofa",
+            "year": "2021"
+          },
+          {
+            "artist_id": 6774330,
+            "genres": [
+              "Jazz",
+              "Latin"
+            ],
+            "id": 3417721,
+            "styles": [
+              "Avant-garde Jazz",
+              "Contemporary Jazz",
+              "Latin Jazz"
+            ],
+            "title": "Y'Y",
+            "year": "2024"
+          }
+        ],
+        "matches": [
+          {
+            "title": "Sankofa",
+            "year": "2021"
+          },
+          {
+            "title": "Y'Y",
+            "year": "2024"
+          },
+          {
+            "title": "Sangue Negro",
+            "year": "2016"
+          },
+          {
+            "title": "Rasif",
+            "year": "2018"
+          }
+        ]
+      }
+    },
+    "dataset_date": "20261201",
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "schema_version": 1
+  },
   "historical": {
     "0399582e-6437-4f23-a684-5707d92b32d9": {
       "albums": [],
@@ -4563,7 +5247,7 @@
       "albums": [],
       "checked_at": "2026-12-21T12:23:56.572992+00:00",
       "entity": "https://www.wikidata.org/entity/Q20038377",
-      "identity_name": "あいみょん",
+      "identity_name": "\u3042\u3044\u307f\u3087\u3093",
       "wikidata_name": "Aimyon"
     },
     "91e3da82-b593-443e-9819-3f2a985f542f": {
@@ -4675,7 +5359,7 @@
       "albums": [],
       "checked_at": "2026-12-21T12:23:56.572992+00:00",
       "entity": "https://www.wikidata.org/entity/Q3355262",
-      "identity_name": "Orchestre national d’Auvergne",
+      "identity_name": "Orchestre national d\u2019Auvergne",
       "wikidata_name": null
     },
     "d9fccd7c-a14c-4c1a-8a3b-17d05b2f549c": {
@@ -4717,7 +5401,7 @@
       "albums": [],
       "checked_at": "2026-12-19T15:02:35.116110+00:00",
       "entity": "https://www.wikidata.org/entity/Q141884624",
-      "identity_name": "NIHLNØTHING",
+      "identity_name": "NIHLN\u00d8THING",
       "wikidata_name": null
     },
     "f8eee948-327e-4aa5-82d6-529fd2fdde3b": {
@@ -9776,8 +10460,8 @@
       },
       "checked_at": "2026-12-23T14:07:16.472179+00:00",
       "entity": "https://www.wikidata.org/entity/Q20038377",
-      "identity_name": "あいみょん",
-      "wikidata_name": "あいみょん"
+      "identity_name": "\u3042\u3044\u307f\u3087\u3093",
+      "wikidata_name": "\u3042\u3044\u307f\u3087\u3093"
     },
     "91e3da82-b593-443e-9819-3f2a985f542f": {
       "articles": {

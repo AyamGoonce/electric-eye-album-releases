@@ -5454,7 +5454,7 @@
               "Darkwave",
               "Synth-pop"
             ],
-            "title": "Absølutiøn",
+            "title": "Abs\u00f8luti\u00f8n",
             "year": "2023"
           },
           {
@@ -5468,7 +5468,7 @@
               "Darkwave",
               "Synth-pop"
             ],
-            "title": "Nocturnæ",
+            "title": "Nocturn\u00e6",
             "year": "2022"
           },
           {
@@ -5502,7 +5502,7 @@
         ],
         "matches": [
           {
-            "title": "ABSØLUTIØN",
+            "title": "ABS\u00d8LUTI\u00d8N",
             "year": "2023"
           },
           {
@@ -5518,7 +5518,7 @@
             "year": "2020"
           },
           {
-            "title": "NOCTURNÆ",
+            "title": "NOCTURN\u00c6",
             "year": "2022"
           }
         ]
@@ -5970,6 +5970,675 @@
     }
   },
   "discogs_core": {
+    "0399582e-6437-4f23-a684-5707d92b32d9": {
+      "checked_at": "2026-12-23T19:17:27.859382+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 6050574,
+      "identity_name": "Slowly Slowly",
+      "identity_url": "https://www.wikidata.org/wiki/Q66793591",
+      "masters": [
+        {
+          "artist_id": 6050574,
+          "genres": [
+            "Rock",
+            "Pop"
+          ],
+          "id": 1364551,
+          "styles": [
+            "Indie Rock",
+            "Punk"
+          ],
+          "title": "Aliens 7\"",
+          "year": "2017"
+        },
+        {
+          "artist_id": 6050574,
+          "genres": [
+            "Rock"
+          ],
+          "id": 1400843,
+          "styles": [
+            "Emo",
+            "Pop Punk"
+          ],
+          "title": "St. Leonards",
+          "year": "2018"
+        },
+        {
+          "artist_id": 6050574,
+          "genres": [
+            "Rock",
+            "Pop"
+          ],
+          "id": 1462702,
+          "styles": [
+            "Indie Rock",
+            "Punk"
+          ],
+          "title": "Chamomile",
+          "year": "2016"
+        },
+        {
+          "artist_id": 6050574,
+          "genres": [
+            "Pop"
+          ],
+          "id": 1694617,
+          "styles": [
+            "Indie Pop"
+          ],
+          "title": "Race Car Blues",
+          "year": "2020"
+        },
+        {
+          "artist_id": 6050574,
+          "genres": [
+            "Rock"
+          ],
+          "id": 2194141,
+          "styles": [
+            "Alternative Rock"
+          ],
+          "title": "Race Car Blues Chapter 2",
+          "year": "2021"
+        },
+        {
+          "artist_id": 6050574,
+          "genres": [
+            "Rock",
+            "Pop"
+          ],
+          "id": 2849005,
+          "styles": [
+            "Indie Pop"
+          ],
+          "title": "Daisy Chain",
+          "year": "2022"
+        },
+        {
+          "artist_id": 6050574,
+          "genres": [
+            "Rock"
+          ],
+          "id": 3096699,
+          "styles": [
+            "Alternative Rock"
+          ],
+          "title": "Melbourne",
+          "year": "2021"
+        },
+        {
+          "artist_id": 6050574,
+          "genres": [
+            "Rock"
+          ],
+          "id": 3246994,
+          "styles": [],
+          "title": "Jellyfish",
+          "year": "2019"
+        },
+        {
+          "artist_id": 6050574,
+          "genres": [
+            "Rock",
+            "Pop"
+          ],
+          "id": 3727185,
+          "styles": [
+            "Indie Pop",
+            "Alternative Rock",
+            "Indie Rock"
+          ],
+          "title": "Forgiving Spree",
+          "year": "2025"
+        }
+      ],
+      "relationship_url": "https://www.discogs.com/artist/6050574",
+      "wikidata_entity": "https://www.wikidata.org/entity/Q66793591",
+      "wikidata_name": "Slowly Slowly"
+    },
+    "4a6cce80-a98f-42f5-a251-f3243c822691": {
+      "checked_at": "2026-12-23T19:17:27.861941+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 6749895,
+      "identity_name": "IDER",
+      "identity_url": "https://www.wikidata.org/wiki/Q85768032",
+      "masters": [
+        {
+          "artist_id": 6749895,
+          "genres": [
+            "Pop"
+          ],
+          "id": 1541777,
+          "styles": [],
+          "title": "Mirror",
+          "year": "2018"
+        },
+        {
+          "artist_id": 6749895,
+          "genres": [
+            "Electronic",
+            "Pop"
+          ],
+          "id": 1545035,
+          "styles": [
+            "Indie Pop",
+            "Downtempo",
+            "Synth-pop"
+          ],
+          "title": "Body Love",
+          "year": "2017"
+        },
+        {
+          "artist_id": 6749895,
+          "genres": [
+            "Pop"
+          ],
+          "id": 1578192,
+          "styles": [],
+          "title": "Emotional Education",
+          "year": "2019"
+        },
+        {
+          "artist_id": 6749895,
+          "genres": [
+            "Electronic",
+            "Pop"
+          ],
+          "id": 2552273,
+          "styles": [
+            "Indie Pop"
+          ],
+          "title": "Shame",
+          "year": "2021"
+        },
+        {
+          "artist_id": 6749895,
+          "genres": [
+            "Electronic",
+            "Rock",
+            "Pop"
+          ],
+          "id": 3760467,
+          "styles": [
+            "Alt-Pop",
+            "Indie Rock",
+            "Indie Pop"
+          ],
+          "title": "Late To The World",
+          "year": "2025"
+        }
+      ],
+      "relationship_url": "https://www.discogs.com/artist/6749895",
+      "wikidata_entity": "https://www.wikidata.org/entity/Q85768032",
+      "wikidata_name": "IDER"
+    },
+    "4d802853-4a6e-47d6-b574-11f8e5b0c53e": {
+      "checked_at": "2026-12-23T19:17:27.861736+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 11129120,
+      "identity_name": "Brimheim",
+      "identity_url": "https://www.wikidata.org/wiki/Q119056086",
+      "masters": [
+        {
+          "artist_id": 11129120,
+          "genres": [
+            "Rock",
+            "Pop"
+          ],
+          "id": 3257350,
+          "styles": [],
+          "title": "Can't Hate Myself Into A Different Shape",
+          "year": "2022"
+        },
+        {
+          "artist_id": 11129120,
+          "genres": [
+            "Rock",
+            "Pop"
+          ],
+          "id": 3439259,
+          "styles": [],
+          "title": "Ratking",
+          "year": "2024"
+        }
+      ],
+      "relationship_url": "https://www.discogs.com/artist/11129120",
+      "wikidata_entity": "https://www.wikidata.org/entity/Q119056086",
+      "wikidata_name": "Brimheim"
+    },
+    "6e802495-4381-4e6a-bdb0-cfe9ccb80873": {
+      "checked_at": "2026-12-23T19:17:27.860295+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 5442843,
+      "identity_name": "Matt Holubowski",
+      "identity_url": "https://www.wikidata.org/wiki/Q29654664",
+      "masters": [
+        {
+          "artist_id": 5442843,
+          "genres": [
+            "Pop",
+            "Folk, World, & Country"
+          ],
+          "id": 1244951,
+          "styles": [
+            "Indie Pop"
+          ],
+          "title": "Solitudes",
+          "year": "2016"
+        },
+        {
+          "artist_id": 5442843,
+          "genres": [
+            "Pop",
+            "Folk, World, & Country"
+          ],
+          "id": 1752145,
+          "styles": [
+            "Indie Pop"
+          ],
+          "title": "Weird Ones",
+          "year": "2020"
+        },
+        {
+          "artist_id": 5442843,
+          "genres": [
+            "Pop",
+            "Folk, World, & Country"
+          ],
+          "id": 3046685,
+          "styles": [
+            "Pop Rock",
+            "Folk"
+          ],
+          "title": "Like Flowers On A Molten Lawn",
+          "year": "2023"
+        }
+      ],
+      "relationship_url": "https://www.discogs.com/artist/5442843",
+      "wikidata_entity": "https://www.wikidata.org/entity/Q29654664",
+      "wikidata_name": "Matt Holubowski"
+    },
+    "812c46e5-3d65-4e80-ada8-269450c5621b": {
+      "checked_at": "2026-12-23T19:17:27.860685+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 3914757,
+      "identity_name": "Jordan Rakei",
+      "identity_url": "https://www.wikidata.org/wiki/Q55583815",
+      "masters": [
+        {
+          "artist_id": 3914757,
+          "genres": [
+            "Funk / Soul"
+          ],
+          "id": 1209403,
+          "styles": [
+            "Soul"
+          ],
+          "title": "Sorceress",
+          "year": "2017"
+        },
+        {
+          "artist_id": 3914757,
+          "genres": [
+            "Electronic",
+            "Jazz",
+            "Funk / Soul"
+          ],
+          "id": 1231731,
+          "styles": [
+            "Soul",
+            "Hip Hop"
+          ],
+          "title": "Cloak",
+          "year": "2016"
+        },
+        {
+          "artist_id": 3914757,
+          "genres": [
+            "Electronic",
+            "Jazz",
+            "Reggae",
+            "Funk / Soul",
+            "Blues"
+          ],
+          "id": 1244447,
+          "styles": [
+            "Soul",
+            "Rhythm & Blues",
+            "Neo Soul",
+            "Reggae"
+          ],
+          "title": "Wallflower",
+          "year": "2017"
+        },
+        {
+          "artist_id": 3914757,
+          "genres": [
+            "Funk / Soul"
+          ],
+          "id": 1404689,
+          "styles": [
+            "Soul",
+            "Neo Soul"
+          ],
+          "title": "Wildfire",
+          "year": "2018"
+        },
+        {
+          "artist_id": 3914757,
+          "genres": [
+            "Funk / Soul",
+            "Blues"
+          ],
+          "id": 1563534,
+          "styles": [
+            "Soul",
+            "Rhythm & Blues",
+            "Neo Soul"
+          ],
+          "title": "Origin",
+          "year": "2019"
+        },
+        {
+          "artist_id": 3914757,
+          "genres": [
+            "Funk / Soul"
+          ],
+          "id": 1790363,
+          "styles": [
+            "Rhythm & Blues",
+            "Neo Soul"
+          ],
+          "title": "Say Something",
+          "year": "2019"
+        },
+        {
+          "artist_id": 3914757,
+          "genres": [
+            "Electronic",
+            "Jazz",
+            "Funk / Soul"
+          ],
+          "id": 2071579,
+          "styles": [
+            "Abstract",
+            "Acid",
+            "Fusion"
+          ],
+          "title": "LateNightTales",
+          "year": "2021"
+        },
+        {
+          "artist_id": 3914757,
+          "genres": [
+            "Funk / Soul",
+            "Blues"
+          ],
+          "id": 2319607,
+          "styles": [
+            "Soul",
+            "Rhythm & Blues",
+            "Neo Soul"
+          ],
+          "title": "What We Call Life",
+          "year": "2021"
+        },
+        {
+          "artist_id": 3914757,
+          "genres": [
+            "Electronic",
+            "Jazz",
+            "Funk / Soul"
+          ],
+          "id": 3273841,
+          "styles": [
+            "Soul",
+            "Hip Hop"
+          ],
+          "title": "Groove Curse",
+          "year": "2014"
+        },
+        {
+          "artist_id": 3914757,
+          "genres": [
+            "Funk / Soul",
+            "Blues"
+          ],
+          "id": 3486400,
+          "styles": [
+            "Soul",
+            "Rhythm & Blues",
+            "Neo Soul"
+          ],
+          "title": "The Loop",
+          "year": "2024"
+        },
+        {
+          "artist_id": 3914757,
+          "genres": [
+            "Funk / Soul"
+          ],
+          "id": 3590552,
+          "styles": [
+            "Soul",
+            "Neo Soul"
+          ],
+          "title": "Nerve EP",
+          "year": "2017"
+        }
+      ],
+      "relationship_url": "https://www.discogs.com/artist/3914757",
+      "wikidata_entity": "https://www.wikidata.org/entity/Q55583815",
+      "wikidata_name": "Jordan Rakei"
+    },
+    "91e3da82-b593-443e-9819-3f2a985f542f": {
+      "checked_at": "2026-12-23T19:17:27.861279+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 5488365,
+      "identity_name": "Sarah Lancman",
+      "identity_url": "https://www.wikidata.org/wiki/Q30727150",
+      "masters": [
+        {
+          "artist_id": 5488365,
+          "genres": [
+            "Jazz"
+          ],
+          "id": 1371747,
+          "styles": [
+            "Swing",
+            "Smooth Jazz",
+            "Latin Jazz"
+          ],
+          "title": "Inspiring Love",
+          "year": "2016"
+        },
+        {
+          "artist_id": 5488365,
+          "genres": [
+            "Jazz"
+          ],
+          "id": 2141302,
+          "styles": [
+            "Cool Jazz"
+          ],
+          "title": "Parisienne",
+          "year": "2020"
+        }
+      ],
+      "relationship_url": "https://www.discogs.com/artist/5488365",
+      "wikidata_entity": "https://www.wikidata.org/entity/Q30727150",
+      "wikidata_name": "Sarah Lancman"
+    },
+    "bbdc77fc-1ef2-4a91-b829-0f7047c62104": {
+      "checked_at": "2026-12-23T19:17:27.861109+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 4177320,
+      "identity_name": "Bonny Doon",
+      "identity_url": "https://www.wikidata.org/wiki/Q116312065",
+      "masters": [
+        {
+          "artist_id": 4177320,
+          "genres": [
+            "Rock"
+          ],
+          "id": 1183585,
+          "styles": [
+            "Indie Rock"
+          ],
+          "title": "Bonny Doon",
+          "year": "2017"
+        },
+        {
+          "artist_id": 4177320,
+          "genres": [
+            "Rock"
+          ],
+          "id": 1207721,
+          "styles": [
+            "Indie Rock"
+          ],
+          "title": "Classical Days And Jazzy Nights",
+          "year": "2015"
+        },
+        {
+          "artist_id": 4177320,
+          "genres": [
+            "Rock"
+          ],
+          "id": 1491264,
+          "styles": [
+            "Indie Rock"
+          ],
+          "title": "Longwave",
+          "year": "2018"
+        },
+        {
+          "artist_id": 4177320,
+          "genres": [
+            "Rock",
+            "Folk, World, & Country"
+          ],
+          "id": 1699318,
+          "styles": [],
+          "title": "Blue Stage Sessions",
+          "year": "2020"
+        },
+        {
+          "artist_id": 4177320,
+          "genres": [
+            "Rock"
+          ],
+          "id": 3201918,
+          "styles": [
+            "Indie Rock"
+          ],
+          "title": "Let There Be Music",
+          "year": "2023"
+        }
+      ],
+      "relationship_url": "https://www.discogs.com/artist/4177320",
+      "wikidata_entity": "https://www.wikidata.org/entity/Q116312065",
+      "wikidata_name": "Bonny Doon"
+    },
+    "d9fccd7c-a14c-4c1a-8a3b-17d05b2f549c": {
+      "checked_at": "2026-12-23T19:17:27.861596+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 5181193,
+      "identity_name": "Warhaus",
+      "identity_url": "https://www.wikidata.org/wiki/Q33093645",
+      "masters": [
+        {
+          "artist_id": 5181193,
+          "genres": [
+            "Rock"
+          ],
+          "id": 1051756,
+          "styles": [
+            "Indie Rock"
+          ],
+          "title": "We Fucked A Flame Into Being",
+          "year": "2016"
+        },
+        {
+          "artist_id": 5181193,
+          "genres": [
+            "Rock"
+          ],
+          "id": 1251947,
+          "styles": [
+            "Indie Rock"
+          ],
+          "title": "Love's A Stranger",
+          "year": "2017"
+        },
+        {
+          "artist_id": 5181193,
+          "genres": [
+            "Rock"
+          ],
+          "id": 1258691,
+          "styles": [
+            "Alternative Rock"
+          ],
+          "title": "Warhaus",
+          "year": "2017"
+        },
+        {
+          "artist_id": 5181193,
+          "genres": [
+            "Rock"
+          ],
+          "id": 1258692,
+          "styles": [
+            "Indie Rock"
+          ],
+          "title": "Memory",
+          "year": "2016"
+        },
+        {
+          "artist_id": 5181193,
+          "genres": [
+            "Rock",
+            "Pop"
+          ],
+          "id": 2864524,
+          "styles": [
+            "Alternative Rock",
+            "Indie Rock",
+            "Indie Pop"
+          ],
+          "title": "Ha Ha Heartbreak",
+          "year": "2022"
+        },
+        {
+          "artist_id": 5181193,
+          "genres": [
+            "Rock",
+            "Pop"
+          ],
+          "id": 3669510,
+          "styles": [
+            "Alternative Rock",
+            "Indie Rock",
+            "Indie Pop"
+          ],
+          "title": "Karaoke Moon",
+          "year": "2024"
+        }
+      ],
+      "relationship_url": "https://www.discogs.com/artist/5181193",
+      "wikidata_entity": "https://www.wikidata.org/entity/Q33093645",
+      "wikidata_name": "Warhaus"
+    },
     "e601a215-1921-4ec6-b88e-b21868a35d6a": {
       "checked_at": "2026-12-23T19:10:29.466042+00:00",
       "dataset_date": "20261201",
@@ -6072,7 +6741,7 @@
           "styles": [
             "Chiptune"
           ],
-          "title": ".​.​. Where You Must Rest Your Weary Bones",
+          "title": ".\u200b.\u200b. Where You Must Rest Your Weary Bones",
           "year": "2012"
         },
         {
@@ -6088,7 +6757,7 @@
             "Chiptune",
             "Trip Hop"
           ],
-          "title": "Do Not Lay Waste To Homes​.​.​.",
+          "title": "Do Not Lay Waste To Homes\u200b.\u200b.\u200b.",
           "year": "2012"
         },
         {
@@ -6171,6 +6840,35 @@
         }
       ],
       "relationship_url": "https://www.discogs.com/artist/3374257"
+    },
+    "ec80bc0a-c081-40bf-b65c-472651a40783": {
+      "checked_at": "2026-12-23T19:17:27.860909+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 8638116,
+      "identity_name": "Ralphie Choo",
+      "identity_url": "https://www.wikidata.org/wiki/Q123507632",
+      "masters": [
+        {
+          "artist_id": 8638116,
+          "genres": [
+            "Electronic",
+            "Hip Hop",
+            "Latin"
+          ],
+          "id": 3602078,
+          "styles": [
+            "Jungle",
+            "Trap",
+            "Reggaeton"
+          ],
+          "title": "Supernova",
+          "year": "2023"
+        }
+      ],
+      "relationship_url": "https://www.discogs.com/artist/8638116",
+      "wikidata_entity": "https://www.wikidata.org/entity/Q123507632",
+      "wikidata_name": "Ralphie Choo"
     }
   },
   "discogs_core_attempts": {},
@@ -6600,7 +7298,7 @@
       "albums": [],
       "checked_at": "2026-12-21T12:23:56.572992+00:00",
       "entity": "https://www.wikidata.org/entity/Q20038377",
-      "identity_name": "あいみょん",
+      "identity_name": "\u3042\u3044\u307f\u3087\u3093",
       "wikidata_name": "Aimyon"
     },
     "91e3da82-b593-443e-9819-3f2a985f542f": {
@@ -6712,7 +7410,7 @@
       "albums": [],
       "checked_at": "2026-12-21T12:23:56.572992+00:00",
       "entity": "https://www.wikidata.org/entity/Q3355262",
-      "identity_name": "Orchestre national d’Auvergne",
+      "identity_name": "Orchestre national d\u2019Auvergne",
       "wikidata_name": null
     },
     "d9fccd7c-a14c-4c1a-8a3b-17d05b2f549c": {
@@ -6754,7 +7452,7 @@
       "albums": [],
       "checked_at": "2026-12-19T15:02:35.116110+00:00",
       "entity": "https://www.wikidata.org/entity/Q141884624",
-      "identity_name": "NIHLNØTHING",
+      "identity_name": "NIHLN\u00d8THING",
       "wikidata_name": null
     },
     "f8eee948-327e-4aa5-82d6-529fd2fdde3b": {
@@ -12514,8 +13212,8 @@
       },
       "checked_at": "2026-12-23T14:07:16.472179+00:00",
       "entity": "https://www.wikidata.org/entity/Q20038377",
-      "identity_name": "あいみょん",
-      "wikidata_name": "あいみょん"
+      "identity_name": "\u3042\u3044\u307f\u3087\u3093",
+      "wikidata_name": "\u3042\u3044\u307f\u3087\u3093"
     },
     "91e3da82-b593-443e-9819-3f2a985f542f": {
       "articles": {

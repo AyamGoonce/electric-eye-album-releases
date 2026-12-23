@@ -106,8 +106,9 @@ def validate_cache(value):
         raise ValueError('Invalid Discogs dump provenance')
     for key, item in value['artists'].items():
         try:
-            if str(UUID(key)) != key or set(item) not in ({'identity_name','apple_artist_id','discogs_artist_id','checked_at','matches','masters'}, {'identity_name','apple_artist_id','discogs_artist_id','checked_at','matches','masters','dataset_date','dataset_sha256'}):
+            if str(UUID(key)) != key or set(item) not in ({'identity_name','apple_artist_id','discogs_artist_id','checked_at','matches','masters'}, {'identity_name','apple_artist_id','discogs_artist_id','checked_at','matches','masters','dataset_date','dataset_sha256'}, {'identity_name','apple_artist_id','discogs_artist_id','checked_at','matches','masters','identity_scope'}, {'identity_name','apple_artist_id','discogs_artist_id','checked_at','matches','masters','identity_scope','dataset_date','dataset_sha256'}):
                 raise ValueError
+            if 'identity_scope' in item and item['identity_scope'] != 'record': raise ValueError
             if not name_key(item['identity_name']) or any(isinstance(item[k], bool) or not isinstance(item[k], int) or item[k] < 1 for k in ('apple_artist_id','discogs_artist_id')):
                 raise ValueError
             if 'dataset_date' in item and (not re.fullmatch(r'20\d{6}',item['dataset_date']) or not re.fullmatch(r'[0-9a-f]{64}',item['dataset_sha256'])): raise ValueError
@@ -128,32 +129,97 @@ def validate_cache(value):
     return value
 
 
-def artist_evidence(release, cache, apple_cache):
-    """Apply cached evidence only to the same current, verified artist."""
-    ids = release.get('artist_ids') or []
-    if len(ids) != 1:
-        return []
-    item = (cache or {}).get('discogs', {}).get('artists', {}).get(ids[0]) or {}
-    artist = (apple_cache or {}).get('artists', {}).get(ids[0]) or {}
-    if not item or artist.get('artist_id') != item['apple_artist_id'] or name_key(release.get('artist')) != name_key(item['identity_name']):
-        return []
-    from engine.apple_evidence import verified_artist
+def verified_apple_id(release, apple_cache, wikidata_cache):
+    """Use a verified artist mapping or an exact, independently cached album."""
     from urllib.parse import urlsplit
-    artist_url = verified_artist(release, apple_cache, cache)
-    if not artist_url or not urlsplit(artist_url).path.endswith('/id' + str(item['apple_artist_id'])):
-        return []
+    from engine.apple_evidence import verified_artist
+    from engine.apple_match import _apple_url
+    ids = release.get('artist_ids') or []
+    if len(ids) == 1:
+        artist = (apple_cache or {}).get('artists', {}).get(ids[0], {})
+        aid = artist.get('artist_id')
+        url = verified_artist(release, apple_cache, wikidata_cache)
+        return aid if isinstance(aid,int) and not isinstance(aid,bool) and url and urlsplit(url).path.endswith('/id'+str(aid)) else None
+    if ids:
+        return None
+    entry = (apple_cache or {}).get('records', {}).get(release.get('id'), {})
+    identity = {name: release.get(name) for name in ('artist','title','release_type','edition','artist_ids','candidate_dates','verified_date')}
+    result = entry.get('result') or {}
+    dates = {release['verified_date']} if release.get('verified_date') else set(release.get('candidate_dates') or [])
+    if (entry.get('identity') != identity or result.get('status') != 'verified' or result.get('storefront') != 'fr' or len(dates) != 1 or
+            result.get('direct_album_identity') != {'artist':release.get('artist'),'title':release.get('title'),'date':next(iter(dates))}):
+        return None
+    aid, album = result.get('artist_id'), result.get('album_id')
+    if not all(isinstance(x,int) and not isinstance(x,bool) and x>0 for x in (aid,album)):
+        return None
+    for kind, ident in (('artist',aid),('album',album)):
+        url = result.get(kind+'_url')
+        if not _apple_url(url,kind,ident) or urlsplit(url).path.split('/')[1] != 'fr': return None
+    return aid
+
+
+def _verified_entry(release, cache, apple_cache):
+    """Return the unique identity-bound artist, cache key and cutoff."""
+    ids = release.get('artist_ids') or []
+    aid = verified_apple_id(release, apple_cache, cache)
+    if aid is None: return None
+    artists = (cache or {}).get('discogs', {}).get('artists', {})
+    if len(ids) == 1:
+        key = ids[0]; item = artists.get(key) or {}
+        if item.get('identity_scope') == 'record': return None
+    elif not ids:
+        candidates = [(key,entry) for key,entry in artists.items() if entry.get('apple_artist_id') == aid and name_key(entry.get('identity_name')) == name_key(release.get('artist'))]
+        if len(candidates) != 1: return None
+        key,item = candidates[0]
+    else:
+        return None
+    if not item or aid != item['apple_artist_id'] or name_key(release.get('artist')) != name_key(item['identity_name']): return None
     candidates = release.get('candidate_dates') or []
     years = [_year(str(x)[:4]) for x in candidates]
     years = [int(x) for x in years if x]
-    if not years:
-        return []
+    if not years: return None
     cutoff = min(years)
-    artists = (cache or {}).get('discogs', {}).get('artists', {})
-    if sum(other.get('discogs_artist_id') == item['discogs_artist_id'] or other.get('apple_artist_id') == item['apple_artist_id'] for other in artists.values()) != 1:
-        return []
+    if sum(other.get('discogs_artist_id') == item['discogs_artist_id'] or other.get('apple_artist_id') == aid for other in artists.values()) != 1:
+        return None
     historical = [m for m in item['masters'] if int(m['year']) < cutoff]
-    apple = [{'wrapperType':'collection','artistId':item['apple_artist_id'],'artistName':item['identity_name'],
+    apple = [{'wrapperType':'collection','artistId':aid,'artistName':item['identity_name'],
               'collectionName':m['title'],'releaseDate':m['year']+'-01-01'} for m in item['matches'] if int(m['year']) < cutoff]
-    if corroborate(item['identity_name'], item['apple_artist_id'], apple, historical) != item['discogs_artist_id']:
-        return []
-    return consensus(historical, item['discogs_artist_id'], before_year=cutoff)
+    if corroborate(item['identity_name'], aid, apple, historical) != item['discogs_artist_id']:
+        return None
+    return item, cutoff, key
+
+
+def evidence_source(release,cache,apple_cache):
+    verified = _verified_entry(release,cache,apple_cache)
+    if not verified:return None
+    item, _, _ = verified
+    return {'provider':'Discogs data dump','licence':'CC0-1.0',
+            'dataset_date':item.get('dataset_date',cache['discogs']['dataset_date']),
+            'artist_url':'https://www.discogs.com/artist/'+str(item['discogs_artist_id'])}
+
+
+def artist_evidence(release, cache, apple_cache):
+    verified = _verified_entry(release, cache, apple_cache)
+    if not verified: return []
+    item, cutoff, _ = verified
+    return consensus(item['masters'], item['discogs_artist_id'], before_year=cutoff)
+
+
+def album_evidence(release, cache, apple_cache):
+    """Use a unique exact title and year only after artist corroboration."""
+    verified = _verified_entry(release, cache, apple_cache)
+    title = name_key(release.get('title'))
+    if not verified or not title: return None
+    item, _, _ = verified
+    dates = {x for x in (release.get('candidate_dates') or []) if isinstance(x,str) and re.fullmatch(r'20\d{2}-\d{2}-\d{2}',x)}
+    if release.get('verified_date'):
+        dates = {release['verified_date']} if re.fullmatch(r'20\d{2}-\d{2}-\d{2}',release['verified_date']) else set()
+    if len(dates) != 1: return None
+    year = next(iter(dates))[:4]
+    rows = [m for m in item['masters'] if m['artist_id'] == item['discogs_artist_id'] and name_key(m['title']) == title and m['year'] == year]
+    if len(rows) != 1: return None
+    row = rows[0]
+    styles = set().union(*(STYLE_MAP.get(genre_key(x), set()) for x in row['styles']))
+    genres = set().union(*(STYLE_MAP.get(genre_key(x), set()) for x in row['genres']))
+    labels = sorted(styles or genres)
+    return {'genres':labels,'master_id':row['id']} if labels else None

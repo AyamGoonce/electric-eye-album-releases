@@ -51,3 +51,21 @@ class DiscogsMaintenanceTests(unittest.TestCase):
         self.assertEqual(artist_evidence(self.row,merged,self.apple),['punk'])
         stale=merge(newer,good,'wikidata');self.assertEqual(stale['discogs']['dataset_date'],'20270101')
         self.assertEqual(artist_evidence(self.row,stale,self.apple),['punk'])
+
+    def test_artist_without_musicbrainz_id_uses_verified_direct_album(self):
+        from copy import deepcopy
+        from engine.discogs_genre import verified_apple_id
+        from preview.build_preview import public_metadata
+        rid='33333333-3333-4333-8333-333333333333'
+        row={'id':rid,'artist':'Alpha','title':'Upcoming','release_type':'album','edition':'original','artist_ids':[],
+             'candidate_dates':['2027-01-01'],'verified_date':None,'evidence':[],'genre_classifications':[],'artwork':[]}
+        identity={k:row.get(k) for k in ('artist','title','release_type','edition','artist_ids','candidate_dates','verified_date')}
+        apple={'schema_version':1,'records':{rid:{'checked_at':self.now.isoformat(),'identity':identity,'result':{'status':'verified','storefront':'fr','artist_id':5,'album_id':15,'artist_url':'https://music.apple.com/fr/artist/alpha/5','album_url':'https://music.apple.com/fr/album/upcoming/15','direct_album_identity':{'artist':'Alpha','title':'Upcoming','date':'2027-01-01'}}}}}
+        self.assertEqual(verified_apple_id(row,apple,self.cache),5)
+        updated,report=refresh([row],self.cache,apple,self.index,now=self.now,fetch=lambda url:self.results,pause=lambda _:None)
+        self.assertEqual(report['matched'],1);self.assertEqual(updated['discogs']['artists'][rid]['identity_scope'],'record')
+        self.assertEqual(artist_evidence(row,updated,apple),['punk'])
+        self.assertEqual(public_metadata(row,apple,updated)['genres'],['punk'])
+        bad=deepcopy(apple);bad['records'][rid]['result']['direct_album_identity']['title']='Different'
+        self.assertIsNone(verified_apple_id(row,bad,self.cache))
+        self.assertEqual(artist_evidence(row,updated,bad),[])

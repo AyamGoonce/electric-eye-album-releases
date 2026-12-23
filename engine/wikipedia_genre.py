@@ -252,12 +252,23 @@ def factual_infobox_genres(text, language):
 def factual_lead_genres(text, artist_name, language):
     """Accept only an exact-name, direct lead description; never influences."""
     if language != 'en' or not isinstance(text, str) or not isinstance(artist_name, str) or not artist_name.strip(): return []
+    text = re.sub(r'<!--.*?-->|<ref\b[^>]*>.*?</ref\s*>|<ref\b[^>]*/\s*>', '', text, flags=re.I | re.S)
+    cleaned, depth, pos = [], 0, 0
+    while pos < len(text):
+        pair = text[pos:pos + 2]
+        if pair == '{{': depth += 1; pos += 2; continue
+        if pair == '}}':
+            if not depth: return []
+            depth -= 1; pos += 2; continue
+        if not depth: cleaned.append(text[pos])
+        pos += 1
+    if depth: return []
     name = re.escape(artist_name.strip())
-    pattern = (r"'{3}" + name + r"'{3}\s+is\s+an?\s+"
+    pattern = (r"^\s*'{3}" + name + r"'{3}\s+is\s+an?\s+"
                r"(?:(?:American|British|English|French|Canadian|Australian|Irish|Scottish|Welsh|German|Spanish|Japanese)\s+)?"
                r"(rock|pop|jazz|blues|folk|country|soul|funk|electronic|punk|metal)\s+"
                r"(?:band|musician|singer|artist|group|singer-songwriter)\b")
-    match = re.search(pattern, text[:4000], re.I)
+    match = re.search(pattern, ''.join(cleaned), re.I | re.M)
     return [match.group(1).casefold()] if match else []
 
 

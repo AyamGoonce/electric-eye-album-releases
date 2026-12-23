@@ -121,6 +121,16 @@ def validate_wikidata_cache(value):
                 if not re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", item["entity"]) or item["status"] not in {"processed", "identity_conflict", "provider_error"}: raise ValueError
                 _time(item["checked_at"]); _time(item["retry_after"])
             except (ValueError, KeyError, TypeError, AttributeError) as exc: raise ValueError("Invalid Wikipedia factual retry entry") from exc
+    if "wikipedia_album_facts" in value:
+        from engine.wikipedia_genre import validate_album_facts
+        validate_album_facts(value["wikipedia_album_facts"])
+    if "wikipedia_album_attempts" in value:
+        if not isinstance(value["wikipedia_album_attempts"], dict): raise ValueError("Invalid Wikipedia album retry queue")
+        for group, item in value["wikipedia_album_attempts"].items():
+            try:
+                if str(UUID(group)) != group or set(item) != {"status", "checked_at", "retry_after"} or item["status"] not in {"processed", "identity_unresolved", "provider_error"}: raise ValueError
+                _time(item["checked_at"]); _time(item["retry_after"])
+            except (ValueError, KeyError, TypeError, AttributeError) as exc: raise ValueError("Invalid Wikipedia album retry entry") from exc
     if "wikipedia_facts" in value:
         from engine.wikipedia_genre import validate_facts
         validate_facts(value["wikipedia_facts"])

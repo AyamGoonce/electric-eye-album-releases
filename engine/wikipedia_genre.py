@@ -195,16 +195,18 @@ INFOBOX_NAMES = {
     'es': {'ficha de artista musical'},
     'ja': {'infobox musician', 'infobox musical artist'},
 }
+ALBUM_INFOBOX_NAMES = {'en': {'infobox album'}, 'fr': {'infobox album'}, 'de': {'infobox album'}, 'es': {'ficha de álbum', 'ficha de album'}, 'ja': {'infobox album'}}
 GENRE_FIELDS = {'genre', 'genres', 'style', 'styles', 'stil', 'stilrichtung', 'género', 'géneros', 'genero', 'ジャンル'}
 
 
-def factual_infobox_genres(text, language):
+def factual_infobox_genres(text, language, scope="artist"):
     """Return only exact mapped labels from a recognized artist genre field."""
-    if language not in INFOBOX_NAMES or not isinstance(text, str):
+    names = INFOBOX_NAMES if scope == 'artist' else ALBUM_INFOBOX_NAMES if scope == 'album' else {}
+    if language not in names or not isinstance(text, str):
         return []
     pattern = re.compile(r'\{\{\s*([^|{}\n]+)')
     match = pattern.search(text)
-    while match and match.group(1).strip().casefold() not in INFOBOX_NAMES[language]:
+    while match and match.group(1).strip().casefold() not in names[language]:
         match = pattern.search(text, match.end())
     if not match:
         return []
@@ -272,7 +274,7 @@ def factual_lead_genres(text, artist_name, language):
     return [match.group(1).casefold()] if match else []
 
 
-def validate_facts(entries):
+def validate_facts(entries, scope='artist'):
     from urllib.parse import urlsplit, parse_qs
     from uuid import UUID
     if not isinstance(entries, dict): raise ValueError('Invalid Wikipedia factual cache')
@@ -284,7 +286,7 @@ def validate_facts(entries):
             if datetime.fromisoformat(item['checked_at']).tzinfo is None or not isinstance(item['articles'], dict): raise ValueError
             for lang, article in item['articles'].items():
                 if lang not in LANGUAGES or set(article) != {'status', 'source_url', 'revision_id', 'labels', 'checked_at', 'scope', 'license', 'method'}: raise ValueError
-                if article['status'] not in {'resolved', 'unresolved', 'no_article'} or not isinstance(article['labels'], list) or article['scope'] != 'artist' or article['license'] != LICENSE or article['method'] not in {'infobox', 'lead', 'none'}: raise ValueError
+                if article['status'] not in {'resolved', 'unresolved', 'no_article'} or not isinstance(article['labels'], list) or article['scope'] != scope or article['license'] != LICENSE or article['method'] not in {'infobox', 'lead', 'none'}: raise ValueError
                 if any(not isinstance(x, str) or normalize(x) not in STYLE_MAP for x in article['labels']): raise ValueError
                 if (article['status'] == 'resolved') != bool(article['labels']): raise ValueError
                 if datetime.fromisoformat(article['checked_at']).tzinfo is None: raise ValueError
@@ -413,4 +415,141 @@ def refresh_facts(releases, cache, *, budget=20, now=None, fetch=None, pause=sle
         failure = {**report, 'resolved': 0, 'failure': type(exc).__name__}
         if isinstance(getattr(exc, 'code', None), int): failure['http_status'] = exc.code
         return result, failure
+    return result, report
+
+
+def validate_album_facts(entries):
+    if not isinstance(entries, dict): raise ValueError('Invalid Wikipedia album facts')
+    for group, entry in entries.items():
+        if not isinstance(entry, dict) or set(entry) != {'entity', 'identity_name', 'wikidata_name', 'checked_at', 'articles', 'artist_entity', 'artist_name', 'artist_wikidata_name'}:
+            raise ValueError('Invalid Wikipedia album fact entry')
+        if not re.fullmatch(r'https://www\.wikidata\.org/entity/Q[1-9][0-9]*', entry['artist_entity'] or '') or not all(isinstance(entry[k], str) and entry[k].strip() for k in ('artist_name', 'artist_wikidata_name')):
+            raise ValueError('Invalid Wikipedia album artist identity')
+        validate_facts({group: {k: entry[k] for k in ('entity', 'identity_name', 'wikidata_name', 'checked_at', 'articles')}}, scope='album')
+    return entries
+
+
+def factual_album_evidence(release, cache):
+    from engine.identity import normalize as normalize_artist
+    group = release.get('release_group_id'); ids = release.get('artist_ids') or []
+    item = (cache or {}).get('wikipedia_album_facts', {}).get(group, {})
+    if len(ids) != 1 or release.get('edition', 'original') != 'original' or not item: return []
+    current = (cache or {}).get('artists', {}).get(ids[0], {}); entity = current.get('entity')
+    if current.get('status') != 'matched' or item.get('artist_entity') != entity: return []
+    if sum(x.get('status') == 'matched' and x.get('entity') == entity for x in (cache or {}).get('artists', {}).values()) != 1: return []
+    if not all(isinstance(x, str) and x.strip() for x in (release.get('artist'), release.get('title'), item.get('identity_name'), item.get('wikidata_name'), item.get('artist_name'), item.get('artist_wikidata_name'))): return []
+    if not (normalize_artist(release['artist']) == normalize_artist(item['artist_name']) == normalize_artist(item['artist_wikidata_name']) and normalize_artist(release['title']) == normalize_artist(item['identity_name']) == normalize_artist(item['wikidata_name'])): return []
+    return [{'label': label, 'source_url': article['source_url'], 'language': lang, 'revision_id': article['revision_id'], 'scope': 'album'}
+            for lang, article in item.get('articles', {}).items() if article['status'] == 'resolved' for label in article['labels']]
+
+
+def refresh_album_facts(releases, cache, *, budget=20, now=None, fetch=None, pause=sleep):
+    """Find exact album QIDs via release-group and artist IDs; cache factual labels."""
+    from collections import Counter
+    from urllib.parse import urlencode
+    from uuid import UUID
+    from engine.identity import normalize as normalize_artist
+    from engine.runtime_bundle import validate_wikidata_cache
+    validate_wikidata_cache(cache)
+    if isinstance(budget, bool) or not isinstance(budget, int) or not 1 <= budget <= 20: raise ValueError('Invalid Wikipedia album budget')
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None: raise ValueError('Timezone required')
+    result = deepcopy(cache); facts = result.setdefault('wikipedia_album_facts', {}); attempts = result.setdefault('wikipedia_album_attempts', {})
+    counts = Counter(x.get('entity') for x in result['artists'].values() if x.get('status') == 'matched')
+    candidates = {}; conflicts = set()
+    for row in releases:
+        ids = row.get('artist_ids') or []; group = row.get('release_group_id'); name = row.get('artist'); title = row.get('title')
+        try:
+            if str(UUID(group)) != group: continue
+        except (ValueError, TypeError, AttributeError): continue
+        if len(ids) != 1 or row.get('edition', 'original') != 'original' or not isinstance(name, str) or not name.strip() or not isinstance(title, str) or not title.strip(): continue
+        artist = result['artists'].get(ids[0], {}); entity = artist.get('entity') or ''
+        if artist.get('status') != 'matched' or counts[entity] != 1 or not re.fullmatch(r'https://www\.wikidata\.org/entity/Q[1-9][0-9]*', entity): continue
+        prior = attempts.get(group, {})
+        if prior.get('retry_after') and datetime.fromisoformat(prior['retry_after']) > now: continue
+        if group in facts and now - datetime.fromisoformat(facts[group]['checked_at']) < timedelta(days=30): continue
+        pair = (entity, name, title, min(row.get('candidate_dates') or ['9999-12-31']))
+        if group in candidates and candidates[group][:3] != pair[:3]: conflicts.add(group)
+        candidates[group] = pair
+    for group in conflicts: candidates.pop(group, None)
+    jobs = sorted(candidates, key=lambda g: (attempts.get(g, {}).get('checked_at', ''), candidates[g][3], g))[:budget]
+    report = {'selected': len(jobs), 'requests': 0, 'resolved': 0, 'identity_conflicts': 0, 'languages': {}, 'failure': None}
+    if not jobs: return result, report
+    if result.get('wikipedia_facts_backoff_until') and datetime.fromisoformat(result['wikipedia_facts_backoff_until']) > now:
+        report['failure'] = 'provider_backoff'; return result, report
+    def get(url):
+        report['requests'] += 1
+        data = (fetch or _network)(url)
+        if isinstance(data, dict) and data.get('error'): raise ValueError('MediaWiki API error')
+        return data
+    def api(host, params):
+        params['maxlag'] = 5
+        return get(host + '?' + urlencode(params))
+    try:
+        values = ' '.join('("' + group + '" wd:' + candidates[group][0].rsplit('/', 1)[-1] + ')' for group in jobs)
+        query = ('SELECT ?gid ?album ?artist ?artistLabel WHERE { VALUES (?gid ?artist) { ' + values + ' } '
+                 '?album wdt:P436 ?gid; wdt:P175 ?artist. SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } } LIMIT 100')
+        data = get('https://query.wikidata.org/sparql?' + urlencode({'query': query, 'format': 'json'}))
+        rows = data['results']['bindings']
+        if not isinstance(rows, list) or len(rows) >= 100: raise ValueError('Incomplete album identity response')
+        found = {g: set() for g in jobs}
+        for row in rows:
+            group = row['gid']['value']; entity = row['artist']['value'].replace('http://', 'https://'); q = row['album']['value'].replace('http://', 'https://'); name = row['artistLabel']['value']
+            if group not in found or entity != candidates[group][0] or not re.fullmatch(r'https://www\.wikidata\.org/entity/Q[1-9][0-9]*', q): raise ValueError('Invalid album identity result')
+            if normalize_artist(name) == normalize_artist(candidates[group][1]): found[group].add((q, name))
+        selected = {g: next(iter(x)) for g, x in found.items() if len(x) == 1}
+        for g in jobs:
+            if g not in selected: attempts[g] = {'status': 'identity_unresolved', 'checked_at': now.isoformat(), 'retry_after': (now + timedelta(days=30)).isoformat()}
+        if not selected:
+            return result, report
+        pause(1.1)
+        qids = sorted({q.rsplit('/', 1)[-1] for q, _ in selected.values()})
+        data = api('https://www.wikidata.org/w/api.php', {'action': 'wbgetentities', 'ids': '|'.join(qids), 'props': 'sitelinks|labels|aliases', 'languages': '|'.join(LANGUAGES), 'sitefilter': '|'.join(x + 'wiki' for x in LANGUAGES), 'format': 'json'})
+        entities = data['entities']; accepted = {}
+        for group, (album, artist_label) in selected.items():
+            obj = entities.get(album.rsplit('/', 1)[-1], {}); names = [x.get('value') for x in obj.get('labels', {}).values()]
+            names += [x.get('value') for values in obj.get('aliases', {}).values() for x in values]
+            exact = [x for x in names if isinstance(x, str) and normalize_artist(x) == normalize_artist(candidates[group][2])]
+            if not exact:
+                report['identity_conflicts'] += 1; attempts[group] = {'status': 'identity_unresolved', 'checked_at': now.isoformat(), 'retry_after': (now + timedelta(days=30)).isoformat()}; continue
+            accepted[group] = {'entity': album, 'identity_name': candidates[group][2], 'wikidata_name': exact[0], 'checked_at': now.isoformat(), 'articles': {}, 'artist_entity': candidates[group][0], 'artist_name': candidates[group][1], 'artist_wikidata_name': artist_label}
+        for lang in LANGUAGES:
+            mapping = {}
+            for group, item in accepted.items():
+                title = entities[item['entity'].rsplit('/', 1)[-1]].get('sitelinks', {}).get(lang + 'wiki', {}).get('title')
+                if isinstance(title, str) and title: mapping[group] = title
+                else: item['articles'][lang] = {'status': 'no_article', 'source_url': None, 'revision_id': None, 'labels': [], 'checked_at': now.isoformat(), 'scope': 'album', 'license': LICENSE, 'method': 'none'}
+            if not mapping: continue
+            pause(1.1)
+            data = api('https://' + lang + '.wikipedia.org/w/api.php', {'action': 'query', 'prop': 'revisions', 'rvprop': 'content|ids', 'rvslots': 'main', 'titles': '|'.join(sorted(set(mapping.values()))), 'format': 'json', 'formatversion': '2'})
+            if data.get('query', {}).get('redirects') or data.get('query', {}).get('normalized'): raise ValueError('Unverified article redirect')
+            pages = {p['title']: p for p in data['query']['pages']}
+            for group, title in mapping.items():
+                rev = ((pages.get(title) or {}).get('revisions') or [{}])[0]; revid = rev.get('revid'); content = (rev.get('slots') or {}).get('main', {}).get('content')
+                if not isinstance(revid, int) or isinstance(revid, bool) or revid < 1 or not isinstance(content, str): raise ValueError('Missing revision')
+                labels = factual_infobox_genres(content, lang, scope='album')
+                accepted[group]['articles'][lang] = {'status': 'resolved' if labels else 'unresolved', 'source_url': 'https://' + lang + '.wikipedia.org/w/index.php?' + urlencode({'title': title, 'oldid': revid}), 'revision_id': revid, 'labels': labels, 'checked_at': now.isoformat(), 'scope': 'album', 'license': LICENSE, 'method': 'infobox' if labels else 'none'}
+                report['languages'][lang] = report['languages'].get(lang, 0) + bool(labels)
+        for group, item in accepted.items():
+            previous = facts.get(group, {})
+            if previous.get('entity') == item['entity'] and previous.get('artist_entity') == item['artist_entity']:
+                for lang, article in previous.get('articles', {}).items():
+                    if article.get('status') == 'resolved' and item['articles'].get(lang, {}).get('status') != 'resolved': item['articles'][lang] = article
+            facts[group] = item
+            attempts[group] = {'status': 'processed', 'checked_at': now.isoformat(), 'retry_after': (now + timedelta(days=30)).isoformat()}
+        report['resolved'] = sum(any(a['labels'] for a in item['articles'].values()) for item in accepted.values())
+        validate_album_facts(facts)
+    except Exception as exc:
+        from email.utils import parsedate_to_datetime
+        delay = timedelta(hours=1)
+        retry = getattr(exc, 'headers', {}).get('Retry-After') if getattr(exc, 'headers', None) else None
+        if retry:
+            try:
+                deadline = now + timedelta(seconds=int(retry)) if retry.isdigit() else parsedate_to_datetime(retry)
+                if deadline.tzinfo is not None and deadline > now: delay = max(delay, deadline - now)
+            except (ValueError, TypeError, OverflowError): pass
+        result = deepcopy(cache); attempts = result.setdefault('wikipedia_album_attempts', {})
+        for group in jobs: attempts[group] = {'status': 'provider_error', 'checked_at': now.isoformat(), 'retry_after': (now + delay).isoformat()}
+        result['wikipedia_facts_backoff_until'] = (now + delay).isoformat()
+        return result, {**report, 'resolved': 0, 'failure': type(exc).__name__}
     return result, report

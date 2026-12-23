@@ -127,10 +127,14 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
                             for item in release.get("evidence", []))
     wikipedia_evidence = []
     if not manual_genre_lock:
-        from engine.wikipedia_genre import factual_artist_evidence
-        wikipedia_evidence = factual_artist_evidence(release, wikidata_cache)
-        for item in wikipedia_evidence:
+        from engine.wikipedia_genre import factual_artist_evidence, factual_album_evidence
+        artist_evidence = factual_artist_evidence(release, wikidata_cache)
+        album_evidence = factual_album_evidence(release, wikidata_cache)
+        wikipedia_evidence = [*artist_evidence, *album_evidence]
+        for item in artist_evidence:
             genres.update(STYLE_MAP.get(normalize_genre(item["label"]), set()))
+        for item in album_evidence:
+            album_genres.update(STYLE_MAP.get(normalize_genre(item["label"]), set()))
         for item in [*artist_styles(ids, wikidata_cache, release.get("artist")), *owned_artist_styles(release, owned_genres)]:
             genres.update(STYLE_MAP.get(normalize_genre(item["label"]), set()))
     for item in release.get("genre_classifications", []):
@@ -141,16 +145,18 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
                 re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", item.get("source_url") or "")):
             genres.update(STYLE_MAP.get(normalize_genre(item.get("label", "")), set()))
     artist_genres = set(genres)
-    genres.update(album_genres)
+    if album_genres:
+        genres = set(album_genres)
+        wikipedia_evidence = [item for item in wikipedia_evidence if item["scope"] == "album"]
     return {"labels": [labels[n] for n in sorted(labels)], "artwork_url": artwork,
             "artist_url": artist_url, "album_url": album_url,
             "artwork_provenance": artwork_provenance, "artwork_usage": artwork_usage,
             "artwork_release_id": artwork_release_id, "artwork_release_group_id": artwork_release_group_id, "artwork_rights_status": artwork_rights_status,
             "artwork_usage_basis": artwork_usage_basis, "artwork_alternatives": artwork_alternatives,
             "genres": sorted(genres),
-            "genre_attribution": [{"source_url": x["source_url"], "language": x["language"], "revision_id": x["revision_id"], "scope": "artist"} for x in wikipedia_evidence],
-            "genre_scope": ("album_and_artist" if album_genres and artist_genres else "album" if album_genres else "artist" if artist_genres else None),
-            "genre_status": ("confirmed" if album_genres and not artist_genres else "strongly_supported" if genres else None)}
+            "genre_attribution": [{"source_url": x["source_url"], "language": x["language"], "revision_id": x["revision_id"], "scope": x["scope"]} for x in wikipedia_evidence],
+            "genre_scope": ("album" if album_genres else "artist" if artist_genres else None),
+            "genre_status": ("confirmed" if album_genres else "strongly_supported" if genres else None)}
 
 
 def reject_metadata_loss(rows, previous_rows, *, excluded_groups=(), excluded_images=()):
@@ -287,7 +293,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
         apple_cache = {key: apple_cache[key] for key in ("schema_version", "records", "artists", "wikidata_artists") if key in apple_cache}
     if core_only and wikidata_cache is not None:
         from engine.runtime_bundle import validate_wikidata_cache
-        if set(wikidata_cache) - {"schema_version", "artists", "maintenance", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until"}:
+        if set(wikidata_cache) - {"schema_version", "artists", "maintenance", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts"}:
             raise ValueError("Core-only preview rejects non-Wikidata research")
         validate_wikidata_cache(wikidata_cache)
     bundle = Path(bundle)

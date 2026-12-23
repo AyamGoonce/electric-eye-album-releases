@@ -15,6 +15,30 @@ from tests import test_core_bootstrap as fixture_module
 
 
 class ProductionPreviewTests(unittest.TestCase):
+    def test_wikipedia_factual_genre_has_revision_and_license_credits(self):
+        fixture = fixture_module.CoreBootstrapTests(); fixture.setUp()
+        fixture.releases["releases"][0]["release-events"][0]["date"] = "2099-01-29"
+        row = candidate(fixture_module.GROUP, fixture.group, fixture.releases, observed_at=fixture_module.NOW.isoformat(), today=date(2098, 12, 8))
+        batch = {"status": "complete", "rows": [row], "research": []}
+        policy = {"schema_version": 1, "approved_sources": ["MusicBrainz core release events"],
+                  "approved_caches": ["cache/apple-cache.json", "cache/electric-eye-cache.json", "cache/genre-cache.json", "cache/genre-queue.json", "cache/release-metadata-cache.json", "cache/wikidata-genre-cache.json"],
+                  "derived_state_reviewed": True, "source_run_metadata_reviewed": True}
+        stamp = fixture_module.NOW.isoformat()
+        url = "https://en.wikipedia.org/w/index.php?title=Artist&oldid=123"
+        wiki = {"schema_version": 1, "artists": {fixture_module.ARTIST: {"status": "matched", "entity": "https://www.wikidata.org/entity/Q123", "labels": [], "checked_at": stamp}},
+                "wikipedia_facts": {fixture_module.ARTIST: {"entity": "https://www.wikidata.org/entity/Q123", "identity_name": "Artist", "wikidata_name": "Artist", "checked_at": stamp,
+                    "articles": {"en": {"status": "resolved", "source_url": url, "revision_id": 123, "labels": ["folk"], "checked_at": stamp, "scope": "artist", "license": "CC BY-SA 4.0", "method": "infobox"}}}}}
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            with patch("engine.core_bootstrap.collect", return_value=(batch, {"accepted": 1})), redirect_stdout(StringIO()):
+                main(["--group", fixture_module.GROUP, "--checkpoint-root", str(path / "checkpoint"), "--bundle-root", str(path / "bundle")])
+            with redirect_stdout(StringIO()):
+                pointer = publish(path / "bundle", path / "out", policy, expected_current="absent", wikidata_cache=wiki)
+            payload = json.loads((path / "out" / pointer["asset"]).read_text())
+            self.assertEqual(payload["releases"][0]["genres"], ["folk"])
+            self.assertTrue(any(x["url"] == url for x in payload["attributions"]))
+            self.assertTrue(any(x["url"] == "https://creativecommons.org/licenses/by-sa/4.0/" for x in payload["attributions"]))
+
     def test_cover_art_publication_exclusion_and_rollback_guard(self):
         from engine.core_artwork_refresh import extract
         from engine.runtime_bundle import restore, capture

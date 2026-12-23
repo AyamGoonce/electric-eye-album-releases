@@ -13,11 +13,16 @@ Spanish and Japanese sitelinks are supported. MediaWiki requests are serial,
 use maxlag, and persist provider backoff and unsuccessful attempts.
 
 The first identity-checked batch resolved six unclassified releases (five
-English and two French articles, with overlap); the preview has 496 releases,
-193 genres, 404 artworks and five labels. Album-specific Wikipedia extraction,
-identity discovery without an existing MusicBrainz crosswalk and broader
-initial backfill remain outstanding. This does not treat an unverified artist
-name as an identity. The daily preview path requests at most 20 artists.
+English and two French articles, with overlap); preview and production have
+496 releases, 193 genres, 404 artworks and five labels. The hosted follow-up
+encountered a MediaWiki API error and stored a one-hour backoff; no successful
+evidence was discarded. Album-specific extraction now uses a release-group
+and performer identity crosswalk, exact artist and album name corroboration,
+revision credits, independent retry state and album-over-artist precedence.
+One bounded identity benchmark found one album entity among 40 groups; no
+album-level gain has yet been published. Identity discovery without an existing
+MusicBrainz crosswalk and further initial backfill remain outstanding. The
+daily preview path budgets at most 20 artists and 20 album groups.
 
 ## Cover Art Archive enrichment (2026-12-19)
 

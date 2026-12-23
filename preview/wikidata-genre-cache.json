@@ -4140,6 +4140,50 @@
   },
   "discogs": {
     "artists": {
+      "0ee5c6f2-0be1-4695-ad9a-42ca4addcf2d": {
+        "apple_artist_id": 1132758566,
+        "checked_at": "2026-12-23T18:06:06.349106+00:00",
+        "discogs_artist_id": 8322582,
+        "identity_name": "Indigo Sparke",
+        "masters": [
+          {
+            "artist_id": 8322582,
+            "genres": [
+              "Folk, World, & Country"
+            ],
+            "id": 2002816,
+            "styles": [
+              "Folk"
+            ],
+            "title": "Echo",
+            "year": "2021"
+          },
+          {
+            "artist_id": 8322582,
+            "genres": [
+              "Rock",
+              "Folk, World, & Country"
+            ],
+            "id": 2815052,
+            "styles": [
+              "Folk",
+              "Folk Rock"
+            ],
+            "title": "Hysteria",
+            "year": "2022"
+          }
+        ],
+        "matches": [
+          {
+            "title": "Echo",
+            "year": "2021"
+          },
+          {
+            "title": "Hysteria",
+            "year": "2022"
+          }
+        ]
+      },
       "12937c9d-5439-47b1-add9-3d018e63e75f": {
         "apple_artist_id": 1197487622,
         "checked_at": "2026-12-23T16:35:00.676120+00:00",
@@ -4310,6 +4354,464 @@
           }
         ]
       },
+      "40bc5461-eefe-4eb8-be6b-7011ff2bd28e": {
+        "apple_artist_id": 370912601,
+        "checked_at": "2026-12-23T18:06:06.350530+00:00",
+        "discogs_artist_id": 1881856,
+        "identity_name": "Tim Reaper",
+        "masters": [
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 773158,
+            "styles": [
+              "Drum n Bass",
+              "Jungle"
+            ],
+            "title": "Into The Void / Step With",
+            "year": "2014"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 980977,
+            "styles": [
+              "Breakbeat",
+              "Hardcore",
+              "Jungle"
+            ],
+            "title": "Grapefruit EP",
+            "year": "2016"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 1268757,
+            "styles": [
+              "Drum n Bass",
+              "Jungle"
+            ],
+            "title": "Lanterns",
+            "year": "2016"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 1276449,
+            "styles": [
+              "Jungle",
+              "Drum n Bass"
+            ],
+            "title": "Give Me More / My Reality",
+            "year": "2017"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 1372474,
+            "styles": [
+              "Jungle",
+              "Drum n Bass"
+            ],
+            "title": "Monarchy",
+            "year": "2018"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 1447182,
+            "styles": [
+              "Jungle"
+            ],
+            "title": "The General EP",
+            "year": "2018"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 1508457,
+            "styles": [
+              "Breakbeat",
+              "Hardcore",
+              "Jungle"
+            ],
+            "title": "Dead & Buried",
+            "year": "2019"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 1685617,
+            "styles": [
+              "Jungle",
+              "Hardcore",
+              "Breakbeat",
+              "Acid"
+            ],
+            "title": "Toxic Tones  E.P",
+            "year": "2020"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 1697420,
+            "styles": [
+              "Hardcore",
+              "Jungle"
+            ],
+            "title": "Subaquatic",
+            "year": "2020"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 1722716,
+            "styles": [
+              "Drum n Bass",
+              "Jungle"
+            ],
+            "title": "More Lanterns EP",
+            "year": "2020"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 1850013,
+            "styles": [
+              "Jungle",
+              "Hardcore"
+            ],
+            "title": "Pony / Fridge Magnets",
+            "year": "2018"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 1868904,
+            "styles": [
+              "Jungle",
+              "Drum n Bass",
+              "Techno"
+            ],
+            "title": "Cityscapes EP",
+            "year": "2020"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 1961872,
+            "styles": [
+              "Jungle"
+            ],
+            "title": "Morning Mist / Ninja Rope Dub",
+            "year": "2019"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 1988359,
+            "styles": [
+              "Drum n Bass",
+              "Jungle"
+            ],
+            "title": "Teletext EP",
+            "year": "2021"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 2251894,
+            "styles": [
+              "Drum n Bass",
+              "Jungle"
+            ],
+            "title": "Ecospheres",
+            "year": "2021"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 2280991,
+            "styles": [
+              "Jungle",
+              "Drum n Bass"
+            ],
+            "title": "Eastern Temple / Troposphere / Seeeeeen! / On The Flex",
+            "year": "2021"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 2348134,
+            "styles": [
+              "Drum n Bass",
+              "Jungle"
+            ],
+            "title": "Stand Up / The Tranquility Track",
+            "year": "2021"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 2454790,
+            "styles": [
+              "Jungle",
+              "Hardcore",
+              "Breakbeat"
+            ],
+            "title": "Hardcore & Rubble",
+            "year": "2022"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 2564420,
+            "styles": [
+              "Drum n Bass",
+              "Jungle"
+            ],
+            "title": "Untitled",
+            "year": "2022"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 2850766,
+            "styles": [
+              "Drum n Bass",
+              "Jungle",
+              "Breakbeat",
+              "Hardcore"
+            ],
+            "title": "Submerged Into Darkness",
+            "year": "2022"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 2889385,
+            "styles": [
+              "Jungle"
+            ],
+            "title": "AMENFR001",
+            "year": "2022"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 2889388,
+            "styles": [
+              "Jungle",
+              "Breakbeat",
+              "Hardcore"
+            ],
+            "title": "The Future Retro Sound Of London E.P.",
+            "year": "2022"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 2941753,
+            "styles": [
+              "Drum n Bass"
+            ],
+            "title": "All Right / Innerspace",
+            "year": "2017"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 3013583,
+            "styles": [
+              "Jungle"
+            ],
+            "title": "Cosmik Connection Vol.3",
+            "year": "2023"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 3301567,
+            "styles": [
+              "Drum n Bass",
+              "Jungle"
+            ],
+            "title": "Storylines",
+            "year": "2016"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 3329977,
+            "styles": [
+              "Jungle"
+            ],
+            "title": "Mindgame 1",
+            "year": "2023"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 3450773,
+            "styles": [
+              "Jungle"
+            ],
+            "title": "Waveforms 07-08",
+            "year": "2024"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 3475096,
+            "styles": [
+              "Jungle",
+              "Drum n Bass",
+              "Breakbeat"
+            ],
+            "title": "Scorched Earth",
+            "year": "2024"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 3657377,
+            "styles": [
+              "Jungle"
+            ],
+            "title": "Raw Energy Movements EP",
+            "year": "2024"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 3912634,
+            "styles": [
+              "Jungle",
+              "Happy Hardcore"
+            ],
+            "title": "Bullet Bill / For You",
+            "year": "2025"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 3961379,
+            "styles": [
+              "Jungle",
+              "Drum n Bass"
+            ],
+            "title": "Pearshape / Fog Of War / Pufferfish / Mixed Bag",
+            "year": "2025"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 4151404,
+            "styles": [
+              "Jungle",
+              "Hardcore",
+              "Breakbeat"
+            ],
+            "title": "Style Different / Supermalt Dub",
+            "year": "2019"
+          },
+          {
+            "artist_id": 1881856,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 4264092,
+            "styles": [
+              "Dubstep",
+              "UK Garage"
+            ],
+            "title": "Triumphant March",
+            "year": "2026"
+          }
+        ],
+        "matches": [
+          {
+            "title": "Raw Energy Movements - EP",
+            "year": "2024"
+          },
+          {
+            "title": "Cityscapes - EP",
+            "year": "2020"
+          },
+          {
+            "title": "Teletext - EP",
+            "year": "2021"
+          },
+          {
+            "title": "More Lanterns - EP",
+            "year": "2020"
+          }
+        ]
+      },
       "59a86277-44a0-4e69-b784-77b93f35c1fe": {
         "apple_artist_id": 338125520,
         "checked_at": "2026-12-23T16:35:00.676850+00:00",
@@ -4385,6 +4887,251 @@
           }
         ]
       },
+      "86da1981-9d9a-49d5-b2f2-f968132e2a46": {
+        "apple_artist_id": 1237016701,
+        "checked_at": "2026-12-23T18:06:06.349325+00:00",
+        "discogs_artist_id": 7735925,
+        "identity_name": "Jonah Yano",
+        "masters": [
+          {
+            "artist_id": 7735925,
+            "genres": [
+              "Jazz",
+              "Funk / Soul"
+            ],
+            "id": 1773007,
+            "styles": [
+              "Soul",
+              "Soul-Jazz"
+            ],
+            "title": "Souvenir",
+            "year": "2020"
+          },
+          {
+            "artist_id": 7735925,
+            "genres": [
+              "Jazz",
+              "Funk / Soul"
+            ],
+            "id": 3007874,
+            "styles": [
+              "Rhythm & Blues",
+              "Soul-Jazz",
+              "Soul"
+            ],
+            "title": "Portrait Of A Dog",
+            "year": "2023"
+          },
+          {
+            "artist_id": 7735925,
+            "genres": [
+              "Electronic",
+              "Jazz",
+              "Folk, World, & Country"
+            ],
+            "id": 3623417,
+            "styles": [
+              "Jazz-Rock",
+              "Folk"
+            ],
+            "title": "Jonah Yano & The Heavy Loop",
+            "year": "2024"
+          }
+        ],
+        "matches": [
+          {
+            "title": "souvenir",
+            "year": "2020"
+          },
+          {
+            "title": "Jonah Yano & The Heavy Loop",
+            "year": "2024"
+          },
+          {
+            "title": "portrait of a dog",
+            "year": "2023"
+          }
+        ]
+      },
+      "87a9bf1f-d4ff-4bd8-9aed-2d5c09598177": {
+        "apple_artist_id": 959729923,
+        "checked_at": "2026-12-23T18:06:06.349540+00:00",
+        "discogs_artist_id": 3438857,
+        "identity_name": "Stick In The Wheel",
+        "masters": [
+          {
+            "artist_id": 3438857,
+            "genres": [
+              "Folk, World, & Country"
+            ],
+            "id": 705643,
+            "styles": [
+              "Folk"
+            ],
+            "title": "Bones EP",
+            "year": "2014"
+          },
+          {
+            "artist_id": 3438857,
+            "genres": [
+              "Folk, World, & Country"
+            ],
+            "id": 837407,
+            "styles": [
+              "Folk"
+            ],
+            "title": "Common Ground",
+            "year": "2015"
+          },
+          {
+            "artist_id": 3438857,
+            "genres": [
+              "Folk, World, & Country"
+            ],
+            "id": 922117,
+            "styles": [
+              "Folk"
+            ],
+            "title": "From Here",
+            "year": "2015"
+          },
+          {
+            "artist_id": 3438857,
+            "genres": [
+              "Folk, World, & Country"
+            ],
+            "id": 1305946,
+            "styles": [
+              "Folk"
+            ],
+            "title": "Follow Them True",
+            "year": "2018"
+          },
+          {
+            "artist_id": 3438857,
+            "genres": [
+              "Folk, World, & Country"
+            ],
+            "id": 1646326,
+            "styles": [
+              "Folk",
+              "Experimental"
+            ],
+            "title": "This And The Memory Of This",
+            "year": "2018"
+          },
+          {
+            "artist_id": 3438857,
+            "genres": [
+              "Folk, World, & Country"
+            ],
+            "id": 1793495,
+            "styles": [
+              "Folk"
+            ],
+            "title": "Hold Fast",
+            "year": "2020"
+          },
+          {
+            "artist_id": 3438857,
+            "genres": [
+              "Folk, World, & Country"
+            ],
+            "id": 2376874,
+            "styles": [
+              "Folk",
+              "Experimental",
+              "Spoken Word",
+              "Drone"
+            ],
+            "title": "Tonebeds For Poetry",
+            "year": "2021"
+          },
+          {
+            "artist_id": 3438857,
+            "genres": [
+              "Folk, World, & Country"
+            ],
+            "id": 2723420,
+            "styles": [
+              "Folk"
+            ],
+            "title": "Against The Loathsome Beyond",
+            "year": "2019"
+          },
+          {
+            "artist_id": 3438857,
+            "genres": [
+              "Electronic",
+              "Folk, World, & Country"
+            ],
+            "id": 2864608,
+            "styles": [
+              "Experimental"
+            ],
+            "title": "Perspectives On Tradition",
+            "year": "2022"
+          },
+          {
+            "artist_id": 3438857,
+            "genres": [
+              "Folk, World, & Country"
+            ],
+            "id": 2909782,
+            "styles": [],
+            "title": "Endurance Soundly Caged",
+            "year": "2022"
+          },
+          {
+            "artist_id": 3438857,
+            "genres": [
+              "Folk, World, & Country"
+            ],
+            "id": 3626951,
+            "styles": [],
+            "title": "Ruins EP",
+            "year": "2024"
+          },
+          {
+            "artist_id": 3438857,
+            "genres": [
+              "Folk, World, & Country"
+            ],
+            "id": 3666333,
+            "styles": [
+              "Folk"
+            ],
+            "title": "A Thousand Pokes",
+            "year": "2024"
+          }
+        ],
+        "matches": [
+          {
+            "title": "Hold Fast",
+            "year": "2020"
+          },
+          {
+            "title": "Follow Them True",
+            "year": "2018"
+          },
+          {
+            "title": "Tonebeds for Poetry",
+            "year": "2021"
+          },
+          {
+            "title": "From Here",
+            "year": "2015"
+          },
+          {
+            "title": "Ruins - EP",
+            "year": "2024"
+          },
+          {
+            "title": "A Thousand Pokes",
+            "year": "2024"
+          }
+        ]
+      },
       "8f361989-206b-458e-b472-4f6d87bf1175": {
         "apple_artist_id": 1080057736,
         "checked_at": "2026-12-23T16:35:00.676765+00:00",
@@ -4425,6 +5172,159 @@
           {
             "title": "bathwater",
             "year": "2024"
+          }
+        ]
+      },
+      "a7b01341-d18b-43a2-a8f4-534d4d9bce2c": {
+        "apple_artist_id": 1228150158,
+        "checked_at": "2026-12-23T18:06:06.350001+00:00",
+        "discogs_artist_id": 4957190,
+        "identity_name": "The Golden Dregs",
+        "masters": [
+          {
+            "artist_id": 4957190,
+            "genres": [
+              "Rock",
+              "Pop",
+              "Folk, World, & Country"
+            ],
+            "id": 1749926,
+            "styles": [
+              "Alternative Rock",
+              "Country Rock",
+              "Indie Pop"
+            ],
+            "title": "Hope Is For The Hopeless",
+            "year": "2019"
+          },
+          {
+            "artist_id": 4957190,
+            "genres": [
+              "Rock"
+            ],
+            "id": 2984834,
+            "styles": [
+              "Alternative Rock",
+              "Blues Rock"
+            ],
+            "title": "On Grace & Dignity",
+            "year": "2023"
+          },
+          {
+            "artist_id": 4957190,
+            "genres": [
+              "Rock",
+              "Folk, World, & Country"
+            ],
+            "id": 3837198,
+            "styles": [
+              "Alternative Rock",
+              "Indie Rock",
+              "Folk Rock"
+            ],
+            "title": "Godspeed",
+            "year": "2025"
+          }
+        ],
+        "matches": [
+          {
+            "title": "On Grace & Dignity",
+            "year": "2023"
+          },
+          {
+            "title": "Godspeed",
+            "year": "2025"
+          },
+          {
+            "title": "Hope is for the Hopeless",
+            "year": "2019"
+          }
+        ]
+      },
+      "af8f7fdc-60f2-47f4-96c8-aa99bcbf2174": {
+        "apple_artist_id": 953956165,
+        "checked_at": "2026-12-23T18:06:06.349887+00:00",
+        "discogs_artist_id": 4441340,
+        "identity_name": "Willie J Healey",
+        "masters": [
+          {
+            "artist_id": 4441340,
+            "genres": [
+              "Rock"
+            ],
+            "id": 988018,
+            "styles": [
+              "Indie Rock"
+            ],
+            "title": "Saturday Night Feeling EP",
+            "year": "2015"
+          },
+          {
+            "artist_id": 4441340,
+            "genres": [
+              "Rock"
+            ],
+            "id": 1059644,
+            "styles": [
+              "Indie Rock"
+            ],
+            "title": "Pipedreams",
+            "year": "2016"
+          },
+          {
+            "artist_id": 4441340,
+            "genres": [
+              "Rock"
+            ],
+            "id": 1244152,
+            "styles": [
+              "Indie Rock"
+            ],
+            "title": "People And Their Dogs",
+            "year": "2017"
+          },
+          {
+            "artist_id": 4441340,
+            "genres": [
+              "Rock"
+            ],
+            "id": 1786682,
+            "styles": [
+              "Indie Rock"
+            ],
+            "title": "Twin Heavy",
+            "year": "2020"
+          },
+          {
+            "artist_id": 4441340,
+            "genres": [
+              "Rock",
+              "Pop"
+            ],
+            "id": 3222190,
+            "styles": [
+              "Alt-Pop"
+            ],
+            "title": "Bunny",
+            "year": "2023"
+          }
+        ],
+        "matches": [
+          {
+            "title": "People and Their Dogs",
+            "year": "2017"
+          },
+          {
+            "title": "Saturday Night Feeling - EP",
+            "year": "2015"
+          },
+          {
+            "title": "Bunny",
+            "year": "2023"
+          },
+          {
+            "title": "Twin Heavy",
+            "year": "2020"
           }
         ]
       },
@@ -4519,6 +5419,107 @@
           {
             "title": "Whodunnit",
             "year": "2024"
+          }
+        ]
+      },
+      "cc1338de-250a-4f62-ac40-85eac256ea49": {
+        "apple_artist_id": 1438092177,
+        "checked_at": "2026-12-23T18:06:06.349742+00:00",
+        "discogs_artist_id": 6763719,
+        "identity_name": "This Eternal Decay",
+        "masters": [
+          {
+            "artist_id": 6763719,
+            "genres": [
+              "Electronic",
+              "Rock"
+            ],
+            "id": 1836953,
+            "styles": [
+              "Industrial",
+              "Darkwave",
+              "Synth-pop"
+            ],
+            "title": "Silence",
+            "year": "2020"
+          },
+          {
+            "artist_id": 6763719,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 3352822,
+            "styles": [
+              "Industrial",
+              "Darkwave",
+              "Synth-pop"
+            ],
+            "title": "Abs\u00f8luti\u00f8n",
+            "year": "2023"
+          },
+          {
+            "artist_id": 6763719,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 3352837,
+            "styles": [
+              "Industrial",
+              "Darkwave",
+              "Synth-pop"
+            ],
+            "title": "Nocturn\u00e6",
+            "year": "2022"
+          },
+          {
+            "artist_id": 6763719,
+            "genres": [
+              "Electronic",
+              "Rock"
+            ],
+            "id": 3364216,
+            "styles": [
+              "Industrial",
+              "Darkwave",
+              "Synth-pop"
+            ],
+            "title": "I Choose An Eternity Of This",
+            "year": "2018"
+          },
+          {
+            "artist_id": 6763719,
+            "genres": [
+              "Rock"
+            ],
+            "id": 3766614,
+            "styles": [
+              "Industrial",
+              "Alternative Rock"
+            ],
+            "title": "Spettro",
+            "year": "2025"
+          }
+        ],
+        "matches": [
+          {
+            "title": "ABS\u00d8LUTI\u00d8N",
+            "year": "2023"
+          },
+          {
+            "title": "Spettro",
+            "year": "2025"
+          },
+          {
+            "title": "I Choose an Eternity of This",
+            "year": "2018"
+          },
+          {
+            "title": "Silence",
+            "year": "2020"
+          },
+          {
+            "title": "NOCTURN\u00c6",
+            "year": "2022"
           }
         ]
       },
@@ -5247,7 +6248,7 @@
       "albums": [],
       "checked_at": "2026-12-21T12:23:56.572992+00:00",
       "entity": "https://www.wikidata.org/entity/Q20038377",
-      "identity_name": "あいみょん",
+      "identity_name": "\u3042\u3044\u307f\u3087\u3093",
       "wikidata_name": "Aimyon"
     },
     "91e3da82-b593-443e-9819-3f2a985f542f": {
@@ -5359,7 +6360,7 @@
       "albums": [],
       "checked_at": "2026-12-21T12:23:56.572992+00:00",
       "entity": "https://www.wikidata.org/entity/Q3355262",
-      "identity_name": "Orchestre national d’Auvergne",
+      "identity_name": "Orchestre national d\u2019Auvergne",
       "wikidata_name": null
     },
     "d9fccd7c-a14c-4c1a-8a3b-17d05b2f549c": {
@@ -5401,7 +6402,7 @@
       "albums": [],
       "checked_at": "2026-12-19T15:02:35.116110+00:00",
       "entity": "https://www.wikidata.org/entity/Q141884624",
-      "identity_name": "NIHLNØTHING",
+      "identity_name": "NIHLN\u00d8THING",
       "wikidata_name": null
     },
     "f8eee948-327e-4aa5-82d6-529fd2fdde3b": {
@@ -11161,8 +12162,8 @@
       },
       "checked_at": "2026-12-23T14:07:16.472179+00:00",
       "entity": "https://www.wikidata.org/entity/Q20038377",
-      "identity_name": "あいみょん",
-      "wikidata_name": "あいみょん"
+      "identity_name": "\u3042\u3044\u307f\u3087\u3093",
+      "wikidata_name": "\u3042\u3044\u307f\u3087\u3093"
     },
     "91e3da82-b593-443e-9819-3f2a985f542f": {
       "articles": {

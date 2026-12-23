@@ -161,7 +161,7 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
             "genres": sorted(genres),
             "genre_attribution": [{"source_url": x["source_url"], "language": x["language"], "revision_id": x["revision_id"], "scope": x["scope"]} for x in wikipedia_evidence],
             "genre_sources": ([{"provider": "Discogs data dump", "licence": "CC0-1.0",
-                                "dataset_date": wikidata_cache["discogs"]["dataset_date"],
+                                "dataset_date": wikidata_cache["discogs"]["artists"][ids[0]].get("dataset_date", wikidata_cache["discogs"]["dataset_date"]),
                                 "artist_url": "https://www.discogs.com/artist/" + str(wikidata_cache["discogs"]["artists"][ids[0]]["discogs_artist_id"]),
                                 "scope": "artist"}] if discogs_genres and not album_genres else []),
             "genre_scope": ("album" if album_genres else "artist" if artist_genres else None),
@@ -302,7 +302,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
         apple_cache = {key: apple_cache[key] for key in ("schema_version", "records", "artists", "wikidata_artists") if key in apple_cache}
     if core_only and wikidata_cache is not None:
         from engine.runtime_bundle import validate_wikidata_cache
-        if set(wikidata_cache) - {"schema_version", "artists", "maintenance", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "wikipedia_reviewed_identities", "discogs"}:
+        if set(wikidata_cache) - {"schema_version", "artists", "maintenance", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "wikipedia_reviewed_identities", "discogs", "discogs_attempts", "discogs_backoff_until"}:
             raise ValueError("Core-only preview rejects non-Wikidata research")
         validate_wikidata_cache(wikidata_cache)
     bundle = Path(bundle)

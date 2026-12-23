@@ -11,6 +11,7 @@ on:
         type: boolean
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: album-release-public-preview
   cancel-in-progress: false
@@ -31,6 +32,13 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Require a recent successful scheduled private refresh
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api 'repos/${{ github.repository }}/actions/workflows/private-core-refresh.yml/runs?branch=main&event=schedule&per_page=1' > "$RUNNER_TEMP/private-runs.json"
+          python -c 'import json,sys; from datetime import datetime,timezone; runs=json.load(open(sys.argv[1]))["workflow_runs"]; assert runs, "No scheduled private refresh"; run=runs[0]; assert run["status"] == "completed" and run["conclusion"] == "success", "Latest scheduled private refresh incomplete or failed"; age=(datetime.now(timezone.utc)-datetime.fromisoformat(run["updated_at"].replace("Z","+00:00"))).total_seconds(); assert 0 <= age <= 21600, "Scheduled private refresh is stale"' "$RUNNER_TEMP/private-runs.json"
       - run: python -m unittest discover
       - name: Recover and audit private state
         run: |
@@ -42,13 +50,15 @@ jobs:
         run: |
           generation="$(tr -d '\n' < "$RUNNER_TEMP/runtime/CURRENT")"
           checkpoint="$(jq -er .checkpoint_generation "$RUNNER_TEMP/runtime/$generation/manifest.json")"
-          python -m engine.genre_maintenance --export "$RUNNER_TEMP/runtime/$generation/checkpoint/$checkpoint/export.json" --cache preview/wikidata-genre-cache.json --eligible-preview preview/public --budget 20
+          export_file="$RUNNER_TEMP/runtime/$generation/checkpoint/$checkpoint/export.json"
+          python -m engine.discogs_index_refresh --export "$export_file" --preview preview/public --index preview/discogs-index.json --state preview/discogs-index-state.json
+          python -m engine.genre_maintenance --export "$export_file" --cache preview/wikidata-genre-cache.json --eligible-preview preview/public --budget 50 --historical-budget 40 --apple-cache preview/apple-cache.json --wikipedia-reviewed-identities data/reviewed_wikipedia_identities.json --wikipedia-identity-budget 40 --wikipedia-facts-budget 20 --wikipedia-album-facts-budget 20 --discogs-index preview/discogs-index.json --discogs-budget 10
           args=(--core-only)
           if [ "$ALLOW_CORE_RESEED" = true ]; then args+=(--allow-core-reseed); fi
           python -m preview.build_preview --bundle "$RUNNER_TEMP/runtime" --output preview/public --wikidata-cache preview/wikidata-genre-cache.json --apple-cache preview/apple-cache.json --allow-apple-promotional "${args[@]}"
       - name: Commit immutable generation and pointer together
         run: |
-          git add preview/public preview/wikidata-genre-cache.json
+          git add preview/public preview/wikidata-genre-cache.json preview/discogs-index.json preview/discogs-index-state.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

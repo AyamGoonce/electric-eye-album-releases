@@ -90,6 +90,18 @@ def validate_wikidata_cache(value):
                 raise ValueError("Invalid Wikidata entity")
         elif entry.get("entity") is not None or entry["labels"]:
             raise ValueError("Invalid unresolved Wikidata entry")
+    if "discogs_backoff_until" in value:
+        _time(value["discogs_backoff_until"])
+    if "discogs_attempts" in value:
+        attempts = value["discogs_attempts"]
+        if not isinstance(attempts, dict): raise ValueError("Invalid Discogs attempts")
+        for identifier, item in attempts.items():
+            try:
+                if str(UUID(identifier)) != identifier or set(item) != {"status", "checked_at", "retry_after", "dataset_date", "apple_artist_id"}: raise ValueError
+                if item["status"] not in {"matched", "unresolved", "ambiguous", "provider_error"} or not re.fullmatch(r"20\d{6}", item["dataset_date"]): raise ValueError
+                if isinstance(item["apple_artist_id"], bool) or not isinstance(item["apple_artist_id"], int) or item["apple_artist_id"] < 1: raise ValueError
+                _time(item["checked_at"]); _time(item["retry_after"])
+            except (ValueError, KeyError, TypeError, AttributeError) as exc: raise ValueError("Invalid Discogs attempt") from exc
     if "discogs" in value:
         from engine.discogs_genre import validate_cache
         validate_cache(value["discogs"])

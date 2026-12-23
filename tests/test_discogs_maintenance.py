@@ -1,0 +1,53 @@
+import unittest
+from datetime import datetime, timezone, timedelta
+from urllib.error import HTTPError
+from engine.discogs_maintenance import refresh
+from engine.discogs_genre import artist_evidence
+
+class DiscogsMaintenanceTests(unittest.TestCase):
+    def setUp(self):
+        self.now=datetime(2026,12,23,tzinfo=timezone.utc); self.key='11111111-1111-4111-8111-111111111111'; self.row={'artist':'Alpha','artist_ids':[self.key],'candidate_dates':['2027-01-01']}
+        self.cache={'schema_version':1,'artists':{}}; self.apple={'schema_version':1,'records':{},'artists':{self.key:{'artist_id':5,'checked_at':self.now.isoformat()}}}
+        self.masters=[{'id':i,'artist_id':9,'title':title,'year':year,'genres':['Rock'],'styles':['Punk']} for i,title,year in [(1,'One','2020'),(2,'Two','2021')]]
+        self.index={'schema_version':1,'dataset_date':'20261201','dataset_sha256':'4'*64,'candidates':{'alpha':self.masters}}
+        self.results={'results':[{'wrapperType':'collection','artistId':5,'artistName':'Alpha','collectionName':title,'releaseDate':year+'-01-01'} for title,year in [('One','2020'),('Two','2021')]]}
+    def test_positive_cache_and_reuse(self):
+        updated, report=refresh([self.row],self.cache,self.apple,self.index,now=self.now,fetch=lambda url:self.results,pause=lambda _:None)
+        self.assertEqual(report['matched'],1);self.assertEqual(artist_evidence(self.row,updated,self.apple),['punk'])
+        _, next_report=refresh([self.row],updated,self.apple,self.index,now=self.now,fetch=lambda url:self.fail('unexpected request'),pause=lambda _:None)
+        self.assertEqual(next_report['requests'],0)
+    def test_failure_retains_positive_and_backoff(self):
+        good,_=refresh([self.row],self.cache,self.apple,self.index,now=self.now,fetch=lambda url:self.results,pause=lambda _:None)
+        other='22222222-2222-4222-8222-222222222222'; apple=dict(self.apple,artists={**self.apple['artists'],other:{'artist_id':6,'checked_at':self.now.isoformat()}})
+        row=dict(self.row,artist_ids=[other]);
+        def fail(url): raise HTTPError(url,503,'busy',{},None)
+        bad,report=refresh([row],good,apple,self.index,now=self.now,fetch=fail,pause=lambda _:None)
+        self.assertEqual(report['requests'],1);self.assertEqual(artist_evidence(self.row,bad,self.apple),['punk'])
+        _,report=refresh([row],bad,apple,self.index,now=self.now+timedelta(minutes=1),fetch=lambda _:self.fail('backoff ignored'),pause=lambda _:None)
+        self.assertEqual(report['requests'],0)
+    def test_negative_not_retried_and_invalid_index_rejected(self):
+        updated,report=refresh([self.row],self.cache,self.apple,self.index,now=self.now,fetch=lambda url:{'results':[]},pause=lambda _:None)
+        self.assertEqual(report['unresolved'],1)
+        _,report=refresh([self.row],updated,self.apple,self.index,now=self.now+timedelta(days=1),fetch=lambda _:self.fail('negative repeated'))
+        self.assertEqual(report['requests'],0)
+        with self.assertRaises(ValueError): refresh([self.row],self.cache,self.apple,dict(self.index,dataset_sha256='bad'),now=self.now)
+
+    def test_new_dump_preserves_old_positive_provenance(self):
+        good,_=refresh([self.row],self.cache,self.apple,self.index,now=self.now,fetch=lambda url:self.results,pause=lambda _:None)
+        changed=dict(self.index,dataset_date='20270101',dataset_sha256='5'*64)
+        later,_=refresh([],good,self.apple,changed,now=self.now+timedelta(days=10),fetch=lambda _:self.fail('unexpected request'))
+        old=later['discogs']['artists'][self.key]
+        self.assertEqual(old['dataset_date'],'20261201');self.assertEqual(old['dataset_sha256'],'4'*64)
+        self.assertEqual(artist_evidence(self.row,later,self.apple),['punk'])
+        self.assertEqual(later['discogs']['dataset_date'],'20270101')
+
+    def test_merge_older_and_newer_datasets_retains_evidence(self):
+        from engine.merge_evidence_cache import merge
+        good,_=refresh([self.row],self.cache,self.apple,self.index,now=self.now,fetch=lambda url:self.results,pause=lambda _:None)
+        changed=dict(self.index,dataset_date='20270101',dataset_sha256='5'*64)
+        newer,_=refresh([],good,self.apple,changed,now=self.now+timedelta(days=10),fetch=lambda _:self.fail('unexpected request'))
+        merged=merge(good,newer,'wikidata');self.assertEqual(merged['discogs']['dataset_date'],'20270101')
+        self.assertEqual(merged['discogs']['artists'][self.key]['dataset_date'],'20261201')
+        self.assertEqual(artist_evidence(self.row,merged,self.apple),['punk'])
+        stale=merge(newer,good,'wikidata');self.assertEqual(stale['discogs']['dataset_date'],'20270101')
+        self.assertEqual(artist_evidence(self.row,stale,self.apple),['punk'])

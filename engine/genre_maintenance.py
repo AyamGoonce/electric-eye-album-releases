@@ -143,6 +143,8 @@ def main():
     parser.add_argument("--eligible-preview")
     parser.add_argument("--budget", type=int, default=20)
     parser.add_argument("--historical-budget", type=int, default=0, help="CC0 historical artist-album genre budget")
+    parser.add_argument("--discogs-index", help="validated selective CC0 Discogs master index")
+    parser.add_argument("--discogs-budget", type=int, default=0)
     parser.add_argument("--wikipedia-reviewed-identities")
     parser.add_argument("--wikipedia-identity-budget", type=int, default=0)
     parser.add_argument("--wikipedia-facts-budget", type=int, default=0)
@@ -196,6 +198,16 @@ def main():
         from engine.wikipedia_genre import refresh_album_facts
         updated, report["wikipedia_album_facts"] = refresh_album_facts(
             [row for row in export["releases"] if row["id"] in unclassified], updated, apple_cache=factual_apple, budget=args.wikipedia_album_facts_budget)
+    if args.discogs_budget:
+        if factual_apple is None or not args.discogs_index: parser.error("--discogs-budget requires --apple-cache and --discogs-index")
+        from engine.discogs_maintenance import refresh as discogs_refresh
+        try:
+            index = json.loads(Path(args.discogs_index).read_text())
+            updated, report["discogs"] = discogs_refresh(
+                [row for row in export["releases"] if row["id"] in unclassified], updated, factual_apple, index, budget=args.discogs_budget)
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            # Keep the previously validated genre cache and allow unrelated enrichment.
+            report["discogs"] = {"failure": type(exc).__name__, "requests": 0, "matched": 0}
     if args.wikipedia_budget:
         from engine.wikipedia_genre import refresh as wikipedia_refresh
         updated, report["wikipedia"] = wikipedia_refresh(

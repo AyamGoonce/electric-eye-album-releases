@@ -45,7 +45,7 @@ def merge(base, incoming, kind):
         raise ValueError("Unknown evidence cache")
     validator(base)
     validator(incoming)
-    extra = {"maintenance", "wikipedia", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "wikipedia_reviewed_identities", "discogs"} if kind == "wikidata" else {"genre_research"}
+    extra = {"maintenance", "wikipedia", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "wikipedia_reviewed_identities", "discogs", "discogs_attempts", "discogs_backoff_until"} if kind == "wikidata" else {"genre_research"}
     if (set(base) | set(incoming)) - ({"schema_version"} | set(collections) | extra):
         raise ValueError("Unknown cache field")
     result = deepcopy(base)
@@ -78,7 +78,7 @@ def merge(base, incoming, kind):
             elif candidate["updated_at"] == old["updated_at"] and candidate != old:
                 raise ValueError("Conflicting genre maintenance entries")
     if kind == "wikidata":
-        for collection in ("historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts"):
+        for collection in ("historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "discogs_attempts"):
             target = result.setdefault(collection, {})
             for key, candidate in incoming.get(collection, {}).items():
                 old = target.get(key)
@@ -92,16 +92,26 @@ def merge(base, incoming, kind):
             result["discogs"] = deepcopy(candidate)
         else:
             target = result["discogs"]
-            if candidate["dataset_date"] < target["dataset_date"]:
-                raise ValueError("Stale Discogs dataset cannot replace newer evidence")
-            if candidate["dataset_date"] != target["dataset_date"] or candidate["dataset_sha256"] != target["dataset_sha256"]:
-                raise ValueError("Discogs dataset transition requires an explicit validated rebuild")
-            for key, entry in candidate["artists"].items():
+            if candidate["dataset_date"] == target["dataset_date"] and candidate["dataset_sha256"] != target["dataset_sha256"]:
+                raise ValueError("Conflicting Discogs dataset checksum")
+            for entry in target["artists"].values():
+                entry.setdefault("dataset_date", target["dataset_date"])
+                entry.setdefault("dataset_sha256", target["dataset_sha256"])
+            if candidate["dataset_date"] > target["dataset_date"]:
+                target["dataset_date"] = candidate["dataset_date"]
+                target["dataset_sha256"] = candidate["dataset_sha256"]
+            for key, original in candidate["artists"].items():
+                entry = deepcopy(original)
+                entry.setdefault("dataset_date", candidate["dataset_date"])
+                entry.setdefault("dataset_sha256", candidate["dataset_sha256"])
                 old = target["artists"].get(key)
                 if old is None or datetime.fromisoformat(entry["checked_at"]) > datetime.fromisoformat(old["checked_at"]):
-                    target["artists"][key] = deepcopy(entry)
+                    target["artists"][key] = entry
                 elif entry["checked_at"] == old["checked_at"] and entry != old:
                     raise ValueError("Conflicting Discogs evidence")
+    if kind == "wikidata" and incoming.get("discogs_backoff_until"):
+        if not result.get("discogs_backoff_until") or datetime.fromisoformat(incoming["discogs_backoff_until"]) > datetime.fromisoformat(result["discogs_backoff_until"]):
+            result["discogs_backoff_until"] = incoming["discogs_backoff_until"]
     if kind == "wikidata" and incoming.get("wikipedia_facts_backoff_until"):
         if not result.get("wikipedia_facts_backoff_until") or datetime.fromisoformat(incoming["wikipedia_facts_backoff_until"]) > datetime.fromisoformat(result["wikipedia_facts_backoff_until"]):
             result["wikipedia_facts_backoff_until"] = incoming["wikipedia_facts_backoff_until"]

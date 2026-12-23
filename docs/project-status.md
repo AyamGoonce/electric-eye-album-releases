@@ -27,6 +27,18 @@ two-title Discogs corroboration; neither path has yet produced a live gain.
 The bulk index refresh and longer-term automated retries require hosted
 observation; initial backfill does not imply complete identity coverage.
 
+Production run 51411146661 and preview run 51411031899 validated 496 releases,
+213 with genres (13 Discogs, all artist-level), 404 artworks, 199 artist links,
+129 album links and five label records. The checksummed public release rows
+are identical. The initial automated run 51410118755 completed in 49 seconds:
+nine bounded Apple catalogue requests yielded nine unresolved results and
+were cached. The compact targeted master index is 108 KiB; the initial local
+master scan took 44 seconds. A separate offline artist-dump comparison found
+three Wikipedia URL overlaps, two not already in the Apple-backed seed.
+One MusicBrainz core crosswalk probe succeeded; the next returned HTTP 503,
+so further core requests were stopped. Further independent identity
+corroboration and the first actual monthly index refresh remain outstanding.
+
 ## Wikipedia factual genre enrichment (2026-12-23)
 
 A bounded benchmark of the existing English-only research adapter resolved

@@ -145,10 +145,15 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
                 re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", item.get("source_url") or "")):
             genres.update(STYLE_MAP.get(normalize_genre(item.get("label", "")), set()))
     discogs_genres = []
-    if not manual_genre_lock and not genres and not album_genres:
-        from engine.discogs_genre import artist_evidence as discogs_artist_evidence
-        discogs_genres = discogs_artist_evidence(release, wikidata_cache, apple_cache)
-        genres.update(discogs_genres)
+    discogs_album = None
+    if not manual_genre_lock and not album_genres:
+        from engine.discogs_genre import artist_evidence as discogs_artist_evidence, album_evidence as discogs_album_evidence, evidence_source as discogs_evidence_source
+        discogs_album = discogs_album_evidence(release, wikidata_cache, apple_cache)
+        if discogs_album:
+            album_genres.update(discogs_album["genres"])
+        elif not genres:
+            discogs_genres = discogs_artist_evidence(release, wikidata_cache, apple_cache)
+            genres.update(discogs_genres)
     artist_genres = set(genres)
     if album_genres:
         genres = set(album_genres)
@@ -160,10 +165,10 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
             "artwork_usage_basis": artwork_usage_basis, "artwork_alternatives": artwork_alternatives,
             "genres": sorted(genres),
             "genre_attribution": [{"source_url": x["source_url"], "language": x["language"], "revision_id": x["revision_id"], "scope": x["scope"]} for x in wikipedia_evidence],
-            "genre_sources": ([{"provider": "Discogs data dump", "licence": "CC0-1.0",
-                                "dataset_date": wikidata_cache["discogs"]["artists"][ids[0]].get("dataset_date", wikidata_cache["discogs"]["dataset_date"]),
-                                "artist_url": "https://www.discogs.com/artist/" + str(wikidata_cache["discogs"]["artists"][ids[0]]["discogs_artist_id"]),
-                                "scope": "artist"}] if discogs_genres and not album_genres else []),
+            "genre_sources": ([{**discogs_evidence_source(release, wikidata_cache, apple_cache),
+                                "scope": "album" if discogs_album else "artist",
+                                **({"master_url": "https://www.discogs.com/master/" + str(discogs_album["master_id"])} if discogs_album else {})}]
+                              if discogs_album or (discogs_genres and not album_genres) else []),
             "genre_scope": ("album" if album_genres else "artist" if artist_genres else None),
             "genre_status": ("confirmed" if album_genres else "strongly_supported" if genres else None)}
 

@@ -7,7 +7,7 @@ from time import sleep
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from engine.discogs_genre import corroborate, consensus, name_key, validate_cache
+from engine.discogs_genre import corroborate, consensus, name_key, validate_cache, verified_apple_id, evidence_source
 from engine.metadata_refresh import USER_AGENT
 
 
@@ -49,15 +49,15 @@ def refresh(releases, cache, apple_cache, index, *, budget=10, now=None, fetch=N
     candidates = {}
     for row in releases:
         ids = row.get('artist_ids') or []
-        if len(ids) != 1 or ids[0] in discogs['artists']: continue
-        identifier = ids[0]; apple = apple_cache.get('artists',{}).get(identifier,{})
-        aid = apple.get('artist_id'); name = row.get('artist'); key = name_key(name)
+        if len(ids) > 1: continue
+        identifier = ids[0] if ids else row.get('id')
+        if not isinstance(identifier,str) or identifier in discogs['artists']: continue
+        aid = verified_apple_id(row,apple_cache,out); name = row.get('artist'); key = name_key(name)
         masters = index['candidates'].get(key,[])
         if not masters or not isinstance(aid,int) or isinstance(aid,bool) or aid < 1: continue
-        from engine.apple_evidence import verified_artist
-        from urllib.parse import urlsplit
-        verified_url=verified_artist(row,apple_cache,cache)
-        if not verified_url or not urlsplit(verified_url).path.endswith('/id'+str(aid)): continue
+        # A previously corroborated artist crosswalk is reusable for a new
+        # record only when that record independently verifies the same Apple ID.
+        if evidence_source(row,out,apple_cache): continue
         old = attempts.get(identifier,{})
         if old.get('dataset_date') == index['dataset_date'] and old.get('apple_artist_id') == aid and old.get('retry_after','') > now.isoformat(): continue
         dates=row.get('candidate_dates') or []
@@ -66,7 +66,7 @@ def refresh(releases, cache, apple_cache, index, *, budget=10, now=None, fetch=N
         if current and current.get('conflict'): continue
         if current and name_key(current['artist']) != key:
             candidates[identifier] = {'conflict':True}; continue
-        candidates[identifier]={'artist':name,'id':aid,'date':min(dates),'masters':masters}
+        candidates[identifier]={'artist':name,'id':aid,'date':min(dates),'masters':masters,'identity_scope':'artist' if ids else 'record'}
     jobs = [(k,v) for k,v in candidates.items() if not v.get('conflict')]
     jobs.sort(key=lambda pair:(attempts.get(pair[0],{}).get('checked_at',''),pair[1]['date'],pair[0]))
     report={'requests':0,'matched':0,'unresolved':0,'pending':max(0,len(jobs)-budget),'failure':None}
@@ -90,7 +90,7 @@ def refresh(releases, cache, apple_cache, index, *, budget=10, now=None, fetch=N
             genres=consensus(historical,discogs_id) if discogs_id else []
             status='unresolved'
             if discogs_id and genres:
-                masters=[m for m in historical if m['artist_id']==discogs_id]
+                masters=[m for m in job['masters'] if m['artist_id']==discogs_id]
                 keys={(name_key(m['title']),m['year']) for m in masters}; seen=set(); matches=[]
                 for r in rows:
                     if not isinstance(r,dict) or r.get('wrapperType')!='collection' or r.get('artistId')!=job['id'] or name_key(r.get('artistName'))!=name_key(job['artist']): continue
@@ -98,6 +98,7 @@ def refresh(releases, cache, apple_cache, index, *, budget=10, now=None, fetch=N
                     if key in keys and key not in seen:
                         matches.append({'title':title,'year':year});seen.add(key)
                 candidate={'identity_name':job['artist'],'apple_artist_id':job['id'],'discogs_artist_id':discogs_id,'checked_at':now.isoformat(),'matches':matches,'masters':masters}
+                if job['identity_scope']=='record':candidate['identity_scope']='record'
                 validate_cache({'schema_version':1,'dataset_date':index['dataset_date'],'dataset_sha256':index['dataset_sha256'],'artists':{identifier:candidate}})
                 if any(x.get('discogs_artist_id')==discogs_id or x.get('apple_artist_id')==job['id'] for x in discogs['artists'].values()):
                     status='ambiguous'

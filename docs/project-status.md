@@ -20,10 +20,12 @@ backoff. A monthly check rebuilds the index from the official dump only when
 a newer dataset is available; downloaded bytes must match its official SHA-256.
 Prior classified evidence retains its source dataset version. Provider
 failures keep the previous index and do not block unrelated publication.
-Support for identity evidence without a MusicBrainz artist ID and direct
-album-level Discogs facts remains outstanding. The bulk index refresh and
-longer-term automated retries require hosted observation; an initial backfill
-is not equivalent to complete identity coverage.
+A direct identity-checked album match takes precedence when its artist, exact
+title and release year agree. Releases without MusicBrainz artist IDs can use
+an independently verified exact Apple album/date identity with the same
+two-title Discogs corroboration; neither path has yet produced a live gain.
+The bulk index refresh and longer-term automated retries require hosted
+observation; initial backfill does not imply complete identity coverage.
 
 ## Wikipedia factual genre enrichment (2026-12-23)
 

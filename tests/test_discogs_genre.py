@@ -78,3 +78,19 @@ class DiscogsPublicationTests(unittest.TestCase):
         self.assertEqual(result['genres'],['jazz'])
         self.assertEqual(result['genre_scope'],'album')
         self.assertEqual(result['genre_sources'],[])
+
+    def test_exact_album_evidence_precedes_artist_and_rejects_ambiguity(self):
+        from copy import deepcopy
+        from engine.discogs_genre import album_evidence
+        from preview.build_preview import public_metadata
+        cache=deepcopy(self.cache)
+        album={'id':3,'artist_id':9,'title':'Upcoming','year':'2027','genres':['Jazz'],'styles':['Jazz']}
+        cache['discogs']['artists'][self.ident]['masters'].append(album)
+        row=dict(self.row,title='Upcoming',evidence=[],genre_classifications=[],artwork=[])
+        self.assertEqual(album_evidence(row,cache,self.apple),{'genres':['jazz'],'master_id':3})
+        result=public_metadata(row,self.apple,cache)
+        self.assertEqual(result['genres'],['jazz']);self.assertEqual(result['genre_scope'],'album')
+        self.assertEqual(result['genre_sources'][0]['master_url'],'https://www.discogs.com/master/3')
+        cache['discogs']['artists'][self.ident]['masters'].append(dict(album,id=4))
+        self.assertIsNone(album_evidence(row,cache,self.apple))
+        self.assertIsNone(album_evidence(dict(row,title='Other'),self.cache,self.apple))

@@ -10,9 +10,12 @@ Apple attempts are reconsidered once under the revised policy; transient errors
 still observe backoff. A single nonconflicting historical master can support an
 artist-level genre; where specific styles lack consensus, a compatible broader
 source genre can qualify. Editorial locks and publication loss guards remain.
-The checksum-verified local projection added El Huervo using a previously
-observed MusicBrainz relationship; hosted backfill and publication must be
-verified separately.
+A previously observed MusicBrainz relationship added El Huervo to production.
+A bounded Wikidata P434/P1953 crosswalk plus exact name/alias and uniqueness
+checks identified nine additional locally projected records, including one
+single-master classification. The second crosswalk is cached with its own
+identity provenance; runtime rejects changed or ambiguous Wikidata identities.
+Hosted validation and final production publication are still required.
 
 ## Discogs dump enrichment (2026-12-23)
 

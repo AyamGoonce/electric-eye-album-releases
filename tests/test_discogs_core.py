@@ -62,3 +62,12 @@ class DiscogsCoreTests(unittest.TestCase):
     def test_same_title_conflicting_editions_do_not_qualify_for_single_master(self):
         a=self.master;b=dict(a,id=11,styles=['Metal'])
         self.assertEqual(consensus([a,b],9),[])
+
+    def test_wikidata_identifier_crosswalk_requires_unique_matching_identity(self):
+        c,_=refresh_core([self.row],self.cache,self.index,now=self.now,fetch=lambda _:self.response,pause=lambda _:None)
+        q='https://www.wikidata.org/entity/Q123';c['artists'][self.id]={'status':'matched','entity':q,'labels':[],'checked_at':self.now.isoformat()}
+        item=c['discogs_core'][self.id];item.update(wikidata_entity=q,wikidata_name='Alpha',identity_url='https://www.wikidata.org/wiki/Q123')
+        validate_wikidata_cache(c);self.assertEqual(core_evidence(self.row,c)['genres'],['punk'])
+        wrong=deepcopy(c);wrong['artists'][self.id]['entity']='https://www.wikidata.org/entity/Q124';self.assertIsNone(core_evidence(self.row,wrong))
+        wrong=deepcopy(c);wrong['discogs_core'][self.id]['wikidata_name']='Different';self.assertIsNone(core_evidence(self.row,wrong))
+        wrong=deepcopy(c);wrong['artists']['33333333-3333-4333-8333-333333333333']=deepcopy(wrong['artists'][self.id]);self.assertIsNone(core_evidence(self.row,wrong))

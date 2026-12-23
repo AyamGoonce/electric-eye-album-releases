@@ -248,9 +248,14 @@ def validate_core(entries):
     if not isinstance(entries, dict): raise ValueError('Invalid Discogs core crosswalk')
     for key, item in entries.items():
         try:
-            if str(UUID(key)) != key or set(item) != {'identity_name','discogs_artist_id','checked_at','dataset_date','dataset_sha256','masters','identity_url','relationship_url'}: raise ValueError
+            fields={'identity_name','discogs_artist_id','checked_at','dataset_date','dataset_sha256','masters','identity_url','relationship_url'}
+            if str(UUID(key)) != key or set(item) not in (fields, fields | {'wikidata_entity','wikidata_name'}): raise ValueError
             if not name_key(item['identity_name']) or isinstance(item['discogs_artist_id'],bool) or not isinstance(item['discogs_artist_id'],int) or item['discogs_artist_id']<1: raise ValueError
-            if item['identity_url'] != 'https://musicbrainz.org/artist/'+key or item['relationship_url'] != 'https://www.discogs.com/artist/'+str(item['discogs_artist_id']): raise ValueError
+            if item['relationship_url'] != 'https://www.discogs.com/artist/'+str(item['discogs_artist_id']): raise ValueError
+            if 'wikidata_entity' in item:
+                if not re.fullmatch(r'https://www\.wikidata\.org/entity/Q[1-9][0-9]*',item['wikidata_entity']): raise ValueError
+                if item['identity_url'] != 'https://www.wikidata.org/wiki/'+item['wikidata_entity'].rsplit('/',1)[-1] or name_key(item['wikidata_name']) != name_key(item['identity_name']): raise ValueError
+            elif item['identity_url'] != 'https://musicbrainz.org/artist/'+key: raise ValueError
             if datetime.fromisoformat(item['checked_at']).tzinfo is None: raise ValueError
             if any(row.get('artist_id') != item['discogs_artist_id'] for row in item['masters']): raise ValueError
             validate_index({'schema_version':1,'dataset_date':item['dataset_date'],'dataset_sha256':item['dataset_sha256'],'candidates':{name_key(item['identity_name']):item['masters']}})
@@ -263,6 +268,12 @@ def core_evidence(release, cache):
     if len(ids)!=1:return None
     identifier=ids[0]; entries=(cache or {}).get('discogs_core',{}); item=entries.get(identifier)
     if not item or name_key(release.get('artist'))!=name_key(item['identity_name']):return None
+    if 'wikidata_entity' in item:
+        identities=(cache or {}).get('artists',{})
+        identity=identities.get(identifier,{})
+        if identity.get('status')!='matched' or identity.get('entity')!=item['wikidata_entity']:return None
+        if sum(x.get('status')=='matched' and x.get('entity')==item['wikidata_entity'] for x in identities.values())!=1:return None
+        if name_key(item['wikidata_name'])!=name_key(release.get('artist')):return None
     if sum(other.get('discogs_artist_id')==item['discogs_artist_id'] for other in entries.values())!=1:return None
     apple_item=(cache or {}).get('discogs',{}).get('artists',{}).get(identifier)
     if apple_item and apple_item.get('discogs_artist_id')!=item['discogs_artist_id']:return None

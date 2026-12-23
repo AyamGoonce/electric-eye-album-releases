@@ -1,0 +1,153 @@
+"""Selective Discogs CC0 master-dump processing and conservative identity evidence.
+
+The dump, not the Discogs API, is the source. Never store profiles, videos or
+other text while streaming. Matching requires an independently verified Apple
+artist catalogue and at least two distinct title/year matches.
+"""
+from collections import Counter, defaultdict
+from datetime import datetime
+import gzip
+import re
+import unicodedata
+import xml.etree.ElementTree as ET
+
+from engine.genres import STYLE_MAP, normalize as genre_key
+
+
+def name_key(value):
+    if not isinstance(value, str):
+        return ''
+    return ' '.join(re.findall(r'[^\W_]+', unicodedata.normalize('NFKC', value).casefold()))
+
+
+def _year(value):
+    value = str(value or '')
+    return value if re.fullmatch(r'(?:19|20)\d{2}', value) else None
+
+
+def stream_masters(path, names):
+    """Return minimal solo-master records for exact candidate names."""
+    wanted = {name_key(n) for n in names if name_key(n)}
+    result = defaultdict(list)
+    with gzip.open(path, 'rb') as source:
+        events = ET.iterparse(source, events=('start', 'end'))
+        _, root = next(events)
+        for event, elem in events:
+            if event != 'end' or elem.tag != 'master':
+                continue
+            artists = elem.findall('./artists/artist')
+            if len(artists) == 1:
+                artist = artists[0]
+                key = name_key(artist.findtext('name'))
+                ident = artist.findtext('id') or ''
+                mid = elem.get('id') or ''
+                title = (elem.findtext('title') or '').strip()
+                year = _year(elem.findtext('year'))
+                if key in wanted and ident.isdecimal() and mid.isdecimal() and title and year:
+                    result[key].append({'id': int(mid), 'artist_id': int(ident), 'title': title,
+                                        'year': year,
+                                        'genres': [x.text.strip() for x in elem.findall('./genres/genre') if x.text and x.text.strip()],
+                                        'styles': [x.text.strip() for x in elem.findall('./styles/style') if x.text and x.text.strip()]})
+            root.clear()
+    return dict(result)
+
+
+def corroborate(artist_name, apple_artist_id, apple_results, masters):
+    """Return the unique Discogs artist ID backed by two distinct albums."""
+    if not name_key(artist_name) or isinstance(apple_artist_id, bool) or not isinstance(apple_artist_id, int) or apple_artist_id < 1:
+        return None
+    if not isinstance(apple_results, list) or not isinstance(masters, list):
+        return None
+    titles = {(name_key(x.get('collectionName')), _year(str(x.get('releaseDate') or '')[:4]))
+              for x in apple_results if isinstance(x, dict) and x.get('wrapperType') == 'collection'
+              and x.get('artistId') == apple_artist_id and name_key(x.get('artistName')) == name_key(artist_name)}
+    matches = defaultdict(set)
+    for row in masters:
+        title, year, ident = name_key(row.get('title')), _year(row.get('year')), row.get('artist_id')
+        if title and year and isinstance(ident, int) and not isinstance(ident, bool) and (title, year) in titles:
+            matches[ident].add((title, year))
+    candidates = [ident for ident, records in matches.items() if len({title for title, _ in records}) >= 2]
+    return candidates[0] if len(candidates) == 1 else None
+
+
+def consensus(masters, artist_id, *, before_year=None):
+    """Artist genres supported by at least two distinct, mostly agreeing masters.
+
+    Deduplicate titles across editions and reissues. Conflicting same-title
+    records are removed instead of mixing them. Specific mapped styles take
+    precedence over umbrellas on each master.
+    """
+    groups = defaultdict(list)
+    for row in masters:
+        if row.get('artist_id') != artist_id:
+            continue
+        key, year = name_key(row.get('title')), _year(row.get('year'))
+        if not key or not year or (before_year is not None and int(year) >= before_year):
+            continue
+        styles = set().union(*(STYLE_MAP.get(genre_key(x), set()) for x in row.get('styles', []) if isinstance(x, str)))
+        genres = set().union(*(STYLE_MAP.get(genre_key(x), set()) for x in row.get('genres', []) if isinstance(x, str)))
+        groups[key].append(styles or genres)
+    counts = Counter()
+    total = 0
+    for variants in groups.values():
+        if not variants or any(v != variants[0] for v in variants[1:]):
+            continue
+        total += 1
+        counts.update(variants[0])
+    return sorted(label for label, count in counts.items() if count >= 2 and count * 5 >= total * 3)
+
+
+def validate_cache(value):
+    """Reject malformed or unlicensed cache records before publication."""
+    from uuid import UUID
+    if not isinstance(value, dict) or set(value) != {'schema_version', 'dataset_date', 'dataset_sha256', 'artists'} or value['schema_version'] != 1:
+        raise ValueError('Invalid Discogs cache')
+    if not re.fullmatch(r'20\d{6}', value['dataset_date']) or not re.fullmatch(r'[0-9a-f]{64}', value['dataset_sha256']) or not isinstance(value['artists'], dict):
+        raise ValueError('Invalid Discogs dump provenance')
+    for key, item in value['artists'].items():
+        try:
+            if str(UUID(key)) != key or set(item) != {'identity_name','apple_artist_id','discogs_artist_id','checked_at','matches','masters'}:
+                raise ValueError
+            if not name_key(item['identity_name']) or any(isinstance(item[k], bool) or not isinstance(item[k], int) or item[k] < 1 for k in ('apple_artist_id','discogs_artist_id')):
+                raise ValueError
+            if datetime.fromisoformat(item['checked_at']).tzinfo is None or not isinstance(item['matches'], list) or not isinstance(item['masters'], list) or len(item['masters']) > 500:
+                raise ValueError
+            for row in item['masters']:
+                if set(row) != {'id','artist_id','title','year','genres','styles'} or any(isinstance(row[k], bool) or not isinstance(row[k], int) or row[k] < 1 for k in ('id','artist_id')) or row['artist_id'] != item['discogs_artist_id'] or not name_key(row['title']) or not _year(row['year']):
+                    raise ValueError
+                if any(not isinstance(row[k], list) or len(row[k]) > 50 or any(not isinstance(x,str) or not x.strip() or len(x) > 100 for x in row[k]) for k in ('genres','styles')):
+                    raise ValueError
+            if any(not isinstance(m,dict) or set(m) != {'title','year'} or not name_key(m['title']) or not _year(m['year']) for m in item['matches']):
+                raise ValueError
+            apple = [{'wrapperType':'collection','artistId':item['apple_artist_id'],'artistName':item['identity_name'],'collectionName':m['title'],'releaseDate':m['year']+'-01-01'} for m in item['matches']]
+            if corroborate(item['identity_name'],item['apple_artist_id'],apple,item['masters']) != item['discogs_artist_id']:
+                raise ValueError
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
+            raise ValueError('Invalid Discogs artist evidence') from exc
+    return value
+
+
+def artist_evidence(release, cache, apple_cache):
+    """Apply cached evidence only to the same current, verified artist."""
+    ids = release.get('artist_ids') or []
+    if len(ids) != 1:
+        return []
+    item = (cache or {}).get('discogs', {}).get('artists', {}).get(ids[0]) or {}
+    artist = (apple_cache or {}).get('artists', {}).get(ids[0]) or {}
+    if not item or artist.get('artist_id') != item['apple_artist_id'] or name_key(release.get('artist')) != name_key(item['identity_name']):
+        return []
+    candidates = release.get('candidate_dates') or []
+    years = [_year(str(x)[:4]) for x in candidates]
+    years = [int(x) for x in years if x]
+    if not years:
+        return []
+    cutoff = min(years)
+    artists = (cache or {}).get('discogs', {}).get('artists', {})
+    if sum(other.get('discogs_artist_id') == item['discogs_artist_id'] or other.get('apple_artist_id') == item['apple_artist_id'] for other in artists.values()) != 1:
+        return []
+    historical = [m for m in item['masters'] if int(m['year']) < cutoff]
+    apple = [{'wrapperType':'collection','artistId':item['apple_artist_id'],'artistName':item['identity_name'],
+              'collectionName':m['title'],'releaseDate':m['year']+'-01-01'} for m in item['matches'] if int(m['year']) < cutoff]
+    if corroborate(item['identity_name'], item['apple_artist_id'], apple, historical) != item['discogs_artist_id']:
+        return []
+    return consensus(historical, item['discogs_artist_id'], before_year=cutoff)

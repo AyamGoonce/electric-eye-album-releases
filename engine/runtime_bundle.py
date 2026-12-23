@@ -90,6 +90,9 @@ def validate_wikidata_cache(value):
                 raise ValueError("Invalid Wikidata entity")
         elif entry.get("entity") is not None or entry["labels"]:
             raise ValueError("Invalid unresolved Wikidata entry")
+    if "discogs" in value:
+        from engine.discogs_genre import validate_cache
+        validate_cache(value["discogs"])
     if "historical" in value:
         if not isinstance(value["historical"], dict):
             raise ValueError("Invalid historical genre cache")

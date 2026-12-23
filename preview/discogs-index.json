@@ -1,0 +1,5470 @@
+{
+  "candidates": {
+    "200 stab wounds": [
+      {
+        "artist_id": 7794830,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1828378,
+        "styles": [
+          "Death Metal"
+        ],
+        "title": "Piles of Festering Decomposition",
+        "year": "2020"
+      },
+      {
+        "artist_id": 7794830,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2373772,
+        "styles": [
+          "Death Metal"
+        ],
+        "title": "Slave To The Scalpel",
+        "year": "2021"
+      },
+      {
+        "artist_id": 7794830,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3080924,
+        "styles": [
+          "Death Metal"
+        ],
+        "title": "Masters Of Morbidity",
+        "year": "2022"
+      },
+      {
+        "artist_id": 7794830,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3524645,
+        "styles": [
+          "Death Metal"
+        ],
+        "title": "Manual Manic Procedures",
+        "year": "2024"
+      }
+    ],
+    "abyssic": [
+      {
+        "artist_id": 4934317,
+        "genres": [
+          "Electronic",
+          "Rock"
+        ],
+        "id": 970722,
+        "styles": [
+          "Death Metal",
+          "Doom Metal",
+          "Progressive Metal",
+          "Ambient",
+          "Downtempo",
+          "Symphonic Metal"
+        ],
+        "title": "A Winter's Tale",
+        "year": "2016"
+      },
+      {
+        "artist_id": 4934317,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1530499,
+        "styles": [
+          "Death Metal",
+          "Doom Metal",
+          "Symphonic Metal"
+        ],
+        "title": "High The Memory",
+        "year": "2019"
+      },
+      {
+        "artist_id": 4934317,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2941090,
+        "styles": [
+          "Death Metal",
+          "Doom Metal",
+          "Symphonic Metal"
+        ],
+        "title": "Brought Forth in Iniquity",
+        "year": "2022"
+      }
+    ],
+    "aetherian": [
+      {
+        "artist_id": 5085327,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1065955,
+        "styles": [
+          "Melodic Death Metal"
+        ],
+        "title": "Tales Of Our Times",
+        "year": "2015"
+      },
+      {
+        "artist_id": 5085327,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1312774,
+        "styles": [
+          "Melodic Death Metal"
+        ],
+        "title": "The Untamed Wilderness",
+        "year": "2017"
+      },
+      {
+        "artist_id": 5085327,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3165681,
+        "styles": [
+          "Melodic Death Metal"
+        ],
+        "title": "At Storm's Edge",
+        "year": "2023"
+      }
+    ],
+    "allison lorenzen": [
+      {
+        "artist_id": 10747363,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3497118,
+        "styles": [
+          "Slowcore",
+          "Shoegaze",
+          "Dream Pop"
+        ],
+        "title": "Tender",
+        "year": "2021"
+      }
+    ],
+    "alpha du centaure": [
+      {
+        "artist_id": 1863809,
+        "genres": [
+          "Jazz",
+          "Rock"
+        ],
+        "id": 1448699,
+        "styles": [
+          "Free Jazz",
+          "Jazz-Rock"
+        ],
+        "title": "Contact",
+        "year": "1979"
+      }
+    ],
+    "amelia coburn": [
+      {
+        "artist_id": 5687748,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 2520388,
+        "styles": [],
+        "title": "Perfect Storm",
+        "year": "2021"
+      },
+      {
+        "artist_id": 5687748,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 3422284,
+        "styles": [],
+        "title": "Between The Moon And The Milkman",
+        "year": "2024"
+      }
+    ],
+    "amoeba split": [
+      {
+        "artist_id": 2655830,
+        "genres": [
+          "Rock"
+        ],
+        "id": 857798,
+        "styles": [
+          "Prog Rock",
+          "Fusion"
+        ],
+        "title": "Dance Of The Goodbyes",
+        "year": "2010"
+      },
+      {
+        "artist_id": 2655830,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1287234,
+        "styles": [
+          "Prog Rock",
+          "Fusion"
+        ],
+        "title": "Amoeba Split",
+        "year": "2003"
+      },
+      {
+        "artist_id": 2655830,
+        "genres": [
+          "Jazz",
+          "Rock"
+        ],
+        "id": 1322932,
+        "styles": [
+          "Prog Rock",
+          "Jazz-Rock"
+        ],
+        "title": "Second Split",
+        "year": "2016"
+      },
+      {
+        "artist_id": 2655830,
+        "genres": [
+          "Jazz",
+          "Rock"
+        ],
+        "id": 3000923,
+        "styles": [
+          "Prog Rock",
+          "Jazz-Rock"
+        ],
+        "title": "Quiet Euphoria",
+        "year": "2023"
+      }
+    ],
+    "ando san": [
+      {
+        "artist_id": 13351386,
+        "genres": [
+          "Electronic",
+          "Hip Hop",
+          "Rock"
+        ],
+        "id": 3338581,
+        "styles": [
+          "Experimental",
+          "Hip Hop",
+          "Math Rock",
+          "Prog Rock"
+        ],
+        "title": "Seeing Pastures",
+        "year": "2023"
+      },
+      {
+        "artist_id": 13351386,
+        "genres": [
+          "Hip Hop",
+          "Rock"
+        ],
+        "id": 3974621,
+        "styles": [
+          "Hardcore Hip-Hop",
+          "Prog Rock",
+          "Experimental"
+        ],
+        "title": "OH KAY",
+        "year": "2025"
+      }
+    ],
+    "annie dressner": [
+      {
+        "artist_id": 3793158,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 1806010,
+        "styles": [],
+        "title": "Coffee At The Corner Bar",
+        "year": "2020"
+      },
+      {
+        "artist_id": 3793158,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 1806012,
+        "styles": [],
+        "title": "Broken Into Pieces",
+        "year": "2018"
+      },
+      {
+        "artist_id": 3793158,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 1831750,
+        "styles": [],
+        "title": "Strangers Who Knew Each Other's Names",
+        "year": "2011"
+      },
+      {
+        "artist_id": 3793158,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 1831754,
+        "styles": [],
+        "title": "East Twenties",
+        "year": "2013"
+      },
+      {
+        "artist_id": 3793158,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 3690741,
+        "styles": [],
+        "title": "I Thought It Would Be Easier",
+        "year": "2024"
+      }
+    ],
+    "armlock": [
+      {
+        "artist_id": 9736789,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3551454,
+        "styles": [],
+        "title": "Seashell Angel Lucky Charm",
+        "year": "2024"
+      },
+      {
+        "artist_id": 9736789,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3750921,
+        "styles": [
+          "Acoustic",
+          "Lo-Fi",
+          "Indie Rock",
+          "Folk Rock"
+        ],
+        "title": "Trust",
+        "year": "2021"
+      }
+    ],
+    "athousandangelsandseven": [
+      {
+        "artist_id": 16678729,
+        "genres": [
+          "Rock"
+        ],
+        "id": 4023691,
+        "styles": [
+          "Metalcore",
+          "Mathcore",
+          "Grindcore",
+          "Screamo"
+        ],
+        "title": "athousandangelsandseven",
+        "year": "2025"
+      }
+    ],
+    "atoll": [
+      {
+        "artist_id": 611276,
+        "genres": [
+          "Rock"
+        ],
+        "id": 103186,
+        "styles": [
+          "Prog Rock"
+        ],
+        "title": "L'Araignée-Mal",
+        "year": "1975"
+      },
+      {
+        "artist_id": 611276,
+        "genres": [
+          "Electronic",
+          "Rock"
+        ],
+        "id": 211726,
+        "styles": [
+          "Prog Rock"
+        ],
+        "title": "Rock Puzzle",
+        "year": "1979"
+      },
+      {
+        "artist_id": 611276,
+        "genres": [
+          "Rock"
+        ],
+        "id": 235351,
+        "styles": [
+          "Prog Rock",
+          "Symphonic Rock"
+        ],
+        "title": "Musiciens - Magiciens",
+        "year": "1974"
+      },
+      {
+        "artist_id": 611276,
+        "genres": [
+          "Rock"
+        ],
+        "id": 237507,
+        "styles": [
+          "Prog Rock",
+          "Symphonic Rock"
+        ],
+        "title": "Tertio",
+        "year": "1977"
+      },
+      {
+        "artist_id": 611276,
+        "genres": [
+          "Rock"
+        ],
+        "id": 649243,
+        "styles": [
+          "Prog Rock"
+        ],
+        "title": "Tokyo C'est Fini - Live In Japan",
+        "year": "1989"
+      },
+      {
+        "artist_id": 611276,
+        "genres": [
+          "Rock"
+        ],
+        "id": 734032,
+        "styles": [
+          "Prog Rock"
+        ],
+        "title": "Paris C'est Fini",
+        "year": "1978"
+      },
+      {
+        "artist_id": 611276,
+        "genres": [
+          "Rock"
+        ],
+        "id": 926994,
+        "styles": [
+          "Prog Rock"
+        ],
+        "title": "L' Océan",
+        "year": "1989"
+      },
+      {
+        "artist_id": 611276,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1223818,
+        "styles": [
+          "Prog Rock"
+        ],
+        "title": "Smarto Kitschy",
+        "year": "1979"
+      },
+      {
+        "artist_id": 611276,
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "id": 2409661,
+        "styles": [],
+        "title": "Illian, J'entends Gronder La Terre",
+        "year": "2003"
+      },
+      {
+        "artist_id": 611276,
+        "genres": [
+          "Rock"
+        ],
+        "id": 4100524,
+        "styles": [
+          "Prog Rock",
+          "Symphonic Rock"
+        ],
+        "title": "Tertio Revisited (English Version)",
+        "year": "2024"
+      }
+    ],
+    "avery cochrane": [
+      {
+        "artist_id": 17564679,
+        "genres": [
+          "Pop"
+        ],
+        "id": 4189971,
+        "styles": [
+          "Indie Pop"
+        ],
+        "title": "Male Validation and Other Drugs",
+        "year": "2026"
+      }
+    ],
+    "bipolar architecture": [
+      {
+        "artist_id": 11504630,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2883877,
+        "styles": [
+          "Post-Metal",
+          "Post Rock",
+          "Shoegaze"
+        ],
+        "title": "Depressionland",
+        "year": "2022"
+      },
+      {
+        "artist_id": 11504630,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3382399,
+        "styles": [
+          "Post-Metal",
+          "Progressive Metal"
+        ],
+        "title": "Metaphysicize",
+        "year": "2024"
+      }
+    ],
+    "bleu reine": [
+      {
+        "artist_id": 6917915,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3353794,
+        "styles": [
+          "Shoegaze",
+          "Grunge",
+          "Post Rock"
+        ],
+        "title": "La Saison Fantôme",
+        "year": "2023"
+      },
+      {
+        "artist_id": 6917915,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3368755,
+        "styles": [
+          "Folk Rock"
+        ],
+        "title": "Élémentaire",
+        "year": "2019"
+      }
+    ],
+    "blue bendy": [
+      {
+        "artist_id": 7470320,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2287573,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "International / Glosso Babel",
+        "year": "2021"
+      },
+      {
+        "artist_id": 7470320,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2930131,
+        "styles": [
+          "Indie Rock",
+          "Art Rock"
+        ],
+        "title": "Motorbike",
+        "year": "2022"
+      },
+      {
+        "artist_id": 7470320,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3510306,
+        "styles": [
+          "Post-Punk"
+        ],
+        "title": "So Medieval",
+        "year": "2024"
+      }
+    ],
+    "bonny doon": [
+      {
+        "artist_id": 4177320,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1183585,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Bonny Doon",
+        "year": "2017"
+      },
+      {
+        "artist_id": 4177320,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1207721,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Classical Days And Jazzy Nights",
+        "year": "2015"
+      },
+      {
+        "artist_id": 4177320,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1491264,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Longwave",
+        "year": "2018"
+      },
+      {
+        "artist_id": 4177320,
+        "genres": [
+          "Rock",
+          "Folk, World, & Country"
+        ],
+        "id": 1699318,
+        "styles": [],
+        "title": "Blue Stage Sessions",
+        "year": "2020"
+      },
+      {
+        "artist_id": 4177320,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3201918,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Let There Be Music",
+        "year": "2023"
+      }
+    ],
+    "brimheim": [
+      {
+        "artist_id": 11129120,
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "id": 3257350,
+        "styles": [],
+        "title": "Can't Hate Myself Into A Different Shape",
+        "year": "2022"
+      },
+      {
+        "artist_id": 11129120,
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "id": 3439259,
+        "styles": [],
+        "title": "Ratking",
+        "year": "2024"
+      }
+    ],
+    "brooke combe": [
+      {
+        "artist_id": 10644454,
+        "genres": [
+          "Rock",
+          "Funk / Soul"
+        ],
+        "id": 3070517,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Black Is The New Gold",
+        "year": "2023"
+      },
+      {
+        "artist_id": 10644454,
+        "genres": [
+          "Rock",
+          "Funk / Soul"
+        ],
+        "id": 3742416,
+        "styles": [
+          "Soul"
+        ],
+        "title": "Dancing At The Edge Of The World",
+        "year": "2025"
+      }
+    ],
+    "charlotte adigéry bolis pupul": [
+      {
+        "artist_id": 12253579,
+        "genres": [
+          "Electronic",
+          "Pop"
+        ],
+        "id": 2444902,
+        "styles": [
+          "Electro",
+          "Dance-pop",
+          "Synth-pop"
+        ],
+        "title": "Blenda",
+        "year": "2021"
+      },
+      {
+        "artist_id": 12253579,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 2450614,
+        "styles": [
+          "Electro",
+          "Experimental"
+        ],
+        "title": "Thank You",
+        "year": "2021"
+      },
+      {
+        "artist_id": 12253579,
+        "genres": [
+          "Electronic",
+          "Funk / Soul",
+          "Pop"
+        ],
+        "id": 2535370,
+        "styles": [
+          "Soul",
+          "Electro",
+          "Synth-pop"
+        ],
+        "title": "Topical Dancer",
+        "year": "2022"
+      },
+      {
+        "artist_id": 12253579,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 2881381,
+        "styles": [
+          "Leftfield",
+          "Acid House",
+          "House"
+        ],
+        "title": "Cliché (Soulwax Remix)",
+        "year": "2022"
+      }
+    ],
+    "crossbone skully": [
+      {
+        "artist_id": 12775685,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3667305,
+        "styles": [
+          "Hard Rock"
+        ],
+        "title": "Evil World Machine",
+        "year": "2024"
+      }
+    ],
+    "dancing plague": [
+      {
+        "artist_id": 6431557,
+        "genres": [
+          "Electronic",
+          "Rock"
+        ],
+        "id": 3988738,
+        "styles": [
+          "Darkwave",
+          "EBM"
+        ],
+        "title": "Domain",
+        "year": "2025"
+      }
+    ],
+    "datasal": [
+      {
+        "artist_id": 11450912,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 3989782,
+        "styles": [
+          "Dub",
+          "House",
+          "Electro",
+          "Leftfield"
+        ],
+        "title": "Totem Och Tabu",
+        "year": "2023"
+      },
+      {
+        "artist_id": 11450912,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 4065865,
+        "styles": [
+          "Dub",
+          "House",
+          "Leftfield"
+        ],
+        "title": "Tyst Sol",
+        "year": "2025"
+      }
+    ],
+    "el huervo": [
+      {
+        "artist_id": 3374257,
+        "genres": [
+          "Electronic",
+          "Jazz"
+        ],
+        "id": 849915,
+        "styles": [
+          "Acid Jazz"
+        ],
+        "title": "Rust",
+        "year": "2015"
+      },
+      {
+        "artist_id": 3374257,
+        "genres": [
+          "Electronic",
+          "Hip Hop"
+        ],
+        "id": 849931,
+        "styles": [
+          "Trip Hop",
+          "Chiptune",
+          "Downtempo",
+          "Ambient"
+        ],
+        "title": "Turf",
+        "year": "2014"
+      },
+      {
+        "artist_id": 3374257,
+        "genres": [
+          "Electronic",
+          "Hip Hop"
+        ],
+        "id": 849937,
+        "styles": [
+          "Trip Hop",
+          "Chiptune",
+          "Downtempo",
+          "Ambient",
+          "Disco"
+        ],
+        "title": "Daisuke",
+        "year": "2014"
+      },
+      {
+        "artist_id": 3374257,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 961434,
+        "styles": [
+          "Chiptune",
+          "Darkwave",
+          "Vaporwave"
+        ],
+        "title": "World's End",
+        "year": "2015"
+      },
+      {
+        "artist_id": 3374257,
+        "genres": [
+          "Electronic",
+          "Hip Hop"
+        ],
+        "id": 969279,
+        "styles": [
+          "Instrumental"
+        ],
+        "title": "Vandereer",
+        "year": "2016"
+      },
+      {
+        "artist_id": 3374257,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 996952,
+        "styles": [
+          "Chiptune"
+        ],
+        "title": "To Stop You Must Die",
+        "year": "2011"
+      },
+      {
+        "artist_id": 3374257,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1035701,
+        "styles": [
+          "Chiptune"
+        ],
+        "title": ".​.​. Where You Must Rest Your Weary Bones",
+        "year": "2012"
+      },
+      {
+        "artist_id": 3374257,
+        "genres": [
+          "Electronic",
+          "Hip Hop"
+        ],
+        "id": 1035759,
+        "styles": [
+          "Ambient",
+          "Downtempo",
+          "Chiptune",
+          "Trip Hop"
+        ],
+        "title": "Do Not Lay Waste To Homes​.​.​.",
+        "year": "2012"
+      },
+      {
+        "artist_id": 3374257,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1037086,
+        "styles": [
+          "Chiptune",
+          "Chillwave",
+          "Glitch",
+          "Vaporwave"
+        ],
+        "title": "Do Not Lay Waste To Homes Where You Must Rest Your Weary Bones",
+        "year": "2012"
+      },
+      {
+        "artist_id": 3374257,
+        "genres": [
+          "Electronic",
+          "Hip Hop",
+          "Rock"
+        ],
+        "id": 1290878,
+        "styles": [
+          "Instrumental",
+          "Experimental"
+        ],
+        "title": "Le Temps",
+        "year": "2017"
+      },
+      {
+        "artist_id": 3374257,
+        "genres": [
+          "Electronic",
+          "Hip Hop"
+        ],
+        "id": 1893474,
+        "styles": [
+          "Ambient",
+          "Downtempo",
+          "Instrumental",
+          "Experimental"
+        ],
+        "title": "A Thing With Feathers",
+        "year": "2020"
+      },
+      {
+        "artist_id": 3374257,
+        "genres": [
+          "Electronic",
+          "Hip Hop"
+        ],
+        "id": 2491843,
+        "styles": [
+          "Ambient",
+          "Downtempo",
+          "Experimental",
+          "Instrumental"
+        ],
+        "title": "Flammarion",
+        "year": "2021"
+      },
+      {
+        "artist_id": 3374257,
+        "genres": [
+          "Electronic",
+          "Hip Hop"
+        ],
+        "id": 2532691,
+        "styles": [
+          "Instrumental",
+          "Experimental",
+          "Trip Hop",
+          "Ambient"
+        ],
+        "title": "The Setup",
+        "year": "2018"
+      }
+    ],
+    "ellie holcomb": [
+      {
+        "artist_id": 2977868,
+        "genres": [
+          "Rock",
+          "Folk, World, & Country"
+        ],
+        "id": 1127645,
+        "styles": [],
+        "title": "As Sure As The Sun",
+        "year": "2014"
+      },
+      {
+        "artist_id": 2977868,
+        "genres": [
+          "Pop",
+          "Folk, World, & Country"
+        ],
+        "id": 1287609,
+        "styles": [
+          "Religious"
+        ],
+        "title": "Red Sea Road",
+        "year": "2017"
+      },
+      {
+        "artist_id": 2977868,
+        "genres": [
+          "Pop",
+          "Folk, World, & Country"
+        ],
+        "id": 2411800,
+        "styles": [],
+        "title": "Canyon",
+        "year": "2021"
+      },
+      {
+        "artist_id": 2977868,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 3759144,
+        "styles": [],
+        "title": "All of My Days",
+        "year": "2024"
+      },
+      {
+        "artist_id": 2977868,
+        "genres": [
+          "Pop",
+          "Folk, World, & Country"
+        ],
+        "id": 4032373,
+        "styles": [],
+        "title": "With You Now",
+        "year": "2014"
+      },
+      {
+        "artist_id": 2977868,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 4073908,
+        "styles": [],
+        "title": "Far Country",
+        "year": "2025"
+      }
+    ],
+    "eosine": [
+      {
+        "artist_id": 12508111,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3086709,
+        "styles": [
+          "Dream Pop",
+          "Noise",
+          "Shoegaze"
+        ],
+        "title": "Coralline",
+        "year": "2023"
+      },
+      {
+        "artist_id": 12508111,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3643215,
+        "styles": [
+          "Art Rock",
+          "Shoegaze",
+          "Post Rock"
+        ],
+        "title": "Liminal",
+        "year": "2024"
+      },
+      {
+        "artist_id": 12508111,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3643230,
+        "styles": [
+          "Shoegaze",
+          "Dream Pop"
+        ],
+        "title": "Obsidian",
+        "year": "2021"
+      }
+    ],
+    "extinction a d": [
+      {
+        "artist_id": 4139059,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1216789,
+        "styles": [
+          "Thrash"
+        ],
+        "title": "Faithkiller",
+        "year": "2015"
+      },
+      {
+        "artist_id": 4139059,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1344742,
+        "styles": [
+          "Thrash"
+        ],
+        "title": "Decimation Treaty",
+        "year": "2018"
+      },
+      {
+        "artist_id": 4139059,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1870143,
+        "styles": [
+          "Thrash",
+          "Heavy Metal"
+        ],
+        "title": "2013",
+        "year": "2013"
+      },
+      {
+        "artist_id": 4139059,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3542692,
+        "styles": [
+          "Death Metal",
+          "Heavy Metal",
+          "Hardcore",
+          "Thrash"
+        ],
+        "title": "Culture Of Violence",
+        "year": "2022"
+      },
+      {
+        "artist_id": 4139059,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3608681,
+        "styles": [],
+        "title": "To The Detested",
+        "year": "2024"
+      }
+    ],
+    "floating": [
+      {
+        "artist_id": 2166536,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1124587,
+        "styles": [
+          "IDM"
+        ],
+        "title": "Floating City",
+        "year": "2011"
+      }
+    ],
+    "foam giant": [
+      {
+        "artist_id": 10241044,
+        "genres": [
+          "Electronic",
+          "Rock"
+        ],
+        "id": 2606213,
+        "styles": [
+          "Shoegaze",
+          "Alternative Rock",
+          "Space Rock"
+        ],
+        "title": "Acetate Parade",
+        "year": "2021"
+      }
+    ],
+    "fomies": [
+      {
+        "artist_id": 7085228,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3058259,
+        "styles": [
+          "Surf",
+          "Garage Rock"
+        ],
+        "title": "Fomies",
+        "year": "2019"
+      },
+      {
+        "artist_id": 7085228,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3059330,
+        "styles": [
+          "Garage Rock",
+          "Psychedelic Rock"
+        ],
+        "title": "Sudden Lag",
+        "year": "2022"
+      },
+      {
+        "artist_id": 7085228,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3387496,
+        "styles": [
+          "Garage Rock",
+          "Psychedelic Rock"
+        ],
+        "title": "Ominous Prominence",
+        "year": "2023"
+      },
+      {
+        "artist_id": 7085228,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3883912,
+        "styles": [
+          "Garage Rock",
+          "Rock & Roll",
+          "Punk",
+          "Stoner Rock"
+        ],
+        "title": "Liminality",
+        "year": "2025"
+      },
+      {
+        "artist_id": 7085228,
+        "genres": [
+          "Rock"
+        ],
+        "id": 4011394,
+        "styles": [
+          "Garage Rock"
+        ],
+        "title": "Reversal",
+        "year": "2021"
+      }
+    ],
+    "friedberg": [
+      {
+        "artist_id": 3221561,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3695154,
+        "styles": [
+          "Indie Rock",
+          "Alternative Rock",
+          "Post-Punk",
+          "Ethereal"
+        ],
+        "title": "Hardcore Workout Queen",
+        "year": "2024"
+      }
+    ],
+    "full flower moon band": [
+      {
+        "artist_id": 8948599,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2904661,
+        "styles": [
+          "Psychedelic Rock",
+          "Alternative Rock"
+        ],
+        "title": "Diesel Forever",
+        "year": "2021"
+      },
+      {
+        "artist_id": 8948599,
+        "genres": [
+          "Rock"
+        ],
+        "id": 4047100,
+        "styles": [],
+        "title": "Megaflower",
+        "year": "2024"
+      }
+    ],
+    "gans": [
+      {
+        "artist_id": 941903,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 342308,
+        "styles": [
+          "Euro House"
+        ],
+        "title": "Join The Party",
+        "year": "2000"
+      }
+    ],
+    "gatta morta": [
+      {
+        "artist_id": 18114864,
+        "genres": [
+          "Rock"
+        ],
+        "id": 4330884,
+        "styles": [
+          "Alternative Metal",
+          "Stoner Rock"
+        ],
+        "title": "Burn Witch Burn",
+        "year": "2026"
+      }
+    ],
+    "gijsjaradijsja": [
+      {
+        "artist_id": 9963067,
+        "genres": [
+          "Electronic",
+          "Hip Hop",
+          "Rock",
+          "Pop"
+        ],
+        "id": 2998247,
+        "styles": [
+          "Indie Rock",
+          "Art Rock",
+          "Pop Rock",
+          "Prog Rock",
+          "Arena Rock",
+          "Dance-pop",
+          "Comedy",
+          "Novelty"
+        ],
+        "title": "Coronaliedjes",
+        "year": "2021"
+      }
+    ],
+    "hallan": [
+      {
+        "artist_id": 8086425,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3551589,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Completum Singles 2020 - 2023",
+        "year": "2024"
+      }
+    ],
+    "hamish hawk": [
+      {
+        "artist_id": 6439448,
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "id": 2348947,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Heavy Elevator",
+        "year": "2021"
+      },
+      {
+        "artist_id": 6439448,
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "id": 2995124,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Angel Numbers",
+        "year": "2023"
+      },
+      {
+        "artist_id": 6439448,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3575116,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "A Firmer Hand",
+        "year": "2024"
+      }
+    ],
+    "henning zinoviev floating candles": [
+      {
+        "artist_id": 11531099,
+        "genres": [
+          "Rock",
+          "Stage & Screen"
+        ],
+        "id": 2718539,
+        "styles": [
+          "Prog Rock"
+        ],
+        "title": "Die Nude For Satan - Original Motion Picture Soundtrack",
+        "year": "2022"
+      }
+    ],
+    "hollow ship": [
+      {
+        "artist_id": 7565096,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1712438,
+        "styles": [
+          "Psychedelic Rock"
+        ],
+        "title": "Future Remains",
+        "year": "2020"
+      },
+      {
+        "artist_id": 7565096,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1738436,
+        "styles": [
+          "Prog Rock",
+          "Symphonic Rock"
+        ],
+        "title": "We Were Kings",
+        "year": "2019"
+      }
+    ],
+    "horse vision": [
+      {
+        "artist_id": 15847229,
+        "genres": [
+          "Rock"
+        ],
+        "id": 4023775,
+        "styles": [
+          "Alternative Rock",
+          "Acoustic",
+          "Emo",
+          "Post Rock"
+        ],
+        "title": "Another Life",
+        "year": "2025"
+      }
+    ],
+    "ider": [
+      {
+        "artist_id": 6749895,
+        "genres": [
+          "Pop"
+        ],
+        "id": 1541777,
+        "styles": [],
+        "title": "Mirror",
+        "year": "2018"
+      },
+      {
+        "artist_id": 6749895,
+        "genres": [
+          "Electronic",
+          "Pop"
+        ],
+        "id": 1545035,
+        "styles": [
+          "Indie Pop",
+          "Downtempo",
+          "Synth-pop"
+        ],
+        "title": "Body Love",
+        "year": "2017"
+      },
+      {
+        "artist_id": 6749895,
+        "genres": [
+          "Pop"
+        ],
+        "id": 1578192,
+        "styles": [],
+        "title": "Emotional Education",
+        "year": "2019"
+      },
+      {
+        "artist_id": 6749895,
+        "genres": [
+          "Electronic",
+          "Pop"
+        ],
+        "id": 2552273,
+        "styles": [
+          "Indie Pop"
+        ],
+        "title": "Shame",
+        "year": "2021"
+      },
+      {
+        "artist_id": 6749895,
+        "genres": [
+          "Electronic",
+          "Rock",
+          "Pop"
+        ],
+        "id": 3760467,
+        "styles": [
+          "Alt-Pop",
+          "Indie Rock",
+          "Indie Pop"
+        ],
+        "title": "Late To The World",
+        "year": "2025"
+      }
+    ],
+    "illusion": [
+      {
+        "artist_id": 4889,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 100775,
+        "styles": [
+          "Trance",
+          "Hard Trance"
+        ],
+        "title": "Neverending",
+        "year": "2003"
+      },
+      {
+        "artist_id": 4889,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 141559,
+        "styles": [
+          "Trance"
+        ],
+        "title": "Illusion 7",
+        "year": "1995"
+      },
+      {
+        "artist_id": 4889,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 173439,
+        "styles": [
+          "Trance"
+        ],
+        "title": "Angel House",
+        "year": "1994"
+      }
+    ],
+    "indigo sparke": [
+      {
+        "artist_id": 8322582,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 2002816,
+        "styles": [
+          "Folk"
+        ],
+        "title": "Echo",
+        "year": "2021"
+      },
+      {
+        "artist_id": 8322582,
+        "genres": [
+          "Rock",
+          "Folk, World, & Country"
+        ],
+        "id": 2815052,
+        "styles": [
+          "Folk",
+          "Folk Rock"
+        ],
+        "title": "Hysteria",
+        "year": "2022"
+      }
+    ],
+    "johanna warren": [
+      {
+        "artist_id": 2697362,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 845046,
+        "styles": [
+          "Folk"
+        ],
+        "title": "nūmūn",
+        "year": "2015"
+      },
+      {
+        "artist_id": 2697362,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 1140804,
+        "styles": [
+          "Folk"
+        ],
+        "title": "Folkadelphia Session 10​/​26​/​2013",
+        "year": "2014"
+      },
+      {
+        "artist_id": 2697362,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 1293172,
+        "styles": [
+          "Folk"
+        ],
+        "title": "Gemini I",
+        "year": "2016"
+      },
+      {
+        "artist_id": 2697362,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 1729193,
+        "styles": [
+          "Folk"
+        ],
+        "title": "Fates",
+        "year": "2013"
+      },
+      {
+        "artist_id": 2697362,
+        "genres": [
+          "Rock",
+          "Folk, World, & Country"
+        ],
+        "id": 1750881,
+        "styles": [
+          "Indie Rock",
+          "Folk"
+        ],
+        "title": "Chaotic Good",
+        "year": "2020"
+      },
+      {
+        "artist_id": 2697362,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 2835734,
+        "styles": [
+          "Art Rock",
+          "Acoustic"
+        ],
+        "title": "Lessons For Mutants",
+        "year": "2022"
+      },
+      {
+        "artist_id": 2697362,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 3539929,
+        "styles": [
+          "Folk"
+        ],
+        "title": "Rockfield Sessions Vol. 1&2",
+        "year": "2024"
+      }
+    ],
+    "jonah yano": [
+      {
+        "artist_id": 7735925,
+        "genres": [
+          "Jazz",
+          "Funk / Soul"
+        ],
+        "id": 1773007,
+        "styles": [
+          "Soul",
+          "Soul-Jazz"
+        ],
+        "title": "Souvenir",
+        "year": "2020"
+      },
+      {
+        "artist_id": 7735925,
+        "genres": [
+          "Jazz",
+          "Funk / Soul"
+        ],
+        "id": 3007874,
+        "styles": [
+          "Rhythm & Blues",
+          "Soul-Jazz",
+          "Soul"
+        ],
+        "title": "Portrait Of A Dog",
+        "year": "2023"
+      },
+      {
+        "artist_id": 7735925,
+        "genres": [
+          "Electronic",
+          "Jazz",
+          "Folk, World, & Country"
+        ],
+        "id": 3623417,
+        "styles": [
+          "Jazz-Rock",
+          "Folk"
+        ],
+        "title": "Jonah Yano & The Heavy Loop",
+        "year": "2024"
+      }
+    ],
+    "jordan rakei": [
+      {
+        "artist_id": 3914757,
+        "genres": [
+          "Funk / Soul"
+        ],
+        "id": 1209403,
+        "styles": [
+          "Soul"
+        ],
+        "title": "Sorceress",
+        "year": "2017"
+      },
+      {
+        "artist_id": 3914757,
+        "genres": [
+          "Electronic",
+          "Jazz",
+          "Funk / Soul"
+        ],
+        "id": 1231731,
+        "styles": [
+          "Soul",
+          "Hip Hop"
+        ],
+        "title": "Cloak",
+        "year": "2016"
+      },
+      {
+        "artist_id": 3914757,
+        "genres": [
+          "Electronic",
+          "Jazz",
+          "Reggae",
+          "Funk / Soul",
+          "Blues"
+        ],
+        "id": 1244447,
+        "styles": [
+          "Soul",
+          "Rhythm & Blues",
+          "Neo Soul",
+          "Reggae"
+        ],
+        "title": "Wallflower",
+        "year": "2017"
+      },
+      {
+        "artist_id": 3914757,
+        "genres": [
+          "Funk / Soul"
+        ],
+        "id": 1404689,
+        "styles": [
+          "Soul",
+          "Neo Soul"
+        ],
+        "title": "Wildfire",
+        "year": "2018"
+      },
+      {
+        "artist_id": 3914757,
+        "genres": [
+          "Funk / Soul",
+          "Blues"
+        ],
+        "id": 1563534,
+        "styles": [
+          "Soul",
+          "Rhythm & Blues",
+          "Neo Soul"
+        ],
+        "title": "Origin",
+        "year": "2019"
+      },
+      {
+        "artist_id": 3914757,
+        "genres": [
+          "Funk / Soul"
+        ],
+        "id": 1790363,
+        "styles": [
+          "Rhythm & Blues",
+          "Neo Soul"
+        ],
+        "title": "Say Something",
+        "year": "2019"
+      },
+      {
+        "artist_id": 3914757,
+        "genres": [
+          "Electronic",
+          "Jazz",
+          "Funk / Soul"
+        ],
+        "id": 2071579,
+        "styles": [
+          "Abstract",
+          "Acid",
+          "Fusion"
+        ],
+        "title": "LateNightTales",
+        "year": "2021"
+      },
+      {
+        "artist_id": 3914757,
+        "genres": [
+          "Funk / Soul",
+          "Blues"
+        ],
+        "id": 2319607,
+        "styles": [
+          "Soul",
+          "Rhythm & Blues",
+          "Neo Soul"
+        ],
+        "title": "What We Call Life",
+        "year": "2021"
+      },
+      {
+        "artist_id": 3914757,
+        "genres": [
+          "Electronic",
+          "Jazz",
+          "Funk / Soul"
+        ],
+        "id": 3273841,
+        "styles": [
+          "Soul",
+          "Hip Hop"
+        ],
+        "title": "Groove Curse",
+        "year": "2014"
+      },
+      {
+        "artist_id": 3914757,
+        "genres": [
+          "Funk / Soul",
+          "Blues"
+        ],
+        "id": 3486400,
+        "styles": [
+          "Soul",
+          "Rhythm & Blues",
+          "Neo Soul"
+        ],
+        "title": "The Loop",
+        "year": "2024"
+      },
+      {
+        "artist_id": 3914757,
+        "genres": [
+          "Funk / Soul"
+        ],
+        "id": 3590552,
+        "styles": [
+          "Soul",
+          "Neo Soul"
+        ],
+        "title": "Nerve EP",
+        "year": "2017"
+      }
+    ],
+    "julián mayorga": [
+      {
+        "artist_id": 4950126,
+        "genres": [
+          "Rock",
+          "Folk, World, & Country"
+        ],
+        "id": 3715032,
+        "styles": [
+          "Psychedelic Rock",
+          "Experimental",
+          "Folk Rock"
+        ],
+        "title": "Chak Chak Chak Chak",
+        "year": "2024"
+      }
+    ],
+    "knosis": [
+      {
+        "artist_id": 13433845,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3954035,
+        "styles": [
+          "Metalcore",
+          "Alternative Metal"
+        ],
+        "title": "Genknosis",
+        "year": "2025"
+      }
+    ],
+    "l j m": [
+      {
+        "artist_id": 554162,
+        "genres": [
+          "Reggae"
+        ],
+        "id": 667800,
+        "styles": [
+          "Dancehall"
+        ],
+        "title": "Oh La La La",
+        "year": "1988"
+      }
+    ],
+    "laudare": [
+      {
+        "artist_id": 6569701,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1435836,
+        "styles": [
+          "Black Metal",
+          "Post Rock",
+          "Post-Hardcore",
+          "Post-Metal"
+        ],
+        "title": "d​.​é​.​o​.​m​.​é.",
+        "year": "2018"
+      },
+      {
+        "artist_id": 6569701,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1928472,
+        "styles": [
+          "Black Metal",
+          "Post Rock",
+          "Post-Hardcore",
+          "Post-Metal"
+        ],
+        "title": "Have Heart, Waste Flesh",
+        "year": "2020"
+      },
+      {
+        "artist_id": 6569701,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3669294,
+        "styles": [
+          "Black Metal",
+          "Progressive Metal",
+          "Post-Hardcore"
+        ],
+        "title": "Requiem",
+        "year": "2024"
+      }
+    ],
+    "limbes": [
+      {
+        "artist_id": 9676612,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3533540,
+        "styles": [
+          "Atmospheric Black Metal"
+        ],
+        "title": "Liernes",
+        "year": "2024"
+      }
+    ],
+    "mandrake handshake": [
+      {
+        "artist_id": 10404553,
+        "genres": [
+          "Electronic",
+          "Rock",
+          "Pop"
+        ],
+        "id": 3761694,
+        "styles": [
+          "Indie Pop",
+          "Shoegaze",
+          "Psychedelic Rock"
+        ],
+        "title": "Earth-Sized Worlds",
+        "year": "2025"
+      }
+    ],
+    "matt holubowski": [
+      {
+        "artist_id": 5442843,
+        "genres": [
+          "Pop",
+          "Folk, World, & Country"
+        ],
+        "id": 1244951,
+        "styles": [
+          "Indie Pop"
+        ],
+        "title": "Solitudes",
+        "year": "2016"
+      },
+      {
+        "artist_id": 5442843,
+        "genres": [
+          "Pop",
+          "Folk, World, & Country"
+        ],
+        "id": 1752145,
+        "styles": [
+          "Indie Pop"
+        ],
+        "title": "Weird Ones",
+        "year": "2020"
+      },
+      {
+        "artist_id": 5442843,
+        "genres": [
+          "Pop",
+          "Folk, World, & Country"
+        ],
+        "id": 3046685,
+        "styles": [
+          "Pop Rock",
+          "Folk"
+        ],
+        "title": "Like Flowers On A Molten Lawn",
+        "year": "2023"
+      }
+    ],
+    "mia joy": [
+      {
+        "artist_id": 5912404,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 2267401,
+        "styles": [
+          "Indie Pop"
+        ],
+        "title": "Spirit Tamer",
+        "year": "2021"
+      }
+    ],
+    "miki berenyi trio": [
+      {
+        "artist_id": 14553664,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3801180,
+        "styles": [
+          "Dream Pop",
+          "Indie Rock",
+          "Shoegaze"
+        ],
+        "title": "Tripla",
+        "year": "2025"
+      },
+      {
+        "artist_id": 14553664,
+        "genres": [
+          "Rock"
+        ],
+        "id": 4042876,
+        "styles": [
+          "Alternative Rock",
+          "Shoegaze"
+        ],
+        "title": "Doldrum Days / Touché",
+        "year": "2025"
+      },
+      {
+        "artist_id": 14553664,
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "id": 4203717,
+        "styles": [
+          "Indie Rock",
+          "Dream Pop"
+        ],
+        "title": "Island Of One",
+        "year": "2026"
+      }
+    ],
+    "minus pilots": [
+      {
+        "artist_id": 293049,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1293584,
+        "styles": [
+          "Abstract",
+          "Experimental"
+        ],
+        "title": "Boundless Walls",
+        "year": "2004"
+      },
+      {
+        "artist_id": 293049,
+        "genres": [
+          "Electronic",
+          "Rock"
+        ],
+        "id": 1430209,
+        "styles": [
+          "Post Rock",
+          "Ambient",
+          "Drone"
+        ],
+        "title": "South Late Winter Dream / My Stars, My Perfect Silence",
+        "year": "2018"
+      },
+      {
+        "artist_id": 293049,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1472304,
+        "styles": [
+          "Drone",
+          "Ambient"
+        ],
+        "title": "The Constellation Walks",
+        "year": "2017"
+      },
+      {
+        "artist_id": 293049,
+        "genres": [
+          "Electronic",
+          "Classical"
+        ],
+        "id": 2532343,
+        "styles": [
+          "Ambient",
+          "Modern"
+        ],
+        "title": "The Shimmering Nocturnes",
+        "year": "2020"
+      }
+    ],
+    "monster rally": [
+      {
+        "artist_id": 1891477,
+        "genres": [
+          "Electronic",
+          "Folk, World, & Country"
+        ],
+        "id": 615319,
+        "styles": [
+          "Ambient",
+          "Downtempo"
+        ],
+        "title": "Return To Paradise",
+        "year": "2013"
+      },
+      {
+        "artist_id": 1891477,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 684489,
+        "styles": [
+          "Downtempo",
+          "Space-Age",
+          "Lounge"
+        ],
+        "title": "Coral",
+        "year": "2011"
+      },
+      {
+        "artist_id": 1891477,
+        "genres": [
+          "Electronic",
+          "Hip Hop"
+        ],
+        "id": 838881,
+        "styles": [
+          "Downtempo",
+          "Lounge",
+          "Space-Age"
+        ],
+        "title": "Crystal Ball",
+        "year": "2011"
+      },
+      {
+        "artist_id": 1891477,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 915059,
+        "styles": [
+          "Freestyle"
+        ],
+        "title": "Moonlight Ballroom",
+        "year": "2015"
+      },
+      {
+        "artist_id": 1891477,
+        "genres": [
+          "Electronic",
+          "Hip Hop"
+        ],
+        "id": 1067989,
+        "styles": [
+          "Lounge",
+          "Downtempo",
+          "Space-Age"
+        ],
+        "title": "Deep Sea",
+        "year": "2011"
+      },
+      {
+        "artist_id": 1891477,
+        "genres": [
+          "Electronic",
+          "Hip Hop"
+        ],
+        "id": 1073612,
+        "styles": [
+          "Downtempo",
+          "Lounge",
+          "Space-Age",
+          "Instrumental"
+        ],
+        "title": "Mystery Cove",
+        "year": "2016"
+      },
+      {
+        "artist_id": 1891477,
+        "genres": [
+          "Electronic",
+          "Hip Hop"
+        ],
+        "id": 1249573,
+        "styles": [
+          "Downtempo",
+          "Lounge",
+          "Space-Age",
+          "Instrumental"
+        ],
+        "title": "Flowering Jungle",
+        "year": "2017"
+      },
+      {
+        "artist_id": 1891477,
+        "genres": [
+          "Electronic",
+          "Hip Hop"
+        ],
+        "id": 1303547,
+        "styles": [
+          "Instrumental",
+          "Downtempo",
+          "Space-Age",
+          "Lounge"
+        ],
+        "title": "Beyond The Sea",
+        "year": "2012"
+      },
+      {
+        "artist_id": 1891477,
+        "genres": [
+          "Electronic",
+          "Hip Hop"
+        ],
+        "id": 1611303,
+        "styles": [
+          "Downtempo",
+          "Lounge",
+          "Space-Age"
+        ],
+        "title": "Adventures On The Floating Island",
+        "year": "2019"
+      },
+      {
+        "artist_id": 1891477,
+        "genres": [
+          "Electronic",
+          "Hip Hop",
+          "Jazz"
+        ],
+        "id": 1795846,
+        "styles": [
+          "Downtempo"
+        ],
+        "title": "Castaways Vol. 1",
+        "year": "2020"
+      },
+      {
+        "artist_id": 1891477,
+        "genres": [
+          "Electronic",
+          "Hip Hop"
+        ],
+        "id": 2899072,
+        "styles": [
+          "Instrumental",
+          "Downtempo"
+        ],
+        "title": "Botanica Dream",
+        "year": "2022"
+      },
+      {
+        "artist_id": 1891477,
+        "genres": [
+          "Electronic",
+          "Hip Hop",
+          "Jazz"
+        ],
+        "id": 3312712,
+        "styles": [
+          "Downtempo",
+          "Instrumental"
+        ],
+        "title": "Castaways Vol. 2",
+        "year": "2023"
+      },
+      {
+        "artist_id": 1891477,
+        "genres": [
+          "Electronic",
+          "Hip Hop",
+          "Pop"
+        ],
+        "id": 4268460,
+        "styles": [
+          "Downtempo",
+          "Space-Age"
+        ],
+        "title": "Echoes of the Emerald Sands",
+        "year": "2026"
+      }
+    ],
+    "murry hammond": [
+      {
+        "artist_id": 1332928,
+        "genres": [
+          "Rock",
+          "Folk, World, & Country"
+        ],
+        "id": 2914336,
+        "styles": [
+          "Folk Rock"
+        ],
+        "title": "I Don't Know Where I'm Going But I'm On My Way",
+        "year": "2008"
+      },
+      {
+        "artist_id": 1332928,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 3914659,
+        "styles": [
+          "Country"
+        ],
+        "title": "Trail Songs Of The Deep",
+        "year": "2025"
+      }
+    ],
+    "mòlo sâyat": [
+      {
+        "artist_id": 6894941,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 2436823,
+        "styles": [
+          "Romani"
+        ],
+        "title": "ĦADÃEQ",
+        "year": "2021"
+      }
+    ],
+    "mòs ensemble": [
+      {
+        "artist_id": 8017771,
+        "genres": [
+          "Jazz"
+        ],
+        "id": 2340487,
+        "styles": [],
+        "title": "Limbs",
+        "year": "2019"
+      }
+    ],
+    "no idols": [
+      {
+        "artist_id": 1265674,
+        "genres": [
+          "Rock"
+        ],
+        "id": 604760,
+        "styles": [
+          "Hardcore"
+        ],
+        "title": "Low (Swing The Pyramid Hands)",
+        "year": "2006"
+      },
+      {
+        "artist_id": 1265674,
+        "genres": [
+          "Rock"
+        ],
+        "id": 610030,
+        "styles": [
+          "Hardcore"
+        ],
+        "title": "No Idols",
+        "year": "2005"
+      }
+    ],
+    "novanta": [
+      {
+        "artist_id": 3679138,
+        "genres": [
+          "Electronic",
+          "Rock"
+        ],
+        "id": 739116,
+        "styles": [
+          "Indie Rock",
+          "Shoegaze",
+          "Alternative Rock",
+          "Post Rock",
+          "Noise"
+        ],
+        "title": "Best​-​Selling Dreams",
+        "year": "2014"
+      }
+    ],
+    "painted vein": [
+      {
+        "artist_id": 14419232,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3818385,
+        "styles": [
+          "Alternative Rock",
+          "Post-Punk"
+        ],
+        "title": "Dripping Only Black",
+        "year": "2024"
+      }
+    ],
+    "palantyr": [
+      {
+        "artist_id": 16135245,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3980695,
+        "styles": [
+          "Speed Metal"
+        ],
+        "title": "The Ascent & The Hunger",
+        "year": "2025"
+      }
+    ],
+    "pales": [
+      {
+        "artist_id": 5785206,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 1186039,
+        "styles": [
+          "Folk"
+        ],
+        "title": "Don't Be So Nice",
+        "year": "2016"
+      },
+      {
+        "artist_id": 5785206,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 1186048,
+        "styles": [
+          "Folk"
+        ],
+        "title": "It's Cold Outside",
+        "year": "2013"
+      }
+    ],
+    "pamphlets": [
+      {
+        "artist_id": 12969315,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3480001,
+        "styles": [
+          "Indie Rock",
+          "Post-Punk"
+        ],
+        "title": "Flowers For All Occasions",
+        "year": "2022"
+      }
+    ],
+    "philip frobos": [
+      {
+        "artist_id": 3607437,
+        "genres": [
+          "Rock"
+        ],
+        "id": 4404008,
+        "styles": [],
+        "title": "Vague Enough To Satisfy",
+        "year": "2021"
+      }
+    ],
+    "pins": [
+      {
+        "artist_id": 764481,
+        "genres": [
+          "Rock"
+        ],
+        "id": 601781,
+        "styles": [
+          "New Wave"
+        ],
+        "title": "Girls Like Us",
+        "year": "2013"
+      },
+      {
+        "artist_id": 764481,
+        "genres": [
+          "Rock"
+        ],
+        "id": 614415,
+        "styles": [
+          "Post-Punk"
+        ],
+        "title": "Eleventh Hour/Shoot You",
+        "year": "2012"
+      },
+      {
+        "artist_id": 764481,
+        "genres": [
+          "Rock"
+        ],
+        "id": 846462,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Wild Nights",
+        "year": "2015"
+      },
+      {
+        "artist_id": 764481,
+        "genres": [
+          "Rock"
+        ],
+        "id": 943661,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "LuvU4Lyf",
+        "year": "2012"
+      },
+      {
+        "artist_id": 764481,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1004875,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Trouble",
+        "year": "2016"
+      },
+      {
+        "artist_id": 764481,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1079673,
+        "styles": [
+          "Post-Punk",
+          "Indie Rock"
+        ],
+        "title": "Dazed By You",
+        "year": "2015"
+      },
+      {
+        "artist_id": 764481,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1203553,
+        "styles": [
+          "Alternative Rock"
+        ],
+        "title": "Aggrophobe",
+        "year": "2017"
+      },
+      {
+        "artist_id": 764481,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1203555,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Bad Thing",
+        "year": "2017"
+      },
+      {
+        "artist_id": 764481,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1242019,
+        "styles": [
+          "Post-Punk",
+          "Indie Rock"
+        ],
+        "title": "Too Little Too Late",
+        "year": "2015"
+      },
+      {
+        "artist_id": 764481,
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "id": 1338598,
+        "styles": [],
+        "title": "Serve The Rich",
+        "year": "2017"
+      },
+      {
+        "artist_id": 764481,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1547410,
+        "styles": [],
+        "title": "Demo Tapes",
+        "year": "2015"
+      },
+      {
+        "artist_id": 764481,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1792697,
+        "styles": [],
+        "title": "Hot Slick",
+        "year": "2020"
+      },
+      {
+        "artist_id": 764481,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2176936,
+        "styles": [
+          "Indie Rock",
+          "Post-Punk"
+        ],
+        "title": "Stay True",
+        "year": "2013"
+      },
+      {
+        "artist_id": 764481,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2723432,
+        "styles": [
+          "Pop Punk"
+        ],
+        "title": "Piano Versions",
+        "year": "2021"
+      }
+    ],
+    "pledge of healing": [
+      {
+        "artist_id": 12331702,
+        "genres": [
+          "Rock",
+          "Stage & Screen"
+        ],
+        "id": 3252553,
+        "styles": [
+          "Prog Rock"
+        ],
+        "title": "One Step Closer",
+        "year": "2023"
+      }
+    ],
+    "point north": [
+      {
+        "artist_id": 8101005,
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "id": 1821591,
+        "styles": [],
+        "title": "Brand New Vision",
+        "year": "2020"
+      },
+      {
+        "artist_id": 8101005,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2253565,
+        "styles": [
+          "Pop Punk"
+        ],
+        "title": "Retrograde",
+        "year": "2018"
+      },
+      {
+        "artist_id": 8101005,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3291340,
+        "styles": [
+          "Pop Punk",
+          "Post-Hardcore"
+        ],
+        "title": "Prepare For Despair",
+        "year": "2023"
+      }
+    ],
+    "prima queen": [
+      {
+        "artist_id": 7850616,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3499392,
+        "styles": [
+          "Alternative Rock",
+          "Indie Rock"
+        ],
+        "title": "Not The Baby EP",
+        "year": "2023"
+      },
+      {
+        "artist_id": 7850616,
+        "genres": [
+          "Pop"
+        ],
+        "id": 3831057,
+        "styles": [
+          "Alt-Pop"
+        ],
+        "title": "The Prize",
+        "year": "2025"
+      }
+    ],
+    "pugilist": [
+      {
+        "artist_id": 5695912,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1493481,
+        "styles": [
+          "Dubstep",
+          "Techno"
+        ],
+        "title": "Chrysalis EP",
+        "year": "2019"
+      },
+      {
+        "artist_id": 5695912,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1772398,
+        "styles": [
+          "IDM",
+          "UK Garage",
+          "Electro"
+        ],
+        "title": "Blue Planet",
+        "year": "2020"
+      },
+      {
+        "artist_id": 5695912,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1867236,
+        "styles": [
+          "Jungle",
+          "Breaks",
+          "UK Garage"
+        ],
+        "title": "Siphon EP",
+        "year": "2020"
+      },
+      {
+        "artist_id": 5695912,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1956793,
+        "styles": [
+          "Breakbeat",
+          "Dubstep",
+          "Ambient",
+          "Dub Techno",
+          "Techno"
+        ],
+        "title": "Gradient - 2",
+        "year": "2020"
+      },
+      {
+        "artist_id": 5695912,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 2388676,
+        "styles": [
+          "Drum n Bass",
+          "Dubstep"
+        ],
+        "title": "Raindance EP",
+        "year": "2017"
+      },
+      {
+        "artist_id": 5695912,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 2388679,
+        "styles": [
+          "Dubstep"
+        ],
+        "title": "Saturn",
+        "year": "2018"
+      },
+      {
+        "artist_id": 5695912,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 3050174,
+        "styles": [
+          "Breaks",
+          "Dubstep",
+          "Techno"
+        ],
+        "title": "Negative Space",
+        "year": "2023"
+      },
+      {
+        "artist_id": 5695912,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 3908707,
+        "styles": [
+          "Breaks",
+          "Downtempo",
+          "Dub Techno",
+          "UK Garage",
+          "Illbient"
+        ],
+        "title": "Static",
+        "year": "2022"
+      },
+      {
+        "artist_id": 5695912,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 4143250,
+        "styles": [
+          "Jungle",
+          "Drum n Bass"
+        ],
+        "title": "Waveforms 19-20",
+        "year": "2026"
+      },
+      {
+        "artist_id": 5695912,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 4326462,
+        "styles": [
+          "Drum n Bass",
+          "Halftime",
+          "Techno"
+        ],
+        "title": "Triads",
+        "year": "2026"
+      }
+    ],
+    "ralphie choo": [
+      {
+        "artist_id": 8638116,
+        "genres": [
+          "Electronic",
+          "Hip Hop",
+          "Latin"
+        ],
+        "id": 3602078,
+        "styles": [
+          "Jungle",
+          "Trap",
+          "Reggaeton"
+        ],
+        "title": "Supernova",
+        "year": "2023"
+      }
+    ],
+    "reliqa": [
+      {
+        "artist_id": 11834354,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2935102,
+        "styles": [
+          "Metalcore",
+          "Pop Punk"
+        ],
+        "title": "I Don’t Know What I Am",
+        "year": "2022"
+      },
+      {
+        "artist_id": 11834354,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2937688,
+        "styles": [
+          "Heavy Metal",
+          "Metalcore",
+          "Progressive Metal"
+        ],
+        "title": "Eventide",
+        "year": "2018"
+      },
+      {
+        "artist_id": 11834354,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3508419,
+        "styles": [
+          "Alternative Metal",
+          "Progressive Metal",
+          "Metalcore"
+        ],
+        "title": "Secrets Of The Future",
+        "year": "2024"
+      }
+    ],
+    "resin tomb": [
+      {
+        "artist_id": 8242893,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1833227,
+        "styles": [
+          "Grindcore",
+          "Death Metal"
+        ],
+        "title": "Resin Tomb",
+        "year": "2020"
+      },
+      {
+        "artist_id": 8242893,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3379303,
+        "styles": [
+          "Death Metal"
+        ],
+        "title": "Unconsecrated // Ascendancy",
+        "year": "2023"
+      },
+      {
+        "artist_id": 8242893,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3417001,
+        "styles": [
+          "Death Metal",
+          "Black Metal"
+        ],
+        "title": "Cerebral Purgatory",
+        "year": "2024"
+      }
+    ],
+    "rouge pompier": [
+      {
+        "artist_id": 3103377,
+        "genres": [
+          "Rock"
+        ],
+        "id": 544381,
+        "styles": [
+          "Indie Rock",
+          "Hard Rock"
+        ],
+        "title": "Kevin Bacon",
+        "year": "2012"
+      },
+      {
+        "artist_id": 3103377,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1172513,
+        "styles": [
+          "Alternative Rock"
+        ],
+        "title": "Chevy Chase",
+        "year": "2016"
+      },
+      {
+        "artist_id": 3103377,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1751814,
+        "styles": [
+          "Grunge",
+          "Alternative Rock"
+        ],
+        "title": "Neve Campbell",
+        "year": "2020"
+      },
+      {
+        "artist_id": 3103377,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3916387,
+        "styles": [
+          "Alternative Rock",
+          "Grunge"
+        ],
+        "title": "Michael Caine",
+        "year": "2024"
+      }
+    ],
+    "sarah lancman": [
+      {
+        "artist_id": 5488365,
+        "genres": [
+          "Jazz"
+        ],
+        "id": 1371747,
+        "styles": [
+          "Swing",
+          "Smooth Jazz",
+          "Latin Jazz"
+        ],
+        "title": "Inspiring Love",
+        "year": "2016"
+      },
+      {
+        "artist_id": 5488365,
+        "genres": [
+          "Jazz"
+        ],
+        "id": 2141302,
+        "styles": [
+          "Cool Jazz"
+        ],
+        "title": "Parisienne",
+        "year": "2020"
+      }
+    ],
+    "schubmodul": [
+      {
+        "artist_id": 14212417,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3738822,
+        "styles": [
+          "Psychedelic Rock",
+          "Space Rock"
+        ],
+        "title": "Modul I",
+        "year": "2022"
+      },
+      {
+        "artist_id": 14212417,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3738828,
+        "styles": [
+          "Stoner Rock",
+          "Psychedelic Rock"
+        ],
+        "title": "Lost In Kelp Forest",
+        "year": "2024"
+      }
+    ],
+    "shida shahabi": [
+      {
+        "artist_id": 6076347,
+        "genres": [
+          "Electronic",
+          "Classical"
+        ],
+        "id": 1445177,
+        "styles": [
+          "Modern",
+          "Ambient"
+        ],
+        "title": "Homes",
+        "year": "2018"
+      },
+      {
+        "artist_id": 6076347,
+        "genres": [
+          "Classical"
+        ],
+        "id": 1835875,
+        "styles": [
+          "Contemporary"
+        ],
+        "title": "Shifts",
+        "year": "2019"
+      },
+      {
+        "artist_id": 6076347,
+        "genres": [
+          "Electronic",
+          "Classical"
+        ],
+        "id": 3159549,
+        "styles": [
+          "Experimental",
+          "Modern Classical",
+          "Ambient"
+        ],
+        "title": "Living Circle",
+        "year": "2023"
+      },
+      {
+        "artist_id": 6076347,
+        "genres": [
+          "Classical"
+        ],
+        "id": 3293068,
+        "styles": [
+          "Contemporary",
+          "Modern"
+        ],
+        "title": "Lake On Fire",
+        "year": "2020"
+      }
+    ],
+    "sinj clarke": [
+      {
+        "artist_id": 11111609,
+        "genres": [
+          "Jazz"
+        ],
+        "id": 3142845,
+        "styles": [],
+        "title": "I Fell In Love, Again​/​Unas Horas",
+        "year": "2020"
+      },
+      {
+        "artist_id": 11111609,
+        "genres": [
+          "Jazz",
+          "Stage & Screen"
+        ],
+        "id": 3564815,
+        "styles": [
+          "Easy Listening",
+          "Contemporary Jazz",
+          "Soul-Jazz",
+          "Score",
+          "Theme"
+        ],
+        "title": "The Height of Love",
+        "year": "2023"
+      }
+    ],
+    "sistema nervioso": [
+      {
+        "artist_id": 764091,
+        "genres": [
+          "Rock"
+        ],
+        "id": 568545,
+        "styles": [
+          "Hardcore",
+          "Punk",
+          "Grindcore"
+        ],
+        "title": "Where Tyranny Begins",
+        "year": "1996"
+      }
+    ],
+    "slowly slowly": [
+      {
+        "artist_id": 6050574,
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "id": 1364551,
+        "styles": [
+          "Indie Rock",
+          "Punk"
+        ],
+        "title": "Aliens 7\"",
+        "year": "2017"
+      },
+      {
+        "artist_id": 6050574,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1400843,
+        "styles": [
+          "Emo",
+          "Pop Punk"
+        ],
+        "title": "St. Leonards",
+        "year": "2018"
+      },
+      {
+        "artist_id": 6050574,
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "id": 1462702,
+        "styles": [
+          "Indie Rock",
+          "Punk"
+        ],
+        "title": "Chamomile",
+        "year": "2016"
+      },
+      {
+        "artist_id": 6050574,
+        "genres": [
+          "Pop"
+        ],
+        "id": 1694617,
+        "styles": [
+          "Indie Pop"
+        ],
+        "title": "Race Car Blues",
+        "year": "2020"
+      },
+      {
+        "artist_id": 6050574,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2194141,
+        "styles": [
+          "Alternative Rock"
+        ],
+        "title": "Race Car Blues Chapter 2",
+        "year": "2021"
+      },
+      {
+        "artist_id": 6050574,
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "id": 2849005,
+        "styles": [
+          "Indie Pop"
+        ],
+        "title": "Daisy Chain",
+        "year": "2022"
+      },
+      {
+        "artist_id": 6050574,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3096699,
+        "styles": [
+          "Alternative Rock"
+        ],
+        "title": "Melbourne",
+        "year": "2021"
+      },
+      {
+        "artist_id": 6050574,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3246994,
+        "styles": [],
+        "title": "Jellyfish",
+        "year": "2019"
+      },
+      {
+        "artist_id": 6050574,
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "id": 3727185,
+        "styles": [
+          "Indie Pop",
+          "Alternative Rock",
+          "Indie Rock"
+        ],
+        "title": "Forgiving Spree",
+        "year": "2025"
+      }
+    ],
+    "smile": [
+      {
+        "artist_id": 92760,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 127853,
+        "styles": [
+          "Hard Trance"
+        ],
+        "title": "Ballarina",
+        "year": "2001"
+      }
+    ],
+    "sontag shogun": [
+      {
+        "artist_id": 2801593,
+        "genres": [
+          "Electronic",
+          "Pop"
+        ],
+        "id": 708194,
+        "styles": [
+          "Ambient",
+          "Modern Classical",
+          "Experimental"
+        ],
+        "title": "LTFI EP",
+        "year": "2013"
+      },
+      {
+        "artist_id": 2801593,
+        "genres": [
+          "Electronic",
+          "Rock"
+        ],
+        "id": 1056144,
+        "styles": [
+          "Ambient",
+          "Modern Classical",
+          "Alternative Rock"
+        ],
+        "title": "Tale (Remixed)",
+        "year": "2015"
+      },
+      {
+        "artist_id": 2801593,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1067827,
+        "styles": [
+          "Ambient",
+          "Experimental",
+          "Modern Classical"
+        ],
+        "title": "Tale",
+        "year": "2014"
+      }
+    ],
+    "sophia bel": [
+      {
+        "artist_id": 8207808,
+        "genres": [
+          "Pop"
+        ],
+        "id": 2709722,
+        "styles": [
+          "Indie Pop"
+        ],
+        "title": "Anxious Avoidant",
+        "year": "2022"
+      }
+    ],
+    "spurv": [
+      {
+        "artist_id": 3144250,
+        "genres": [
+          "Rock"
+        ],
+        "id": 835302,
+        "styles": [
+          "Post Rock"
+        ],
+        "title": "Blader Som Faller Til Jorden Og Blir Til Nye Trær",
+        "year": "2012"
+      },
+      {
+        "artist_id": 3144250,
+        "genres": [
+          "Rock"
+        ],
+        "id": 854849,
+        "styles": [
+          "Post Rock"
+        ],
+        "title": "Skarntyde",
+        "year": "2015"
+      },
+      {
+        "artist_id": 3144250,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1375124,
+        "styles": [
+          "Post Rock"
+        ],
+        "title": "Myra",
+        "year": "2018"
+      },
+      {
+        "artist_id": 3144250,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3258544,
+        "styles": [
+          "Post Rock"
+        ],
+        "title": "Brefjære",
+        "year": "2023"
+      }
+    ],
+    "stick in the wheel": [
+      {
+        "artist_id": 3438857,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 705643,
+        "styles": [
+          "Folk"
+        ],
+        "title": "Bones EP",
+        "year": "2014"
+      },
+      {
+        "artist_id": 3438857,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 837407,
+        "styles": [
+          "Folk"
+        ],
+        "title": "Common Ground",
+        "year": "2015"
+      },
+      {
+        "artist_id": 3438857,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 922117,
+        "styles": [
+          "Folk"
+        ],
+        "title": "From Here",
+        "year": "2015"
+      },
+      {
+        "artist_id": 3438857,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 1305946,
+        "styles": [
+          "Folk"
+        ],
+        "title": "Follow Them True",
+        "year": "2018"
+      },
+      {
+        "artist_id": 3438857,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 1646326,
+        "styles": [
+          "Folk",
+          "Experimental"
+        ],
+        "title": "This And The Memory Of This",
+        "year": "2018"
+      },
+      {
+        "artist_id": 3438857,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 1793495,
+        "styles": [
+          "Folk"
+        ],
+        "title": "Hold Fast",
+        "year": "2020"
+      },
+      {
+        "artist_id": 3438857,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 2376874,
+        "styles": [
+          "Folk",
+          "Experimental",
+          "Spoken Word",
+          "Drone"
+        ],
+        "title": "Tonebeds For Poetry",
+        "year": "2021"
+      },
+      {
+        "artist_id": 3438857,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 2723420,
+        "styles": [
+          "Folk"
+        ],
+        "title": "Against The Loathsome Beyond",
+        "year": "2019"
+      },
+      {
+        "artist_id": 3438857,
+        "genres": [
+          "Electronic",
+          "Folk, World, & Country"
+        ],
+        "id": 2864608,
+        "styles": [
+          "Experimental"
+        ],
+        "title": "Perspectives On Tradition",
+        "year": "2022"
+      },
+      {
+        "artist_id": 3438857,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 2909782,
+        "styles": [],
+        "title": "Endurance Soundly Caged",
+        "year": "2022"
+      },
+      {
+        "artist_id": 3438857,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 3626951,
+        "styles": [],
+        "title": "Ruins EP",
+        "year": "2024"
+      },
+      {
+        "artist_id": 3438857,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 3666333,
+        "styles": [
+          "Folk"
+        ],
+        "title": "A Thousand Pokes",
+        "year": "2024"
+      }
+    ],
+    "still ruins": [
+      {
+        "artist_id": 13880494,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3873256,
+        "styles": [
+          "Dream Pop",
+          "Shoegaze"
+        ],
+        "title": "S/T",
+        "year": "2024"
+      }
+    ],
+    "stone": [
+      {
+        "artist_id": 29938,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 118867,
+        "styles": [
+          "Electro",
+          "Disco"
+        ],
+        "title": "Crazy",
+        "year": "1983"
+      },
+      {
+        "artist_id": 29938,
+        "genres": [
+          "Electronic",
+          "Funk / Soul"
+        ],
+        "id": 118868,
+        "styles": [
+          "Boogie"
+        ],
+        "title": "Girl I Like The Way That You Move",
+        "year": "1982"
+      },
+      {
+        "artist_id": 29938,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 118869,
+        "styles": [
+          "Electro",
+          "Funk",
+          "Freestyle",
+          "Garage House"
+        ],
+        "title": "More",
+        "year": "1987"
+      },
+      {
+        "artist_id": 29938,
+        "genres": [
+          "Electronic",
+          "Funk / Soul"
+        ],
+        "id": 118870,
+        "styles": [
+          "Funk",
+          "Disco"
+        ],
+        "title": "Time",
+        "year": "1981"
+      },
+      {
+        "artist_id": 29938,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 580636,
+        "styles": [
+          "Electro",
+          "Disco"
+        ],
+        "title": "Puppet",
+        "year": "1984"
+      }
+    ],
+    "system shock": [
+      {
+        "artist_id": 64920,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1064787,
+        "styles": [
+          "Hardcore",
+          "Techno",
+          "Acid"
+        ],
+        "title": "System Shock v1.0",
+        "year": "1995"
+      }
+    ],
+    "sūn byrd": [
+      {
+        "artist_id": 14990887,
+        "genres": [
+          "Jazz",
+          "Funk / Soul",
+          "Blues"
+        ],
+        "id": 4103497,
+        "styles": [],
+        "title": "In Paradiso",
+        "year": "2025"
+      }
+    ],
+    "tanith": [
+      {
+        "artist_id": 22636,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 5275,
+        "styles": [
+          "Techno"
+        ],
+        "title": "What Is Noise",
+        "year": "1991"
+      },
+      {
+        "artist_id": 22636,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 184091,
+        "styles": [
+          "Breaks",
+          "Techno",
+          "Downtempo"
+        ],
+        "title": "Still",
+        "year": "1999"
+      },
+      {
+        "artist_id": 22636,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 194241,
+        "styles": [
+          "Breakbeat",
+          "Techno"
+        ],
+        "title": "T.A.N.I.T.H",
+        "year": "1999"
+      },
+      {
+        "artist_id": 22636,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 461179,
+        "styles": [
+          "Big Beat",
+          "Breakbeat"
+        ],
+        "title": "Bronco",
+        "year": "1997"
+      },
+      {
+        "artist_id": 22636,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 2829347,
+        "styles": [
+          "Hardcore",
+          "Techno"
+        ],
+        "title": "T2 EP",
+        "year": "1992"
+      }
+    ],
+    "the gentle lurch": [
+      {
+        "artist_id": 748858,
+        "genres": [
+          "Rock"
+        ],
+        "id": 535603,
+        "styles": [
+          "Folk Rock"
+        ],
+        "title": "From Around A Fire",
+        "year": "2006"
+      },
+      {
+        "artist_id": 748858,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 766978,
+        "styles": [],
+        "title": "Workingman´s Lurch",
+        "year": "2014"
+      }
+    ],
+    "the golden dregs": [
+      {
+        "artist_id": 4957190,
+        "genres": [
+          "Rock",
+          "Pop",
+          "Folk, World, & Country"
+        ],
+        "id": 1749926,
+        "styles": [
+          "Alternative Rock",
+          "Country Rock",
+          "Indie Pop"
+        ],
+        "title": "Hope Is For The Hopeless",
+        "year": "2019"
+      },
+      {
+        "artist_id": 4957190,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2984834,
+        "styles": [
+          "Alternative Rock",
+          "Blues Rock"
+        ],
+        "title": "On Grace & Dignity",
+        "year": "2023"
+      },
+      {
+        "artist_id": 4957190,
+        "genres": [
+          "Rock",
+          "Folk, World, & Country"
+        ],
+        "id": 3837198,
+        "styles": [
+          "Alternative Rock",
+          "Indie Rock",
+          "Folk Rock"
+        ],
+        "title": "Godspeed",
+        "year": "2025"
+      }
+    ],
+    "the grogans": [
+      {
+        "artist_id": 6295061,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2539522,
+        "styles": [
+          "Surf"
+        ],
+        "title": "Day / To / Day",
+        "year": "2020"
+      },
+      {
+        "artist_id": 6295061,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2539525,
+        "styles": [
+          "Garage Rock",
+          "Surf"
+        ],
+        "title": "Lemon To My Lime",
+        "year": "2021"
+      },
+      {
+        "artist_id": 6295061,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2594405,
+        "styles": [
+          "Surf"
+        ],
+        "title": "Just What You Want",
+        "year": "2019"
+      },
+      {
+        "artist_id": 6295061,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2824670,
+        "styles": [
+          "Surf"
+        ],
+        "title": "Which Way Is Out",
+        "year": "2022"
+      },
+      {
+        "artist_id": 6295061,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3174813,
+        "styles": [
+          "Blues Rock",
+          "Garage Rock",
+          "Surf"
+        ],
+        "title": "Grogan Grove",
+        "year": "2023"
+      },
+      {
+        "artist_id": 6295061,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3288760,
+        "styles": [
+          "Surf"
+        ],
+        "title": "Find Me A Cloud",
+        "year": "2023"
+      },
+      {
+        "artist_id": 6295061,
+        "genres": [
+          "Rock"
+        ],
+        "id": 4351056,
+        "styles": [
+          "Surf"
+        ],
+        "title": "Stagger",
+        "year": "2025"
+      }
+    ],
+    "the joy hotel": [
+      {
+        "artist_id": 14941646,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3569660,
+        "styles": [
+          "Alternative Rock",
+          "Indie Rock"
+        ],
+        "title": "Ceremony",
+        "year": "2024"
+      }
+    ],
+    "the kairos": [
+      {
+        "artist_id": 7714229,
+        "genres": [
+          "Rock"
+        ],
+        "id": 4203300,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "KNEESLAPPAS",
+        "year": "2026"
+      }
+    ],
+    "the westerlies": [
+      {
+        "artist_id": 3904726,
+        "genres": [
+          "Classical"
+        ],
+        "id": 3877222,
+        "styles": [],
+        "title": "Move",
+        "year": "2023"
+      }
+    ],
+    "think about you": [
+      {
+        "artist_id": 15170792,
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "id": 3776441,
+        "styles": [
+          "Indie Rock",
+          "Indie Pop",
+          "Lo-Fi"
+        ],
+        "title": "Don't Die On Me",
+        "year": "2024"
+      },
+      {
+        "artist_id": 15170792,
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "id": 3776444,
+        "styles": [
+          "Indie Rock",
+          "Jangle Pop"
+        ],
+        "title": "Taxi Kids",
+        "year": "2022"
+      }
+    ],
+    "this eternal decay": [
+      {
+        "artist_id": 6763719,
+        "genres": [
+          "Electronic",
+          "Rock"
+        ],
+        "id": 1836953,
+        "styles": [
+          "Industrial",
+          "Darkwave",
+          "Synth-pop"
+        ],
+        "title": "Silence",
+        "year": "2020"
+      },
+      {
+        "artist_id": 6763719,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 3352822,
+        "styles": [
+          "Industrial",
+          "Darkwave",
+          "Synth-pop"
+        ],
+        "title": "Absølutiøn",
+        "year": "2023"
+      },
+      {
+        "artist_id": 6763719,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 3352837,
+        "styles": [
+          "Industrial",
+          "Darkwave",
+          "Synth-pop"
+        ],
+        "title": "Nocturnæ",
+        "year": "2022"
+      },
+      {
+        "artist_id": 6763719,
+        "genres": [
+          "Electronic",
+          "Rock"
+        ],
+        "id": 3364216,
+        "styles": [
+          "Industrial",
+          "Darkwave",
+          "Synth-pop"
+        ],
+        "title": "I Choose An Eternity Of This",
+        "year": "2018"
+      },
+      {
+        "artist_id": 6763719,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3766614,
+        "styles": [
+          "Industrial",
+          "Alternative Rock"
+        ],
+        "title": "Spettro",
+        "year": "2025"
+      }
+    ],
+    "this frontier needs heroes": [
+      {
+        "artist_id": 3179300,
+        "genres": [
+          "Rock",
+          "Folk, World, & Country"
+        ],
+        "id": 601115,
+        "styles": [
+          "Acoustic",
+          "Folk"
+        ],
+        "title": "The Future",
+        "year": "2011"
+      },
+      {
+        "artist_id": 3179300,
+        "genres": [
+          "Rock",
+          "Folk, World, & Country"
+        ],
+        "id": 891450,
+        "styles": [
+          "Acoustic",
+          "Folk"
+        ],
+        "title": "Hooky",
+        "year": "2013"
+      },
+      {
+        "artist_id": 3179300,
+        "genres": [
+          "Rock",
+          "Folk, World, & Country"
+        ],
+        "id": 1894524,
+        "styles": [
+          "Folk",
+          "Indie Rock"
+        ],
+        "title": "Go With The Flow",
+        "year": "2020"
+      }
+    ],
+    "tim reaper": [
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 773158,
+        "styles": [
+          "Drum n Bass",
+          "Jungle"
+        ],
+        "title": "Into The Void / Step With",
+        "year": "2014"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 980977,
+        "styles": [
+          "Breakbeat",
+          "Hardcore",
+          "Jungle"
+        ],
+        "title": "Grapefruit EP",
+        "year": "2016"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1268757,
+        "styles": [
+          "Drum n Bass",
+          "Jungle"
+        ],
+        "title": "Lanterns",
+        "year": "2016"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1276449,
+        "styles": [
+          "Jungle",
+          "Drum n Bass"
+        ],
+        "title": "Give Me More / My Reality",
+        "year": "2017"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1372474,
+        "styles": [
+          "Jungle",
+          "Drum n Bass"
+        ],
+        "title": "Monarchy",
+        "year": "2018"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1447182,
+        "styles": [
+          "Jungle"
+        ],
+        "title": "The General EP",
+        "year": "2018"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1508457,
+        "styles": [
+          "Breakbeat",
+          "Hardcore",
+          "Jungle"
+        ],
+        "title": "Dead & Buried",
+        "year": "2019"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1685617,
+        "styles": [
+          "Jungle",
+          "Hardcore",
+          "Breakbeat",
+          "Acid"
+        ],
+        "title": "Toxic Tones  E.P",
+        "year": "2020"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1697420,
+        "styles": [
+          "Hardcore",
+          "Jungle"
+        ],
+        "title": "Subaquatic",
+        "year": "2020"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1722716,
+        "styles": [
+          "Drum n Bass",
+          "Jungle"
+        ],
+        "title": "More Lanterns EP",
+        "year": "2020"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1850013,
+        "styles": [
+          "Jungle",
+          "Hardcore"
+        ],
+        "title": "Pony / Fridge Magnets",
+        "year": "2018"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1868904,
+        "styles": [
+          "Jungle",
+          "Drum n Bass",
+          "Techno"
+        ],
+        "title": "Cityscapes EP",
+        "year": "2020"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1961872,
+        "styles": [
+          "Jungle"
+        ],
+        "title": "Morning Mist / Ninja Rope Dub",
+        "year": "2019"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1988359,
+        "styles": [
+          "Drum n Bass",
+          "Jungle"
+        ],
+        "title": "Teletext EP",
+        "year": "2021"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 2251894,
+        "styles": [
+          "Drum n Bass",
+          "Jungle"
+        ],
+        "title": "Ecospheres",
+        "year": "2021"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 2280991,
+        "styles": [
+          "Jungle",
+          "Drum n Bass"
+        ],
+        "title": "Eastern Temple / Troposphere / Seeeeeen! / On The Flex",
+        "year": "2021"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 2348134,
+        "styles": [
+          "Drum n Bass",
+          "Jungle"
+        ],
+        "title": "Stand Up / The Tranquility Track",
+        "year": "2021"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 2454790,
+        "styles": [
+          "Jungle",
+          "Hardcore",
+          "Breakbeat"
+        ],
+        "title": "Hardcore & Rubble",
+        "year": "2022"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 2564420,
+        "styles": [
+          "Drum n Bass",
+          "Jungle"
+        ],
+        "title": "Untitled",
+        "year": "2022"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 2850766,
+        "styles": [
+          "Drum n Bass",
+          "Jungle",
+          "Breakbeat",
+          "Hardcore"
+        ],
+        "title": "Submerged Into Darkness",
+        "year": "2022"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 2889385,
+        "styles": [
+          "Jungle"
+        ],
+        "title": "AMENFR001",
+        "year": "2022"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 2889388,
+        "styles": [
+          "Jungle",
+          "Breakbeat",
+          "Hardcore"
+        ],
+        "title": "The Future Retro Sound Of London E.P.",
+        "year": "2022"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 2941753,
+        "styles": [
+          "Drum n Bass"
+        ],
+        "title": "All Right / Innerspace",
+        "year": "2017"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 3013583,
+        "styles": [
+          "Jungle"
+        ],
+        "title": "Cosmik Connection Vol.3",
+        "year": "2023"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 3301567,
+        "styles": [
+          "Drum n Bass",
+          "Jungle"
+        ],
+        "title": "Storylines",
+        "year": "2016"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 3329977,
+        "styles": [
+          "Jungle"
+        ],
+        "title": "Mindgame 1",
+        "year": "2023"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 3450773,
+        "styles": [
+          "Jungle"
+        ],
+        "title": "Waveforms 07-08",
+        "year": "2024"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 3475096,
+        "styles": [
+          "Jungle",
+          "Drum n Bass",
+          "Breakbeat"
+        ],
+        "title": "Scorched Earth",
+        "year": "2024"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 3657377,
+        "styles": [
+          "Jungle"
+        ],
+        "title": "Raw Energy Movements EP",
+        "year": "2024"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 3912634,
+        "styles": [
+          "Jungle",
+          "Happy Hardcore"
+        ],
+        "title": "Bullet Bill / For You",
+        "year": "2025"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 3961379,
+        "styles": [
+          "Jungle",
+          "Drum n Bass"
+        ],
+        "title": "Pearshape / Fog Of War / Pufferfish / Mixed Bag",
+        "year": "2025"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 4151404,
+        "styles": [
+          "Jungle",
+          "Hardcore",
+          "Breakbeat"
+        ],
+        "title": "Style Different / Supermalt Dub",
+        "year": "2019"
+      },
+      {
+        "artist_id": 1881856,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 4264092,
+        "styles": [
+          "Dubstep",
+          "UK Garage"
+        ],
+        "title": "Triumphant March",
+        "year": "2026"
+      }
+    ],
+    "tony njoku": [
+      {
+        "artist_id": 354451,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1603355,
+        "styles": [
+          "Ambient"
+        ],
+        "title": "h.p.a.c.",
+        "year": "2018"
+      },
+      {
+        "artist_id": 354451,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 4019524,
+        "styles": [
+          "Broken Beat"
+        ],
+        "title": "Your Psyche's Rainbow Panorama",
+        "year": "2019"
+      },
+      {
+        "artist_id": 354451,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 4413579,
+        "styles": [
+          "Experimental",
+          "Ambient"
+        ],
+        "title": "All Our Knives Are Always Sharp",
+        "year": "2025"
+      }
+    ],
+    "tophouse": [
+      {
+        "artist_id": 15403218,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 3861559,
+        "styles": [],
+        "title": "Campfire Stories",
+        "year": "2024"
+      }
+    ],
+    "toria wooff": [
+      {
+        "artist_id": 15885647,
+        "genres": [
+          "Folk, World, & Country"
+        ],
+        "id": 3792077,
+        "styles": [],
+        "title": "Toria Wooff",
+        "year": "2025"
+      }
+    ],
+    "trampolene": [
+      {
+        "artist_id": 3584906,
+        "genres": [
+          "Rock"
+        ],
+        "id": 714985,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Under The Strobe Light / My Bourgeoisie Girl",
+        "year": "2013"
+      },
+      {
+        "artist_id": 3584906,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1284886,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "You Do Nothing For Me / Adrenaline",
+        "year": "2013"
+      },
+      {
+        "artist_id": 3584906,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1284887,
+        "styles": [
+          "Alternative Rock"
+        ],
+        "title": "Swansea To Hornsey",
+        "year": "2017"
+      },
+      {
+        "artist_id": 3584906,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1440516,
+        "styles": [
+          "Alternative Rock"
+        ],
+        "title": "Pick A Pocket Or Two",
+        "year": "2018"
+      },
+      {
+        "artist_id": 3584906,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2285782,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Love No Less Than A Queen",
+        "year": "2021"
+      },
+      {
+        "artist_id": 3584906,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3023969,
+        "styles": [
+          "Indie Rock",
+          "Alternative Rock"
+        ],
+        "title": "Rules Of Love & War",
+        "year": "2023"
+      },
+      {
+        "artist_id": 3584906,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3388585,
+        "styles": [
+          "Alternative Rock",
+          "Indie Rock"
+        ],
+        "title": "Live From Swansea Arena",
+        "year": "2023"
+      }
+    ],
+    "trevør": [
+      {
+        "artist_id": 9721858,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 3989197,
+        "styles": [
+          "Dark Ambient"
+        ],
+        "title": "Overlord",
+        "year": "2025"
+      },
+      {
+        "artist_id": 9721858,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 4245600,
+        "styles": [
+          "Ambient",
+          "Vaporwave",
+          "New Age"
+        ],
+        "title": "Sound Baths",
+        "year": "2026"
+      }
+    ],
+    "tusks": [
+      {
+        "artist_id": 1554363,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1159748,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Total Entertainment",
+        "year": "2012"
+      }
+    ],
+    "unlight": [
+      {
+        "artist_id": 428322,
+        "genres": [
+          "Rock"
+        ],
+        "id": 694999,
+        "styles": [
+          "Black Metal"
+        ],
+        "title": "Eldest Born Of Hell",
+        "year": "2007"
+      },
+      {
+        "artist_id": 428322,
+        "genres": [
+          "Rock"
+        ],
+        "id": 763784,
+        "styles": [
+          "Black Metal"
+        ],
+        "title": "The Katalyst Of The Katharsis",
+        "year": "2014"
+      },
+      {
+        "artist_id": 428322,
+        "genres": [
+          "Rock"
+        ],
+        "id": 932283,
+        "styles": [
+          "Black Metal",
+          "Thrash"
+        ],
+        "title": "Death Consecrates With Blood",
+        "year": "2009"
+      },
+      {
+        "artist_id": 428322,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1299411,
+        "styles": [
+          "Black Metal"
+        ],
+        "title": "Inferno",
+        "year": "2005"
+      },
+      {
+        "artist_id": 428322,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1299609,
+        "styles": [
+          "Black Metal"
+        ],
+        "title": "Antihelion",
+        "year": "2016"
+      }
+    ],
+    "unschooling": [
+      {
+        "artist_id": 7106564,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2829395,
+        "styles": [
+          "Post-Punk"
+        ],
+        "title": "Defensive Designs",
+        "year": "2022"
+      },
+      {
+        "artist_id": 7106564,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2829401,
+        "styles": [
+          "Post-Punk"
+        ],
+        "title": "Random Acts Of Total Control",
+        "year": "2021"
+      },
+      {
+        "artist_id": 7106564,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3317044,
+        "styles": [
+          "Indie Rock",
+          "No Wave",
+          "Art Rock",
+          "Post-Punk"
+        ],
+        "title": "New World Artifacts",
+        "year": "2023"
+      }
+    ],
+    "vel raine": [
+      {
+        "artist_id": 17788869,
+        "genres": [
+          "Electronic",
+          "Rock",
+          "Classical"
+        ],
+        "id": 4406117,
+        "styles": [
+          "Darkwave",
+          "Dark Ambient",
+          "Industrial",
+          "Contemporary",
+          "Post-Modern"
+        ],
+        "title": "Sweet Tunes of Forthcoming Catastrophe",
+        "year": "2020"
+      },
+      {
+        "artist_id": 17788869,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 4406180,
+        "styles": [
+          "Dark Ambient",
+          "Abstract",
+          "Darkwave",
+          "Industrial",
+          "Drone"
+        ],
+        "title": "Epitaxy",
+        "year": "2025"
+      },
+      {
+        "artist_id": 17788869,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 4408334,
+        "styles": [
+          "Berlin-School",
+          "Dark Ambient"
+        ],
+        "title": "Inner Space",
+        "year": "2022"
+      },
+      {
+        "artist_id": 17788869,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 4408361,
+        "styles": [
+          "Ambient",
+          "Dark Ambient"
+        ],
+        "title": "Sonar Of Dreams",
+        "year": "2021"
+      }
+    ],
+    "velvet": [
+      {
+        "artist_id": 50909,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 138331,
+        "styles": [
+          "Euro House",
+          "Trance"
+        ],
+        "title": "Show Me The Way",
+        "year": "1997"
+      }
+    ],
+    "viscera": [
+      {
+        "artist_id": 182636,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 136840,
+        "styles": [
+          "Industrial",
+          "Experimental"
+        ],
+        "title": "Sweat",
+        "year": "1986"
+      },
+      {
+        "artist_id": 182636,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 182979,
+        "styles": [
+          "Industrial",
+          "Experimental"
+        ],
+        "title": "Get In The Action",
+        "year": "1985"
+      },
+      {
+        "artist_id": 182636,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 182980,
+        "styles": [
+          "Industrial",
+          "Experimental"
+        ],
+        "title": "Who Is This One",
+        "year": "1984"
+      },
+      {
+        "artist_id": 182636,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 182982,
+        "styles": [
+          "Industrial",
+          "Experimental"
+        ],
+        "title": "A Whole Universe Of Horror Movies",
+        "year": "1984"
+      },
+      {
+        "artist_id": 182636,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 182984,
+        "styles": [
+          "Experimental"
+        ],
+        "title": "In A Foreign Film",
+        "year": "1983"
+      },
+      {
+        "artist_id": 1282458,
+        "genres": [
+          "Rock"
+        ],
+        "id": 488743,
+        "styles": [
+          "Grindcore",
+          "Post Rock",
+          "Avantgarde",
+          "Experimental"
+        ],
+        "title": "2: As Zeitgeist Becomes Profusion Of The I",
+        "year": "2010"
+      },
+      {
+        "artist_id": 1282458,
+        "genres": [
+          "Rock"
+        ],
+        "id": 507700,
+        "styles": [
+          "Death Metal",
+          "Psychedelic Rock",
+          "Experimental",
+          "Post-Metal"
+        ],
+        "title": "Cyclops",
+        "year": "2007"
+      },
+      {
+        "artist_id": 1282458,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1161033,
+        "styles": [
+          "Post-Hardcore",
+          "Psychedelic Rock",
+          "Avantgarde"
+        ],
+        "title": "3 | Release Yourself Through Desperate Rituals",
+        "year": "2017"
+      },
+      {
+        "artist_id": 182636,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 3377365,
+        "styles": [
+          "Experimental"
+        ],
+        "title": "A Different Kind Of Music",
+        "year": "2017"
+      },
+      {
+        "artist_id": 1282458,
+        "genres": [
+          "Rock"
+        ],
+        "id": 4307871,
+        "styles": [
+          "Grindcore",
+          "Psychedelic Rock",
+          "Post-Metal"
+        ],
+        "title": "4. Assets For Psychedelic Warfare",
+        "year": "2026"
+      }
+    ],
+    "warhaus": [
+      {
+        "artist_id": 5181193,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1051756,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "We Fucked A Flame Into Being",
+        "year": "2016"
+      },
+      {
+        "artist_id": 5181193,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1251947,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Love's A Stranger",
+        "year": "2017"
+      },
+      {
+        "artist_id": 5181193,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1258691,
+        "styles": [
+          "Alternative Rock"
+        ],
+        "title": "Warhaus",
+        "year": "2017"
+      },
+      {
+        "artist_id": 5181193,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1258692,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Memory",
+        "year": "2016"
+      },
+      {
+        "artist_id": 5181193,
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "id": 2864524,
+        "styles": [
+          "Alternative Rock",
+          "Indie Rock",
+          "Indie Pop"
+        ],
+        "title": "Ha Ha Heartbreak",
+        "year": "2022"
+      },
+      {
+        "artist_id": 5181193,
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "id": 3669510,
+        "styles": [
+          "Alternative Rock",
+          "Indie Rock",
+          "Indie Pop"
+        ],
+        "title": "Karaoke Moon",
+        "year": "2024"
+      }
+    ],
+    "willie j healey": [
+      {
+        "artist_id": 4441340,
+        "genres": [
+          "Rock"
+        ],
+        "id": 988018,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Saturday Night Feeling EP",
+        "year": "2015"
+      },
+      {
+        "artist_id": 4441340,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1059644,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Pipedreams",
+        "year": "2016"
+      },
+      {
+        "artist_id": 4441340,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1244152,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "People And Their Dogs",
+        "year": "2017"
+      },
+      {
+        "artist_id": 4441340,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1786682,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Twin Heavy",
+        "year": "2020"
+      },
+      {
+        "artist_id": 4441340,
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "id": 3222190,
+        "styles": [
+          "Alt-Pop"
+        ],
+        "title": "Bunny",
+        "year": "2023"
+      }
+    ],
+    "winona fighter": [
+      {
+        "artist_id": 14445521,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3469747,
+        "styles": [
+          "Alternative Rock",
+          "Punk",
+          "Emo",
+          "Pop Punk"
+        ],
+        "title": "I'm In The Market To Please No One / Hamms In A Glass",
+        "year": "2024"
+      },
+      {
+        "artist_id": 14445521,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3764388,
+        "styles": [
+          "Pop Punk"
+        ],
+        "title": "My Apologies To The Chef",
+        "year": "2025"
+      },
+      {
+        "artist_id": 14445521,
+        "genres": [
+          "Rock"
+        ],
+        "id": 4108162,
+        "styles": [
+          "Punk",
+          "Pop Punk"
+        ],
+        "title": "My Apologies To The Chef (Deluxe)",
+        "year": "2025"
+      }
+    ],
+    "wocket launcher": [
+      {
+        "artist_id": 15352056,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3995422,
+        "styles": [
+          "Metalcore",
+          "Deathcore"
+        ],
+        "title": "Demo 2024",
+        "year": "2024"
+      }
+    ],
+    "youth fountain": [
+      {
+        "artist_id": 6914826,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1513942,
+        "styles": [
+          "Emo",
+          "Pop Punk"
+        ],
+        "title": "Letters To Our Former Selves",
+        "year": "2019"
+      },
+      {
+        "artist_id": 6914826,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2350480,
+        "styles": [
+          "Emo",
+          "Pop Punk"
+        ],
+        "title": "Keepsakes & Reminders",
+        "year": "2021"
+      },
+      {
+        "artist_id": 6914826,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3296017,
+        "styles": [
+          "Pop Punk",
+          "Emo"
+        ],
+        "title": "Together In Lonesome",
+        "year": "2023"
+      },
+      {
+        "artist_id": 6914826,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3804168,
+        "styles": [
+          "Acoustic",
+          "Emo",
+          "Pop Punk"
+        ],
+        "title": "Stuck In My Own Hell",
+        "year": "2025"
+      }
+    ],
+    "zipper": [
+      {
+        "artist_id": 198611,
+        "genres": [
+          "Rock"
+        ],
+        "id": 328974,
+        "styles": [
+          "Hard Rock"
+        ],
+        "title": "Zipper",
+        "year": "1975"
+      }
+    ],
+    "zsela": [
+      {
+        "artist_id": 7868972,
+        "genres": [
+          "Funk / Soul",
+          "Pop"
+        ],
+        "id": 1805339,
+        "styles": [
+          "Neo Soul"
+        ],
+        "title": "Ache Of Victory",
+        "year": "2020"
+      },
+      {
+        "artist_id": 7868972,
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "id": 3521926,
+        "styles": [
+          "Alt-Pop"
+        ],
+        "title": "Big For You",
+        "year": "2024"
+      }
+    ]
+  },
+  "dataset_date": "20261201",
+  "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+  "schema_version": 1
+}

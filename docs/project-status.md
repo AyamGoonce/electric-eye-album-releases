@@ -12,15 +12,18 @@ with pre-verified Apple IDs, 19 independently matched at least two historical
 Discogs titles and years in a bounded Apple catalogue benchmark. Eight of the
 second 12 have a usable conservative genre consensus and project locally.
 
-The new selective reader, two-discography-match verification, historical
-consensus, identity-bound cache, editorial precedence and preview projection
-are tested. CC0 source provenance is carried with public genre evidence.
-The cache is additive and rejects conflicting artist IDs, insufficient
-corroboration and mismatched datasets. Pending: automate the monthly dump
-refresh, cache negative/retry state and process the remaining candidate queue;
-support for identity evidence without a MusicBrainz artist ID and direct
-album-level Discogs facts is not yet implemented. Current evidence must not be
-presented as a completed initial backfill or unattended source maintenance.
+The selective reader, historical consensus, identity-bound cache, editorial
+precedence and public projection are tested. The daily preview pipeline uses
+up to ten Apple catalogue lookups for eligible unclassified artists against a
+compact Discogs index, with persistent negative attempts and provider
+backoff. A monthly check rebuilds the index from the official dump only when
+a newer dataset is available; downloaded bytes must match its official SHA-256.
+Prior classified evidence retains its source dataset version. Provider
+failures keep the previous index and do not block unrelated publication.
+Support for identity evidence without a MusicBrainz artist ID and direct
+album-level Discogs facts remains outstanding. The bulk index refresh and
+longer-term automated retries require hosted observation; an initial backfill
+is not equivalent to complete identity coverage.
 
 ## Wikipedia factual genre enrichment (2026-12-23)
 

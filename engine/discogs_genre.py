@@ -106,10 +106,11 @@ def validate_cache(value):
         raise ValueError('Invalid Discogs dump provenance')
     for key, item in value['artists'].items():
         try:
-            if str(UUID(key)) != key or set(item) != {'identity_name','apple_artist_id','discogs_artist_id','checked_at','matches','masters'}:
+            if str(UUID(key)) != key or set(item) not in ({'identity_name','apple_artist_id','discogs_artist_id','checked_at','matches','masters'}, {'identity_name','apple_artist_id','discogs_artist_id','checked_at','matches','masters','dataset_date','dataset_sha256'}):
                 raise ValueError
             if not name_key(item['identity_name']) or any(isinstance(item[k], bool) or not isinstance(item[k], int) or item[k] < 1 for k in ('apple_artist_id','discogs_artist_id')):
                 raise ValueError
+            if 'dataset_date' in item and (not re.fullmatch(r'20\d{6}',item['dataset_date']) or not re.fullmatch(r'[0-9a-f]{64}',item['dataset_sha256'])): raise ValueError
             if datetime.fromisoformat(item['checked_at']).tzinfo is None or not isinstance(item['matches'], list) or not isinstance(item['masters'], list) or len(item['masters']) > 500:
                 raise ValueError
             for row in item['masters']:
@@ -135,6 +136,11 @@ def artist_evidence(release, cache, apple_cache):
     item = (cache or {}).get('discogs', {}).get('artists', {}).get(ids[0]) or {}
     artist = (apple_cache or {}).get('artists', {}).get(ids[0]) or {}
     if not item or artist.get('artist_id') != item['apple_artist_id'] or name_key(release.get('artist')) != name_key(item['identity_name']):
+        return []
+    from engine.apple_evidence import verified_artist
+    from urllib.parse import urlsplit
+    artist_url = verified_artist(release, apple_cache, cache)
+    if not artist_url or not urlsplit(artist_url).path.endswith('/id' + str(item['apple_artist_id'])):
         return []
     candidates = release.get('candidate_dates') or []
     years = [_year(str(x)[:4]) for x in candidates]

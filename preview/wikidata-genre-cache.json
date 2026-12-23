@@ -5842,9 +5842,10 @@
     },
     "27a1f2ee-2e1e-47cb-9f34-68c9c50b01c7": {
       "apple_artist_id": 1347442247,
-      "checked_at": "2026-12-23T18:44:42.658470+00:00",
+      "checked_at": "2026-12-23T19:13:31.866419+00:00",
       "dataset_date": "20261201",
-      "retry_after": "2027-01-22T18:44:42.658470+00:00",
+      "policy_revision": 2,
+      "retry_after": "2027-01-22T19:13:31.866419+00:00",
       "status": "unresolved"
     },
     "2e1c52f0-71c4-47fe-a1a4-fc025b083672": {
@@ -5881,16 +5882,18 @@
     },
     "6ec0420f-62db-4ce5-91c1-c2dfb5efadf1": {
       "apple_artist_id": 1549087955,
-      "checked_at": "2026-12-23T18:44:42.658470+00:00",
+      "checked_at": "2026-12-23T19:13:31.866419+00:00",
       "dataset_date": "20261201",
-      "retry_after": "2027-01-22T18:44:42.658470+00:00",
+      "policy_revision": 2,
+      "retry_after": "2027-01-22T19:13:31.866419+00:00",
       "status": "unresolved"
     },
     "73b8bacb-a128-4544-915a-7ba88183b2d5": {
       "apple_artist_id": 1738275197,
-      "checked_at": "2026-12-23T18:44:42.658470+00:00",
+      "checked_at": "2026-12-23T19:13:31.866419+00:00",
       "dataset_date": "20261201",
-      "retry_after": "2027-01-22T18:44:42.658470+00:00",
+      "policy_revision": 2,
+      "retry_after": "2027-01-22T19:13:31.866419+00:00",
       "status": "unresolved"
     },
     "7621d315-cc2e-40c5-ac86-9a62fa8accb0": {
@@ -5919,23 +5922,26 @@
     },
     "ab926775-85a9-4b30-a712-87a8818ba2c6": {
       "apple_artist_id": 539463539,
-      "checked_at": "2026-12-23T18:44:42.658470+00:00",
+      "checked_at": "2026-12-23T19:13:31.866419+00:00",
       "dataset_date": "20261201",
-      "retry_after": "2027-01-22T18:44:42.658470+00:00",
+      "policy_revision": 2,
+      "retry_after": "2027-01-22T19:13:31.866419+00:00",
       "status": "unresolved"
     },
     "ac469e81-a30c-4d59-89f0-334e71a7b648": {
       "apple_artist_id": 1569299277,
-      "checked_at": "2026-12-23T18:44:42.658470+00:00",
+      "checked_at": "2026-12-23T19:13:31.866419+00:00",
       "dataset_date": "20261201",
-      "retry_after": "2027-01-22T18:44:42.658470+00:00",
+      "policy_revision": 2,
+      "retry_after": "2027-01-22T19:13:31.866419+00:00",
       "status": "unresolved"
     },
     "d2701090-06bd-4159-8048-403bac1231d6": {
       "apple_artist_id": 1455686496,
-      "checked_at": "2026-12-23T18:44:42.658470+00:00",
+      "checked_at": "2026-12-23T19:13:31.866419+00:00",
       "dataset_date": "20261201",
-      "retry_after": "2027-01-22T18:44:42.658470+00:00",
+      "policy_revision": 2,
+      "retry_after": "2027-01-22T19:13:31.866419+00:00",
       "status": "unresolved"
     },
     "d2f8f2de-5d5e-4970-97c8-9bd973edc932": {
@@ -5948,16 +5954,18 @@
     },
     "ea57de56-4689-4957-8dbe-7794922b454e": {
       "apple_artist_id": 1381317778,
-      "checked_at": "2026-12-23T18:44:42.658470+00:00",
+      "checked_at": "2026-12-23T19:13:31.866419+00:00",
       "dataset_date": "20261201",
-      "retry_after": "2027-01-22T18:44:42.658470+00:00",
+      "policy_revision": 2,
+      "retry_after": "2027-01-22T19:13:31.866419+00:00",
       "status": "unresolved"
     },
     "ec80bc0a-c081-40bf-b65c-472651a40783": {
       "apple_artist_id": 1488363414,
-      "checked_at": "2026-12-23T18:44:42.658470+00:00",
+      "checked_at": "2026-12-23T19:13:31.866419+00:00",
       "dataset_date": "20261201",
-      "retry_after": "2027-01-22T18:44:42.658470+00:00",
+      "policy_revision": 2,
+      "retry_after": "2027-01-22T19:13:31.866419+00:00",
       "status": "unresolved"
     }
   },

@@ -5454,7 +5454,7 @@
               "Darkwave",
               "Synth-pop"
             ],
-            "title": "Abs\u00f8luti\u00f8n",
+            "title": "Absølutiøn",
             "year": "2023"
           },
           {
@@ -5468,7 +5468,7 @@
               "Darkwave",
               "Synth-pop"
             ],
-            "title": "Nocturn\u00e6",
+            "title": "Nocturnæ",
             "year": "2022"
           },
           {
@@ -5502,7 +5502,7 @@
         ],
         "matches": [
           {
-            "title": "ABS\u00d8LUTI\u00d8N",
+            "title": "ABSØLUTIØN",
             "year": "2023"
           },
           {
@@ -5518,7 +5518,7 @@
             "year": "2020"
           },
           {
-            "title": "NOCTURN\u00c6",
+            "title": "NOCTURNÆ",
             "year": "2022"
           }
         ]
@@ -6741,7 +6741,7 @@
           "styles": [
             "Chiptune"
           ],
-          "title": ".\u200b.\u200b. Where You Must Rest Your Weary Bones",
+          "title": ".​.​. Where You Must Rest Your Weary Bones",
           "year": "2012"
         },
         {
@@ -6757,7 +6757,7 @@
             "Chiptune",
             "Trip Hop"
           ],
-          "title": "Do Not Lay Waste To Homes\u200b.\u200b.\u200b.",
+          "title": "Do Not Lay Waste To Homes​.​.​.",
           "year": "2012"
         },
         {
@@ -7298,7 +7298,7 @@
       "albums": [],
       "checked_at": "2026-12-21T12:23:56.572992+00:00",
       "entity": "https://www.wikidata.org/entity/Q20038377",
-      "identity_name": "\u3042\u3044\u307f\u3087\u3093",
+      "identity_name": "あいみょん",
       "wikidata_name": "Aimyon"
     },
     "91e3da82-b593-443e-9819-3f2a985f542f": {
@@ -7410,7 +7410,7 @@
       "albums": [],
       "checked_at": "2026-12-21T12:23:56.572992+00:00",
       "entity": "https://www.wikidata.org/entity/Q3355262",
-      "identity_name": "Orchestre national d\u2019Auvergne",
+      "identity_name": "Orchestre national d’Auvergne",
       "wikidata_name": null
     },
     "d9fccd7c-a14c-4c1a-8a3b-17d05b2f549c": {
@@ -7452,7 +7452,7 @@
       "albums": [],
       "checked_at": "2026-12-19T15:02:35.116110+00:00",
       "entity": "https://www.wikidata.org/entity/Q141884624",
-      "identity_name": "NIHLN\u00d8THING",
+      "identity_name": "NIHLNØTHING",
       "wikidata_name": null
     },
     "f8eee948-327e-4aa5-82d6-529fd2fdde3b": {
@@ -13212,8 +13212,8 @@
       },
       "checked_at": "2026-12-23T14:07:16.472179+00:00",
       "entity": "https://www.wikidata.org/entity/Q20038377",
-      "identity_name": "\u3042\u3044\u307f\u3087\u3093",
-      "wikidata_name": "\u3042\u3044\u307f\u3087\u3093"
+      "identity_name": "あいみょん",
+      "wikidata_name": "あいみょん"
     },
     "91e3da82-b593-443e-9819-3f2a985f542f": {
       "articles": {

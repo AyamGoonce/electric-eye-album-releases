@@ -154,6 +154,11 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
         elif not genres:
             discogs_genres = discogs_artist_evidence(release, wikidata_cache, apple_cache)
             genres.update(discogs_genres)
+    discogs_core = None
+    if not manual_genre_lock and not genres and not album_genres:
+        from engine.discogs_genre import core_evidence
+        discogs_core = core_evidence(release, wikidata_cache)
+        if discogs_core: genres.update(discogs_core['genres'])
     artist_genres = set(genres)
     if album_genres:
         genres = set(album_genres)
@@ -168,7 +173,7 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
             "genre_sources": ([{**discogs_evidence_source(release, wikidata_cache, apple_cache),
                                 "scope": "album" if discogs_album else "artist",
                                 **({"master_url": "https://www.discogs.com/master/" + str(discogs_album["master_id"])} if discogs_album else {})}]
-                              if discogs_album or (discogs_genres and not album_genres) else []),
+                              if discogs_album or (discogs_genres and not album_genres) else ([discogs_core['source']] if discogs_core and not album_genres else [])),
             "genre_scope": ("album" if album_genres else "artist" if artist_genres else None),
             "genre_status": ("confirmed" if album_genres else "strongly_supported" if genres else None)}
 
@@ -307,7 +312,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
         apple_cache = {key: apple_cache[key] for key in ("schema_version", "records", "artists", "wikidata_artists") if key in apple_cache}
     if core_only and wikidata_cache is not None:
         from engine.runtime_bundle import validate_wikidata_cache
-        if set(wikidata_cache) - {"schema_version", "artists", "maintenance", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "wikipedia_reviewed_identities", "discogs", "discogs_attempts", "discogs_backoff_until"}:
+        if set(wikidata_cache) - {"schema_version", "artists", "maintenance", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "wikipedia_reviewed_identities", "discogs", "discogs_attempts", "discogs_backoff_until", "discogs_core", "discogs_core_attempts", "discogs_core_backoff_until"}:
             raise ValueError("Core-only preview rejects non-Wikidata research")
         validate_wikidata_cache(wikidata_cache)
     bundle = Path(bundle)

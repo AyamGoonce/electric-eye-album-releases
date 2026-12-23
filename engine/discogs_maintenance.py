@@ -59,7 +59,8 @@ def refresh(releases, cache, apple_cache, index, *, budget=10, now=None, fetch=N
         # record only when that record independently verifies the same Apple ID.
         if evidence_source(row,out,apple_cache): continue
         old = attempts.get(identifier,{})
-        if old.get('dataset_date') == index['dataset_date'] and old.get('apple_artist_id') == aid and old.get('retry_after','') > now.isoformat(): continue
+        reconsider = old.get('status') == 'unresolved' and old.get('policy_revision') != 2
+        if not reconsider and old.get('dataset_date') == index['dataset_date'] and old.get('apple_artist_id') == aid and old.get('retry_after','') > now.isoformat(): continue
         dates=row.get('candidate_dates') or []
         if not dates: continue
         current=candidates.get(identifier)
@@ -105,9 +106,84 @@ def refresh(releases, cache, apple_cache, index, *, budget=10, now=None, fetch=N
                 else:
                     discogs['artists'][identifier]=candidate;status='matched';report['matched']+=1
             if status != 'matched': report['unresolved']+=1
-            attempts[identifier]={'status':status,'checked_at':now.isoformat(),'retry_after':(now+timedelta(days=30)).isoformat(),'dataset_date':index['dataset_date'],'apple_artist_id':job['id']}
+            attempts[identifier]={'status':status,'checked_at':now.isoformat(),'retry_after':(now+timedelta(days=30)).isoformat(),'dataset_date':index['dataset_date'],'apple_artist_id':job['id'],'policy_revision':2}
         except Exception as exc:
-            attempts[identifier]={'status':'provider_error','checked_at':now.isoformat(),'retry_after':(now+timedelta(hours=1)).isoformat(),'dataset_date':index['dataset_date'],'apple_artist_id':job['id']}
+            attempts[identifier]={'status':'provider_error','checked_at':now.isoformat(),'retry_after':(now+timedelta(hours=1)).isoformat(),'dataset_date':index['dataset_date'],'apple_artist_id':job['id'],'policy_revision':2}
             out['discogs_backoff_until']=(now+timedelta(hours=1)).isoformat();report['failure']=type(exc).__name__;break
+    validate_wikidata_cache(out)
+    return out,report
+
+
+def refresh_core(releases, cache, index, *, budget=15, now=None, fetch=None, pause=sleep):
+    """Use explicit MusicBrainz core URL relationships; never name-only matches."""
+    from urllib.parse import urlsplit
+    from uuid import UUID
+    from engine.runtime_bundle import validate_wikidata_cache
+    validate_wikidata_cache(cache); validate_index(index)
+    if isinstance(budget,bool) or not isinstance(budget,int) or not 1<=budget<=20: raise ValueError('Invalid core budget')
+    now=now or datetime.now(timezone.utc)
+    if now.tzinfo is None: raise ValueError('Timezone required')
+    out=deepcopy(cache); entries=out.setdefault('discogs_core',{}); attempts=out.setdefault('discogs_core_attempts',{})
+    candidates={}
+    for row in releases:
+        ids=row.get('artist_ids') or []
+        if len(ids)!=1:continue
+        identifier=ids[0]
+        try:
+            if str(UUID(identifier))!=identifier:continue
+        except (ValueError,TypeError,AttributeError):continue
+        if identifier in entries or identifier in out.get('discogs',{}).get('artists',{}):continue
+        key=name_key(row.get('artist')); masters=index['candidates'].get(key,[]); dates=row.get('candidate_dates') or []
+        if not masters or not dates:continue
+        old=attempts.get(identifier,{})
+        if old.get('dataset_date')==index['dataset_date'] and old.get('retry_after','')>now.isoformat():continue
+        existing=candidates.get(identifier)
+        if existing and existing.get('conflict'):continue
+        if existing and existing['key']!=key:
+            candidates[identifier]={'conflict':True};continue
+        candidates[identifier]={'key':key,'artist':row['artist'],'masters':masters,'date':min(dates)}
+    jobs=sorted(((i,r) for i,r in candidates.items() if not r.get('conflict')),key=lambda x:(attempts.get(x[0],{}).get('checked_at',''),x[1]['date'],x[0]))
+    report={'requests':0,'matched':0,'unresolved':0,'pending':max(0,len(jobs)-budget),'failure':None}
+    if out.get('discogs_core_backoff_until','')>now.isoformat():report['failure']='provider_backoff';return out,report
+    def network(url):
+        with urlopen(Request(url,headers={'User-Agent':USER_AGENT,'Accept':'application/json'}),timeout=20) as response:
+            raw=response.read(2_000_001)
+            if len(raw)>2_000_000:raise ValueError('MusicBrainz response too large')
+            return json.loads(raw)
+    for identifier,job in jobs[:budget]:
+        if report['requests']:pause(1.1)
+        report['requests']+=1
+        try:
+            data=(fetch or network)('https://musicbrainz.org/ws/2/artist/'+identifier+'?inc=url-rels&fmt=json')
+            if data.get('id')!=identifier or not isinstance(data.get('relations'),list):raise ValueError('Malformed artist response')
+            if name_key(data.get('name'))!=job['key']:
+                attempts[identifier]={'status':'ambiguous','checked_at':now.isoformat(),'retry_after':(now+timedelta(days=30)).isoformat(),'dataset_date':index['dataset_date']}
+                report['unresolved']+=1
+                continue
+            found=set()
+            for relation in data['relations']:
+                if not isinstance(relation,dict) or relation.get('type')!='discogs':continue
+                url=(relation.get('url') or {}).get('resource') or '';parsed=urlsplit(url)
+                match=re.fullmatch(r'/artist/([1-9][0-9]*)(?:-[^/]*)?/?',parsed.path)
+                if parsed.scheme=='https' and parsed.hostname in {'discogs.com','www.discogs.com'} and match:found.add(int(match.group(1)))
+            status='unresolved'
+            if len(found)>1:status='ambiguous'
+            elif len(found)==1:
+                did=next(iter(found));masters=[m for m in job['masters'] if m['artist_id']==did]
+                apple_entry=out.get('discogs',{}).get('artists',{}).get(identifier)
+                collision=any(k!=identifier and v.get('discogs_artist_id')==did for k,v in entries.items())
+                collision|=any(k!=identifier and v.get('discogs_artist_id')==did for k,v in out.get('discogs',{}).get('artists',{}).items())
+                if apple_entry and apple_entry.get('discogs_artist_id')!=did:collision=True
+                if collision:status='ambiguous'
+                elif masters:
+                    entries[identifier]={'identity_name':job['artist'],'discogs_artist_id':did,'checked_at':now.isoformat(),
+                        'dataset_date':index['dataset_date'],'dataset_sha256':index['dataset_sha256'],'masters':masters,
+                        'identity_url':'https://musicbrainz.org/artist/'+identifier,'relationship_url':'https://www.discogs.com/artist/'+str(did)}
+                    status='matched';report['matched']+=1
+            if status!='matched':report['unresolved']+=1
+            attempts[identifier]={'status':status,'checked_at':now.isoformat(),'retry_after':(now+timedelta(days=30)).isoformat(),'dataset_date':index['dataset_date']}
+        except Exception as exc:
+            attempts[identifier]={'status':'provider_error','checked_at':now.isoformat(),'retry_after':(now+timedelta(hours=1)).isoformat(),'dataset_date':index['dataset_date']}
+            out['discogs_core_backoff_until']=(now+timedelta(hours=1)).isoformat();report['failure']=type(exc).__name__;break
     validate_wikidata_cache(out)
     return out,report

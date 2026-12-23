@@ -69,3 +69,11 @@ class DiscogsMaintenanceTests(unittest.TestCase):
         bad=deepcopy(apple);bad['records'][rid]['result']['direct_album_identity']['title']='Different'
         self.assertIsNone(verified_apple_id(row,bad,self.cache))
         self.assertEqual(artist_evidence(row,updated,bad),[])
+
+    def test_policy_change_retries_old_unresolved_only_once(self):
+        old=dict(self.cache,discogs_attempts={self.key:{'status':'unresolved','checked_at':self.now.isoformat(),'retry_after':(self.now+timedelta(days=30)).isoformat(),'dataset_date':'20261201','apple_artist_id':5}})
+        updated,report=refresh([self.row],old,self.apple,self.index,now=self.now+timedelta(seconds=1),fetch=lambda _:self.results,pause=lambda _:None)
+        self.assertEqual(report['requests'],1);self.assertEqual(report['matched'],1)
+        self.assertEqual(updated['discogs_attempts'][self.key]['policy_revision'],2)
+        _,report=refresh([self.row],updated,self.apple,self.index,now=self.now+timedelta(seconds=2),fetch=lambda _:self.fail('repeated'))
+        self.assertEqual(report['requests'],0)

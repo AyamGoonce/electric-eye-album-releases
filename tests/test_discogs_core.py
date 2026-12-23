@@ -1,0 +1,64 @@
+import unittest
+from copy import deepcopy
+from datetime import datetime, timedelta, timezone
+from urllib.error import HTTPError
+from engine.discogs_maintenance import refresh_core
+from engine.discogs_genre import core_evidence, consensus
+from engine.runtime_bundle import validate_wikidata_cache
+from preview.build_preview import public_metadata
+
+class DiscogsCoreTests(unittest.TestCase):
+    def setUp(self):
+        self.now=datetime(2026,12,23,tzinfo=timezone.utc);self.id='11111111-1111-4111-8111-111111111111'
+        self.row={'id':'22222222-2222-4222-8222-222222222222','artist':'Alpha','artist_ids':[self.id],'candidate_dates':['2027-01-01'],'evidence':[],'genre_classifications':[],'artwork':[]}
+        self.cache={'schema_version':1,'artists':{}}
+        self.master={'id':10,'artist_id':9,'title':'Old','year':'2020','genres':['Rock'],'styles':['Punk']}
+        self.index={'schema_version':1,'dataset_date':'20261201','dataset_sha256':'4'*64,'candidates':{'alpha':[self.master]}}
+        self.response={'id':self.id,'name':'Alpha','relations':[{'type':'discogs','url':{'resource':'https://www.discogs.com/artist/9-Alpha'}}]}
+    def test_explicit_relationship_classifies_single_historical_master(self):
+        updated,report=refresh_core([self.row],self.cache,self.index,now=self.now,fetch=lambda url:self.response,pause=lambda _:None)
+        self.assertEqual(report['matched'],1);validate_wikidata_cache(updated)
+        self.assertEqual(core_evidence(self.row,updated)['genres'],['punk'])
+        public=public_metadata(self.row,None,updated);self.assertEqual(public['genres'],['punk']);self.assertEqual(public['genre_scope'],'artist')
+        self.assertEqual(public['genre_sources'][0]['identity_url'],'https://musicbrainz.org/artist/'+self.id)
+        _,report=refresh_core([self.row],updated,self.index,now=self.now,fetch=lambda _:self.fail('repeated'))
+        self.assertEqual(report['requests'],0)
+    def test_name_only_ambiguous_relationship_and_other_artist_fail_closed(self):
+        for response in ({'id':self.id,'name':'Alpha','relations':[]}, {'id':self.id,'name':'Alpha','relations':self.response['relations']+[{'type':'discogs','url':{'resource':'https://www.discogs.com/artist/10'}}]}):
+            c,r=refresh_core([self.row],self.cache,self.index,now=self.now,fetch=lambda _,v=response:v,pause=lambda _:None)
+            self.assertEqual(r['matched'],0);self.assertIsNone(core_evidence(self.row,c))
+        bad=deepcopy(self.response);bad['name']='Different'
+        c,r=refresh_core([self.row],self.cache,self.index,now=self.now,fetch=lambda _:bad,pause=lambda _:None)
+        self.assertEqual(r['matched'],0)
+    def test_provider_failure_keeps_prior_data_and_backoff(self):
+        def fail(url):raise HTTPError(url,503,'busy',{},None)
+        c,r=refresh_core([self.row],self.cache,self.index,now=self.now,fetch=fail,pause=lambda _:None)
+        self.assertEqual(r['requests'],1);self.assertEqual(r['failure'],'HTTPError')
+        _,r=refresh_core([self.row],c,self.index,now=self.now+timedelta(minutes=1),fetch=lambda _:self.fail('backoff ignored'))
+        self.assertEqual(r['requests'],0)
+    def test_manual_genre_lock_and_identity_conflict(self):
+        c,_=refresh_core([self.row],self.cache,self.index,now=self.now,fetch=lambda _:self.response,pause=lambda _:None)
+        locked=dict(self.row,evidence=[{'provider':'Electric Eye Editorial','evidence_type':'manual_editorial','manual_protected_fields':['genres']}])
+        self.assertEqual(public_metadata(locked,None,c)['genres'],[])
+        c['discogs']={'schema_version':1,'dataset_date':'20261201','dataset_sha256':'4'*64,'artists':{self.id:{'discogs_artist_id':99}}}
+        self.assertIsNone(core_evidence(self.row,c))
+    def test_broad_genre_fallback_and_contradiction(self):
+        def row(i,style,genre='Rock'):
+            return {'id':i,'artist_id':9,'title':str(i),'year':'2020','genres':[genre],'styles':[style]}
+        self.assertEqual(consensus([row(1,'Punk'),row(2,'Metal')],9),['rock'])
+        self.assertEqual(consensus([row(1,'Punk')],9),['punk'])
+        self.assertEqual(consensus([row(1,'Jazz')],9),[])
+        self.assertEqual(consensus([row(1,'Jazz'),row(2,'Metal')],9),[])
+
+    def test_core_path_ignores_old_apple_negative_and_rejects_bad_urls(self):
+        c=deepcopy(self.cache)
+        c['discogs_attempts']={self.id:{'status':'unresolved','checked_at':self.now.isoformat(),'retry_after':(self.now+timedelta(days=30)).isoformat(),'dataset_date':'20261201','apple_artist_id':5}}
+        updated,report=refresh_core([self.row],c,self.index,now=self.now,fetch=lambda _:self.response,pause=lambda _:None)
+        self.assertEqual(report['matched'],1);self.assertEqual(core_evidence(self.row,updated)['genres'],['punk'])
+        bad=deepcopy(self.response);bad['relations'][0]['url']['resource']='https://evil.example/artist/9'
+        updated,report=refresh_core([self.row],self.cache,self.index,now=self.now,fetch=lambda _:bad,pause=lambda _:None)
+        self.assertEqual(report['matched'],0)
+
+    def test_same_title_conflicting_editions_do_not_qualify_for_single_master(self):
+        a=self.master;b=dict(a,id=11,styles=['Metal'])
+        self.assertEqual(consensus([a,b],9),[])

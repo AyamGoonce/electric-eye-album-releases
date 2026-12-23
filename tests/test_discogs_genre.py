@@ -27,10 +27,12 @@ class DiscogsGenreTests(unittest.TestCase):
         def m(title,styles,genres=['Rock'],year='2020'):
             return {'title':title,'year':year,'artist_id':9,'styles':styles,'genres':genres}
         self.assertEqual(consensus([m('One',['Punk']),m('Two',['Punk'])],9),['punk'])
-        self.assertEqual(consensus([m('One',['Punk']),m('One',['Punk'])],9),[])
+        self.assertEqual(consensus([m('One',['Punk']),m('One',['Punk'])],9),['punk'])
         self.assertEqual(consensus([m('One',['Punk']),m('One',['Metal']),m('Two',['Punk'])],9),[])
-        self.assertEqual(consensus([m('One',['Punk']),m('Two',['Punk'],year='2027')],9,before_year=2027),[])
-        self.assertEqual(consensus([m('One',['Punk']),m('Two',['Metal'])],9),[])
+        self.assertEqual(consensus([m('One',['Punk']),m('Two',['Punk'],year='2027')],9,before_year=2027),['punk'])
+        self.assertEqual(consensus([m('One',['Punk']),m('Two',['Metal'])],9),['rock'])
+        self.assertEqual(consensus([m('One',['Punk'])],9),['punk'])
+        self.assertEqual(consensus([m('One',['Jazz'])],9),[])
 
 if __name__ == '__main__': unittest.main()
 

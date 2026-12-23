@@ -1,5 +1,19 @@
 # Project status
 
+## Discogs targeted genre optimization (2026-12-23)
+
+The existing daily Discogs maintenance now accepts a unique, explicit
+MusicBrainz core Discogs relationship as artist identity evidence, independent
+of Apple and Wikidata. It caches the core relationship, rejects identity
+conflicts and respects a separate one-hour provider backoff. Prior unresolved
+Apple attempts are reconsidered once under the revised policy; transient errors
+still observe backoff. A single nonconflicting historical master can support an
+artist-level genre; where specific styles lack consensus, a compatible broader
+source genre can qualify. Editorial locks and publication loss guards remain.
+The checksum-verified local projection added El Huervo using a previously
+observed MusicBrainz relationship; hosted backfill and publication must be
+verified separately.
+
 ## Discogs dump enrichment (2026-12-23)
 
 Discogs' official [dump landing page](https://data.discogs.com/) explicitly

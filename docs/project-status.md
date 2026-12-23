@@ -1,5 +1,27 @@
 # Project status
 
+## Discogs dump enrichment (2026-12-23)
+
+Discogs' official [dump landing page](https://data.discogs.com/) explicitly
+licenses its Artist and Master Release dumps CC0. API terms are separate. The
+December master (609.1 MB) and artist (480.1 MB) archives matched the official
+SHA-256 checksums. A 44-second master scan found 133 exact artist-name
+candidates among 303 unclassified releases, but no exact upcoming
+artist/title/year match. Exact names alone were not accepted. Of 24 artists
+with pre-verified Apple IDs, 19 independently matched at least two historical
+Discogs titles and years in a bounded Apple catalogue benchmark. Eight of the
+second 12 have a usable conservative genre consensus and project locally.
+
+The new selective reader, two-discography-match verification, historical
+consensus, identity-bound cache, editorial precedence and preview projection
+are tested. CC0 source provenance is carried with public genre evidence.
+The cache is additive and rejects conflicting artist IDs, insufficient
+corroboration and mismatched datasets. Pending: automate the monthly dump
+refresh, cache negative/retry state and process the remaining candidate queue;
+support for identity evidence without a MusicBrainz artist ID and direct
+album-level Discogs facts is not yet implemented. Current evidence must not be
+presented as a completed initial backfill or unattended source maintenance.
+
 ## Wikipedia factual genre enrichment (2026-12-23)
 
 A bounded benchmark of the existing English-only research adapter resolved

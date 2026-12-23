@@ -409,6 +409,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
     credits = sorted({(x["source_url"], x["language"]) for row in rows for x in row.get("genre_attribution", [])})
     if credits:
         payload["attributions"] = [{"text": "Wikipedia (" + lang + ") — CC BY-SA 4.0", "url": url} for url, lang in credits]
+        payload["attributions"].append({"text": "Wikipedia content licence: CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"})
     encoded = (json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
     digest = hashlib.sha256(encoded).hexdigest()
     asset = "releases-" + digest + ".json"

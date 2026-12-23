@@ -45,7 +45,7 @@ def _approvals(root):
     return value
 
 
-def publish(bundle, output, policy, *, expected_current, wikidata_cache=None, electric_eye_cache=None, apple_cache=None, allow_apple_promotional=False, presentation_policy=None, owned_genres=None):
+def publish(bundle, output, policy, *, expected_current, wikidata_cache=None, electric_eye_cache=None, apple_cache=None, allow_apple_promotional=False, presentation_policy=None, owned_genres=None, label_mappings=None):
     """Validate, project, and atomically stage a production generation."""
     bundle, output = Path(bundle), Path(output)
     generation = (bundle / "CURRENT").read_text().strip()
@@ -63,7 +63,7 @@ def publish(bundle, output, policy, *, expected_current, wikidata_cache=None, el
             if previous:
                 shutil.copyfile(output / "current.json", staging / "current.json")
                 shutil.copyfile(output / previous["asset"], staging / previous["asset"])
-            build(bundle, staging, apple_cache=apple_cache, wikidata_cache=wikidata_cache, electric_eye_cache=electric_eye_cache, separate=set(presentation["separate"]), reviewed_groups=presentation.get("groups", []), core_only=True, allow_apple_promotional=allow_apple_promotional, owned_genres=owned_genres)
+            build(bundle, staging, apple_cache=apple_cache, wikidata_cache=wikidata_cache, label_mappings=label_mappings, electric_eye_cache=electric_eye_cache, separate=set(presentation["separate"]), reviewed_groups=presentation.get("groups", []), core_only=True, allow_apple_promotional=allow_apple_promotional, owned_genres=owned_genres)
             projected_pointer = json.loads((staging / "current.json").read_bytes())
             payload = json.loads((staging / projected_pointer["asset"]).read_bytes())
             payload["mode"] = "public-production"
@@ -122,6 +122,7 @@ def main(argv=None):
     parser.add_argument("--allow-apple-promotional", action="store_true")
     parser.add_argument("--presentation-policy")
     parser.add_argument("--owned-genres", default="data/owned_artist_genres.json")
+    parser.add_argument("--label-mappings", default="data/label_mappings.json")
     parser.add_argument("--rollback-asset", help="previously approved production asset")
     args = parser.parse_args(argv)
     if args.rollback_asset:
@@ -138,8 +139,10 @@ def main(argv=None):
     apple = json.loads(Path(args.apple_cache).read_bytes()) if args.apple_cache else None
     presentation = json.loads(Path(args.presentation_policy).read_bytes()) if args.presentation_policy else None
     owned = validate_owned_genres(json.loads(Path(args.owned_genres).read_bytes()))
+    from engine.release_metadata import validate_label_mappings
+    mappings = validate_label_mappings(json.loads(Path(args.label_mappings).read_bytes()))
     policy = json.loads(Path(args.policy).read_bytes()) if args.policy else json.loads(os.environ[args.policy_env])
-    print(json.dumps(publish(args.bundle, args.output, policy, expected_current=args.expected_current, wikidata_cache=wiki, electric_eye_cache=eye, apple_cache=apple, allow_apple_promotional=args.allow_apple_promotional, presentation_policy=presentation, owned_genres=owned), sort_keys=True))
+    print(json.dumps(publish(args.bundle, args.output, policy, expected_current=args.expected_current, wikidata_cache=wiki, electric_eye_cache=eye, apple_cache=apple, allow_apple_promotional=args.allow_apple_promotional, presentation_policy=presentation, owned_genres=owned, label_mappings=mappings), sort_keys=True))
 
 
 if __name__ == "__main__": main()

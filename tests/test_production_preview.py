@@ -114,8 +114,10 @@ class ProductionPreviewTests(unittest.TestCase):
                 main(["--group", fixture_module.GROUP, "--checkpoint-root", str(path / "checkpoint"), "--bundle-root", str(path / "bundle")])
             output = path / "production"
             presentation = {"schema_version": 1, "separate": ["separate-id"], "groups": [["one", "two"]]}
+            mappings = {"schema_version": 1, "labels": {"example": {"canonical_name": "Example", "aliases": [], "official_label_url": "https://example.test/"}}}
             with patch("preview.production.build", wraps=build) as projector, redirect_stdout(StringIO()):
-                first = publish(path / "bundle", output, policy, expected_current="absent", presentation_policy=presentation)
+                first = publish(path / "bundle", output, policy, expected_current="absent", presentation_policy=presentation, label_mappings=mappings)
+            self.assertEqual(projector.call_args.kwargs["label_mappings"], mappings)
             self.assertEqual(projector.call_args.kwargs["reviewed_groups"], [["one", "two"]])
             self.assertEqual(projector.call_args.kwargs["separate"], {"separate-id"})
             with self.assertRaisesRegex(ValueError, "presentation policy"):

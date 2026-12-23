@@ -10,12 +10,19 @@ Apple attempts are reconsidered once under the revised policy; transient errors
 still observe backoff. A single nonconflicting historical master can support an
 artist-level genre; where specific styles lack consensus, a compatible broader
 source genre can qualify. Editorial locks and publication loss guards remain.
-A previously observed MusicBrainz relationship added El Huervo to production.
-A bounded Wikidata P434/P1953 crosswalk plus exact name/alias and uniqueness
-checks identified nine additional locally projected records, including one
-single-master classification. The second crosswalk is cached with its own
-identity provenance; runtime rejects changed or ambiguous Wikidata identities.
-Hosted validation and final production publication are still required.
+The verified production asset has 496 releases and 227 genre classifications,
+up from 213: ten Discogs-related gains (one MusicBrainz relationship and nine
+Wikidata P434/P1953 crosswalks, including one single-master classification),
+plus four independent Wikipedia gains. No published gain required the broader
+genre fallback in this batch. The Wikidata crosswalk requires exact name or
+alias, unique identity and unique Discogs ID; it remains guarded on reuse.
+All 18 previously unresolved Apple-backed candidates were rechecked with no
+new matches. The MusicBrainz queue resumed after its prior backoff but its
+first request returned an HTTP error; the new one-hour backoff is persisted.
+Preview runs 51415733390, 51415981691, 51417115232 and 51418574028 passed;
+production run 51418859356 passed. The production asset SHA-256 is
+`9a9c137887555635a43b43c93ab47b824c6f583bd2038b7dab50644bd7a8a2ff`.
+Inventory, artwork, artist links, album links and labels were retained.
 
 ## Discogs dump enrichment (2026-12-23)
 

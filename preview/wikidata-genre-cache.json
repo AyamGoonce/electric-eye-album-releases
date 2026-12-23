@@ -10075,5 +10075,128 @@
       "identity_name": "General Elektriks",
       "wikidata_name": "General Elektriks"
     }
-  }
+  },
+  "wikipedia_facts_attempts": {
+    "09aa5de0-f295-497e-8308-63b7a9653e6d": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q54915105",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    },
+    "1174419f-7eb7-4fe3-8489-3309eb767029": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q142243176",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    },
+    "258bc482-9d02-4baa-885f-2968405d931e": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q142179748",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    },
+    "3944b36f-0ec2-4972-bab4-c45477b7b8f1": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q66828953",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    },
+    "4d802853-4a6e-47d6-b574-11f8e5b0c53e": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q119056086",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    },
+    "59a86277-44a0-4e69-b784-77b93f35c1fe": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q11855872",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    },
+    "5c46a235-aa88-4f83-b0ed-1cd5129664fa": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q132360430",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    },
+    "6fc10cdb-04ce-412c-993f-fea0f4e6b95f": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q4767345",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    },
+    "7436b312-01d5-43e8-9bca-c2d1bbdf6be0": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q126720598",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    },
+    "767a65bb-00b6-4d04-a26c-26454e9140f3": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q52586487",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    },
+    "817950ac-6f64-471f-8e36-c45ecf4471d9": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q112980141",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    },
+    "83ad497d-a191-4f68-b5a4-dd9ac046ac28": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q104879313",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    },
+    "a4db26ab-42e0-4015-9bd6-495637fbe5a7": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q9358375",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    },
+    "bbdc77fc-1ef2-4a91-b829-0f7047c62104": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q116312065",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    },
+    "c645c6cf-08a5-4067-90a0-941e532c4ed2": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q57303582",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    },
+    "ce20d815-0708-484f-a12a-5e0bf02f8bed": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q142391864",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    },
+    "cf4e6105-7184-4d36-ac48-a0f07f1b49df": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q130651162",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    },
+    "d0d25805-3446-49eb-bf6b-b4fa821c3a7f": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q24060890",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    },
+    "d87a86cb-6e57-45fa-abbc-b82259927b06": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q3355262",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    },
+    "e601a215-1921-4ec6-b88e-b21868a35d6a": {
+      "checked_at": "2026-12-23T14:13:34.390879+00:00",
+      "entity": "https://www.wikidata.org/entity/Q23984530",
+      "retry_after": "2026-12-23T15:13:34.390879+00:00",
+      "status": "provider_error"
+    }
+  },
+  "wikipedia_facts_backoff_until": "2026-12-23T15:13:34.390879+00:00"
 }

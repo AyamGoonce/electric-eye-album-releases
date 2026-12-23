@@ -6871,8 +6871,15 @@
       "wikidata_name": "Ralphie Choo"
     }
   },
-  "discogs_core_attempts": {},
-  "discogs_core_backoff_until": "2026-12-23T19:25:17.278994+00:00",
+  "discogs_core_attempts": {
+    "9984b0ce-1055-47a2-8a37-6df2e3e02211": {
+      "checked_at": "2026-12-23T19:26:26.806209+00:00",
+      "dataset_date": "20261201",
+      "retry_after": "2026-12-23T20:26:26.806209+00:00",
+      "status": "provider_error"
+    }
+  },
+  "discogs_core_backoff_until": "2026-12-23T20:26:26.806209+00:00",
   "historical": {
     "0399582e-6437-4f23-a684-5707d92b32d9": {
       "albums": [],
@@ -11989,6 +11996,21 @@
       "retry_after": "2027-01-22T18:04:28.026382+00:00",
       "status": "identity_unresolved"
     },
+    "0da79437-389a-4558-b296-9912ebdf409a": {
+      "checked_at": "2026-12-23T19:26:26.523120+00:00",
+      "retry_after": "2027-01-22T19:26:26.523120+00:00",
+      "status": "identity_unresolved"
+    },
+    "21f87ad6-6996-4b7e-ac79-0d90c65119d2": {
+      "checked_at": "2026-12-23T19:26:26.523120+00:00",
+      "retry_after": "2027-01-22T19:26:26.523120+00:00",
+      "status": "identity_unresolved"
+    },
+    "224e3cbf-bf5f-401e-92c0-3f8d49e22cae": {
+      "checked_at": "2026-12-23T19:26:26.523120+00:00",
+      "retry_after": "2027-01-22T19:26:26.523120+00:00",
+      "status": "identity_unresolved"
+    },
     "2ef36b1f-1501-46f6-9983-9b9f5d0668fb": {
       "checked_at": "2026-12-23T18:04:28.026382+00:00",
       "retry_after": "2027-01-22T18:04:28.026382+00:00",
@@ -11997,6 +12019,16 @@
     "33d251a6-8c67-4a68-8341-b5a2fa088228": {
       "checked_at": "2026-12-23T18:04:28.026382+00:00",
       "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "37f400a6-cb73-4c28-88ac-09dc3eba5573": {
+      "checked_at": "2026-12-23T19:26:26.523120+00:00",
+      "retry_after": "2027-01-22T19:26:26.523120+00:00",
+      "status": "identity_unresolved"
+    },
+    "3ea90330-58cb-4e06-9779-5395e0de1a24": {
+      "checked_at": "2026-12-23T19:26:26.523120+00:00",
+      "retry_after": "2027-01-22T19:26:26.523120+00:00",
       "status": "identity_unresolved"
     },
     "465ea22c-b01d-4157-b2ab-af3c071fcfd2": {
@@ -12014,6 +12046,16 @@
       "retry_after": "2027-01-22T18:04:28.026382+00:00",
       "status": "identity_unresolved"
     },
+    "527e0f9f-5d2d-4977-8a35-79c53a00ff90": {
+      "checked_at": "2026-12-23T19:26:26.523120+00:00",
+      "retry_after": "2027-01-22T19:26:26.523120+00:00",
+      "status": "identity_unresolved"
+    },
+    "55c4926b-ad06-4d1a-835b-e94dd89f54af": {
+      "checked_at": "2026-12-23T19:26:26.523120+00:00",
+      "retry_after": "2027-01-22T19:26:26.523120+00:00",
+      "status": "identity_unresolved"
+    },
     "566bd413-4021-4744-9de5-36214d95e770": {
       "checked_at": "2026-12-23T18:04:28.026382+00:00",
       "retry_after": "2027-01-22T18:04:28.026382+00:00",
@@ -12024,6 +12066,11 @@
       "retry_after": "2027-01-22T18:04:28.026382+00:00",
       "status": "identity_unresolved"
     },
+    "5a782517-5a60-4dd1-97a7-5e24dbceffd3": {
+      "checked_at": "2026-12-23T19:26:26.523120+00:00",
+      "retry_after": "2027-01-22T19:26:26.523120+00:00",
+      "status": "identity_unresolved"
+    },
     "634ca67a-e661-4b49-ab15-d95a33b2d630": {
       "checked_at": "2026-12-23T18:04:28.026382+00:00",
       "retry_after": "2027-01-22T18:04:28.026382+00:00",
@@ -12032,6 +12079,21 @@
     "65d96fe3-6bf5-43ee-9b46-5b89061d50f1": {
       "checked_at": "2026-12-23T18:04:28.026382+00:00",
       "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "6d21d90f-0444-41c2-8bc9-dae156b93112": {
+      "checked_at": "2026-12-23T19:26:26.523120+00:00",
+      "retry_after": "2027-01-22T19:26:26.523120+00:00",
+      "status": "identity_unresolved"
+    },
+    "75dcdd6b-c67f-45f4-b3eb-cc638bd253be": {
+      "checked_at": "2026-12-23T19:26:26.523120+00:00",
+      "retry_after": "2027-01-22T19:26:26.523120+00:00",
+      "status": "identity_unresolved"
+    },
+    "7b44427a-44bd-4d9d-82fb-84d12b501a73": {
+      "checked_at": "2026-12-23T19:26:26.523120+00:00",
+      "retry_after": "2027-01-22T19:26:26.523120+00:00",
       "status": "identity_unresolved"
     },
     "8a1c7056-9f8f-4ebe-8b30-ae2f6fc46eb7": {
@@ -12059,9 +12121,34 @@
       "retry_after": "2027-01-22T18:04:28.026382+00:00",
       "status": "identity_unresolved"
     },
+    "a992339f-7ba8-4467-865b-2d45732e2fc9": {
+      "checked_at": "2026-12-23T19:26:26.523120+00:00",
+      "retry_after": "2027-01-22T19:26:26.523120+00:00",
+      "status": "identity_unresolved"
+    },
+    "b3c179fc-eb5c-4b73-a97f-a8902b5ee25b": {
+      "checked_at": "2026-12-23T19:26:26.523120+00:00",
+      "retry_after": "2027-01-22T19:26:26.523120+00:00",
+      "status": "identity_unresolved"
+    },
+    "ba540883-2aab-41c3-995f-5edb37d864ee": {
+      "checked_at": "2026-12-23T19:26:26.523120+00:00",
+      "retry_after": "2027-01-22T19:26:26.523120+00:00",
+      "status": "identity_unresolved"
+    },
     "bfdf12dd-0bf6-40f7-ba2d-bb5196f02fb4": {
       "checked_at": "2026-12-23T18:04:28.026382+00:00",
       "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "c9ff58a3-81d2-41e8-b961-df9510f2076a": {
+      "checked_at": "2026-12-23T19:26:26.523120+00:00",
+      "retry_after": "2027-01-22T19:26:26.523120+00:00",
+      "status": "identity_unresolved"
+    },
+    "f67a8923-e672-4bb1-bf90-260bfbc7b4d1": {
+      "checked_at": "2026-12-23T19:26:26.523120+00:00",
+      "retry_after": "2027-01-22T19:26:26.523120+00:00",
       "status": "identity_unresolved"
     },
     "f7e794c4-de7f-4a41-9919-5a90ed5ad760": {
@@ -12072,6 +12159,11 @@
     "fc1d7863-d316-40fb-afa7-7c2cdf360ce6": {
       "checked_at": "2026-12-23T18:04:28.026382+00:00",
       "retry_after": "2027-01-22T18:04:28.026382+00:00",
+      "status": "identity_unresolved"
+    },
+    "fe874df4-0e7f-4256-808f-aef10fce496a": {
+      "checked_at": "2026-12-23T19:26:26.523120+00:00",
+      "retry_after": "2027-01-22T19:26:26.523120+00:00",
       "status": "identity_unresolved"
     }
   },
@@ -12254,6 +12346,64 @@
       "entity": "https://www.wikidata.org/entity/Q60387911",
       "identity_name": "DIAMANTE",
       "wikidata_name": "Diamante"
+    },
+    "2e1c52f0-71c4-47fe-a1a4-fc025b083672": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "es": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
+      "entity": "https://www.wikidata.org/entity/Q134139331",
+      "identity_name": "Prima Queen",
+      "wikidata_name": "Prima Queen"
     },
     "32fccc0d-2e88-47da-b9be-d9584cd23333": {
       "articles": {
@@ -12438,6 +12588,67 @@
       "identity_name": "Left At London",
       "wikidata_name": "Left at London"
     },
+    "4687c208-023c-432d-8169-a22302367f5c": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [
+            "Americana",
+            "folk rock"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 1385768984,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Ellie+Holcomb&oldid=1385768984",
+          "status": "resolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
+      "entity": "https://www.wikidata.org/entity/Q15978692",
+      "identity_name": "Ellie Holcomb",
+      "wikidata_name": "Ellie Holcomb"
+    },
     "4d802853-4a6e-47d6-b574-11f8e5b0c53e": {
       "articles": {
         "de": {
@@ -12495,6 +12706,67 @@
       "entity": "https://www.wikidata.org/entity/Q119056086",
       "identity_name": "Brimheim",
       "wikidata_name": "Brimheim"
+    },
+    "4ef7f186-67b1-4c7f-b517-a2cb8b07f0a2": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [
+            "metalcore",
+            "nu metal"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 1390191899,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Black+Coast+%28band%29&oldid=1390191899",
+          "status": "resolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
+      "entity": "https://www.wikidata.org/entity/Q115517413",
+      "identity_name": "Black Coast",
+      "wikidata_name": "Black Coast"
     },
     "59a86277-44a0-4e69-b784-77b93f35c1fe": {
       "articles": {
@@ -12862,6 +13134,66 @@
       "identity_name": "Anna Meredith",
       "wikidata_name": "Anna Meredith"
     },
+    "7621d315-cc2e-40c5-ac86-9a62fa8accb0": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [
+            "Soul"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 1378855340,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Brooke+Combe&oldid=1378855340",
+          "status": "resolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
+      "entity": "https://www.wikidata.org/entity/Q133185729",
+      "identity_name": "Brooke Combe",
+      "wikidata_name": "Brooke Combe"
+    },
     "767a65bb-00b6-4d04-a26c-26454e9140f3": {
       "articles": {
         "de": {
@@ -12920,6 +13252,64 @@
       "identity_name": "Tusks",
       "wikidata_name": "Tusks"
     },
+    "7a67aa9d-f4a4-47ef-843b-f1005a0939ec": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 1355722262,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Eduard+Topchjan&oldid=1355722262",
+          "status": "unresolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
+      "entity": "https://www.wikidata.org/entity/Q5340483",
+      "identity_name": "Eduard Topchjan",
+      "wikidata_name": "Eduard Topchjan"
+    },
     "817950ac-6f64-471f-8e36-c45ecf4471d9": {
       "articles": {
         "de": {
@@ -12977,6 +13367,64 @@
       "entity": "https://www.wikidata.org/entity/Q112980141",
       "identity_name": "Julia Rocka",
       "wikidata_name": "Julia Rocka"
+    },
+    "82799747-1c25-4df6-92e1-6803e330b7f7": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 264282374,
+          "scope": "artist",
+          "source_url": "https://de.wikipedia.org/w/index.php?title=Tabernacle+Choir&oldid=264282374",
+          "status": "unresolved"
+        },
+        "en": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 1392953819,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Tabernacle+Choir&oldid=1392953819",
+          "status": "unresolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 175537340,
+          "scope": "artist",
+          "source_url": "https://es.wikipedia.org/w/index.php?title=Coro+del+Tabern%C3%A1culo+de+la+Manzana+del+Templo&oldid=175537340",
+          "status": "unresolved"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 241290415,
+          "scope": "artist",
+          "source_url": "https://fr.wikipedia.org/w/index.php?title=Ch%C5%93ur+du+Tabernacle+mormon&oldid=241290415",
+          "status": "unresolved"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 102593500,
+          "scope": "artist",
+          "source_url": "https://ja.wikipedia.org/w/index.php?title=%E3%83%A2%E3%83%AB%E3%83%A2%E3%83%B3%E3%82%BF%E3%83%90%E3%83%8A%E3%82%AF%E3%83%AB%E5%90%88%E5%94%B1%E5%9B%A3&oldid=102593500",
+          "status": "unresolved"
+        }
+      },
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
+      "entity": "https://www.wikidata.org/entity/Q1052606",
+      "identity_name": "The Tabernacle Choir at Temple Square",
+      "wikidata_name": "The Tabernacle Choir at Temple Square"
     },
     "83ad497d-a191-4f68-b5a4-dd9ac046ac28": {
       "articles": {
@@ -13273,6 +13721,129 @@
       "identity_name": "Sarah Lancman",
       "wikidata_name": "Sarah Lancman"
     },
+    "a4db26ab-42e0-4015-9bd6-495637fbe5a7": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "es": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
+      "entity": "https://www.wikidata.org/entity/Q9358375",
+      "identity_name": "Theodor",
+      "wikidata_name": "Theodor"
+    },
+    "aafe3816-2d68-4528-adda-d68514c940d4": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [
+            "Punk-Rock"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 271774155,
+          "scope": "artist",
+          "source_url": "https://de.wikipedia.org/w/index.php?title=The+Chats&oldid=271774155",
+          "status": "resolved"
+        },
+        "en": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [
+            "garage punk",
+            "Punk rock"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 1392746061,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=The+Chats&oldid=1392746061",
+          "status": "resolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [
+            "Punk rock"
+          ],
+          "license": "CC BY-SA 4.0",
+          "method": "infobox",
+          "revision_id": 241932758,
+          "scope": "artist",
+          "source_url": "https://fr.wikipedia.org/w/index.php?title=The+Chats&oldid=241932758",
+          "status": "resolved"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
+      "entity": "https://www.wikidata.org/entity/Q50825678",
+      "identity_name": "The Chats",
+      "wikidata_name": "The Chats"
+    },
     "afe148c6-63ed-43c7-9db1-36fb7c87a44f": {
       "articles": {
         "de": {
@@ -13391,6 +13962,64 @@
       "entity": "https://www.wikidata.org/entity/Q116312065",
       "identity_name": "Bonny Doon",
       "wikidata_name": "Bonny Doon"
+    },
+    "bc36faef-aa44-4758-9263-002091f22b0c": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 1368683596,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Delivery+%28Australian+band%29&oldid=1368683596",
+          "status": "unresolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
+      "entity": "https://www.wikidata.org/entity/Q115805740",
+      "identity_name": "Delivery",
+      "wikidata_name": "Delivery"
     },
     "ce20d815-0708-484f-a12a-5e0bf02f8bed": {
       "articles": {
@@ -13691,6 +14320,64 @@
       "identity_name": "Warhaus",
       "wikidata_name": "Warhaus"
     },
+    "e9e02b3f-67d1-42de-9fd4-ef351da13aca": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": 1354425517,
+          "scope": "artist",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Feet+%28band%29&oldid=1354425517",
+          "status": "unresolved"
+        },
+        "es": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
+      "entity": "https://www.wikidata.org/entity/Q138829483",
+      "identity_name": "FEET",
+      "wikidata_name": "Feet"
+    },
     "e9ec4424-2d6f-4332-b969-6c07caedf371": {
       "articles": {
         "de": {
@@ -13753,6 +14440,64 @@
       "entity": "https://www.wikidata.org/entity/Q3100494",
       "identity_name": "General Elektriks",
       "wikidata_name": "General Elektriks"
+    },
+    "f1d9fd6c-b5fc-497f-ac0f-37ad0e39f90c": {
+      "articles": {
+        "de": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "en": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "es": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "fr": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        },
+        "ja": {
+          "checked_at": "2026-12-23T19:26:20.013195+00:00",
+          "labels": [],
+          "license": "CC BY-SA 4.0",
+          "method": "none",
+          "revision_id": null,
+          "scope": "artist",
+          "source_url": null,
+          "status": "no_article"
+        }
+      },
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
+      "entity": "https://www.wikidata.org/entity/Q141884624",
+      "identity_name": "NIHLNØTHING",
+      "wikidata_name": "NIHLNØTHING"
     }
   },
   "wikipedia_facts_attempts": {
@@ -13775,10 +14520,10 @@
       "status": "identity_conflict"
     },
     "2e1c52f0-71c4-47fe-a1a4-fc025b083672": {
-      "checked_at": "2026-12-23T18:25:39.400320+00:00",
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
       "entity": "https://www.wikidata.org/entity/Q134139331",
-      "retry_after": "2026-12-23T19:25:39.400320+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T19:26:20.013195+00:00",
+      "status": "processed"
     },
     "3944b36f-0ec2-4972-bab4-c45477b7b8f1": {
       "checked_at": "2026-12-23T18:04:24.020025+00:00",
@@ -13793,10 +14538,10 @@
       "status": "provider_error"
     },
     "4687c208-023c-432d-8169-a22302367f5c": {
-      "checked_at": "2026-12-23T18:25:39.400320+00:00",
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
       "entity": "https://www.wikidata.org/entity/Q15978692",
-      "retry_after": "2026-12-23T19:25:39.400320+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T19:26:20.013195+00:00",
+      "status": "processed"
     },
     "4a6cce80-a98f-42f5-a251-f3243c822691": {
       "checked_at": "2026-12-23T18:25:39.400320+00:00",
@@ -13811,10 +14556,10 @@
       "status": "processed"
     },
     "4ef7f186-67b1-4c7f-b517-a2cb8b07f0a2": {
-      "checked_at": "2026-12-23T18:25:39.400320+00:00",
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
       "entity": "https://www.wikidata.org/entity/Q115517413",
-      "retry_after": "2026-12-23T19:25:39.400320+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T19:26:20.013195+00:00",
+      "status": "processed"
     },
     "59a86277-44a0-4e69-b784-77b93f35c1fe": {
       "checked_at": "2026-12-23T18:04:24.020025+00:00",
@@ -13841,10 +14586,10 @@
       "status": "identity_conflict"
     },
     "7621d315-cc2e-40c5-ac86-9a62fa8accb0": {
-      "checked_at": "2026-12-23T18:25:39.400320+00:00",
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
       "entity": "https://www.wikidata.org/entity/Q133185729",
-      "retry_after": "2026-12-23T19:25:39.400320+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T19:26:20.013195+00:00",
+      "status": "processed"
     },
     "767a65bb-00b6-4d04-a26c-26454e9140f3": {
       "checked_at": "2026-12-23T18:04:24.020025+00:00",
@@ -13853,10 +14598,10 @@
       "status": "processed"
     },
     "7a67aa9d-f4a4-47ef-843b-f1005a0939ec": {
-      "checked_at": "2026-12-23T18:25:39.400320+00:00",
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
       "entity": "https://www.wikidata.org/entity/Q5340483",
-      "retry_after": "2026-12-23T19:25:39.400320+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T19:26:20.013195+00:00",
+      "status": "processed"
     },
     "812c46e5-3d65-4e80-ada8-269450c5621b": {
       "checked_at": "2026-12-23T18:25:39.400320+00:00",
@@ -13871,10 +14616,10 @@
       "status": "processed"
     },
     "82799747-1c25-4df6-92e1-6803e330b7f7": {
-      "checked_at": "2026-12-23T18:25:39.400320+00:00",
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
       "entity": "https://www.wikidata.org/entity/Q1052606",
-      "retry_after": "2026-12-23T19:25:39.400320+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T19:26:20.013195+00:00",
+      "status": "processed"
     },
     "83ad497d-a191-4f68-b5a4-dd9ac046ac28": {
       "checked_at": "2026-12-23T18:04:24.020025+00:00",
@@ -13895,28 +14640,28 @@
       "status": "provider_error"
     },
     "98a986b6-0aa4-49d8-9f24-77893afef2ae": {
-      "checked_at": "2026-12-23T18:25:39.400320+00:00",
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
       "entity": "https://www.wikidata.org/entity/Q124301327",
-      "retry_after": "2026-12-23T19:25:39.400320+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T19:26:20.013195+00:00",
+      "status": "identity_conflict"
     },
     "a4db26ab-42e0-4015-9bd6-495637fbe5a7": {
-      "checked_at": "2026-12-23T18:25:39.400320+00:00",
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
       "entity": "https://www.wikidata.org/entity/Q9358375",
-      "retry_after": "2026-12-23T19:25:39.400320+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T19:26:20.013195+00:00",
+      "status": "processed"
     },
     "aafe3816-2d68-4528-adda-d68514c940d4": {
-      "checked_at": "2026-12-23T18:25:39.400320+00:00",
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
       "entity": "https://www.wikidata.org/entity/Q50825678",
-      "retry_after": "2026-12-23T19:25:39.400320+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T19:26:20.013195+00:00",
+      "status": "processed"
     },
     "af063224-5624-46d9-a2cd-d0374b55382e": {
-      "checked_at": "2026-12-23T18:25:39.400320+00:00",
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
       "entity": "https://www.wikidata.org/entity/Q28403902",
-      "retry_after": "2026-12-23T19:25:39.400320+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T19:26:20.013195+00:00",
+      "status": "identity_conflict"
     },
     "af8f7fdc-60f2-47f4-96c8-aa99bcbf2174": {
       "checked_at": "2026-12-23T18:25:39.400320+00:00",
@@ -13931,16 +14676,16 @@
       "status": "processed"
     },
     "bc36faef-aa44-4758-9263-002091f22b0c": {
-      "checked_at": "2026-12-23T18:25:39.400320+00:00",
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
       "entity": "https://www.wikidata.org/entity/Q115805740",
-      "retry_after": "2026-12-23T19:25:39.400320+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T19:26:20.013195+00:00",
+      "status": "processed"
     },
     "bf73a036-9ced-4de5-b686-aecc12ddf0fc": {
-      "checked_at": "2026-12-23T18:25:39.400320+00:00",
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
       "entity": "https://www.wikidata.org/entity/Q141727288",
-      "retry_after": "2026-12-23T19:25:39.400320+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T19:26:20.013195+00:00",
+      "status": "identity_conflict"
     },
     "c645c6cf-08a5-4067-90a0-941e532c4ed2": {
       "checked_at": "2026-12-23T18:04:24.020025+00:00",
@@ -13979,10 +14724,10 @@
       "status": "identity_conflict"
     },
     "e9e02b3f-67d1-42de-9fd4-ef351da13aca": {
-      "checked_at": "2026-12-23T18:25:39.400320+00:00",
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
       "entity": "https://www.wikidata.org/entity/Q138829483",
-      "retry_after": "2026-12-23T19:25:39.400320+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T19:26:20.013195+00:00",
+      "status": "processed"
     },
     "ec80bc0a-c081-40bf-b65c-472651a40783": {
       "checked_at": "2026-12-23T18:25:39.400320+00:00",
@@ -13991,10 +14736,10 @@
       "status": "provider_error"
     },
     "f1d9fd6c-b5fc-497f-ac0f-37ad0e39f90c": {
-      "checked_at": "2026-12-23T18:25:39.400320+00:00",
+      "checked_at": "2026-12-23T19:26:20.013195+00:00",
       "entity": "https://www.wikidata.org/entity/Q141884624",
-      "retry_after": "2026-12-23T19:25:39.400320+00:00",
-      "status": "provider_error"
+      "retry_after": "2027-01-22T19:26:20.013195+00:00",
+      "status": "processed"
     }
   },
   "wikipedia_facts_backoff_until": "2026-12-23T19:25:39.400320+00:00",

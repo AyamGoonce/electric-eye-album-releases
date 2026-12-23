@@ -299,13 +299,50 @@ def validate_facts(entries, scope='artist'):
     return entries
 
 
+
+def validate_reviewed_identities(document):
+    """Owner-reviewed record identities require two independent HTTPS sources."""
+    from urllib.parse import urlsplit
+    from uuid import UUID
+    if not isinstance(document, dict) or set(document) != {'schema_version', 'records'} or document['schema_version'] != 1 or not isinstance(document['records'], dict): raise ValueError('Invalid reviewed identity document')
+    for identifier, item in document['records'].items():
+        try:
+            if str(UUID(identifier)) != identifier or set(item) != {'entity', 'artist_name', 'evidence_urls', 'reviewed_at', 'reviewed_by'}: raise ValueError
+            if not re.fullmatch(r'https://www\.wikidata\.org/entity/Q[1-9][0-9]*', item['entity']) or not isinstance(item['artist_name'], str) or not item['artist_name'].strip() or item['reviewed_by'] != 'Electric Eye Editorial': raise ValueError
+            if datetime.fromisoformat(item['reviewed_at']).tzinfo is None or not isinstance(item['evidence_urls'], list) or len(item['evidence_urls']) < 2: raise ValueError
+            hosts = set()
+            for value in item['evidence_urls']:
+                url = urlsplit(value)
+                if url.scheme != 'https' or not url.hostname or url.username or url.password or url.port not in (None, 443): raise ValueError
+                hosts.add(url.hostname.casefold())
+            if len(hosts) < 2: raise ValueError
+        except (ValueError, KeyError, TypeError, AttributeError) as exc: raise ValueError('Invalid reviewed Wikipedia identity') from exc
+    return document
+
+
+def identity_key(release, cache):
+    """Keep reviewed record identifiers disjoint from MusicBrainz artist IDs."""
+    ids = release.get('artist_ids') or []
+    if len(ids) == 1: return ids[0]
+    if ids: return None
+    identifier = release.get('id')
+    item = (cache or {}).get('wikipedia_reviewed_identities', {}).get(identifier)
+    if not item or identifier in (cache or {}).get('artists', {}): return None
+    return identifier
+
+
 def factual_artist_evidence(release, cache, apple_cache=None):
     from engine.identity import normalize as normalize_artist
-    ids = release.get('artist_ids') or []
-    if len(ids) != 1: return []
-    entry = (cache or {}).get('wikipedia_facts', {}).get(ids[0], {})
-    entity = entry.get('entity')
-    if resolved_artist_entity(release, cache, apple_cache) != entity: return []
+    identifier = identity_key(release, cache)
+    if not identifier: return []
+    entity = resolved_artist_entity(release, cache, apple_cache)
+    if not entity: return []
+    collection = (cache or {}).get('wikipedia_facts', {})
+    entry = collection.get(identifier, {})
+    if not entry and not (release.get('artist_ids') or []):
+        matches = [item for item in collection.values() if item.get('entity') == entity and isinstance(item.get('identity_name'), str) and normalize_artist(item['identity_name']) == normalize_artist(release['artist'])]
+        if len(matches) == 1: entry = matches[0]
+    if entry.get('entity') != entity: return []
     if not (isinstance(release.get('artist'), str) and isinstance(entry.get('identity_name'), str) and isinstance(entry.get('wikidata_name'), str) and normalize_artist(release['artist']) == normalize_artist(entry['identity_name']) == normalize_artist(entry['wikidata_name'])): return []
     return [{'label': label, 'source_url': article['source_url'], 'language': lang, 'revision_id': article['revision_id'], 'scope': 'artist'}
             for lang, article in entry.get('articles', {}).items() if article['status'] == 'resolved' for label in article['labels']]
@@ -323,10 +360,11 @@ def refresh_facts(releases, cache, *, apple_cache=None, budget=20, now=None, fet
     result = deepcopy(cache); facts = result.setdefault('wikipedia_facts', {}); attempts = result.setdefault('wikipedia_facts_attempts', {}); candidates = {}; conflicts = set()
     counts = Counter(x.get('entity') for x in result['artists'].values() if x.get('status') == 'matched')
     for row in releases:
-        ids = row.get('artist_ids') or []; name = row.get('artist')
-        if len(ids) != 1 or not isinstance(name, str) or not name.strip(): continue
-        identifier = ids[0]; entity = resolved_artist_entity(row, result, apple_cache)
+        identifier = identity_key(row, result); name = row.get('artist')
+        if not identifier or not isinstance(name, str) or not name.strip(): continue
+        entity = resolved_artist_entity(row, result, apple_cache)
         if not entity: continue
+        if not (row.get('artist_ids') or []) and factual_artist_evidence(row, result, apple_cache): continue
         prior = facts.get(identifier, {})
         attempt = attempts.get(identifier, {})
         if attempt.get('entity') == entity and attempt.get('retry_after') and datetime.fromisoformat(attempt['retry_after']) > now: continue
@@ -430,9 +468,9 @@ def validate_album_facts(entries):
 
 def factual_album_evidence(release, cache, apple_cache=None):
     from engine.identity import normalize as normalize_artist
-    group = release.get('release_group_id'); ids = release.get('artist_ids') or []
+    group = release.get('release_group_id'); identifier = identity_key(release, cache)
     item = (cache or {}).get('wikipedia_album_facts', {}).get(group, {})
-    if len(ids) != 1 or release.get('edition', 'original') != 'original' or not item: return []
+    if not identifier or release.get('edition', 'original') != 'original' or not item: return []
     entity = resolved_artist_entity(release, cache, apple_cache)
     if not entity or item.get('artist_entity') != entity: return []
     if not all(isinstance(x, str) and x.strip() for x in (release.get('artist'), release.get('title'), item.get('identity_name'), item.get('wikidata_name'), item.get('artist_name'), item.get('artist_wikidata_name'))): return []
@@ -456,11 +494,11 @@ def refresh_album_facts(releases, cache, *, apple_cache=None, budget=20, now=Non
     counts = Counter(x.get('entity') for x in result['artists'].values() if x.get('status') == 'matched')
     candidates = {}; conflicts = set()
     for row in releases:
-        ids = row.get('artist_ids') or []; group = row.get('release_group_id'); name = row.get('artist'); title = row.get('title')
+        identifier = identity_key(row, result); group = row.get('release_group_id'); name = row.get('artist'); title = row.get('title')
         try:
             if str(UUID(group)) != group: continue
         except (ValueError, TypeError, AttributeError): continue
-        if len(ids) != 1 or row.get('edition', 'original') != 'original' or not isinstance(name, str) or not name.strip() or not isinstance(title, str) or not title.strip(): continue
+        if not identifier or row.get('edition', 'original') != 'original' or not isinstance(name, str) or not name.strip() or not isinstance(title, str) or not title.strip(): continue
         entity = resolved_artist_entity(row, result, apple_cache)
         if not entity: continue
         prior = attempts.get(group, {})
@@ -559,6 +597,11 @@ def resolved_artist_entity(release, cache, apple_cache=None):
     from engine.identity import normalize as normalize_artist
     from urllib.parse import urlsplit
     ids = release.get('artist_ids') or []
+    if not ids:
+        identifier = identity_key(release, cache)
+        reviewed = (cache or {}).get('wikipedia_reviewed_identities', {}).get(identifier, {})
+        if not identifier or not isinstance(release.get('artist'), str) or not isinstance(reviewed.get('artist_name'), str) or normalize_artist(release['artist']) != normalize_artist(reviewed['artist_name']): return None
+        return reviewed.get('entity')
     if len(ids) != 1: return None
     identifier = ids[0]; current = (cache or {}).get('artists', {}).get(identifier, {})
     entity = current.get('entity') if current.get('status') == 'matched' else None

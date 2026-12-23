@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timedelta, timezone
 from copy import deepcopy
-from engine.wikipedia_genre import factual_infobox_genres, factual_lead_genres, refresh_facts, factual_artist_evidence, refresh_album_facts, factual_album_evidence, refresh_apple_identities, resolved_artist_entity
+from engine.wikipedia_genre import factual_infobox_genres, factual_lead_genres, refresh_facts, factual_artist_evidence, refresh_album_facts, factual_album_evidence, refresh_apple_identities, resolved_artist_entity, validate_reviewed_identities
 from engine.runtime_bundle import validate_wikidata_cache
 from preview.build_preview import public_metadata
 
@@ -60,6 +60,31 @@ class WikipediaFactsTest(unittest.TestCase):
         self.assertEqual(factual_artist_evidence(conflict, updated), [])
         duplicate = deepcopy(updated); duplicate['artists']['22222222-2222-4222-8222-222222222222'] = dict(duplicate['artists'][ID])
         self.assertEqual(factual_artist_evidence(ROW, duplicate), [])
+
+    def test_reviewed_identity_without_musicbrainz_and_fact_reuse(self):
+        rid = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+        review = {'entity': ENTITY, 'artist_name': 'Example Artist', 'evidence_urls': ['https://artist.example/biography', 'https://editorial.example/article'], 'reviewed_at': NOW.isoformat(), 'reviewed_by': 'Electric Eye Editorial'}
+        validate_reviewed_identities({'schema_version': 1, 'records': {rid: review}})
+        cache = {'schema_version': 1, 'artists': {}, 'wikipedia_reviewed_identities': {rid: review}}
+        release = {'id': rid, 'artist': 'Example Artist', 'artist_ids': [], 'candidate_dates': ['2027-01-01']}
+        updated, report = refresh_facts([release], cache, now=NOW, fetch=fetch, pause=lambda _: None)
+        self.assertEqual(report['resolved'], 1)
+        self.assertTrue(factual_artist_evidence(release, updated))
+        self.assertIn('rock', public_metadata(release, wikidata_cache=updated)['genres'])
+        second = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
+        updated['wikipedia_reviewed_identities'][second] = dict(review)
+        other = dict(release, id=second)
+        self.assertTrue(factual_artist_evidence(other, updated))
+        _, report = refresh_facts([other], updated, now=NOW, fetch=lambda _: self.fail('expected cached artist evidence'))
+        self.assertEqual(report['selected'], 0)
+        self.assertEqual(factual_artist_evidence(dict(other, artist='Other Artist'), updated), [])
+        revoked = deepcopy(updated); del revoked['wikipedia_reviewed_identities'][second]
+        self.assertEqual(factual_artist_evidence(other, revoked), [])
+        invalid = dict(review, evidence_urls=['https://artist.example/one', 'https://artist.example/two'])
+        with self.assertRaises(ValueError):
+            validate_reviewed_identities({'schema_version': 1, 'records': {rid: invalid}})
+        collision = deepcopy(updated); collision['artists'][rid] = dict(CACHE['artists'][ID])
+        self.assertEqual(factual_artist_evidence(release, collision), [])
 
     def test_verified_apple_identifier_crosswalk_and_conflicts(self):
         cache = {'schema_version': 1, 'artists': {ID: {'status': 'not_found', 'entity': None, 'labels': [], 'checked_at': NOW.isoformat()}}}

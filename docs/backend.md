@@ -450,3 +450,14 @@ observation seen in the latest run.
 batch consumers. Downstream website integration should consume this documented
 schema or a separately versioned projection; it must not read internal state
 files directly.
+
+Reviewed Wikipedia identities for releases without MusicBrainz artist IDs are
+stored in `data/reviewed_wikipedia_identities.json`. Each record-ID entry must
+name the exact artist and Wikidata entity, carry two independent HTTPS
+identity-evidence URLs on different hosts, a timezone-aware review timestamp,
+and `reviewed_by: "Electric Eye Editorial"`. The reviewer must verify that
+both sources actually corroborate the same artist; URL syntax alone is not
+proof. Entries are record-specific and may be removed to revoke the mapping.
+Existing identity-bound Wikipedia facts can be reused for another reviewed
+record naming the same Wikidata entity and artist. Unreviewed names and
+multi-artist records do not receive this fallback.

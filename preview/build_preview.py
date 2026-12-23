@@ -293,7 +293,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
         apple_cache = {key: apple_cache[key] for key in ("schema_version", "records", "artists", "wikidata_artists") if key in apple_cache}
     if core_only and wikidata_cache is not None:
         from engine.runtime_bundle import validate_wikidata_cache
-        if set(wikidata_cache) - {"schema_version", "artists", "maintenance", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts"}:
+        if set(wikidata_cache) - {"schema_version", "artists", "maintenance", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "wikipedia_reviewed_identities"}:
             raise ValueError("Core-only preview rejects non-Wikidata research")
         validate_wikidata_cache(wikidata_cache)
     bundle = Path(bundle)

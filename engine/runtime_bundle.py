@@ -110,6 +110,9 @@ def validate_wikidata_cache(value):
     if "maintenance" in value:
         from engine.genre_maintenance import validate_queue
         validate_queue(value["maintenance"])
+    if "wikipedia_reviewed_identities" in value:
+        from engine.wikipedia_genre import validate_reviewed_identities
+        validate_reviewed_identities({"schema_version": 1, "records": value["wikipedia_reviewed_identities"]})
     if "wikipedia_identity_crosswalks" in value:
         crosswalks = value["wikipedia_identity_crosswalks"]
         if not isinstance(crosswalks, dict): raise ValueError("Invalid Wikipedia identity crosswalks")

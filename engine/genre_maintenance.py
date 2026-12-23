@@ -143,6 +143,7 @@ def main():
     parser.add_argument("--eligible-preview")
     parser.add_argument("--budget", type=int, default=20)
     parser.add_argument("--historical-budget", type=int, default=0, help="CC0 historical artist-album genre budget")
+    parser.add_argument("--wikipedia-reviewed-identities")
     parser.add_argument("--wikipedia-identity-budget", type=int, default=0)
     parser.add_argument("--wikipedia-facts-budget", type=int, default=0)
     parser.add_argument("--wikipedia-album-facts-budget", type=int, default=0)
@@ -177,6 +178,10 @@ def main():
         from engine.wikidata_historical_genres import refresh as historical_refresh
         updated, report["historical"] = historical_refresh(
             [row for row in export["releases"] if row["id"] in eligible], updated, budget=args.historical_budget)
+    if args.wikipedia_reviewed_identities:
+        from engine.wikipedia_genre import validate_reviewed_identities
+        reviewed = validate_reviewed_identities(json.loads(Path(args.wikipedia_reviewed_identities).read_text()))
+        updated["wikipedia_reviewed_identities"] = reviewed["records"]
     factual_apple = json.loads(Path(args.apple_cache).read_text()) if args.apple_cache else None
     if args.wikipedia_identity_budget:
         if factual_apple is None: parser.error("--wikipedia-identity-budget requires --apple-cache")

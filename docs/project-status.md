@@ -25,9 +25,13 @@ Apple-to-Wikidata path now supports artists whose MusicBrainz-to-Wikidata
 crosswalk is missing: it requires a unique verified Apple ID, an exact
 Wikidata label, and no conflicting MusicBrainz ID. It respects the shared
 provider backoff and has not yet been exercised against the live provider.
-Identity discovery for releases with no single MusicBrainz artist ID and
-further initial backfill remain outstanding. The daily preview path budgets
-at most 40 identity checks, 20 artists and 20 album groups.
+For releases without a MusicBrainz artist ID, explicitly reviewed record
+identities with two independent HTTPS sources can now use Wikipedia facts;
+unreviewed names and multi-artist records remain excluded. No reviewed
+no-MusicBrainz entries exist yet, so this path has no live coverage gain.
+Further initial backfill remains pending the provider backoff. The daily
+preview path budgets at most 40 identity checks, 20 artists and 20 album
+groups.
 
 ## Cover Art Archive enrichment (2026-12-19)
 

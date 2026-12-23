@@ -45,7 +45,7 @@ def merge(base, incoming, kind):
         raise ValueError("Unknown evidence cache")
     validator(base)
     validator(incoming)
-    extra = {"maintenance", "wikipedia", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts"} if kind == "wikidata" else {"genre_research"}
+    extra = {"maintenance", "wikipedia", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "wikipedia_reviewed_identities"} if kind == "wikidata" else {"genre_research"}
     if (set(base) | set(incoming)) - ({"schema_version"} | set(collections) | extra):
         raise ValueError("Unknown cache field")
     result = deepcopy(base)
@@ -89,6 +89,11 @@ def merge(base, incoming, kind):
     if kind == "wikidata" and incoming.get("wikipedia_facts_backoff_until"):
         if not result.get("wikipedia_facts_backoff_until") or datetime.fromisoformat(incoming["wikipedia_facts_backoff_until"]) > datetime.fromisoformat(result["wikipedia_facts_backoff_until"]):
             result["wikipedia_facts_backoff_until"] = incoming["wikipedia_facts_backoff_until"]
+    if kind == "wikidata" and "wikipedia_reviewed_identities" in incoming:
+        # The reviewed document is authoritative; never resurrect a removed
+        # editorial decision from a stale enrichment cache.
+        if incoming["wikipedia_reviewed_identities"] != result.get("wikipedia_reviewed_identities", {}):
+            raise ValueError("Reviewed identities require authoritative document synchronization")
     if kind == "wikidata" and "wikipedia" in incoming:
         target = result.setdefault("wikipedia", {})
         for key, candidate in incoming["wikipedia"].items():

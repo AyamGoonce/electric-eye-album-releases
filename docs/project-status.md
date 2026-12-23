@@ -11,7 +11,14 @@ only the compact identity proof is retained. The projection rechecks every
 upcoming release, including Apple-linked artists, and rejects loss of an
 existing Electric Eye link. A local projection against published index
 `49bc42420e93ffccef711454f60ee63f69e056c6` corrected four artist links with
-no other release metadata changes. Hosted validation remains pending.
+no other release metadata changes. Hosted preview run `51425680636` refreshed
+2,573 artist records, retained all 12 prior bridges, and independently
+corroborated beabadoobee from the published direct-article Apple payload.
+The four corrected artists are beabadoobee, Clap Your Hands Say Yeah, Bruce
+Dickinson and The Molotovs. Production run `51425879967` published all four;
+the independently retrieved public asset matched its SHA-256 and the preview.
+It retains 496 releases, 227 genre classifications, 404 artworks, 199 artist
+links (23 Electric Eye), 129 album links and five label records.
 
 ## Discogs targeted genre optimization (2026-12-23)
 

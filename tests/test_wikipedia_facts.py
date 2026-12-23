@@ -32,6 +32,8 @@ class WikipediaFactsTest(unittest.TestCase):
         self.assertEqual(factual_lead_genres("'''Example Artist''' is an American rock band.", 'Example Artist', 'en'), ['rock'])
         self.assertEqual(factual_lead_genres("'''Example Artist''' is a band influenced by rock.", 'Example Artist', 'en'), [])
         self.assertEqual(factual_lead_genres("'''Other Artist''' is a rock band.", 'Example Artist', 'en'), [])
+        self.assertEqual(factual_lead_genres("<!-- '''Example Artist''' is a rock band. -->", 'Example Artist', 'en'), [])
+        self.assertEqual(factual_lead_genres("{{quote|\n'''Example Artist''' is a rock band.}}", 'Example Artist', 'en'), [])
         self.assertEqual(factual_infobox_genres('{{Infobox musical artist|genre=rock|genre=jazz}}', 'en'), [])
 
     def test_identity_matching_publication_and_retry(self):

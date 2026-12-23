@@ -1,5 +1,24 @@
 # Project status
 
+## Wikipedia factual genre enrichment (2026-12-23)
+
+A bounded benchmark of the existing English-only research adapter resolved
+10 of 20 selected unclassified artists. The new production path uses only
+exact mapped genre labels from recognized musical-artist infobox fields or a
+strict exact-name English lead sentence; it never retains article prose. It
+checks a unique existing MusicBrainz-to-Wikidata identity against a Wikidata
+label or alias, rejects conflicts, and records the language, source revision,
+retrieval time, scope and CC BY-SA attribution. English, French, German,
+Spanish and Japanese sitelinks are supported. MediaWiki requests are serial,
+use maxlag, and persist provider backoff and unsuccessful attempts.
+
+The first identity-checked batch resolved six unclassified releases (five
+English and two French articles, with overlap); the preview has 496 releases,
+193 genres, 404 artworks and five labels. Album-specific Wikipedia extraction,
+identity discovery without an existing MusicBrainz crosswalk and broader
+initial backfill remain outstanding. This does not treat an unverified artist
+name as an identity. The daily preview path requests at most 20 artists.
+
 ## Cover Art Archive enrichment (2026-12-19)
 
 The existing daily private refresh now checks a bounded batch of existing

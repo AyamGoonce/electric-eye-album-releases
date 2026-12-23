@@ -143,6 +143,7 @@ def main():
     parser.add_argument("--eligible-preview")
     parser.add_argument("--budget", type=int, default=20)
     parser.add_argument("--historical-budget", type=int, default=0, help="CC0 historical artist-album genre budget")
+    parser.add_argument("--wikipedia-facts-budget", type=int, default=0)
     parser.add_argument("--wikipedia-budget", type=int, default=0,
                         help="optional research-only Wikipedia artist budget (0 disables)")
     parser.add_argument("--itunes-budget", type=int, default=0,
@@ -161,9 +162,12 @@ def main():
         data = (root / asset).read_bytes()
         if sha256(data).hexdigest() != pointer.get("sha256"):
             raise ValueError("Preview checksum mismatch")
-        eligible = {row["id"] for row in json.loads(data)["releases"]}
+        public_rows = json.loads(data)["releases"]
+        eligible = {row["id"] for row in public_rows}
+        unclassified = {row["id"] for row in public_rows if not row.get("genres")}
     else:
         eligible = {row["id"] for row in export["releases"] if row.get("status") == "candidate"}
+        unclassified = eligible
     path = Path(args.cache)
     cache = json.loads(path.read_text()) if path.exists() else {"schema_version": 1, "artists": {}}
     updated, report = maintain([row for row in export["releases"] if row["id"] in eligible], cache, budget=args.budget)
@@ -171,6 +175,10 @@ def main():
         from engine.wikidata_historical_genres import refresh as historical_refresh
         updated, report["historical"] = historical_refresh(
             [row for row in export["releases"] if row["id"] in eligible], updated, budget=args.historical_budget)
+    if args.wikipedia_facts_budget:
+        from engine.wikipedia_genre import refresh_facts
+        updated, report["wikipedia_facts"] = refresh_facts(
+            [row for row in export["releases"] if row["id"] in unclassified], updated, budget=args.wikipedia_facts_budget)
     if args.wikipedia_budget:
         from engine.wikipedia_genre import refresh as wikipedia_refresh
         updated, report["wikipedia"] = wikipedia_refresh(

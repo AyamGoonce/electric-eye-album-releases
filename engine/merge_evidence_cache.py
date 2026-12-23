@@ -45,7 +45,7 @@ def merge(base, incoming, kind):
         raise ValueError("Unknown evidence cache")
     validator(base)
     validator(incoming)
-    extra = {"maintenance", "wikipedia"} if kind == "wikidata" else {"genre_research"}
+    extra = {"maintenance", "wikipedia", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until"} if kind == "wikidata" else {"genre_research"}
     if (set(base) | set(incoming)) - ({"schema_version"} | set(collections) | extra):
         raise ValueError("Unknown cache field")
     result = deepcopy(base)
@@ -77,6 +77,18 @@ def merge(base, incoming, kind):
                 target[key] = deepcopy(candidate)
             elif candidate["updated_at"] == old["updated_at"] and candidate != old:
                 raise ValueError("Conflicting genre maintenance entries")
+    if kind == "wikidata":
+        for collection in ("historical", "wikipedia_facts", "wikipedia_facts_attempts"):
+            target = result.setdefault(collection, {})
+            for key, candidate in incoming.get(collection, {}).items():
+                old = target.get(key)
+                if old is None or datetime.fromisoformat(candidate["checked_at"]) > datetime.fromisoformat(old["checked_at"]):
+                    target[key] = deepcopy(candidate)
+                elif candidate["checked_at"] == old["checked_at"] and candidate != old:
+                    raise ValueError("Conflicting factual evidence with equal timestamps")
+    if kind == "wikidata" and incoming.get("wikipedia_facts_backoff_until"):
+        if not result.get("wikipedia_facts_backoff_until") or datetime.fromisoformat(incoming["wikipedia_facts_backoff_until"]) > datetime.fromisoformat(result["wikipedia_facts_backoff_until"]):
+            result["wikipedia_facts_backoff_until"] = incoming["wikipedia_facts_backoff_until"]
     if kind == "wikidata" and "wikipedia" in incoming:
         target = result.setdefault("wikipedia", {})
         for key, candidate in incoming["wikipedia"].items():

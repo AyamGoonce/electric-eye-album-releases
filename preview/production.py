@@ -69,7 +69,7 @@ def publish(bundle, output, policy, *, expected_current, wikidata_cache=None, el
             payload["mode"] = "public-production"
             # CC0 core facts require no displayed credit. Keep provenance below
             # and supply the renderer contract without exposing provider names.
-            payload["attributions"] = []
+            payload.setdefault("attributions", [])
             payload["attribution_sources"] = [{"name": "MusicBrainz", "url": "https://musicbrainz.org/", "license": "CC0"}]
             if any(row.get("genres") for row in payload["releases"]):
                 payload["attribution_sources"].append({"name": "Wikidata", "url": "https://www.wikidata.org/", "license": "CC0"})

@@ -1,1 +1,4 @@
-{"schema_version": 1, "retry_after": null}
+{
+  "retry_after": null,
+  "schema_version": 1
+}

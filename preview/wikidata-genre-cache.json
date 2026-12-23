@@ -9238,6 +9238,8 @@
     "schema_version": 1
   },
   "schema_version": 1,
+  "wikipedia_album_attempts": {},
+  "wikipedia_album_facts": {},
   "wikipedia_facts": {
     "0399582e-6437-4f23-a684-5707d92b32d9": {
       "articles": {

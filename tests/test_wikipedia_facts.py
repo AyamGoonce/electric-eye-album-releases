@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timedelta, timezone
 from copy import deepcopy
-from engine.wikipedia_genre import factual_infobox_genres, factual_lead_genres, refresh_facts, factual_artist_evidence
+from engine.wikipedia_genre import factual_infobox_genres, factual_lead_genres, refresh_facts, factual_artist_evidence, refresh_album_facts, factual_album_evidence
 from engine.runtime_bundle import validate_wikidata_cache
 from preview.build_preview import public_metadata
 
@@ -24,6 +24,8 @@ class WikipediaFactsTest(unittest.TestCase):
         self.assertEqual(factual_infobox_genres('{{Infobox musical artist|genre=rock, [[folk]]}}', 'en'), ['folk', 'rock'])
         self.assertEqual(factual_infobox_genres('{{Infobox Musique (artiste)|genre=rock alternatif}}', 'fr'), ['alternative rock'])
         self.assertEqual(factual_infobox_genres('{{Infobox Band|genre=rock}}', 'de'), ['rock'])
+        self.assertEqual(factual_infobox_genres('{{Infobox album|genre=folk}}', 'en', scope='album'), ['folk'])
+        self.assertEqual(factual_infobox_genres('{{Infobox album|genre=folk}}', 'en'), [])
         self.assertEqual(factual_infobox_genres('{{Ficha de artista musical|género=rock alternativo}}', 'es'), ['alternative rock'])
         self.assertEqual(factual_infobox_genres('{{Infobox Musician|ジャンル=ロック}}', 'ja'), ['rock'])
         self.assertEqual(factual_infobox_genres('{{Infobox musical artist|genre={{citation|[[rock]]}}}}', 'en'), [])
@@ -55,6 +57,50 @@ class WikipediaFactsTest(unittest.TestCase):
         self.assertEqual(factual_artist_evidence(conflict, updated), [])
         duplicate = deepcopy(updated); duplicate['artists']['22222222-2222-4222-8222-222222222222'] = dict(duplicate['artists'][ID])
         self.assertEqual(factual_artist_evidence(ROW, duplicate), [])
+
+    def test_album_identity_album_scope_and_ambiguity(self):
+        group = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+        release = dict(ROW, title='Example Album', release_group_id=group, edition='original')
+        def album_fetch(url):
+            if 'query.wikidata.org' in url:
+                return {'results': {'bindings': [{'gid': {'value': group}, 'album': {'value': 'https://www.wikidata.org/entity/Q999'}, 'artist': {'value': ENTITY}, 'artistLabel': {'value': 'Example Artist'}}]}}
+            if 'wikidata.org' in url:
+                return {'entities': {'Q999': {'labels': {'en': {'value': 'Example Album'}}, 'sitelinks': {'enwiki': {'title': 'Example Album'}}}}}
+            return {'query': {'pages': [{'title': 'Example Album', 'revisions': [{'revid': 555, 'slots': {'main': {'content': '{{Infobox album|genre=folk}}'}}}]}]}}
+        updated, report = refresh_album_facts([release], CACHE, now=NOW, fetch=album_fetch, pause=lambda _: None)
+        self.assertEqual(report['resolved'], 1)
+        validate_wikidata_cache(updated)
+        evidence = factual_album_evidence(release, updated)
+        self.assertEqual([(x['label'], x['scope']) for x in evidence], [('folk', 'album')])
+        updated['artists'][ID]['labels'] = ['rock']
+        public = public_metadata(release, wikidata_cache=updated)
+        self.assertEqual(public['genres'], ['folk'])
+        self.assertEqual(public['genre_scope'], 'album')
+        self.assertEqual(public['genre_status'], 'confirmed')
+        self.assertEqual(public['genre_attribution'][0]['scope'], 'album')
+        self.assertEqual(factual_album_evidence(dict(release, title='Different Album'), updated), [])
+        self.assertEqual(factual_album_evidence(dict(release, artist='Different Artist'), updated), [])
+        bad = deepcopy(updated); bad['wikipedia_album_facts'][group]['wikidata_name'] = 'Different Album'
+        self.assertEqual(factual_album_evidence(release, bad), [])
+        old = deepcopy(updated); old['artists'][ID]['entity'] = 'https://www.wikidata.org/entity/Q777'
+        self.assertEqual(factual_album_evidence(release, old), [])
+        locked = dict(release, evidence=[{'provider': 'Electric Eye Editorial', 'evidence_type': 'manual_editorial', 'manual_protected_fields': ['genres']}])
+        self.assertEqual(public_metadata(locked, wikidata_cache=updated)['genres'], [])
+        _, retry = refresh_album_facts([release], updated, now=NOW + timedelta(days=1), fetch=lambda _: self.fail('unexpected request'))
+        self.assertEqual(retry['selected'], 0)
+
+    def test_maxlag_sets_retry_and_skips_until_backoff(self):
+        calls = []
+        def overloaded(url):
+            calls.append(url)
+            return {'error': {'code': 'maxlag'}}
+        updated, report = refresh_facts([ROW], CACHE, now=NOW, fetch=overloaded)
+        self.assertIn('maxlag=5', calls[0])
+        self.assertEqual(report['provider_error_code'], 'maxlag')
+        self.assertEqual(updated['wikipedia_facts_attempts'][ID]['status'], 'provider_error')
+        validate_wikidata_cache(updated)
+        _, retry = refresh_facts([ROW], updated, now=NOW + timedelta(minutes=30), fetch=lambda _: self.fail('unexpected request'))
+        self.assertEqual(retry['selected'], 0)
 
     def test_failure_retains_positive_and_editorial_lock(self):
         updated, _ = refresh_facts([ROW], CACHE, now=NOW, fetch=fetch, pause=lambda _: None)

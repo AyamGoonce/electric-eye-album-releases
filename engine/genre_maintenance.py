@@ -144,6 +144,7 @@ def main():
     parser.add_argument("--budget", type=int, default=20)
     parser.add_argument("--historical-budget", type=int, default=0, help="CC0 historical artist-album genre budget")
     parser.add_argument("--wikipedia-facts-budget", type=int, default=0)
+    parser.add_argument("--wikipedia-album-facts-budget", type=int, default=0)
     parser.add_argument("--wikipedia-budget", type=int, default=0,
                         help="optional research-only Wikipedia artist budget (0 disables)")
     parser.add_argument("--itunes-budget", type=int, default=0,
@@ -179,6 +180,10 @@ def main():
         from engine.wikipedia_genre import refresh_facts
         updated, report["wikipedia_facts"] = refresh_facts(
             [row for row in export["releases"] if row["id"] in unclassified], updated, budget=args.wikipedia_facts_budget)
+    if args.wikipedia_album_facts_budget:
+        from engine.wikipedia_genre import refresh_album_facts
+        updated, report["wikipedia_album_facts"] = refresh_album_facts(
+            [row for row in export["releases"] if row["id"] in unclassified], updated, budget=args.wikipedia_album_facts_budget)
     if args.wikipedia_budget:
         from engine.wikipedia_genre import refresh as wikipedia_refresh
         updated, report["wikipedia"] = wikipedia_refresh(

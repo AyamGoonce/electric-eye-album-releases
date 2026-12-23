@@ -299,20 +299,19 @@ def validate_facts(entries, scope='artist'):
     return entries
 
 
-def factual_artist_evidence(release, cache):
+def factual_artist_evidence(release, cache, apple_cache=None):
     from engine.identity import normalize as normalize_artist
     ids = release.get('artist_ids') or []
     if len(ids) != 1: return []
     entry = (cache or {}).get('wikipedia_facts', {}).get(ids[0], {})
-    entity = entry.get('entity'); current = (cache or {}).get('artists', {}).get(ids[0], {})
-    if current.get('status') != 'matched' or current.get('entity') != entity: return []
-    if sum(x.get('status') == 'matched' and x.get('entity') == entity for x in (cache or {}).get('artists', {}).values()) != 1: return []
+    entity = entry.get('entity')
+    if resolved_artist_entity(release, cache, apple_cache) != entity: return []
     if not (isinstance(release.get('artist'), str) and isinstance(entry.get('identity_name'), str) and isinstance(entry.get('wikidata_name'), str) and normalize_artist(release['artist']) == normalize_artist(entry['identity_name']) == normalize_artist(entry['wikidata_name'])): return []
     return [{'label': label, 'source_url': article['source_url'], 'language': lang, 'revision_id': article['revision_id'], 'scope': 'artist'}
             for lang, article in entry.get('articles', {}).items() if article['status'] == 'resolved' for label in article['labels']]
 
 
-def refresh_facts(releases, cache, *, budget=20, now=None, fetch=None, pause=sleep):
+def refresh_facts(releases, cache, *, apple_cache=None, budget=20, now=None, fetch=None, pause=sleep):
     """Enrich existing uniquely identified artists, with per-language revisions."""
     from collections import Counter
     from engine.identity import normalize as normalize_artist
@@ -326,8 +325,8 @@ def refresh_facts(releases, cache, *, budget=20, now=None, fetch=None, pause=sle
     for row in releases:
         ids = row.get('artist_ids') or []; name = row.get('artist')
         if len(ids) != 1 or not isinstance(name, str) or not name.strip(): continue
-        identifier = ids[0]; current = result['artists'].get(identifier, {}); entity = current.get('entity') or ''
-        if current.get('status') != 'matched' or counts[entity] != 1 or not re.fullmatch(r'https://www\.wikidata\.org/entity/Q[1-9][0-9]*', entity): continue
+        identifier = ids[0]; entity = resolved_artist_entity(row, result, apple_cache)
+        if not entity: continue
         prior = facts.get(identifier, {})
         attempt = attempts.get(identifier, {})
         if attempt.get('entity') == entity and attempt.get('retry_after') and datetime.fromisoformat(attempt['retry_after']) > now: continue
@@ -429,21 +428,20 @@ def validate_album_facts(entries):
     return entries
 
 
-def factual_album_evidence(release, cache):
+def factual_album_evidence(release, cache, apple_cache=None):
     from engine.identity import normalize as normalize_artist
     group = release.get('release_group_id'); ids = release.get('artist_ids') or []
     item = (cache or {}).get('wikipedia_album_facts', {}).get(group, {})
     if len(ids) != 1 or release.get('edition', 'original') != 'original' or not item: return []
-    current = (cache or {}).get('artists', {}).get(ids[0], {}); entity = current.get('entity')
-    if current.get('status') != 'matched' or item.get('artist_entity') != entity: return []
-    if sum(x.get('status') == 'matched' and x.get('entity') == entity for x in (cache or {}).get('artists', {}).values()) != 1: return []
+    entity = resolved_artist_entity(release, cache, apple_cache)
+    if not entity or item.get('artist_entity') != entity: return []
     if not all(isinstance(x, str) and x.strip() for x in (release.get('artist'), release.get('title'), item.get('identity_name'), item.get('wikidata_name'), item.get('artist_name'), item.get('artist_wikidata_name'))): return []
     if not (normalize_artist(release['artist']) == normalize_artist(item['artist_name']) == normalize_artist(item['artist_wikidata_name']) and normalize_artist(release['title']) == normalize_artist(item['identity_name']) == normalize_artist(item['wikidata_name'])): return []
     return [{'label': label, 'source_url': article['source_url'], 'language': lang, 'revision_id': article['revision_id'], 'scope': 'album'}
             for lang, article in item.get('articles', {}).items() if article['status'] == 'resolved' for label in article['labels']]
 
 
-def refresh_album_facts(releases, cache, *, budget=20, now=None, fetch=None, pause=sleep):
+def refresh_album_facts(releases, cache, *, apple_cache=None, budget=20, now=None, fetch=None, pause=sleep):
     """Find exact album QIDs via release-group and artist IDs; cache factual labels."""
     from collections import Counter
     from urllib.parse import urlencode
@@ -463,8 +461,8 @@ def refresh_album_facts(releases, cache, *, budget=20, now=None, fetch=None, pau
             if str(UUID(group)) != group: continue
         except (ValueError, TypeError, AttributeError): continue
         if len(ids) != 1 or row.get('edition', 'original') != 'original' or not isinstance(name, str) or not name.strip() or not isinstance(title, str) or not title.strip(): continue
-        artist = result['artists'].get(ids[0], {}); entity = artist.get('entity') or ''
-        if artist.get('status') != 'matched' or counts[entity] != 1 or not re.fullmatch(r'https://www\.wikidata\.org/entity/Q[1-9][0-9]*', entity): continue
+        entity = resolved_artist_entity(row, result, apple_cache)
+        if not entity: continue
         prior = attempts.get(group, {})
         if prior.get('retry_after') and datetime.fromisoformat(prior['retry_after']) > now: continue
         if group in facts and now - datetime.fromisoformat(facts[group]['checked_at']) < timedelta(days=30): continue
@@ -552,4 +550,118 @@ def refresh_album_facts(releases, cache, *, budget=20, now=None, fetch=None, pau
         for group in jobs: attempts[group] = {'status': 'provider_error', 'checked_at': now.isoformat(), 'retry_after': (now + delay).isoformat()}
         result['wikipedia_facts_backoff_until'] = (now + delay).isoformat()
         return result, {**report, 'resolved': 0, 'failure': type(exc).__name__}
+    return result, report
+
+
+def resolved_artist_entity(release, cache, apple_cache=None):
+    """Use a unique MBID crosswalk or an independently verified Apple crosswalk."""
+    from engine.apple_evidence import verified_artist
+    from engine.identity import normalize as normalize_artist
+    from urllib.parse import urlsplit
+    ids = release.get('artist_ids') or []
+    if len(ids) != 1: return None
+    identifier = ids[0]; current = (cache or {}).get('artists', {}).get(identifier, {})
+    entity = current.get('entity') if current.get('status') == 'matched' else None
+    prior_crosswalk = (cache or {}).get('wikipedia_identity_crosswalks', {}).get(identifier, {})
+    if entity and prior_crosswalk.get('entity') and prior_crosswalk['entity'] != entity: return None
+    if not entity:
+        cross = (cache or {}).get('wikipedia_identity_crosswalks', {}).get(identifier, {})
+        url = verified_artist(release, apple_cache, cache)
+        artist_id = cross.get('apple_artist_id')
+        if not (url and isinstance(artist_id, int) and not isinstance(artist_id, bool) and urlsplit(url).path == '/fr/artist/id' + str(artist_id) and isinstance(release.get('artist'), str) and isinstance(cross.get('identity_name'), str) and isinstance(cross.get('wikidata_name'), str) and normalize_artist(release['artist']) == normalize_artist(cross['identity_name']) == normalize_artist(cross['wikidata_name'])):
+            return None
+        owners = {i for collection in ('artists', 'wikidata_artists') for i, item in (apple_cache or {}).get(collection, {}).items() if item.get('artist_id') == artist_id}
+        if owners != {identifier}: return None
+        entity = cross.get('entity')
+    if not isinstance(entity, str) or not re.fullmatch(r'https://www\.wikidata\.org/entity/Q[1-9][0-9]*', entity): return None
+    others = [(i, x.get('entity')) for i, x in (cache or {}).get('artists', {}).items() if x.get('status') == 'matched']
+    others += [(i, x.get('entity')) for i, x in (cache or {}).get('wikipedia_identity_crosswalks', {}).items()]
+    if any(i != identifier and value == entity for i, value in others): return None
+    return entity
+
+
+def refresh_apple_identities(releases, cache, apple_cache, *, budget=40, now=None, fetch=None):
+    """Resolve Wikidata via existing verified Apple IDs, never name alone."""
+    from collections import Counter, defaultdict
+    from engine.apple_evidence import verified_artist
+    from engine.identity import normalize as normalize_artist
+    from engine.runtime_bundle import validate_apple_cache, validate_wikidata_cache
+    from urllib.parse import urlsplit
+    from uuid import UUID
+    validate_wikidata_cache(cache); validate_apple_cache(apple_cache)
+    if isinstance(budget, bool) or not isinstance(budget, int) or not 1 <= budget <= 40: raise ValueError('Invalid identity budget')
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None: raise ValueError('Timezone required')
+    result = deepcopy(cache); attempts = result.setdefault('wikipedia_identity_attempts', {}); crosswalks = result.setdefault('wikipedia_identity_crosswalks', {}); candidates = {}; conflicts = set()
+    for row in releases:
+        ids = row.get('artist_ids') or []; name = row.get('artist')
+        if len(ids) != 1 or not isinstance(name, str) or not name.strip(): continue
+        i = ids[0]
+        try:
+            if str(UUID(i)) != i: continue
+        except (ValueError, TypeError, AttributeError): continue
+        if resolved_artist_entity(row, result, apple_cache): continue
+        prior = attempts.get(i, {})
+        if prior.get('retry_after') and datetime.fromisoformat(prior['retry_after']) > now: continue
+        url = verified_artist(row, apple_cache, result)
+        match = re.fullmatch(r'/fr/artist/id([1-9][0-9]*)', urlsplit(url).path) if url else None
+        if not match: continue
+        apple_id = match.group(1)
+        if i in candidates and (candidates[i][0] != apple_id or normalize_artist(candidates[i][1]) != normalize_artist(name)): conflicts.add(i)
+        candidates[i] = (apple_id, name, min(row.get('candidate_dates') or ['9999-12-31']))
+    for i in conflicts: candidates.pop(i, None)
+    owners = defaultdict(set)
+    for collection in ('artists', 'wikidata_artists'):
+        for owner, entry in apple_cache.get(collection, {}).items():
+            value = entry.get('artist_id')
+            if isinstance(value, int) and not isinstance(value, bool) and value > 0: owners[str(value)].add(owner)
+    id_counts = Counter(value[0] for value in candidates.values())
+    candidates = {i: value for i, value in candidates.items() if id_counts[value[0]] == 1 and owners[value[0]] == {i}}
+    jobs = sorted(candidates, key=lambda i: (attempts.get(i, {}).get('checked_at', ''), candidates[i][2], i))[:budget]
+    report = {'selected': len(jobs), 'requests': 0, 'matched': 0, 'ambiguous': 0, 'failure': None}
+    if not jobs: return result, report
+    if result.get('wikipedia_facts_backoff_until') and datetime.fromisoformat(result['wikipedia_facts_backoff_until']) > now:
+        report['failure'] = 'provider_backoff'; return result, report
+    values = ' '.join('"' + candidates[i][0] + '"' for i in jobs)
+    query = ('SELECT ?apple ?artist ?artistLabel ?mbid WHERE { VALUES ?apple { ' + values + ' } '
+             '?artist wdt:P2850 ?apple. OPTIONAL { ?artist wdt:P434 ?mbid. } '
+             'SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } } LIMIT 500')
+    url = 'https://query.wikidata.org/sparql?' + urlencode({'query': query, 'format': 'json'})
+    try:
+        report['requests'] = 1
+        data = (fetch or _network)(url); rows = data['results']['bindings']
+        if not isinstance(rows, list) or len(rows) >= 500: raise ValueError('Incomplete identity response')
+        by_apple = {candidates[i][0]: i for i in jobs}; groups = {i: defaultdict(lambda: {'names': set(), 'mbids': set()}) for i in jobs}
+        for row in rows:
+            apple = row['apple']['value']; entity = row['artist']['value'].replace('http://', 'https://'); label = row['artistLabel']['value']
+            if apple not in by_apple or not re.fullmatch(r'https://www\.wikidata\.org/entity/Q[1-9][0-9]*', entity) or not isinstance(label, str): raise ValueError('Invalid identity response')
+            target = groups[by_apple[apple]][entity]; target['names'].add(label)
+            if row.get('mbid'): target['mbids'].add(row['mbid']['value'])
+        existing = {x.get('entity') for x in result['artists'].values() if x.get('status') == 'matched'} | {x.get('entity') for x in crosswalks.values()}
+        for i in jobs:
+            entities = groups[i]; accepted = []
+            for entity, item in entities.items():
+                if (entity not in existing and any(normalize_artist(x) == normalize_artist(candidates[i][1]) for x in item['names']) and (not item['mbids'] or item['mbids'] == {i})):
+                    accepted.append(entity)
+            if len(entities) == 1 and len(accepted) == 1:
+                entity = accepted[0]; existing.add(entity)
+                name = sorted(x for x in entities[entity]['names'] if normalize_artist(x) == normalize_artist(candidates[i][1]))[0]
+                crosswalks[i] = {'entity': entity, 'apple_artist_id': int(candidates[i][0]), 'identity_name': candidates[i][1], 'wikidata_name': name, 'checked_at': now.isoformat()}
+                state = 'matched'; report['matched'] += 1
+            else:
+                state = 'ambiguous' if entities else 'not_found'; report['ambiguous'] += bool(entities)
+            attempts[i] = {'status': state, 'checked_at': now.isoformat(), 'retry_after': (now + timedelta(days=30)).isoformat()}
+        validate_wikidata_cache(result)
+    except Exception as exc:
+        from email.utils import parsedate_to_datetime
+        delay = timedelta(hours=1); retry = getattr(exc, 'headers', {}).get('Retry-After') if getattr(exc, 'headers', None) else None
+        if retry:
+            try:
+                deadline = now + timedelta(seconds=int(retry)) if retry.isdigit() else parsedate_to_datetime(retry)
+                if deadline.tzinfo is not None and deadline > now: delay = max(delay, deadline - now)
+            except (ValueError, TypeError, OverflowError): pass
+        result = deepcopy(cache); attempts = result.setdefault('wikipedia_identity_attempts', {})
+        for i in jobs: attempts[i] = {'status': 'provider_error', 'checked_at': now.isoformat(), 'retry_after': (now + delay).isoformat()}
+        result['wikipedia_facts_backoff_until'] = (now + delay).isoformat()
+        report.update(matched=0, failure=type(exc).__name__)
     return result, report

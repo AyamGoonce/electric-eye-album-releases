@@ -20,9 +20,14 @@ evidence was discarded. Album-specific extraction now uses a release-group
 and performer identity crosswalk, exact artist and album name corroboration,
 revision credits, independent retry state and album-over-artist precedence.
 One bounded identity benchmark found one album entity among 40 groups; no
-album-level gain has yet been published. Identity discovery without an existing
-MusicBrainz crosswalk and further initial backfill remain outstanding. The
-daily preview path budgets at most 20 artists and 20 album groups.
+album-level gain has yet been published. A separately cached, identity-safe
+Apple-to-Wikidata path now supports artists whose MusicBrainz-to-Wikidata
+crosswalk is missing: it requires a unique verified Apple ID, an exact
+Wikidata label, and no conflicting MusicBrainz ID. It respects the shared
+provider backoff and has not yet been exercised against the live provider.
+Identity discovery for releases with no single MusicBrainz artist ID and
+further initial backfill remain outstanding. The daily preview path budgets
+at most 40 identity checks, 20 artists and 20 album groups.
 
 ## Cover Art Archive enrichment (2026-12-19)
 

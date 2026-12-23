@@ -110,6 +110,24 @@ def validate_wikidata_cache(value):
     if "maintenance" in value:
         from engine.genre_maintenance import validate_queue
         validate_queue(value["maintenance"])
+    if "wikipedia_identity_crosswalks" in value:
+        crosswalks = value["wikipedia_identity_crosswalks"]
+        if not isinstance(crosswalks, dict): raise ValueError("Invalid Wikipedia identity crosswalks")
+        for identifier, item in crosswalks.items():
+            try:
+                if str(UUID(identifier)) != identifier or set(item) != {"entity", "apple_artist_id", "identity_name", "wikidata_name", "checked_at"}: raise ValueError
+                if not re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", item["entity"]) or not all(isinstance(item[k], str) and item[k].strip() for k in ("identity_name", "wikidata_name")): raise ValueError
+                if isinstance(item["apple_artist_id"], bool) or not isinstance(item["apple_artist_id"], int) or item["apple_artist_id"] < 1: raise ValueError
+                _time(item["checked_at"])
+            except (ValueError, KeyError, TypeError, AttributeError) as exc: raise ValueError("Invalid Wikipedia identity crosswalk") from exc
+    if "wikipedia_identity_attempts" in value:
+        attempts = value["wikipedia_identity_attempts"]
+        if not isinstance(attempts, dict): raise ValueError("Invalid Wikipedia identity retry queue")
+        for identifier, item in attempts.items():
+            try:
+                if str(UUID(identifier)) != identifier or set(item) != {"status", "checked_at", "retry_after"} or item["status"] not in {"matched", "not_found", "ambiguous", "provider_error"}: raise ValueError
+                _time(item["checked_at"]); _time(item["retry_after"])
+            except (ValueError, KeyError, TypeError, AttributeError) as exc: raise ValueError("Invalid Wikipedia identity retry entry") from exc
     if "wikipedia_facts_backoff_until" in value:
         _time(value["wikipedia_facts_backoff_until"])
     if "wikipedia_facts_attempts" in value:

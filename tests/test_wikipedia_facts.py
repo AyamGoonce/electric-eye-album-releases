@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timedelta, timezone
 from copy import deepcopy
-from engine.wikipedia_genre import factual_infobox_genres, factual_lead_genres, refresh_facts, factual_artist_evidence, refresh_album_facts, factual_album_evidence
+from engine.wikipedia_genre import factual_infobox_genres, factual_lead_genres, refresh_facts, factual_artist_evidence, refresh_album_facts, factual_album_evidence, refresh_apple_identities, resolved_artist_entity
 from engine.runtime_bundle import validate_wikidata_cache
 from preview.build_preview import public_metadata
 
@@ -10,6 +10,9 @@ ENTITY = 'https://www.wikidata.org/entity/Q123'
 NOW = datetime(2026, 12, 20, tzinfo=timezone.utc)
 ROW = {'id': 'r', 'artist': 'Example Artist', 'artist_ids': [ID], 'candidate_dates': ['2027-01-01']}
 CACHE = {'schema_version': 1, 'artists': {ID: {'status': 'matched', 'entity': ENTITY, 'labels': [], 'checked_at': NOW.isoformat()}}}
+
+def payload(rows):
+    return {'results': {'bindings': rows}}
 
 def fetch(url):
     if 'wikidata.org' in url:
@@ -57,6 +60,32 @@ class WikipediaFactsTest(unittest.TestCase):
         self.assertEqual(factual_artist_evidence(conflict, updated), [])
         duplicate = deepcopy(updated); duplicate['artists']['22222222-2222-4222-8222-222222222222'] = dict(duplicate['artists'][ID])
         self.assertEqual(factual_artist_evidence(ROW, duplicate), [])
+
+    def test_verified_apple_identifier_crosswalk_and_conflicts(self):
+        cache = {'schema_version': 1, 'artists': {ID: {'status': 'not_found', 'entity': None, 'labels': [], 'checked_at': NOW.isoformat()}}}
+        apple = {'schema_version': 1, 'records': {}, 'artists': {ID: {'artist_id': 123, 'checked_at': NOW.isoformat(), 'method': 'exact_album_date'}}}
+        def identity_row(name='Example Artist', q='Q123', mbid=None):
+            row = {'apple': {'value': '123'}, 'artist': {'value': 'https://www.wikidata.org/entity/' + q}, 'artistLabel': {'value': name}}
+            if mbid: row['mbid'] = {'value': mbid}
+            return row
+        updated, report = refresh_apple_identities([ROW], cache, apple, now=NOW, fetch=lambda _: payload([identity_row()]))
+        self.assertEqual(report['matched'], 1)
+        self.assertEqual(resolved_artist_entity(ROW, updated, apple), ENTITY)
+        facts, report = refresh_facts([ROW], updated, apple_cache=apple, now=NOW, fetch=fetch, pause=lambda _: None)
+        self.assertEqual(report['resolved'], 1)
+        self.assertTrue(factual_artist_evidence(ROW, facts, apple))
+        self.assertIn('rock', public_metadata(ROW, apple_cache=apple, wikidata_cache=facts)['genres'])
+        self.assertEqual(factual_artist_evidence(ROW, facts), [])
+        duplicate = deepcopy(apple); duplicate['artists']['22222222-2222-4222-8222-222222222222'] = dict(duplicate['artists'][ID])
+        _, blocked = refresh_apple_identities([ROW], cache, duplicate, now=NOW, fetch=lambda _: self.fail('shared Apple ID'))
+        self.assertEqual(blocked['selected'], 0)
+        self.assertEqual(factual_artist_evidence(ROW, facts, duplicate), [])
+        bad_apple = deepcopy(apple); bad_apple['artists'][ID]['artist_id'] = 999
+        self.assertEqual(factual_artist_evidence(ROW, facts, bad_apple), [])
+        for rows in ([identity_row('Other Artist')], [identity_row(mbid='22222222-2222-4222-8222-222222222222')], [identity_row(), identity_row(q='Q999')]):
+            rejected, report = refresh_apple_identities([ROW], cache, apple, now=NOW, fetch=lambda _, rows=rows: payload(rows))
+            self.assertEqual(report['matched'], 0)
+            self.assertEqual(rejected.get('wikipedia_identity_crosswalks'), {})
 
     def test_album_identity_album_scope_and_ambiguity(self):
         group = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'

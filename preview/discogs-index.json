@@ -396,7 +396,7 @@
         "styles": [
           "Prog Rock"
         ],
-        "title": "L'Araign\u00e9e-Mal",
+        "title": "L'Araignée-Mal",
         "year": "1975"
       },
       {
@@ -471,7 +471,7 @@
         "styles": [
           "Prog Rock"
         ],
-        "title": "L' Oc\u00e9an",
+        "title": "L' Océan",
         "year": "1989"
       },
       {
@@ -574,7 +574,7 @@
           "Grunge",
           "Post Rock"
         ],
-        "title": "La Saison Fant\u00f4me",
+        "title": "La Saison Fantôme",
         "year": "2023"
       },
       {
@@ -586,7 +586,7 @@
         "styles": [
           "Folk Rock"
         ],
-        "title": "\u00c9l\u00e9mentaire",
+        "title": "Élémentaire",
         "year": "2019"
       }
     ],
@@ -751,7 +751,7 @@
     "cate hortl": [],
     "ceitidh mac": [],
     "chainsaw resignation": [],
-    "charlotte adig\u00e9ry bolis pupul": [
+    "charlotte adigéry bolis pupul": [
       {
         "artist_id": 12253579,
         "genres": [
@@ -807,7 +807,7 @@
           "Acid House",
           "House"
         ],
-        "title": "Clich\u00e9 (Soulwax Remix)",
+        "title": "Cliché (Soulwax Remix)",
         "year": "2022"
       }
     ],
@@ -815,6 +815,255 @@
     "citizen above suspicion": [],
     "claire rousay and zander raymond": [],
     "classic trucks": [],
+    "cloud nothings": [
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Pop",
+          "Rock"
+        ],
+        "id": 257139,
+        "styles": [
+          "Lo-Fi"
+        ],
+        "title": "Turning On",
+        "year": "2009"
+      },
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Rock"
+        ],
+        "id": 306000,
+        "styles": [
+          "Garage Rock",
+          "Lo-Fi",
+          "Indie Rock"
+        ],
+        "title": "Cloud Nothings",
+        "year": "2011"
+      },
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Rock"
+        ],
+        "id": 408847,
+        "styles": [
+          "Lo-Fi",
+          "Indie Rock"
+        ],
+        "title": "Attack On Memory",
+        "year": "2012"
+      },
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Rock"
+        ],
+        "id": 669865,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Here And Nowhere Else",
+        "year": "2014"
+      },
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Rock"
+        ],
+        "id": 685199,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Live At Grog Shop",
+        "year": "2012"
+      },
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "id": 727283,
+        "styles": [
+          "Lo-Fi",
+          "Indie Rock"
+        ],
+        "title": "Hey Cool Kid",
+        "year": "2010"
+      },
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Rock",
+          "Pop",
+          "Folk, World, & Country"
+        ],
+        "id": 886088,
+        "styles": [],
+        "title": "Things Are Right With You",
+        "year": "2015"
+      },
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Rock"
+        ],
+        "id": 974638,
+        "styles": [
+          "Alternative Rock",
+          "Garage Rock",
+          "Lo-Fi",
+          "Indie Rock"
+        ],
+        "title": "Leave You Forever",
+        "year": "2010"
+      },
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1123643,
+        "styles": [],
+        "title": "Life Without Sound",
+        "year": "2017"
+      },
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1439477,
+        "styles": [
+          "Alternative Rock"
+        ],
+        "title": "Last Building Burning",
+        "year": "2018"
+      },
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1693584,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Learn My Life",
+        "year": "2017"
+      },
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1778393,
+        "styles": [
+          "Alternative Rock"
+        ],
+        "title": "The Black Hole Understands",
+        "year": "2020"
+      },
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1833122,
+        "styles": [
+          "Garage Rock"
+        ],
+        "title": "Should Have",
+        "year": "2011"
+      },
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1833134,
+        "styles": [
+          "Lo-Fi"
+        ],
+        "title": "Didn't You",
+        "year": "2010"
+      },
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1872744,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Modern Act",
+        "year": "2016"
+      },
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1941474,
+        "styles": [],
+        "title": "Life Is Only One Event",
+        "year": "2020"
+      },
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1991824,
+        "styles": [
+          "Indie Rock",
+          "Punk"
+        ],
+        "title": "The Shadow I Remember",
+        "year": "2021"
+      },
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2259922,
+        "styles": [
+          "Indie Rock",
+          "Punk"
+        ],
+        "title": "Live At Gasa Gasa",
+        "year": "2021"
+      },
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2827226,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Live At Red Palace",
+        "year": "2022"
+      },
+      {
+        "artist_id": 1742328,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3461486,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Final Summer",
+        "year": "2024"
+      }
+    ],
     "cloudy june": [],
     "collective fear": [],
     "collin snow": [],
@@ -986,7 +1235,7 @@
         "styles": [
           "Chiptune"
         ],
-        "title": ".\u200b.\u200b. Where You Must Rest Your Weary Bones",
+        "title": ".​.​. Where You Must Rest Your Weary Bones",
         "year": "2012"
       },
       {
@@ -1002,7 +1251,7 @@
           "Chiptune",
           "Trip Hop"
         ],
-        "title": "Do Not Lay Waste To Homes\u200b.\u200b.\u200b.",
+        "title": "Do Not Lay Waste To Homes​.​.​.",
         "year": "2012"
       },
       {
@@ -1519,7 +1768,7 @@
     ],
     "hannah cameron": [],
     "hearthroot": [],
-    "helado negro s\u014d percussion": [],
+    "helado negro sō percussion": [],
     "henning zinoviev floating candles": [
       {
         "artist_id": 11531099,
@@ -1733,7 +1982,7 @@
         "styles": [
           "Folk"
         ],
-        "title": "n\u016bm\u016bn",
+        "title": "nūmūn",
         "year": "2015"
       },
       {
@@ -1745,7 +1994,7 @@
         "styles": [
           "Folk"
         ],
-        "title": "Folkadelphia Session 10\u200b/\u200b26\u200b/\u200b2013",
+        "title": "Folkadelphia Session 10​/​26​/​2013",
         "year": "2014"
       },
       {
@@ -2024,7 +2273,7 @@
       }
     ],
     "julia rocka": [],
-    "juli\u00e1n mayorga": [
+    "julián mayorga": [
       {
         "artist_id": 4950126,
         "genres": [
@@ -2044,7 +2293,7 @@
     "kareem ali": [],
     "kenny flav presents wayne kounty": [],
     "key": [],
-    "khate\u00ffm": [],
+    "khateÿm": [],
     "kid tar": [],
     "knoll": [],
     "knosis": [
@@ -2063,7 +2312,7 @@
       }
     ],
     "kora puckett": [],
-    "kosta jevti\u0107": [],
+    "kosta jevtić": [],
     "l j m": [
       {
         "artist_id": 554162,
@@ -2092,7 +2341,7 @@
           "Post-Hardcore",
           "Post-Metal"
         ],
-        "title": "d\u200b.\u200b\u00e9\u200b.\u200bo\u200b.\u200bm\u200b.\u200b\u00e9.",
+        "title": "d​.​é​.​o​.​m​.​é.",
         "year": "2018"
       },
       {
@@ -2144,7 +2393,7 @@
     "lowave": [],
     "luft": [],
     "luggage": [],
-    "lumi\u00e8re": [],
+    "lumière": [],
     "magnetik slaughter enterprise": [],
     "man the van": [],
     "mandrake handshake": [
@@ -2251,7 +2500,7 @@
           "Alternative Rock",
           "Shoegaze"
         ],
-        "title": "Doldrum Days / Touch\u00e9",
+        "title": "Doldrum Days / Touché",
         "year": "2025"
       },
       {
@@ -2548,7 +2797,7 @@
       }
     ],
     "mynolia": [],
-    "m\u00f2lo s\u00e2yat": [
+    "mòlo sâyat": [
       {
         "artist_id": 6894941,
         "genres": [
@@ -2558,11 +2807,11 @@
         "styles": [
           "Romani"
         ],
-        "title": "\u0126AD\u00c3EQ",
+        "title": "ĦADÃEQ",
         "year": "2021"
       }
     ],
-    "m\u00f2s ensemble": [
+    "mòs ensemble": [
       {
         "artist_id": 8017771,
         "genres": [
@@ -2576,7 +2825,7 @@
     ],
     "nick elstad": [],
     "niclas lundqvist": [],
-    "nihln\u00f8thing": [],
+    "nihlnøthing": [],
     "nik martin": [],
     "no idols": [
       {
@@ -2620,7 +2869,7 @@
           "Post Rock",
           "Noise"
         ],
-        "title": "Best\u200b-\u200bSelling Dreams",
+        "title": "Best​-​Selling Dreams",
         "year": "2014"
       }
     ],
@@ -3139,7 +3388,7 @@
           "Metalcore",
           "Pop Punk"
         ],
-        "title": "I Don\u2019t Know What I Am",
+        "title": "I Don’t Know What I Am",
         "year": "2022"
       },
       {
@@ -3386,6 +3635,96 @@
       }
     ],
     "side liner aviron": [],
+    "silent planet": [
+      {
+        "artist_id": 3674162,
+        "genres": [
+          "Rock"
+        ],
+        "id": 865989,
+        "styles": [
+          "Metalcore"
+        ],
+        "title": "The Night God Slept",
+        "year": "2014"
+      },
+      {
+        "artist_id": 3674162,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1022569,
+        "styles": [
+          "Metalcore"
+        ],
+        "title": "Everything Was Sound",
+        "year": "2016"
+      },
+      {
+        "artist_id": 3674162,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1243903,
+        "styles": [
+          "Melodic Hardcore",
+          "Heavy Metal",
+          "Metalcore"
+        ],
+        "title": "Come Wind, Come Weather",
+        "year": "2012"
+      },
+      {
+        "artist_id": 3674162,
+        "genres": [
+          "Rock"
+        ],
+        "id": 1448144,
+        "styles": [
+          "Metalcore",
+          "Post Rock"
+        ],
+        "title": "When The End Began",
+        "year": "2018"
+      },
+      {
+        "artist_id": 3674162,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2380138,
+        "styles": [
+          "Metalcore",
+          "Post-Hardcore"
+        ],
+        "title": "Iridescent",
+        "year": "2021"
+      },
+      {
+        "artist_id": 3674162,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2881939,
+        "styles": [
+          "Metalcore"
+        ],
+        "title": "Lastsleep (1944-1946)",
+        "year": "2014"
+      },
+      {
+        "artist_id": 3674162,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3303193,
+        "styles": [
+          "Metalcore"
+        ],
+        "title": "Superbloom",
+        "year": "2023"
+      }
+    ],
     "simplydogpack": [],
     "sinj clarke": [
       {
@@ -3395,7 +3734,7 @@
         ],
         "id": 3142845,
         "styles": [],
-        "title": "I Fell In Love, Again\u200b/\u200bUnas Horas",
+        "title": "I Fell In Love, Again​/​Unas Horas",
         "year": "2020"
       },
       {
@@ -3637,7 +3976,7 @@
         "styles": [
           "Post Rock"
         ],
-        "title": "Blader Som Faller Til Jorden Og Blir Til Nye Tr\u00e6r",
+        "title": "Blader Som Faller Til Jorden Og Blir Til Nye Trær",
         "year": "2012"
       },
       {
@@ -3673,7 +4012,7 @@
         "styles": [
           "Post Rock"
         ],
-        "title": "Brefj\u00e6re",
+        "title": "Brefjære",
         "year": "2023"
       }
     ],
@@ -3929,7 +4268,7 @@
         "year": "1995"
       }
     ],
-    "s\u016bn byrd": [
+    "sūn byrd": [
       {
         "artist_id": 14990887,
         "genres": [
@@ -4031,7 +4370,7 @@
         ],
         "id": 766978,
         "styles": [],
-        "title": "Workingman\u00b4s Lurch",
+        "title": "Workingman´s Lurch",
         "year": "2014"
       }
     ],
@@ -4272,7 +4611,7 @@
           "Darkwave",
           "Synth-pop"
         ],
-        "title": "Abs\u00f8luti\u00f8n",
+        "title": "Absølutiøn",
         "year": "2023"
       },
       {
@@ -4286,7 +4625,7 @@
           "Darkwave",
           "Synth-pop"
         ],
-        "title": "Nocturn\u00e6",
+        "title": "Nocturnæ",
         "year": "2022"
       },
       {
@@ -4949,7 +5288,7 @@
       }
     ],
     "trashtalkcunt": [],
-    "trev\u00f8r": [
+    "trevør": [
       {
         "artist_id": 9721858,
         "genres": [
@@ -5617,7 +5956,7 @@
         "year": "2024"
       }
     ],
-    "\u3042\u3044\u307f\u3087\u3093": []
+    "あいみょん": []
   },
   "dataset_date": "20261201",
   "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",

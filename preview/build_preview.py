@@ -151,11 +151,11 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
         discogs_album = discogs_album_evidence(release, wikidata_cache, apple_cache)
         if discogs_album:
             album_genres.update(discogs_album["genres"])
-        elif not genres:
+        else:
             discogs_genres = discogs_artist_evidence(release, wikidata_cache, apple_cache)
             genres.update(discogs_genres)
     discogs_core = None
-    if not manual_genre_lock and not genres and not album_genres:
+    if not manual_genre_lock and not album_genres:
         from engine.discogs_genre import core_evidence
         discogs_core = core_evidence(release, wikidata_cache, apple_cache)
         if discogs_core: genres.update(discogs_core['genres'])
@@ -173,7 +173,8 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
             "genre_sources": ([{**discogs_evidence_source(release, wikidata_cache, apple_cache),
                                 "scope": "album" if discogs_album else "artist",
                                 **({"master_url": "https://www.discogs.com/master/" + str(discogs_album["master_id"])} if discogs_album else {})}]
-                              if discogs_album or (discogs_genres and not album_genres) else ([discogs_core['source']] if discogs_core and not album_genres else [])),
+                              if discogs_album or (discogs_genres and not album_genres) else []) +
+                             ([discogs_core['source']] if discogs_core and not album_genres else []),
             "genre_scope": ("album" if album_genres else "artist" if artist_genres else None),
             "genre_status": ("confirmed" if album_genres else "strongly_supported" if genres else None)}
 

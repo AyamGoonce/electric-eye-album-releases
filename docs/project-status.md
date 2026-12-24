@@ -1,5 +1,28 @@
 # Project status
 
+## Artist-level genre maintenance (2026-12-24)
+
+Production run `51582246637` published 232 classified releases out of 495,
+up from 230, with all prior classifications retained. Discogs broad-genre
+fallback added Murry Hammond and Prima Queen. The independent public asset
+SHA-256 is `89e67b4924ad76b17dd9b02580ebc5ca721ca265dd9a8519f103ed73d7b2d310`.
+Preview runs `51581286266` and `51581516145` passed; the local suite passed
+440 tests. Wikidata historical styles can support a shared umbrella while
+remaining artist-level evidence. Verified Discogs IDs are now retained even
+when an exact-name lookup has no masters; numeric disambiguation variants are
+checked through the existing bounded shard cache and adopted only by ID.
+
+The earlier 166 misses were exact-name index misses, not proof of absent
+discographies. Eight additional Wikidata identity crosswalks have no exact-name
+master; the first three-shard pass checked seven variants and found none, with
+17 variants queued. The 263 currently unclassified releases comprise 145
+exact-name misses without a verified crosswalk, eight with one, 96 with indexed
+masters but no verified identity, and 14 without one usable artist ID. These
+are diagnostic categories, not proof that artists or releases are absent from
+Discogs. MusicBrainz returned an HTTP error after a bounded run; the observed
+one-hour provider backoff is retained. The existing daily workflow continues
+the queue under its three-shard and provider budgets.
+
 ## Discogs crosswalk and index maintenance (2026-12-24)
 
 The 24 December scheduled Apple workflows completed; as of the first check the

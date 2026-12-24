@@ -5454,7 +5454,7 @@
               "Darkwave",
               "Synth-pop"
             ],
-            "title": "Abs\u00f8luti\u00f8n",
+            "title": "Absølutiøn",
             "year": "2023"
           },
           {
@@ -5468,7 +5468,7 @@
               "Darkwave",
               "Synth-pop"
             ],
-            "title": "Nocturn\u00e6",
+            "title": "Nocturnæ",
             "year": "2022"
           },
           {
@@ -5502,7 +5502,7 @@
         ],
         "matches": [
           {
-            "title": "ABS\u00d8LUTI\u00d8N",
+            "title": "ABSØLUTIØN",
             "year": "2023"
           },
           {
@@ -5518,7 +5518,7 @@
             "year": "2020"
           },
           {
-            "title": "NOCTURN\u00c6",
+            "title": "NOCTURNÆ",
             "year": "2022"
           }
         ]
@@ -6572,6 +6572,30 @@
       "wikidata_entity": "https://www.wikidata.org/entity/Q55583815",
       "wikidata_name": "Jordan Rakei"
     },
+    "82799747-1c25-4df6-92e1-6803e330b7f7": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 583138,
+      "identity_name": "The Tabernacle Choir at Temple Square",
+      "identity_url": "https://www.wikidata.org/wiki/Q1052606",
+      "masters": [],
+      "relationship_url": "https://www.discogs.com/artist/583138",
+      "wikidata_entity": "https://www.wikidata.org/entity/Q1052606",
+      "wikidata_name": "The Tabernacle Choir at Temple Square"
+    },
+    "908d9ac2-5187-4b9e-b281-601c6afb0791": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 5977901,
+      "identity_name": "あいみょん",
+      "identity_url": "https://www.wikidata.org/wiki/Q20038377",
+      "masters": [],
+      "relationship_url": "https://www.discogs.com/artist/5977901",
+      "wikidata_entity": "https://www.wikidata.org/entity/Q20038377",
+      "wikidata_name": "あいみょん"
+    },
     "91e3da82-b593-443e-9819-3f2a985f542f": {
       "checked_at": "2026-12-23T19:17:27.861279+00:00",
       "dataset_date": "20261201",
@@ -6610,6 +6634,30 @@
       "relationship_url": "https://www.discogs.com/artist/5488365",
       "wikidata_entity": "https://www.wikidata.org/entity/Q30727150",
       "wikidata_name": "Sarah Lancman"
+    },
+    "98a986b6-0aa4-49d8-9f24-77893afef2ae": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 8272707,
+      "identity_name": "Baby Berserk",
+      "identity_url": "https://www.wikidata.org/wiki/Q124301327",
+      "masters": [],
+      "relationship_url": "https://www.discogs.com/artist/8272707",
+      "wikidata_entity": "https://www.wikidata.org/entity/Q124301327",
+      "wikidata_name": "Baby Berserk"
+    },
+    "a4db26ab-42e0-4015-9bd6-495637fbe5a7": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 1619282,
+      "identity_name": "Theodor",
+      "identity_url": "https://www.wikidata.org/wiki/Q9358375",
+      "masters": [],
+      "relationship_url": "https://www.discogs.com/artist/1619282",
+      "wikidata_entity": "https://www.wikidata.org/entity/Q9358375",
+      "wikidata_name": "Theodor"
     },
     "bbdc77fc-1ef2-4a91-b829-0f7047c62104": {
       "checked_at": "2026-12-23T19:17:27.861109+00:00",
@@ -6683,6 +6731,18 @@
       "wikidata_entity": "https://www.wikidata.org/entity/Q116312065",
       "wikidata_name": "Bonny Doon"
     },
+    "bc36faef-aa44-4758-9263-002091f22b0c": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 10134205,
+      "identity_name": "Delivery",
+      "identity_url": "https://www.wikidata.org/wiki/Q115805740",
+      "masters": [],
+      "relationship_url": "https://www.discogs.com/artist/10134205",
+      "wikidata_entity": "https://www.wikidata.org/entity/Q115805740",
+      "wikidata_name": "Delivery"
+    },
     "bf73a036-9ced-4de5-b686-aecc12ddf0fc": {
       "checked_at": "2026-12-24T10:59:24.940608+00:00",
       "dataset_date": "20261201",
@@ -6701,7 +6761,7 @@
             "Metalcore",
             "Pop Punk"
           ],
-          "title": "I Don\u2019t Know What I Am",
+          "title": "I Don’t Know What I Am",
           "year": "2022"
         },
         {
@@ -6754,7 +6814,7 @@
           "styles": [
             "Folk"
           ],
-          "title": "n\u016bm\u016bn",
+          "title": "nūmūn",
           "year": "2015"
         },
         {
@@ -6766,7 +6826,7 @@
           "styles": [
             "Folk"
           ],
-          "title": "Folkadelphia Session 10\u200b/\u200b26\u200b/\u200b2013",
+          "title": "Folkadelphia Session 10​/​26​/​2013",
           "year": "2014"
         },
         {
@@ -6836,6 +6896,30 @@
       "relationship_url": "https://www.discogs.com/artist/2697362",
       "wikidata_entity": "https://www.wikidata.org/entity/Q57303582",
       "wikidata_name": "Johanna Warren"
+    },
+    "d393c207-0e06-4496-a663-1cea48c91176": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 5896249,
+      "identity_name": "Ralph",
+      "identity_url": "https://www.wikidata.org/wiki/Q41256249",
+      "masters": [],
+      "relationship_url": "https://www.discogs.com/artist/5896249",
+      "wikidata_entity": "https://www.wikidata.org/entity/Q41256249",
+      "wikidata_name": "Ralph"
+    },
+    "d87a86cb-6e57-45fa-abbc-b82259927b06": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 960897,
+      "identity_name": "Orchestre national d’Auvergne",
+      "identity_url": "https://www.wikidata.org/wiki/Q3355262",
+      "masters": [],
+      "relationship_url": "https://www.discogs.com/artist/960897",
+      "wikidata_entity": "https://www.wikidata.org/entity/Q3355262",
+      "wikidata_name": "Orchestre national d'Auvergne"
     },
     "d9fccd7c-a14c-4c1a-8a3b-17d05b2f549c": {
       "checked_at": "2026-12-23T19:17:27.861596+00:00",
@@ -7030,7 +7114,7 @@
           "styles": [
             "Chiptune"
           ],
-          "title": ".\u200b.\u200b. Where You Must Rest Your Weary Bones",
+          "title": ".​.​. Where You Must Rest Your Weary Bones",
           "year": "2012"
         },
         {
@@ -7046,7 +7130,7 @@
             "Chiptune",
             "Trip Hop"
           ],
-          "title": "Do Not Lay Waste To Homes\u200b.\u200b.\u200b.",
+          "title": "Do Not Lay Waste To Homes​.​.​.",
           "year": "2012"
         },
         {
@@ -7130,6 +7214,18 @@
       ],
       "relationship_url": "https://www.discogs.com/artist/3374257"
     },
+    "e9e02b3f-67d1-42de-9fd4-ef351da13aca": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 6094370,
+      "identity_name": "FEET",
+      "identity_url": "https://www.wikidata.org/wiki/Q138829483",
+      "masters": [],
+      "relationship_url": "https://www.discogs.com/artist/6094370",
+      "wikidata_entity": "https://www.wikidata.org/entity/Q138829483",
+      "wikidata_name": "Feet"
+    },
     "ec80bc0a-c081-40bf-b65c-472651a40783": {
       "checked_at": "2026-12-23T19:17:27.860909+00:00",
       "dataset_date": "20261201",
@@ -7197,6 +7293,27 @@
       "retry_after": "2027-01-23T10:59:24.940608+00:00",
       "status": "matched"
     },
+    "38b0abeb-edf7-4f7b-b487-db74925eabd2": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "entity": "https://www.wikidata.org/entity/Q1143528",
+      "retry_after": "2027-01-23T12:05:42.311039+00:00",
+      "status": "unresolved"
+    },
+    "5b468602-86b9-433e-bf80-d7aac2c20b2f": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "entity": "https://www.wikidata.org/entity/Q140050330",
+      "retry_after": "2027-01-23T12:05:42.311039+00:00",
+      "status": "unresolved"
+    },
+    "7436b312-01d5-43e8-9bca-c2d1bbdf6be0": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "entity": "https://www.wikidata.org/entity/Q126720598",
+      "retry_after": "2027-01-23T12:05:42.311039+00:00",
+      "status": "unresolved"
+    },
     "767a65bb-00b6-4d04-a26c-26454e9140f3": {
       "checked_at": "2026-12-24T10:59:24.940608+00:00",
       "dataset_date": "20261201",
@@ -7204,12 +7321,61 @@
       "retry_after": "2027-01-23T10:59:24.940608+00:00",
       "status": "unresolved"
     },
+    "7a67aa9d-f4a4-47ef-843b-f1005a0939ec": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "entity": "https://www.wikidata.org/entity/Q5340483",
+      "retry_after": "2027-01-23T12:05:42.311039+00:00",
+      "status": "unresolved"
+    },
+    "817950ac-6f64-471f-8e36-c45ecf4471d9": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "entity": "https://www.wikidata.org/entity/Q112980141",
+      "retry_after": "2027-01-23T12:05:42.311039+00:00",
+      "status": "unresolved"
+    },
+    "82799747-1c25-4df6-92e1-6803e330b7f7": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "entity": "https://www.wikidata.org/entity/Q1052606",
+      "retry_after": "2027-01-23T12:05:42.311039+00:00",
+      "status": "matched"
+    },
+    "908d9ac2-5187-4b9e-b281-601c6afb0791": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "entity": "https://www.wikidata.org/entity/Q20038377",
+      "retry_after": "2027-01-23T12:05:42.311039+00:00",
+      "status": "matched"
+    },
+    "98a986b6-0aa4-49d8-9f24-77893afef2ae": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "entity": "https://www.wikidata.org/entity/Q124301327",
+      "retry_after": "2027-01-23T12:05:42.311039+00:00",
+      "status": "matched"
+    },
+    "a4db26ab-42e0-4015-9bd6-495637fbe5a7": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "entity": "https://www.wikidata.org/entity/Q9358375",
+      "retry_after": "2027-01-23T12:05:42.311039+00:00",
+      "status": "matched"
+    },
     "af063224-5624-46d9-a2cd-d0374b55382e": {
       "checked_at": "2026-12-24T10:59:24.940608+00:00",
       "dataset_date": "20261201",
       "entity": "https://www.wikidata.org/entity/Q28403902",
       "retry_after": "2027-01-23T10:59:24.940608+00:00",
       "status": "unresolved"
+    },
+    "bc36faef-aa44-4758-9263-002091f22b0c": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "entity": "https://www.wikidata.org/entity/Q115805740",
+      "retry_after": "2027-01-23T12:05:42.311039+00:00",
+      "status": "matched"
     },
     "bf73a036-9ced-4de5-b686-aecc12ddf0fc": {
       "checked_at": "2026-12-24T10:59:24.940608+00:00",
@@ -7230,6 +7396,34 @@
       "dataset_date": "20261201",
       "entity": "https://www.wikidata.org/entity/Q142391864",
       "retry_after": "2027-01-23T10:59:24.940608+00:00",
+      "status": "unresolved"
+    },
+    "d393c207-0e06-4496-a663-1cea48c91176": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "entity": "https://www.wikidata.org/entity/Q41256249",
+      "retry_after": "2027-01-23T12:05:42.311039+00:00",
+      "status": "matched"
+    },
+    "d87a86cb-6e57-45fa-abbc-b82259927b06": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "entity": "https://www.wikidata.org/entity/Q3355262",
+      "retry_after": "2027-01-23T12:05:42.311039+00:00",
+      "status": "matched"
+    },
+    "e9e02b3f-67d1-42de-9fd4-ef351da13aca": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "entity": "https://www.wikidata.org/entity/Q138829483",
+      "retry_after": "2027-01-23T12:05:42.311039+00:00",
+      "status": "matched"
+    },
+    "f1d9fd6c-b5fc-497f-ac0f-37ad0e39f90c": {
+      "checked_at": "2026-12-24T12:05:42.311039+00:00",
+      "dataset_date": "20261201",
+      "entity": "https://www.wikidata.org/entity/Q141884624",
+      "retry_after": "2027-01-23T12:05:42.311039+00:00",
       "status": "unresolved"
     }
   },
@@ -7658,7 +7852,7 @@
       "albums": [],
       "checked_at": "2026-12-21T12:23:56.572992+00:00",
       "entity": "https://www.wikidata.org/entity/Q20038377",
-      "identity_name": "\u3042\u3044\u307f\u3087\u3093",
+      "identity_name": "あいみょん",
       "wikidata_name": "Aimyon"
     },
     "91e3da82-b593-443e-9819-3f2a985f542f": {
@@ -7770,7 +7964,7 @@
       "albums": [],
       "checked_at": "2026-12-21T12:23:56.572992+00:00",
       "entity": "https://www.wikidata.org/entity/Q3355262",
-      "identity_name": "Orchestre national d\u2019Auvergne",
+      "identity_name": "Orchestre national d’Auvergne",
       "wikidata_name": null
     },
     "d9fccd7c-a14c-4c1a-8a3b-17d05b2f549c": {
@@ -7812,7 +8006,7 @@
       "albums": [],
       "checked_at": "2026-12-19T15:02:35.116110+00:00",
       "entity": "https://www.wikidata.org/entity/Q141884624",
-      "identity_name": "NIHLN\u00d8THING",
+      "identity_name": "NIHLNØTHING",
       "wikidata_name": null
     },
     "f8eee948-327e-4aa5-82d6-529fd2fdde3b": {
@@ -14013,8 +14207,8 @@
       },
       "checked_at": "2026-12-23T14:07:16.472179+00:00",
       "entity": "https://www.wikidata.org/entity/Q20038377",
-      "identity_name": "\u3042\u3044\u307f\u3087\u3093",
-      "wikidata_name": "\u3042\u3044\u307f\u3087\u3093"
+      "identity_name": "あいみょん",
+      "wikidata_name": "あいみょん"
     },
     "91e3da82-b593-443e-9819-3f2a985f542f": {
       "articles": {
@@ -14849,8 +15043,8 @@
       },
       "checked_at": "2026-12-23T19:26:20.013195+00:00",
       "entity": "https://www.wikidata.org/entity/Q141884624",
-      "identity_name": "NIHLN\u00d8THING",
-      "wikidata_name": "NIHLN\u00d8THING"
+      "identity_name": "NIHLNØTHING",
+      "wikidata_name": "NIHLNØTHING"
     }
   },
   "wikipedia_facts_attempts": {

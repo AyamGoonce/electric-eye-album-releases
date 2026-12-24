@@ -71,3 +71,25 @@ class DiscogsCoreTests(unittest.TestCase):
         wrong=deepcopy(c);wrong['artists'][self.id]['entity']='https://www.wikidata.org/entity/Q124';self.assertIsNone(core_evidence(self.row,wrong))
         wrong=deepcopy(c);wrong['discogs_core'][self.id]['wikidata_name']='Different';self.assertIsNone(core_evidence(self.row,wrong))
         wrong=deepcopy(c);wrong['artists']['33333333-3333-4333-8333-333333333333']=deepcopy(wrong['artists'][self.id]);self.assertIsNone(core_evidence(self.row,wrong))
+
+    def test_wikidata_crosswalk_uses_exact_alias_and_detects_conflicts(self):
+        from engine.discogs_maintenance import refresh_wikidata
+        cache=deepcopy(self.cache);q='https://www.wikidata.org/entity/Q123';cache['artists'][self.id]={'status':'matched','entity':q,'labels':[],'checked_at':self.now.isoformat()}
+        def binding(name='Alpha',did='9',mbid=None):return {'artist':{'value':'http://www.wikidata.org/entity/Q123'},'mbid':{'value':mbid or self.id},'discogs':{'value':did},'name':{'value':name}}
+        out,report=refresh_wikidata([self.row],cache,self.index,now=self.now,fetch=lambda _: {'results':{'bindings':[binding()]}})
+        self.assertEqual(report['matched'],1);self.assertEqual(core_evidence(self.row,out)['genres'],['punk'])
+        self.assertEqual(core_evidence(self.row,out)['source']['identity_url'],'https://www.wikidata.org/wiki/Q123')
+        _,report=refresh_wikidata([self.row],out,self.index,now=self.now,fetch=lambda _:self.fail('repeated'))
+        self.assertEqual(report['requests'],0)
+        out,report=refresh_wikidata([self.row],cache,self.index,now=self.now,fetch=lambda _: {'results':{'bindings':[binding(name='Different')]}})
+        self.assertEqual(report['matched'],0);self.assertIsNone(core_evidence(self.row,out))
+        out,report=refresh_wikidata([self.row],cache,self.index,now=self.now,fetch=lambda _: {'results':{'bindings':[binding(),binding(did='10')]}})
+        self.assertEqual(report['matched'],0);self.assertEqual(out['discogs_wikidata_attempts'][self.id]['status'],'ambiguous')
+    def test_wikidata_provider_failure_keeps_prior_and_backs_off(self):
+        from engine.discogs_maintenance import refresh_wikidata
+        cache=deepcopy(self.cache);q='https://www.wikidata.org/entity/Q123';cache['artists'][self.id]={'status':'matched','entity':q,'labels':[],'checked_at':self.now.isoformat()}
+        def fail(url):raise HTTPError(url,503,'busy',{},None)
+        out,report=refresh_wikidata([self.row],cache,self.index,now=self.now,fetch=fail)
+        self.assertEqual(report['requests'],1);self.assertEqual(report['failure'],'HTTPError');self.assertEqual(out['artists'],cache['artists'])
+        _,later=refresh_wikidata([self.row],out,self.index,now=self.now+timedelta(minutes=1),fetch=lambda _:self.fail('backoff ignored'))
+        self.assertEqual(later['requests'],0)

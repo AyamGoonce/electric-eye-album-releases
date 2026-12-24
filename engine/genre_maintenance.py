@@ -146,6 +146,7 @@ def main():
     parser.add_argument("--discogs-index", help="validated selective CC0 Discogs master index")
     parser.add_argument("--discogs-budget", type=int, default=0)
     parser.add_argument("--discogs-core-budget", type=int, default=0)
+    parser.add_argument("--discogs-wikidata-budget", type=int, default=0)
     parser.add_argument("--wikipedia-reviewed-identities")
     parser.add_argument("--wikipedia-identity-budget", type=int, default=0)
     parser.add_argument("--wikipedia-facts-budget", type=int, default=0)
@@ -209,6 +210,15 @@ def main():
         except (OSError, ValueError, TypeError, KeyError) as exc:
             # Keep the previously validated genre cache and allow unrelated enrichment.
             report["discogs"] = {"failure": type(exc).__name__, "requests": 0, "matched": 0}
+    if args.discogs_wikidata_budget:
+        if not args.discogs_index: parser.error("--discogs-wikidata-budget requires --discogs-index")
+        try:
+            from engine.discogs_maintenance import refresh_wikidata
+            index = json.loads(Path(args.discogs_index).read_text())
+            updated, report["discogs_wikidata"] = refresh_wikidata(
+                [row for row in export["releases"] if row["id"] in unclassified], updated, index, budget=args.discogs_wikidata_budget)
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            report["discogs_wikidata"] = {"failure": type(exc).__name__, "requests": 0, "matched": 0}
     if args.discogs_core_budget:
         if not args.discogs_index: parser.error("--discogs-core-budget requires --discogs-index")
         try:

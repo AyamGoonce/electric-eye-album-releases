@@ -1,5 +1,24 @@
 # Project status
 
+## Discogs crosswalk and index maintenance (2026-12-24)
+
+The 24 December scheduled Apple workflows completed; as of the first check the
+scheduled private refresh, daily preview and production jobs had not yet run.
+A single bounded MusicBrainz relationship attempt returned an HTTP error and
+entered provider backoff. The current preview contains 495 forthcoming
+releases, 227 classified. A batched Wikidata P434/P1953 crosswalk uses existing
+unique artist entities, exact labels or aliases, and the CC0 master index;
+identity conflicts and partial provider responses fail closed. Five identities
+matched in a local replay, yielding three projected classifications. The daily
+preview now runs this bounded crosswalk independently of MusicBrainz.
+
+A benchmark of the existing December master dump scanned 2,619,228 masters in
+47 seconds, using about 24 MiB peak memory. A 1/256 hash shard compressed to
+283,287 bytes, projecting roughly 69 MiB for a complete compact shard set.
+Persistent, on-demand shard storage for artists newly discovered between monthly
+rebuilds is under development; no further full Discogs download is required for
+the benchmark.
+
 ## Electric Eye published-index synchronization (2026-12-23)
 
 The daily preview refresh now reads the concert calendar source and published

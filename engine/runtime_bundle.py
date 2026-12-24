@@ -103,6 +103,15 @@ def validate_wikidata_cache(value):
                 if isinstance(item["apple_artist_id"], bool) or not isinstance(item["apple_artist_id"], int) or item["apple_artist_id"] < 1: raise ValueError
                 _time(item["checked_at"]); _time(item["retry_after"])
             except (ValueError, KeyError, TypeError, AttributeError) as exc: raise ValueError("Invalid Discogs attempt") from exc
+    if "discogs_wikidata_backoff_until" in value: _time(value["discogs_wikidata_backoff_until"])
+    if "discogs_wikidata_attempts" in value:
+        if not isinstance(value["discogs_wikidata_attempts"], dict): raise ValueError("Invalid Discogs Wikidata attempts")
+        for identifier, item in value["discogs_wikidata_attempts"].items():
+            try:
+                if str(UUID(identifier)) != identifier or set(item) != {"status", "checked_at", "retry_after", "dataset_date", "entity"}: raise ValueError
+                if item["status"] not in {"matched", "unresolved", "ambiguous", "provider_error"} or not re.fullmatch(r"20\d{6}", item["dataset_date"]) or not re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", item["entity"]): raise ValueError
+                _time(item["checked_at"]); _time(item["retry_after"])
+            except (ValueError, KeyError, TypeError, AttributeError) as exc: raise ValueError("Invalid Discogs Wikidata attempt") from exc
     if "discogs_core" in value:
         from engine.discogs_genre import validate_core
         validate_core(value["discogs_core"])

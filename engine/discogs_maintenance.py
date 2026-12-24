@@ -187,3 +187,75 @@ def refresh_core(releases, cache, index, *, budget=15, now=None, fetch=None, pau
             out['discogs_core_backoff_until']=(now+timedelta(hours=1)).isoformat();report['failure']=type(exc).__name__;break
     validate_wikidata_cache(out)
     return out,report
+
+
+def refresh_wikidata(releases, cache, index, *, budget=20, now=None, fetch=None):
+    """Reuse unique MusicBrainz/Wikidata identities to obtain CC0 Discogs IDs."""
+    from collections import Counter, defaultdict
+    from uuid import UUID
+    from engine.runtime_bundle import validate_wikidata_cache
+    validate_wikidata_cache(cache);validate_index(index)
+    if isinstance(budget,bool) or not isinstance(budget,int) or not 1<=budget<=40:raise ValueError('Invalid Wikidata crosswalk budget')
+    now=now or datetime.now(timezone.utc)
+    if now.tzinfo is None:raise ValueError('Timezone required')
+    out=deepcopy(cache);entries=out.setdefault('discogs_core',{});attempts=out.setdefault('discogs_wikidata_attempts',{})
+    identities=out.get('artists',{});counts=Counter(v.get('entity') for v in identities.values() if v.get('status')=='matched');jobs={}
+    for row in releases:
+        ids=row.get('artist_ids') or []
+        if len(ids)!=1:continue
+        identifier=ids[0]
+        try:
+            if str(UUID(identifier))!=identifier:continue
+        except (ValueError,TypeError,AttributeError):continue
+        if identifier in entries or identifier in out.get('discogs',{}).get('artists',{}):continue
+        w=identities.get(identifier,{ });entity=w.get('entity') or '';m=re.fullmatch(r'https://www\.wikidata\.org/entity/(Q[1-9][0-9]*)',entity)
+        key=name_key(row.get('artist'));masters=index['candidates'].get(key,[]);dates=row.get('candidate_dates') or []
+        if w.get('status')!='matched' or not m or counts[entity]!=1 or not masters or not dates:continue
+        old=attempts.get(identifier,{})
+        if old.get('dataset_date')==index['dataset_date'] and old.get('entity')==entity and old.get('retry_after','')>now.isoformat():continue
+        previous=jobs.get(identifier)
+        if previous and previous.get('conflict'):continue
+        if previous and previous['key']!=key:jobs[identifier]={'conflict':True};continue
+        jobs[identifier]={'key':key,'artist':row['artist'],'masters':masters,'date':min(dates),'entity':entity,'qid':m.group(1)}
+    chosen=sorted(((i,r) for i,r in jobs.items() if not r.get('conflict')),key=lambda x:(attempts.get(x[0],{}).get('checked_at',''),x[1]['date'],x[0]))[:budget]
+    report={'requests':0,'attempted':0,'matched':0,'unresolved':0,'pending':max(0,len(jobs)-len(chosen)),'failure':None}
+    if not chosen:return out,report
+    if out.get('discogs_wikidata_backoff_until','')>now.isoformat():report['failure']='provider_backoff';return out,report
+    values=' '.join('(wd:'+j['qid']+' "'+i+'")' for i,j in chosen)
+    query='SELECT ?artist ?mbid ?discogs ?name WHERE { VALUES (?artist ?mbid) { '+values+' } ?artist wdt:P434 ?mbid; wdt:P1953 ?discogs . { ?artist rdfs:label ?name } UNION { ?artist skos:altLabel ?name } } LIMIT 500'
+    url='https://query.wikidata.org/sparql?'+urlencode({'query':query,'format':'json'})
+    def network(url):
+        with urlopen(Request(url,headers={'User-Agent':USER_AGENT,'Accept':'application/sparql-results+json'}),timeout=30) as response:
+            body=response.read(2_000_001)
+            if len(body)>2_000_000:raise ValueError('Wikidata response too large')
+            return json.loads(body)
+    report['requests']=1;report['attempted']=len(chosen)
+    try:
+        rows=(fetch or network)(url)['results']['bindings']
+        if not isinstance(rows,list) or len(rows)>=500:raise ValueError('Incomplete Wikidata crosswalk response')
+        grouped=defaultdict(list)
+        for row in rows:
+            if not isinstance(row,dict):raise ValueError('Malformed Wikidata crosswalk')
+            identifier=row['mbid']['value'];entity=row['artist']['value'].replace('http://','https://');discogs=row['discogs']['value'];name=row['name']['value']
+            if identifier not in jobs or entity!=jobs[identifier]['entity'] or not re.fullmatch(r'[1-9][0-9]*',discogs) or not isinstance(name,str):raise ValueError('Unexpected Wikidata crosswalk')
+            grouped[identifier].append((int(discogs),name))
+        for identifier,job in chosen:
+            values=grouped.get(identifier,[]);dids={d for d,_ in values};names=[n for _,n in values if name_key(n)==job['key']];status='unresolved'
+            if len(dids)>1:status='ambiguous'
+            elif len(dids)==1 and names:
+                did=next(iter(dids));masters=[m for m in job['masters'] if m['artist_id']==did]
+                collision=any(k!=identifier and v.get('discogs_artist_id')==did for k,v in entries.items())
+                collision|=any(k!=identifier and v.get('discogs_artist_id')==did for k,v in out.get('discogs',{}).get('artists',{}).items())
+                if collision:status='ambiguous'
+                elif masters:
+                    entries[identifier]={'identity_name':job['artist'],'discogs_artist_id':did,'checked_at':now.isoformat(),'dataset_date':index['dataset_date'],'dataset_sha256':index['dataset_sha256'],'masters':masters,'identity_url':'https://www.wikidata.org/wiki/'+job['qid'],'relationship_url':'https://www.discogs.com/artist/'+str(did),'wikidata_entity':job['entity'],'wikidata_name':names[0]}
+                    status='matched';report['matched']+=1
+            if status!='matched':report['unresolved']+=1
+            attempts[identifier]={'status':status,'checked_at':now.isoformat(),'retry_after':(now+timedelta(days=30)).isoformat(),'dataset_date':index['dataset_date'],'entity':job['entity']}
+    except Exception as exc:
+        # Never retain partial results on malformed or incomplete responses.
+        out=deepcopy(cache);attempts=out.setdefault('discogs_wikidata_attempts',{})
+        for identifier,job in chosen:attempts[identifier]={'status':'provider_error','checked_at':now.isoformat(),'retry_after':(now+timedelta(hours=1)).isoformat(),'dataset_date':index['dataset_date'],'entity':job['entity']}
+        out['discogs_wikidata_backoff_until']=(now+timedelta(hours=1)).isoformat();report.update(matched=0,failure=type(exc).__name__)
+    validate_wikidata_cache(out)
+    return out,report

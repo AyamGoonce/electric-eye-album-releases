@@ -87,6 +87,17 @@ class DiscogsPublicationTests(unittest.TestCase):
         self.assertEqual(result['genre_scope'],'album')
         self.assertEqual(result['genre_sources'],[])
 
+    def test_artist_sources_combine_without_losing_precise_genre(self):
+        from copy import deepcopy
+        from preview.build_preview import public_metadata
+        cache=deepcopy(self.cache)
+        cache['artists'][self.ident]={'status':'matched','entity':'https://www.wikidata.org/entity/Q123','labels':['rock']}
+        row=dict(self.row,evidence=[],genre_classifications=[],artwork=[])
+        result=public_metadata(row,self.apple,cache)
+        self.assertEqual(result['genres'],['punk','rock'])
+        self.assertEqual(result['genre_scope'],'artist')
+        self.assertEqual(result['genre_sources'][0]['provider'],'Discogs data dump')
+
     def test_exact_album_evidence_precedes_artist_and_rejects_ambiguity(self):
         from copy import deepcopy
         from engine.discogs_genre import album_evidence

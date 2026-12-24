@@ -49,6 +49,7 @@ class DiscogsCoreTests(unittest.TestCase):
         self.assertEqual(consensus([row(1,'Punk')],9),['punk'])
         self.assertEqual(consensus([row(1,'Jazz')],9),[])
         self.assertEqual(consensus([row(1,'Jazz'),row(2,'Metal')],9),[])
+        self.assertEqual(consensus([row(1,'Metal'),row(2,'Metal'),row(3,'Metal'),row(4,'Jazz')],9),['metal'])
 
     def test_core_path_ignores_old_apple_negative_and_rejects_bad_urls(self):
         c=deepcopy(self.cache)

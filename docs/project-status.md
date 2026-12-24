@@ -21,13 +21,26 @@ artist index in 2.8 seconds. Daily maintenance can fetch at most three shards
 for newly encountered artist names, retaining positive and negative results;
 monthly source updates rebuild and verify the shards alongside the existing
 dump refresh. The initial local backfill checked 155 absent names: none had a
-master in this dump. Hosted shard recovery remains to be verified.
+master in this dump. Hosted run `51573529243` verified an independent shard
+recovery; its first hydration safely retained the old index after rejecting
+unusable source titles. Run `51574104046` validated the correction and added
+two formerly unindexed names from two shards. The source index is cached
+incrementally between monthly rebuilds, with bounded downloads and backoff.
 
 The multilingual Wikidata crosswalk produced three additional classifications
 in production run `51571505305`, bringing the current preview to 230/495.
 An Apple-verified Wikipedia identity crosswalk is now reusable by the same
 Discogs path, with identity conflicts rejected; no current indexed candidate
-used that fallback in the local benchmark.
+used that fallback in the local benchmark. The 265 unclassified releases
+comprise 166 without usable December-dump masters, 79 indexed without a
+reusable crosswalk, 14 indexed with an unresolved Apple identity, three with
+an unresolved Wikidata identity, two with verified crosswalks but no genre
+consensus, and one with no single artist ID. MusicBrainz returned an HTTP error
+on one bounded retry; its queue and one-hour backoff are retained. The final
+production validation is `51574294452`, asset SHA-256
+`9b0c026f311474a3c61181d60c48d0b67012bc9642d8ce995fce8077a62f7c02`.
+The 24 December scheduled private refresh and production runs had not appeared
+as of the final check; publication used the latest verified private state.
 
 ## Electric Eye published-index synchronization (2026-12-23)
 

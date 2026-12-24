@@ -1,5 +1,6 @@
 {
   "candidates": {
+    "1tbsp": [],
     "200 stab wounds": [
       {
         "artist_id": 7794830,
@@ -50,6 +51,7 @@
         "year": "2024"
       }
     ],
+    "2quro": [],
     "abyssic": [
       {
         "artist_id": 4934317,
@@ -98,6 +100,8 @@
         "year": "2022"
       }
     ],
+    "acidgvrl": [],
+    "acidgvrl snwbass": [],
     "aetherian": [
       {
         "artist_id": 5085327,
@@ -152,6 +156,7 @@
         "year": "2021"
       }
     ],
+    "alois": [],
     "alpha du centaure": [
       {
         "artist_id": 1863809,
@@ -246,6 +251,8 @@
         "year": "2023"
       }
     ],
+    "ancestral maloence": [],
+    "andama": [],
     "ando san": [
       {
         "artist_id": 13351386,
@@ -280,6 +287,7 @@
         "year": "2025"
       }
     ],
+    "andrea accorsi": [],
     "annie dressner": [
       {
         "artist_id": 3793158,
@@ -332,6 +340,7 @@
         "year": "2024"
       }
     ],
+    "antibody": [],
     "armlock": [
       {
         "artist_id": 9736789,
@@ -359,6 +368,7 @@
         "year": "2021"
       }
     ],
+    "arp frique the perpetual singers": [],
     "athousandangelsandseven": [
       {
         "artist_id": 16678729,
@@ -386,7 +396,7 @@
         "styles": [
           "Prog Rock"
         ],
-        "title": "L'Araignée-Mal",
+        "title": "L'Araign\u00e9e-Mal",
         "year": "1975"
       },
       {
@@ -461,7 +471,7 @@
         "styles": [
           "Prog Rock"
         ],
-        "title": "L' Océan",
+        "title": "L' Oc\u00e9an",
         "year": "1989"
       },
       {
@@ -501,6 +511,7 @@
         "year": "2024"
       }
     ],
+    "august yours truly": [],
     "avery cochrane": [
       {
         "artist_id": 17564679,
@@ -515,6 +526,13 @@
         "year": "2026"
       }
     ],
+    "awning": [],
+    "azamiah": [],
+    "baby berserk": [],
+    "balaclava": [],
+    "banana pitch club": [],
+    "battlesnake": [],
+    "beyond the dark": [],
     "bipolar architecture": [
       {
         "artist_id": 11504630,
@@ -556,7 +574,7 @@
           "Grunge",
           "Post Rock"
         ],
-        "title": "La Saison Fantôme",
+        "title": "La Saison Fant\u00f4me",
         "year": "2023"
       },
       {
@@ -568,10 +586,12 @@
         "styles": [
           "Folk Rock"
         ],
-        "title": "Élémentaire",
+        "title": "\u00c9l\u00e9mentaire",
         "year": "2019"
       }
     ],
+    "bloodspawn": [],
+    "bloodspawn xenoriderx crematorium dysfunctional organism vile reptile": [],
     "blue bendy": [
       {
         "artist_id": 7470320,
@@ -611,6 +631,7 @@
         "year": "2024"
       }
     ],
+    "blue mena": [],
     "bonny doon": [
       {
         "artist_id": 4177320,
@@ -724,7 +745,13 @@
         "year": "2025"
       }
     ],
-    "charlotte adigéry bolis pupul": [
+    "burn eternal": [],
+    "caiden ward": [],
+    "cascade effect": [],
+    "cate hortl": [],
+    "ceitidh mac": [],
+    "chainsaw resignation": [],
+    "charlotte adig\u00e9ry bolis pupul": [
       {
         "artist_id": 12253579,
         "genres": [
@@ -780,10 +807,18 @@
           "Acid House",
           "House"
         ],
-        "title": "Cliché (Soulwax Remix)",
+        "title": "Clich\u00e9 (Soulwax Remix)",
         "year": "2022"
       }
     ],
+    "cigarette stereo": [],
+    "citizen above suspicion": [],
+    "claire rousay and zander raymond": [],
+    "classic trucks": [],
+    "cloudy june": [],
+    "collective fear": [],
+    "collin snow": [],
+    "crematorium dysfunctional organism": [],
     "crossbone skully": [
       {
         "artist_id": 12775685,
@@ -798,6 +833,7 @@
         "year": "2024"
       }
     ],
+    "cunt krusher": [],
     "dancing plague": [
       {
         "artist_id": 6431557,
@@ -845,6 +881,16 @@
         "year": "2025"
       }
     ],
+    "death parade": [],
+    "delivery": [],
+    "denitia": [],
+    "dischordia": [],
+    "doctor yusuf safi": [],
+    "domy castellano": [],
+    "don bolo": [],
+    "drift into black": [],
+    "dubinski": [],
+    "eduard topchjan": [],
     "el huervo": [
       {
         "artist_id": 3374257,
@@ -940,7 +986,7 @@
         "styles": [
           "Chiptune"
         ],
-        "title": ".​.​. Where You Must Rest Your Weary Bones",
+        "title": ".\u200b.\u200b. Where You Must Rest Your Weary Bones",
         "year": "2012"
       },
       {
@@ -956,7 +1002,7 @@
           "Chiptune",
           "Trip Hop"
         ],
-        "title": "Do Not Lay Waste To Homes​.​.​.",
+        "title": "Do Not Lay Waste To Homes\u200b.\u200b.\u200b.",
         "year": "2012"
       },
       {
@@ -1106,6 +1152,8 @@
         "year": "2025"
       }
     ],
+    "ensamble xalarpa": [],
+    "entropic rot": [],
     "eosine": [
       {
         "artist_id": 12508111,
@@ -1149,6 +1197,7 @@
         "year": "2021"
       }
     ],
+    "eunuchs": [],
     "extinction a d": [
       {
         "artist_id": 4139059,
@@ -1213,6 +1262,9 @@
         "year": "2024"
       }
     ],
+    "feet": [],
+    "field guide": [],
+    "film noir": [],
     "floating": [
       {
         "artist_id": 2166536,
@@ -1312,6 +1364,7 @@
         "year": "2021"
       }
     ],
+    "frequen c tc75": [],
     "friedberg": [
       {
         "artist_id": 3221561,
@@ -1354,6 +1407,7 @@
         "year": "2024"
       }
     ],
+    "fur trader": [],
     "gans": [
       {
         "artist_id": 941903,
@@ -1383,6 +1437,7 @@
         "year": "2026"
       }
     ],
+    "gift": [],
     "gijsjaradijsja": [
       {
         "artist_id": 9963067,
@@ -1407,6 +1462,7 @@
         "year": "2021"
       }
     ],
+    "golgothan": [],
     "hallan": [
       {
         "artist_id": 8086425,
@@ -1461,6 +1517,9 @@
         "year": "2024"
       }
     ],
+    "hannah cameron": [],
+    "hearthroot": [],
+    "helado negro s\u014d percussion": [],
     "henning zinoviev floating candles": [
       {
         "artist_id": 11531099,
@@ -1476,6 +1535,7 @@
         "year": "2022"
       }
     ],
+    "hex girlfriend": [],
     "hollow ship": [
       {
         "artist_id": 7565096,
@@ -1520,6 +1580,9 @@
         "year": "2025"
       }
     ],
+    "hounding": [],
+    "ice nine killers": [],
+    "ida gillner": [],
     "ider": [
       {
         "artist_id": 6749895,
@@ -1653,6 +1716,13 @@
         "year": "2022"
       }
     ],
+    "ingi bjarni": [],
+    "isaac burdiss": [],
+    "isaiah chase cole": [],
+    "izzurp": [],
+    "izzy outerspace": [],
+    "jake zimkiewicz": [],
+    "jiri jiri": [],
     "johanna warren": [
       {
         "artist_id": 2697362,
@@ -1663,7 +1733,7 @@
         "styles": [
           "Folk"
         ],
-        "title": "nūmūn",
+        "title": "n\u016bm\u016bn",
         "year": "2015"
       },
       {
@@ -1675,7 +1745,7 @@
         "styles": [
           "Folk"
         ],
-        "title": "Folkadelphia Session 10​/​26​/​2013",
+        "title": "Folkadelphia Session 10\u200b/\u200b26\u200b/\u200b2013",
         "year": "2014"
       },
       {
@@ -1742,6 +1812,8 @@
         "year": "2024"
       }
     ],
+    "john2tact": [],
+    "jon anderson the band geeks": [],
     "jonah yano": [
       {
         "artist_id": 7735925,
@@ -1951,7 +2023,8 @@
         "year": "2017"
       }
     ],
-    "julián mayorga": [
+    "julia rocka": [],
+    "juli\u00e1n mayorga": [
       {
         "artist_id": 4950126,
         "genres": [
@@ -1968,6 +2041,12 @@
         "year": "2024"
       }
     ],
+    "kareem ali": [],
+    "kenny flav presents wayne kounty": [],
+    "key": [],
+    "khate\u00ffm": [],
+    "kid tar": [],
+    "knoll": [],
     "knosis": [
       {
         "artist_id": 13433845,
@@ -1983,6 +2062,8 @@
         "year": "2025"
       }
     ],
+    "kora puckett": [],
+    "kosta jevti\u0107": [],
     "l j m": [
       {
         "artist_id": 554162,
@@ -1997,6 +2078,7 @@
         "year": "1988"
       }
     ],
+    "lagomorphe x": [],
     "laudare": [
       {
         "artist_id": 6569701,
@@ -2010,7 +2092,7 @@
           "Post-Hardcore",
           "Post-Metal"
         ],
-        "title": "d​.​é​.​o​.​m​.​é.",
+        "title": "d\u200b.\u200b\u00e9\u200b.\u200bo\u200b.\u200bm\u200b.\u200b\u00e9.",
         "year": "2018"
       },
       {
@@ -2057,6 +2139,14 @@
         "year": "2024"
       }
     ],
+    "little grandad": [],
+    "los cruzados": [],
+    "lowave": [],
+    "luft": [],
+    "luggage": [],
+    "lumi\u00e8re": [],
+    "magnetik slaughter enterprise": [],
+    "man the van": [],
     "mandrake handshake": [
       {
         "artist_id": 10404553,
@@ -2075,6 +2165,8 @@
         "year": "2025"
       }
     ],
+    "marc falcone": [],
+    "mass text": [],
     "matt holubowski": [
       {
         "artist_id": 5442843,
@@ -2117,6 +2209,7 @@
         "year": "2023"
       }
     ],
+    "meiv": [],
     "mia joy": [
       {
         "artist_id": 5912404,
@@ -2131,6 +2224,8 @@
         "year": "2021"
       }
     ],
+    "micoto": [],
+    "midwest dream": [],
     "miki berenyi trio": [
       {
         "artist_id": 14553664,
@@ -2156,7 +2251,7 @@
           "Alternative Rock",
           "Shoegaze"
         ],
-        "title": "Doldrum Days / Touché",
+        "title": "Doldrum Days / Touch\u00e9",
         "year": "2025"
       },
       {
@@ -2424,6 +2519,7 @@
         "year": "2026"
       }
     ],
+    "mtkomtkomtko": [],
     "murry hammond": [
       {
         "artist_id": 1332928,
@@ -2451,7 +2547,8 @@
         "year": "2025"
       }
     ],
-    "mòlo sâyat": [
+    "mynolia": [],
+    "m\u00f2lo s\u00e2yat": [
       {
         "artist_id": 6894941,
         "genres": [
@@ -2461,11 +2558,11 @@
         "styles": [
           "Romani"
         ],
-        "title": "ĦADÃEQ",
+        "title": "\u0126AD\u00c3EQ",
         "year": "2021"
       }
     ],
-    "mòs ensemble": [
+    "m\u00f2s ensemble": [
       {
         "artist_id": 8017771,
         "genres": [
@@ -2477,6 +2574,10 @@
         "year": "2019"
       }
     ],
+    "nick elstad": [],
+    "niclas lundqvist": [],
+    "nihln\u00f8thing": [],
+    "nik martin": [],
     "no idols": [
       {
         "artist_id": 1265674,
@@ -2503,6 +2604,7 @@
         "year": "2005"
       }
     ],
+    "noisetripper": [],
     "novanta": [
       {
         "artist_id": 3679138,
@@ -2518,10 +2620,18 @@
           "Post Rock",
           "Noise"
         ],
-        "title": "Best​-​Selling Dreams",
+        "title": "Best\u200b-\u200bSelling Dreams",
         "year": "2014"
       }
     ],
+    "o n i": [],
+    "olivia wolf": [],
+    "or best offer": [],
+    "orbitost": [],
+    "orchestre national d auvergne": [],
+    "oren ambarchi johan berthling andreas werliin": [],
+    "oriana ikomo": [],
+    "ougoldenchris": [],
     "painted vein": [
       {
         "artist_id": 14419232,
@@ -2592,6 +2702,8 @@
         "year": "2022"
       }
     ],
+    "paul parking": [],
+    "pesadilla eterna": [],
     "philip frobos": [
       {
         "artist_id": 3607437,
@@ -2604,6 +2716,7 @@
         "year": "2021"
       }
     ],
+    "philippe joumard": [],
     "pins": [
       {
         "artist_id": 764481,
@@ -2852,6 +2965,7 @@
         "year": "2025"
       }
     ],
+    "public universal friend": [],
     "pugilist": [
       {
         "artist_id": 5695912,
@@ -2993,6 +3107,8 @@
         "year": "2026"
       }
     ],
+    "quetzal tirado unit": [],
+    "ralph": [],
     "ralphie choo": [
       {
         "artist_id": 8638116,
@@ -3011,6 +3127,7 @@
         "year": "2023"
       }
     ],
+    "raven hale": [],
     "reliqa": [
       {
         "artist_id": 11834354,
@@ -3022,7 +3139,7 @@
           "Metalcore",
           "Pop Punk"
         ],
-        "title": "I Don’t Know What I Am",
+        "title": "I Don\u2019t Know What I Am",
         "year": "2022"
       },
       {
@@ -3094,6 +3211,7 @@
         "year": "2024"
       }
     ],
+    "righteous rooster": [],
     "rouge pompier": [
       {
         "artist_id": 3103377,
@@ -3147,6 +3265,8 @@
         "year": "2024"
       }
     ],
+    "ryan moat": [],
+    "sam nera": [],
     "sarah lancman": [
       {
         "artist_id": 5488365,
@@ -3175,6 +3295,7 @@
         "year": "2020"
       }
     ],
+    "sasha cay": [],
     "schubmodul": [
       {
         "artist_id": 14212417,
@@ -3203,6 +3324,11 @@
         "year": "2024"
       }
     ],
+    "scoreboard": [],
+    "scott kyle": [],
+    "seeker james": [],
+    "sex week": [],
+    "shane leonard": [],
     "shida shahabi": [
       {
         "artist_id": 6076347,
@@ -3259,6 +3385,8 @@
         "year": "2020"
       }
     ],
+    "side liner aviron": [],
+    "simplydogpack": [],
     "sinj clarke": [
       {
         "artist_id": 11111609,
@@ -3267,7 +3395,7 @@
         ],
         "id": 3142845,
         "styles": [],
-        "title": "I Fell In Love, Again​/​Unas Horas",
+        "title": "I Fell In Love, Again\u200b/\u200bUnas Horas",
         "year": "2020"
       },
       {
@@ -3304,6 +3432,9 @@
         "year": "1996"
       }
     ],
+    "sister pearl": [],
+    "sister wives": [],
+    "six missing": [],
     "slowly slowly": [
       {
         "artist_id": 6050574,
@@ -3435,6 +3566,7 @@
         "year": "2001"
       }
     ],
+    "smush": [],
     "sontag shogun": [
       {
         "artist_id": 2801593,
@@ -3505,7 +3637,7 @@
         "styles": [
           "Post Rock"
         ],
-        "title": "Blader Som Faller Til Jorden Og Blir Til Nye Trær",
+        "title": "Blader Som Faller Til Jorden Og Blir Til Nye Tr\u00e6r",
         "year": "2012"
       },
       {
@@ -3541,7 +3673,7 @@
         "styles": [
           "Post Rock"
         ],
-        "title": "Brefjære",
+        "title": "Brefj\u00e6re",
         "year": "2023"
       }
     ],
@@ -3777,6 +3909,10 @@
         "year": "1984"
       }
     ],
+    "stove god cooks swizz beatz": [],
+    "sum 41 deryck whibley": [],
+    "syayos": [],
+    "sylo": [],
     "system shock": [
       {
         "artist_id": 64920,
@@ -3793,7 +3929,7 @@
         "year": "1995"
       }
     ],
-    "sūn byrd": [
+    "s\u016bn byrd": [
       {
         "artist_id": 14990887,
         "genres": [
@@ -3807,6 +3943,7 @@
         "year": "2025"
       }
     ],
+    "talk": [],
     "tanith": [
       {
         "artist_id": 22636,
@@ -3894,7 +4031,7 @@
         ],
         "id": 766978,
         "styles": [],
-        "title": "Workingman´s Lurch",
+        "title": "Workingman\u00b4s Lurch",
         "year": "2014"
       }
     ],
@@ -4062,6 +4199,8 @@
         "year": "2026"
       }
     ],
+    "the ninth wave": [],
+    "the tabernacle choir at temple square": [],
     "the westerlies": [
       {
         "artist_id": 3904726,
@@ -4074,6 +4213,7 @@
         "year": "2023"
       }
     ],
+    "theodor": [],
     "think about you": [
       {
         "artist_id": 15170792,
@@ -4132,7 +4272,7 @@
           "Darkwave",
           "Synth-pop"
         ],
-        "title": "Absølutiøn",
+        "title": "Abs\u00f8luti\u00f8n",
         "year": "2023"
       },
       {
@@ -4146,7 +4286,7 @@
           "Darkwave",
           "Synth-pop"
         ],
-        "title": "Nocturnæ",
+        "title": "Nocturn\u00e6",
         "year": "2022"
       },
       {
@@ -4656,6 +4796,7 @@
         "year": "2026"
       }
     ],
+    "to the lighthouse": [],
     "tony njoku": [
       {
         "artist_id": 354451,
@@ -4807,7 +4948,8 @@
         "year": "2023"
       }
     ],
-    "trevør": [
+    "trashtalkcunt": [],
+    "trev\u00f8r": [
       {
         "artist_id": 9721858,
         "genres": [
@@ -4835,6 +4977,7 @@
         "year": "2026"
       }
     ],
+    "true summit": [],
     "tusks": [
       {
         "artist_id": 1554363,
@@ -4953,6 +5096,7 @@
         "year": "2023"
       }
     ],
+    "uv ghost": [],
     "vel raine": [
       {
         "artist_id": 17788869,
@@ -5030,6 +5174,8 @@
         "year": "1997"
       }
     ],
+    "vengeance to prevail crematorium dysfunctional organism": [],
+    "vestige": [],
     "viscera": [
       {
         "artist_id": 182636,
@@ -5166,6 +5312,10 @@
         "year": "2026"
       }
     ],
+    "vocativo": [],
+    "voidspire": [],
+    "wailing banshee": [],
+    "wanbed": [],
     "warhaus": [
       {
         "artist_id": 5181193,
@@ -5246,6 +5396,9 @@
         "year": "2024"
       }
     ],
+    "wave k": [],
+    "waycode": [],
+    "whait": [],
     "willie j healey": [
       {
         "artist_id": 4441340,
@@ -5366,6 +5519,7 @@
         "year": "2024"
       }
     ],
+    "wormboys": [],
     "youth fountain": [
       {
         "artist_id": 6914826,
@@ -5462,7 +5616,8 @@
         "title": "Big For You",
         "year": "2024"
       }
-    ]
+    ],
+    "\u3042\u3044\u307f\u3087\u3093": []
   },
   "dataset_date": "20261201",
   "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",

@@ -83,7 +83,9 @@ def extract(data, manifest, number, names):
             if seen>info['records'] or expanded>300_000_000 or len(line)>16_384:raise ValueError('Discogs shard exceeds record bounds')
             row=json.loads(line);name=row.pop('name',None)
             if not isinstance(name,str) or not name or name_key(name)!=name or bucket(name)!=number:raise ValueError('Invalid shard identity')
-            if name in wanted:result[name].append(row)
+            # Punctuation-only or emoji-only titles cannot participate in the
+            # existing exact title/identity rules; retain no misleading record.
+            if name in wanted and name_key(row.get('title')):result[name].append(row)
     if seen!=info['records']:raise ValueError('Incomplete Discogs shard')
     return {name:result[name] for name in wanted if len(result[name])<=500}
 
@@ -179,16 +181,24 @@ def hydrate(index,pointer,releases,adapter,*,budget=3,now=None,blocked=()):
     return result,{'shards':len(selected),'names':count,'found':found,'pending':max(0,len(pending)-count-len(over_limit)),'over_limit':over_limit}
 
 
+def eligible_releases(public, export, today):
+    published={r['id'] for r in public['releases']}
+    unresolved={r['id'] for r in public['releases'] if not r.get('genres')}
+    return [r for r in export['releases'] if r['id'] in unresolved or
+            (r['id'] not in published and r.get('status')=='candidate' and
+             any(isinstance(d,str) and d>=today for d in (r.get('candidate_dates') or [])))]
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--export',required=True);p.add_argument('--preview',required=True);p.add_argument('--index',required=True);p.add_argument('--pointer',required=True);p.add_argument('--state',required=True);p.add_argument('--repository',required=True);p.add_argument('--budget',type=int,default=3);p.add_argument('--probe',action='store_true');args=p.parse_args()
     root=Path(args.preview);pointer=json.loads((root/'current.json').read_text());name=pointer.get('asset','')
     if not re.fullmatch(r'releases-[0-9a-f]{64}\.json',name):raise ValueError('Invalid preview asset')
     raw=(root/name).read_bytes()
     if sha256(raw).hexdigest()!=pointer.get('sha256'):raise ValueError('Preview checksum mismatch')
-    public=json.loads(raw);ids={r['id'] for r in public['releases'] if not r.get('genres')};export=json.loads(Path(args.export).read_text())
+    public=json.loads(raw);export=json.loads(Path(args.export).read_text())
     from zoneinfo import ZoneInfo
     today=datetime.now(ZoneInfo('Europe/Paris')).date().isoformat()
-    releases=[r for r in export['releases'] if r['id'] in ids or (r.get('status')=='candidate' and any(isinstance(d,str) and d>=today for d in (r.get('candidate_dates') or [])))]
+    releases=eligible_releases(public,export,today)
     index_path=Path(args.index);state_path=Path(args.state);now=datetime.now(timezone.utc)
     try:
         index=validate_index(json.loads(index_path.read_text()));shard_pointer=validate_pointer(json.loads(Path(args.pointer).read_text()))
@@ -220,7 +230,8 @@ def main():
             dataset=shard_pointer['dataset_date']
             _atomic_json(state_path,{'schema_version':1,'dataset_date':dataset,'retry_after':(now+timedelta(hours=1)).isoformat(),'over_limit':state.get('over_limit',[])})
         except (NameError,KeyError,AttributeError):pass
-        report={'status':'retained','error':type(exc).__name__}
+        safe_reasons={'Invalid Discogs master','Invalid shard identity','Discogs shard checksum mismatch','Incomplete Discogs shard','Index and shard generation differ','Invalid shard manifest'}
+        report={'status':'retained','error':type(exc).__name__,'reason':str(exc) if isinstance(exc,ValueError) and str(exc) in safe_reasons else None}
     print(json.dumps(report,sort_keys=True))
 
 if __name__=='__main__':main()

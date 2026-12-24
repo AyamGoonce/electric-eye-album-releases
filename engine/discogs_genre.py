@@ -116,6 +116,9 @@ def consensus(masters, artist_id, *, before_year=None):
     strong = sorted(label for label, count in counts.items() if count >= 2 and count * 5 >= total * 3)
     if strong:
         return strong
+    previous_fallback = sorted(label for label, count in broad_counts.items() if count >= 2 and count * 5 >= total * 3)
+    if previous_fallback:
+        return previous_fallback
     if contradictory:
         return []
     # A varied discography need not have a single dominant subgenre.  Retain

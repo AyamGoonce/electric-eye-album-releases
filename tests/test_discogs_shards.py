@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from engine.discogs_shards import build,bucket,extract,hydrate,validate_pointer
+from engine.discogs_shards import build,bucket,extract,hydrate,validate_pointer,eligible_releases
 
 class DiscogsShardTests(unittest.TestCase):
     def setUp(self):
@@ -19,6 +19,17 @@ class DiscogsShardTests(unittest.TestCase):
         names=['Unlisted '+str(i) for i in range(100) if bucket('Unlisted '+str(i))==n]
         if names:self.assertEqual(extract(data,self.manifest,n,names)[names[0].lower()],[])
         with self.assertRaises(ValueError):extract(data+b'x',self.manifest,n,['Alpha'])
+    def test_unusable_title_is_not_treated_as_usable_master(self):
+        data='<masters><master id="7"><artists><artist><id>9</id><name>Alpha</name></artist></artists><title>💜</title><year>2021</year><genres><genre>Rock</genre></genres></master></masters>'.encode()
+        path=self.root/'emoji.gz'
+        with gzip.open(path,'wb') as f:f.write(data)
+        manifest=build(path,sha256(path.read_bytes()).hexdigest(),'20261201',self.root/'emoji-shards');n=bucket('Alpha')
+        found=extract((self.root/'emoji-shards'/manifest['shards'][n]['name']).read_bytes(),manifest,n,['Alpha'])
+        self.assertEqual(found['alpha'],[])
+    def test_only_unclassified_or_new_upcoming_releases_are_hydrated(self):
+        public={'releases':[{'id':'classified','genres':['rock']},{'id':'unclassified','genres':[]}]}
+        export={'releases':[{'id':'classified','status':'candidate','candidate_dates':['2027-01-01']},{'id':'unclassified','status':'candidate','candidate_dates':['2027-01-01']},{'id':'new','status':'candidate','candidate_dates':['2027-01-02']},{'id':'old','status':'candidate','candidate_dates':['2026-01-01']}]}
+        self.assertEqual([x['id'] for x in eligible_releases(public,export,'2026-12-24')],['unclassified','new'])
     def test_wrong_source_checksum_fails(self):
         with self.assertRaises(ValueError):build(self.dump,'f'*64,'20261201',self.root/'wrong')
     def test_pointer_requires_content_addressed_source(self):

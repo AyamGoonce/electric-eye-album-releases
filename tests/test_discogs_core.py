@@ -93,3 +93,17 @@ class DiscogsCoreTests(unittest.TestCase):
         self.assertEqual(report['requests'],1);self.assertEqual(report['failure'],'HTTPError');self.assertEqual(out['artists'],cache['artists'])
         _,later=refresh_wikidata([self.row],out,self.index,now=self.now+timedelta(minutes=1),fetch=lambda _:self.fail('backoff ignored'))
         self.assertEqual(later['requests'],0)
+
+    def test_discogs_reuses_verified_apple_wikipedia_crosswalk(self):
+        from engine.discogs_maintenance import refresh_wikidata
+        cache=deepcopy(self.cache);q='https://www.wikidata.org/entity/Q123';stamp=self.now.isoformat()
+        cache['artists'][self.id]={'status':'not_found','entity':None,'labels':[],'checked_at':stamp}
+        cache['wikipedia_identity_crosswalks']={self.id:{'entity':q,'apple_artist_id':5,'identity_name':'Alpha','wikidata_name':'Alpha','checked_at':stamp}}
+        apple={'schema_version':1,'records':{},'artists':{self.id:{'artist_id':5,'checked_at':stamp}}}
+        row={'artist':'Alpha','artist_ids':[self.id],'candidate_dates':['2027-01-01']}
+        payload={'results':{'bindings':[{'artist':{'value':'http://www.wikidata.org/entity/Q123'},'mbid':{'value':self.id},'discogs':{'value':'9'},'name':{'value':'Alpha'}}]}}
+        out,report=refresh_wikidata([row],cache,self.index,apple_cache=apple,now=self.now,fetch=lambda _:payload)
+        self.assertEqual(report['matched'],1);self.assertEqual(core_evidence(row,out,apple)['genres'],['punk'])
+        self.assertIsNone(core_evidence(row,out,None))
+        bad=deepcopy(apple);bad['artists'][self.id]['artist_id']=6
+        self.assertIsNone(core_evidence(row,out,bad))

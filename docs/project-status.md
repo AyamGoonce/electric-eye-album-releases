@@ -12,12 +12,22 @@ identity conflicts and partial provider responses fail closed. Five identities
 matched in a local replay, yielding three projected classifications. The daily
 preview now runs this bounded crosswalk independently of MusicBrainz.
 
-A benchmark of the existing December master dump scanned 2,619,228 masters in
-47 seconds, using about 24 MiB peak memory. A 1/256 hash shard compressed to
-283,287 bytes, projecting roughly 69 MiB for a complete compact shard set.
-Persistent, on-demand shard storage for artists newly discovered between monthly
-rebuilds is under development; no further full Discogs download is required for
-the benchmark.
+The existing verified December master dump was processed locally into 16
+independently checksummed, compact CC0 shards: 82,516,348 bytes, 2,107,724
+solo master records, 64 seconds and about 41 MiB peak memory. They are stored
+as an immutable release in the existing verified private state repository, not
+in Git history. An independent private-shard recovery reproduced an existing
+artist index in 2.8 seconds. Daily maintenance can fetch at most three shards
+for newly encountered artist names, retaining positive and negative results;
+monthly source updates rebuild and verify the shards alongside the existing
+dump refresh. The initial local backfill checked 155 absent names: none had a
+master in this dump. Hosted shard recovery remains to be verified.
+
+The multilingual Wikidata crosswalk produced three additional classifications
+in production run `51571505305`, bringing the current preview to 230/495.
+An Apple-verified Wikipedia identity crosswalk is now reusable by the same
+Discogs path, with identity conflicts rejected; no current indexed candidate
+used that fallback in the local benchmark.
 
 ## Electric Eye published-index synchronization (2026-12-23)
 

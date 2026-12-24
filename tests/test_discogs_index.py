@@ -27,3 +27,12 @@ class DiscogsIndexTests(unittest.TestCase):
         self.assertEqual(report['status'],'current')
         def wrong(url,limit):return b'discogs_20270101_masters.xml.gz' if 'prefix=' in url else ('f'*64+' discogs_20270101_masters.xml.gz\n').encode()
         with self.assertRaises(ValueError):refresh(old,self.rows,now=now,get=wrong,download=download)
+
+    def test_monthly_publication_failure_does_not_replace_current_index(self):
+        old=build(self.path,self.digest,'20261201',self.rows);now=datetime(2027,1,3,tzinfo=timezone.utc)
+        def get(url,limit):
+            return b'discogs_20270101_masters.xml.gz' if 'prefix=' in url else (self.digest+' discogs_20270101_masters.xml.gz\n').encode()
+        def download(url,path):path.write_bytes(self.path.read_bytes())
+        def fail(*_):raise OSError('upload failed')
+        with self.assertRaises(OSError):refresh(old,self.rows,now=now,get=get,download=download,on_dump=fail)
+        self.assertEqual(old['dataset_date'],'20261201')

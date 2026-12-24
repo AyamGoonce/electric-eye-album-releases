@@ -157,7 +157,7 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
     discogs_core = None
     if not manual_genre_lock and not genres and not album_genres:
         from engine.discogs_genre import core_evidence
-        discogs_core = core_evidence(release, wikidata_cache)
+        discogs_core = core_evidence(release, wikidata_cache, apple_cache)
         if discogs_core: genres.update(discogs_core['genres'])
     artist_genres = set(genres)
     if album_genres:

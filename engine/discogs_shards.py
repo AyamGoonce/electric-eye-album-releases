@@ -151,7 +151,7 @@ def _assets(adapter,pointer):
     return manifest,download
 
 
-def hydrate(index,pointer,releases,adapter,*,budget=3,now=None,blocked=()):
+def hydrate(index,pointer,releases,adapter,*,budget=3,now=None,blocked=(),genre_cache=None):
     """Add names absent from the cached index using bounded private shard reads."""
     validate_index(index);validate_pointer(pointer)
     if (index['dataset_date'],index['dataset_sha256'])!=(pointer['dataset_date'],pointer['dataset_sha256']):raise ValueError('Index and shard generation differ')
@@ -161,6 +161,23 @@ def hydrate(index,pointer,releases,adapter,*,budget=3,now=None,blocked=()):
         name=name_key(row.get('artist'));dates=row.get('candidate_dates') or []
         if not name or name in index['candidates'] or name in blocked or not dates:continue
         pending[name]=min(pending.get(name,'9999'),min(dates))
+    # Discogs commonly appends numeric disambiguators to artist names. Only
+    # search these variants for an independently verified artist ID; matching
+    # masters are subsequently admitted by ID, never by the similar name.
+    from engine.discogs_genre import validate_core
+    crosswalks=(genre_cache or {}).get('discogs_core',{})
+    validate_core(crosswalks)
+    for row in releases:
+        ids=row.get('artist_ids') or []; dates=row.get('candidate_dates') or []
+        if len(ids)!=1 or not dates:continue
+        item=crosswalks.get(ids[0]); name=name_key(row.get('artist'))
+        if not item or name!=name_key(item['identity_name']):continue
+        if (item['dataset_date'],item['dataset_sha256']) != (index['dataset_date'],index['dataset_sha256']):continue
+        if item['masters']:continue
+        for n in range(2,5):
+            variant=name+' '+str(n)
+            if variant not in index['candidates'] and variant not in blocked:
+                pending[variant]=min(pending.get(variant,'9999'),min(dates))
     ordered=sorted(pending,key=lambda n:(pending[n],n));selected=[]
     for name in ordered:
         b=bucket(name)
@@ -190,7 +207,7 @@ def eligible_releases(public, export, today):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--export',required=True);p.add_argument('--preview',required=True);p.add_argument('--index',required=True);p.add_argument('--pointer',required=True);p.add_argument('--state',required=True);p.add_argument('--repository',required=True);p.add_argument('--budget',type=int,default=3);p.add_argument('--probe',action='store_true');args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--export',required=True);p.add_argument('--preview',required=True);p.add_argument('--index',required=True);p.add_argument('--pointer',required=True);p.add_argument('--state',required=True);p.add_argument('--repository',required=True);p.add_argument('--genre-cache');p.add_argument('--budget',type=int,default=3);p.add_argument('--probe',action='store_true');args=p.parse_args()
     root=Path(args.preview);pointer=json.loads((root/'current.json').read_text());name=pointer.get('asset','')
     if not re.fullmatch(r'releases-[0-9a-f]{64}\.json',name):raise ValueError('Invalid preview asset')
     raw=(root/name).read_bytes()
@@ -219,7 +236,8 @@ def main():
             checked,proof=hydrate(copied,shard_pointer,[{'artist':sample,'candidate_dates':['9999-12-31']}],adapter,budget=1)
             if checked['candidates'].get(sample)!=expected:raise ValueError('Recovered shard does not match cached artist facts')
             print(json.dumps({'status':'verified','artist':sample,'shards':proof['shards']},sort_keys=True));return
-        updated,report=hydrate(index,shard_pointer,releases,adapter,budget=args.budget,blocked=set(state['over_limit']))
+        genre_cache=json.loads(Path(args.genre_cache).read_text()) if args.genre_cache else None
+        updated,report=hydrate(index,shard_pointer,releases,adapter,budget=args.budget,blocked=set(state['over_limit']),genre_cache=genre_cache)
         state['retry_after']=None;state['over_limit']=sorted(set(state['over_limit'])|set(report.pop('over_limit')))
         if updated is not index:_atomic_json(index_path,updated)
         _atomic_json(state_path,state);report['status']='ok'

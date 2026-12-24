@@ -72,6 +72,13 @@ class DiscogsShardTests(unittest.TestCase):
         added,report=hydrate(updated,pointer,unseen,remote,budget=1)
         self.assertIn('previously unindexed',added['candidates']);self.assertEqual(added['candidates']['previously unindexed'],[])
         _,again=hydrate(added,pointer,unseen,None,budget=1);self.assertEqual(again['shards'],0)
+        uid='11111111-1111-4111-8111-111111111111'
+        crosswalk={'discogs_core':{uid:{'identity_name':'Alpha','discogs_artist_id':9,'checked_at':'2026-12-24T00:00:00+00:00','dataset_date':'20261201','dataset_sha256':self.digest,'masters':[],'identity_url':'https://musicbrainz.org/artist/'+uid,'relationship_url':'https://www.discogs.com/artist/9'}}}
+        variants,report=hydrate(updated,pointer,[dict(rows[0],artist_ids=[uid])],remote,budget=16,genre_cache=crosswalk)
+        self.assertEqual(report['names'],3)
+        self.assertEqual(variants['candidates']['alpha 2'],[])
+        _,report=hydrate(variants,pointer,[dict(rows[0],artist_ids=[uid])],None,budget=16,genre_cache=crosswalk)
+        self.assertEqual(report['shards'],0)
         name=self.manifest['shards'][bucket('Alpha')]['name'];aid,data=remote.assets[name];remote.assets[name]=(aid,data+b'bad')
         with self.assertRaises(ValueError):hydrate(index,pointer,rows,remote,budget=16)
         self.assertEqual(index['candidates'],{})

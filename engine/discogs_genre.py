@@ -109,12 +109,18 @@ def consensus(masters, artist_id, *, before_year=None):
         counts.update(chosen)
         compatible = set(styles)
         if styles & {'punk', 'metal', 'alternative', 'indie'}: compatible.add('rock')
+        if broad and styles and broad.isdisjoint(compatible):
+            return []
         broad_counts.update(label for label in broad if not styles or label in compatible)
     total = len(eligible)
     strong = sorted(label for label, count in counts.items() if count >= 2 and count * 5 >= total * 3)
     if strong:
         return strong
-    return sorted(label for label, count in broad_counts.items() if count >= 2 and count * 5 >= total * 3)
+    # A varied discography need not have a single dominant subgenre.  Retain
+    # explicitly stated, compatible umbrella genres that occur on at least a
+    # quarter of the distinct historical masters.  This is a fallback only:
+    # the better supported precise classification above still takes priority.
+    return sorted(label for label, count in broad_counts.items() if count * 4 >= total)
 
 
 def validate_cache(value):

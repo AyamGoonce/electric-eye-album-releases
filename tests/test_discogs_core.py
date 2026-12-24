@@ -59,6 +59,22 @@ class DiscogsCoreTests(unittest.TestCase):
         updated,report=refresh_core([self.row],self.cache,self.index,now=self.now,fetch=lambda _:bad,pause=lambda _:None)
         self.assertEqual(report['matched'],0)
 
+    def test_verified_identity_survives_exact_name_miss_and_resolves_suffix_by_id(self):
+        empty=deepcopy(self.index);empty['candidates']['alpha']=[]
+        cache, report=refresh_core([self.row],self.cache,empty,now=self.now,fetch=lambda _:self.response,pause=lambda _:None)
+        self.assertEqual(report['matched'],1)
+        self.assertEqual(cache['discogs_core'][self.id]['masters'],[])
+        self.assertIsNone(core_evidence(self.row,cache))
+        # A same-name Discogs artist with a different ID must not be adopted.
+        empty['candidates']['alpha 2']=[dict(self.master,artist_id=99)]
+        cache,_=refresh_core([self.row],cache,empty,now=self.now,fetch=lambda _:self.fail('unexpected request'))
+        self.assertIsNone(core_evidence(self.row,cache))
+        empty['candidates']['alpha 3']=[self.master]
+        cache,_=refresh_core([self.row],cache,empty,now=self.now,fetch=lambda _:self.fail('unexpected request'))
+        self.assertEqual(core_evidence(self.row,cache)['genres'],['punk'])
+        future=dict(self.row,title='A later album',candidate_dates=['2029-01-01'])
+        self.assertEqual(core_evidence(future,cache)['genres'],['punk'])
+
     def test_same_title_conflicting_editions_do_not_qualify_for_single_master(self):
         a=self.master;b=dict(a,id=11,styles=['Metal'])
         self.assertEqual(consensus([a,b],9),[])

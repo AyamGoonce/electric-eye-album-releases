@@ -4,6 +4,7 @@ from collections import Counter
 
 from engine.genre_cache import VARIOUS_ARTISTS
 from engine.identity import normalize as normalize_artist
+from engine.genres import STYLE_MAP, normalize as normalize_genre
 
 # Wikidata sometimes returns a bare Q identifier when label resolution fails.
 # This reviewed mapping applies only to Wikidata genre evidence, never names or
@@ -48,4 +49,16 @@ def artist_styles(artist_ids, cache, artist_name=None):
         counts = Counter(label for album in albums for label in set(album.get("labels", [])))
         evidence.extend({"label": style_label(label), "scope": "artist", "audited": True,
                          "source_url": entity} for label, count in counts.items() if count >= 2)
+        # Distinct styles may support the same umbrella. Count an umbrella at
+        # most once per solo album, so repeated statements do not amplify it.
+        families = Counter()
+        for album in albums:
+            mapped = set()
+            for label in album.get("labels", []):
+                if isinstance(label, str):
+                    mapped.update(STYLE_MAP.get(normalize_genre(style_label(label)), set()))
+            families.update(mapped)
+        evidence.extend({"label": family, "scope": "artist", "audited": True,
+                         "source_url": entity} for family, count in families.items()
+                        if count >= 2 or (len(albums) == 1 and count == 1))
     return evidence

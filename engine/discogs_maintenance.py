@@ -124,6 +124,15 @@ def refresh_core(releases, cache, index, *, budget=15, now=None, fetch=None, pau
     now=now or datetime.now(timezone.utc)
     if now.tzinfo is None: raise ValueError('Timezone required')
     out=deepcopy(cache); entries=out.setdefault('discogs_core',{}); attempts=out.setdefault('discogs_core_attempts',{})
+    # A verified ID, not a similar name, is the authority for merging cached
+    # Discogs disambiguation variants into an existing artist crosswalk.
+    for item in entries.values():
+        if (item['dataset_date'],item['dataset_sha256']) != (index['dataset_date'],index['dataset_sha256']):continue
+        key=name_key(item['identity_name']); existing={m['id']:m for m in item['masters']}
+        for variant in [key]+[key+' '+str(n) for n in range(2,5)]:
+            for master in index['candidates'].get(variant,[]):
+                if master['artist_id']==item['discogs_artist_id']:existing.setdefault(master['id'],master)
+        if len(existing)<=500:item['masters']=list(existing.values())
     candidates={}
     for row in releases:
         ids=row.get('artist_ids') or []
@@ -134,7 +143,7 @@ def refresh_core(releases, cache, index, *, budget=15, now=None, fetch=None, pau
         except (ValueError,TypeError,AttributeError):continue
         if identifier in entries or identifier in out.get('discogs',{}).get('artists',{}):continue
         key=name_key(row.get('artist')); masters=index['candidates'].get(key,[]); dates=row.get('candidate_dates') or []
-        if not masters or not dates:continue
+        if key not in index['candidates'] or not dates:continue
         old=attempts.get(identifier,{})
         if old.get('dataset_date')==index['dataset_date'] and old.get('retry_after','')>now.isoformat():continue
         existing=candidates.get(identifier)
@@ -142,7 +151,7 @@ def refresh_core(releases, cache, index, *, budget=15, now=None, fetch=None, pau
         if existing and existing['key']!=key:
             candidates[identifier]={'conflict':True};continue
         candidates[identifier]={'key':key,'artist':row['artist'],'masters':masters,'date':min(dates)}
-    jobs=sorted(((i,r) for i,r in candidates.items() if not r.get('conflict')),key=lambda x:(attempts.get(x[0],{}).get('checked_at',''),x[1]['date'],x[0]))
+    jobs=sorted(((i,r) for i,r in candidates.items() if not r.get('conflict')),key=lambda x:(not bool(x[1]['masters']),attempts.get(x[0],{}).get('checked_at',''),x[1]['date'],x[0]))
     report={'requests':0,'matched':0,'unresolved':0,'pending':max(0,len(jobs)-budget),'failure':None}
     if out.get('discogs_core_backoff_until','')>now.isoformat():report['failure']='provider_backoff';return out,report
     def network(url):
@@ -175,7 +184,7 @@ def refresh_core(releases, cache, index, *, budget=15, now=None, fetch=None, pau
                 collision|=any(k!=identifier and v.get('discogs_artist_id')==did for k,v in out.get('discogs',{}).get('artists',{}).items())
                 if apple_entry and apple_entry.get('discogs_artist_id')!=did:collision=True
                 if collision:status='ambiguous'
-                elif masters:
+                else:
                     entries[identifier]={'identity_name':job['artist'],'discogs_artist_id':did,'checked_at':now.isoformat(),
                         'dataset_date':index['dataset_date'],'dataset_sha256':index['dataset_sha256'],'masters':masters,
                         'identity_url':'https://musicbrainz.org/artist/'+identifier,'relationship_url':'https://www.discogs.com/artist/'+str(did)}
@@ -212,14 +221,14 @@ def refresh_wikidata(releases, cache, index, *, apple_cache=None, budget=20, now
         if identifier in entries or identifier in out.get('discogs',{}).get('artists',{}):continue
         entity=resolved_artist_entity(row,out,apple_cache) or '';m=re.fullmatch(r'https://www\.wikidata\.org/entity/(Q[1-9][0-9]*)',entity)
         key=name_key(row.get('artist'));masters=index['candidates'].get(key,[]);dates=row.get('candidate_dates') or []
-        if not m or not masters or not dates:continue
+        if not m or key not in index['candidates'] or not dates:continue
         old=attempts.get(identifier,{})
         if old.get('dataset_date')==index['dataset_date'] and old.get('entity')==entity and old.get('retry_after','')>now.isoformat():continue
         previous=jobs.get(identifier)
         if previous and previous.get('conflict'):continue
         if previous and previous['key']!=key:jobs[identifier]={'conflict':True};continue
         jobs[identifier]={'key':key,'artist':row['artist'],'masters':masters,'date':min(dates),'entity':entity,'qid':m.group(1)}
-    chosen=sorted(((i,r) for i,r in jobs.items() if not r.get('conflict')),key=lambda x:(attempts.get(x[0],{}).get('checked_at',''),x[1]['date'],x[0]))[:budget]
+    chosen=sorted(((i,r) for i,r in jobs.items() if not r.get('conflict')),key=lambda x:(not bool(x[1]['masters']),attempts.get(x[0],{}).get('checked_at',''),x[1]['date'],x[0]))[:budget]
     report={'requests':0,'attempted':0,'matched':0,'unresolved':0,'pending':max(0,len(jobs)-len(chosen)),'failure':None}
     if not chosen:return out,report
     if out.get('discogs_wikidata_backoff_until','')>now.isoformat():report['failure']='provider_backoff';return out,report
@@ -249,7 +258,7 @@ def refresh_wikidata(releases, cache, index, *, apple_cache=None, budget=20, now
                 collision=any(k!=identifier and v.get('discogs_artist_id')==did for k,v in entries.items())
                 collision|=any(k!=identifier and v.get('discogs_artist_id')==did for k,v in out.get('discogs',{}).get('artists',{}).items())
                 if collision:status='ambiguous'
-                elif masters:
+                else:
                     entries[identifier]={'identity_name':job['artist'],'discogs_artist_id':did,'checked_at':now.isoformat(),'dataset_date':index['dataset_date'],'dataset_sha256':index['dataset_sha256'],'masters':masters,'identity_url':'https://www.wikidata.org/wiki/'+job['qid'],'relationship_url':'https://www.discogs.com/artist/'+str(did),'wikidata_entity':job['entity'],'wikidata_name':names[0]}
                     status='matched';report['matched']+=1
             if status!='matched':report['unresolved']+=1

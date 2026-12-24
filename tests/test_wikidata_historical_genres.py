@@ -30,12 +30,18 @@ class HistoricalGenreTests(unittest.TestCase):
         self.assertEqual(again, updated)
         self.assertEqual(report['requested_artists'], 0)
 
-    def test_one_album_or_colliding_artist_never_classified(self):
+    def test_one_album_is_artist_evidence_but_colliding_identity_is_rejected(self):
         updated, _ = refresh(RELEASES, CACHE, now=NOW, fetch=lambda _: payload([row('Q1', 'art pop')]))
-        self.assertEqual(artist_styles([ID], updated, 'Example Artist'), [])
+        self.assertEqual([x['label'] for x in artist_styles([ID], updated, 'Example Artist')], ['pop'])
         collision = deepcopy(updated)
         collision['artists']['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'] = deepcopy(CACHE['artists'][ID])
         self.assertEqual(artist_styles([ID], collision, 'Example Artist'), [])
+
+    def test_different_album_styles_support_shared_umbrella(self):
+        updated, _ = refresh(RELEASES, CACHE, now=NOW, fetch=lambda _: payload([row('Q1', 'art pop'), row('Q2', 'indie pop')]))
+        evidence = artist_styles([ID], updated, 'Example Artist')
+        self.assertEqual([x['label'] for x in evidence], ['pop'])
+        self.assertTrue(all(x['scope'] == 'artist' for x in evidence))
 
     def test_failure_does_not_replace_old_evidence(self):
         def fail(_): raise OSError('unavailable')

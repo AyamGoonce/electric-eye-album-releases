@@ -34,6 +34,12 @@ class DiscogsGenreTests(unittest.TestCase):
         self.assertEqual(consensus([m('One',['Punk'])],9),['punk'])
         self.assertEqual(consensus([m('One',['Jazz'])],9),[])
 
+    def test_varied_discography_retains_supported_broad_genres(self):
+        def m(title, genre):
+            return {'title':title,'year':'2020','artist_id':9,'styles':[],'genres':[genre]}
+        self.assertEqual(consensus([m('One','Rock'),m('Two','Jazz'),m('Three','Pop')],9),['jazz','pop','rock'])
+        self.assertEqual(consensus([m('One','Rock'),m('Two','Rock'),m('Three','Rock'),m('Four','Rock'),m('Five','Jazz')],9),['rock'])
+
 if __name__ == '__main__': unittest.main()
 
 class DiscogsPublicationTests(unittest.TestCase):

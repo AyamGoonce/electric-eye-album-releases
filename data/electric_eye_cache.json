@@ -8684,8 +8684,8 @@
     {
       "aliases": [
         "Jesse Ed Davis",
-        "Jesse ‘Ed’ Davis",
-        "Jesse \"Ed\" Davis"
+        "Jesse \"Ed\" Davis",
+        "Jesse ‘Ed’ Davis"
       ],
       "all_articles_direct": true,
       "alternate_spellings": [],
@@ -10578,8 +10578,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and The Disciples of Soul",
         "Little Steven and the Disciples of Soul",
+        "Little Steven and The Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -11828,10 +11828,10 @@
     },
     {
       "aliases": [
-        "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee and Friends play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead"
+        "Mikkey Dee and Friends Play Motörhead",
+        "Mikkey Dee & Friends play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead"
       ],
       "all_articles_direct": true,
       "alternate_spellings": [],
@@ -12641,8 +12641,8 @@
     },
     {
       "aliases": [
-        "Nick Mason's Saucerful of Secrets",
         "Nick Mason’s Saucerful of Secrets",
+        "Nick Mason's Saucerful of Secrets",
         "Saucerful of Secrets"
       ],
       "all_articles_direct": true,
@@ -13917,8 +13917,8 @@
         "Public Image Limited.",
         "Public Image Limited",
         "Public Image, Ltd",
-        "Public Image, Ltd.",
-        "Public Image Ltd"
+        "Public Image Ltd",
+        "Public Image, Ltd."
       ],
       "all_articles_direct": false,
       "alternate_spellings": [],
@@ -60552,7 +60552,7 @@
       "status": "error"
     }
   },
-  "index_revision": "49bc42420e93ffccef711454f60ee63f69e056c6",
+  "index_revision": "13d59d84e67eeeab28e8afabc669fcbb79153e78",
   "payload_identity_attempts": {
     "88d17133-abbc-42db-9526-4e2c1db60336": {
       "checked_at": "2026-12-23T20:02:09.923788+00:00",

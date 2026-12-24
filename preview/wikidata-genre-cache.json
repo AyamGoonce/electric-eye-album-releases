@@ -6872,6 +6872,12 @@
     }
   },
   "discogs_core_attempts": {
+    "27b8adca-1d33-406e-8cf3-906b9a69073c": {
+      "checked_at": "2026-12-24T10:56:23.461203+00:00",
+      "dataset_date": "20261201",
+      "retry_after": "2026-12-24T11:56:23.461203+00:00",
+      "status": "provider_error"
+    },
     "9984b0ce-1055-47a2-8a37-6df2e3e02211": {
       "checked_at": "2026-12-23T19:26:26.806209+00:00",
       "dataset_date": "20261201",
@@ -6879,7 +6885,7 @@
       "status": "provider_error"
     }
   },
-  "discogs_core_backoff_until": "2026-12-23T20:26:26.806209+00:00",
+  "discogs_core_backoff_until": "2026-12-24T11:56:23.461203+00:00",
   "historical": {
     "0399582e-6437-4f23-a684-5707d92b32d9": {
       "albums": [],

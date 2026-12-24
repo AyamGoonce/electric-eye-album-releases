@@ -25,30 +25,34 @@ def _year(value):
     return value if re.fullmatch(r'(?:19|20)\d{2}', value) else None
 
 
-def stream_masters(path, names):
-    """Return minimal solo-master records for exact candidate names."""
-    wanted = {name_key(n) for n in names if name_key(n)}
-    result = defaultdict(list)
+def iter_masters(path):
+    """Stream only compact, single-artist master facts from the CC0 dump."""
     with gzip.open(path, 'rb') as source:
         events = ET.iterparse(source, events=('start', 'end'))
         _, root = next(events)
         for event, elem in events:
             if event != 'end' or elem.tag != 'master':
                 continue
+            entry = None
             artists = elem.findall('./artists/artist')
             if len(artists) == 1:
-                artist = artists[0]
-                key = name_key(artist.findtext('name'))
-                ident = artist.findtext('id') or ''
-                mid = elem.get('id') or ''
-                title = (elem.findtext('title') or '').strip()
-                year = _year(elem.findtext('year'))
-                if key in wanted and ident.isdecimal() and mid.isdecimal() and title and year:
-                    result[key].append({'id': int(mid), 'artist_id': int(ident), 'title': title,
-                                        'year': year,
-                                        'genres': [x.text.strip() for x in elem.findall('./genres/genre') if x.text and x.text.strip()],
-                                        'styles': [x.text.strip() for x in elem.findall('./styles/style') if x.text and x.text.strip()]})
+                artist = artists[0]; key = name_key(artist.findtext('name'))
+                ident = artist.findtext('id') or ''; mid = elem.get('id') or ''
+                title = (elem.findtext('title') or '').strip(); year = _year(elem.findtext('year'))
+                if key and ident.isdecimal() and mid.isdecimal() and int(ident)>0 and int(mid)>0 and title and year:
+                    entry = (key, {'id':int(mid),'artist_id':int(ident),'title':title,'year':year,
+                                   'genres':[x.text.strip() for x in elem.findall('./genres/genre') if x.text and x.text.strip()],
+                                   'styles':[x.text.strip() for x in elem.findall('./styles/style') if x.text and x.text.strip()]})
             root.clear()
+            if entry: yield entry
+
+
+def stream_masters(path, names):
+    """Return minimal solo-master records for exact candidate names."""
+    wanted = {name_key(n) for n in names if name_key(n)}
+    result = defaultdict(list)
+    for key, row in iter_masters(path):
+        if key in wanted: result[key].append(row)
     return dict(result)
 
 
@@ -263,16 +267,14 @@ def validate_core(entries):
     return entries
 
 
-def core_evidence(release, cache):
+def core_evidence(release, cache, apple_cache=None):
     ids=release.get('artist_ids') or []
     if len(ids)!=1:return None
     identifier=ids[0]; entries=(cache or {}).get('discogs_core',{}); item=entries.get(identifier)
     if not item or name_key(release.get('artist'))!=name_key(item['identity_name']):return None
     if 'wikidata_entity' in item:
-        identities=(cache or {}).get('artists',{})
-        identity=identities.get(identifier,{})
-        if identity.get('status')!='matched' or identity.get('entity')!=item['wikidata_entity']:return None
-        if sum(x.get('status')=='matched' and x.get('entity')==item['wikidata_entity'] for x in identities.values())!=1:return None
+        from engine.wikipedia_genre import resolved_artist_entity
+        if resolved_artist_entity(release,cache,apple_cache)!=item['wikidata_entity']:return None
         if name_key(item['wikidata_name'])!=name_key(release.get('artist')):return None
     if sum(other.get('discogs_artist_id')==item['discogs_artist_id'] for other in entries.values())!=1:return None
     apple_item=(cache or {}).get('discogs',{}).get('artists',{}).get(identifier)

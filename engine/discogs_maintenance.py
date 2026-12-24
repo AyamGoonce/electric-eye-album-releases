@@ -189,17 +189,19 @@ def refresh_core(releases, cache, index, *, budget=15, now=None, fetch=None, pau
     return out,report
 
 
-def refresh_wikidata(releases, cache, index, *, budget=20, now=None, fetch=None):
+def refresh_wikidata(releases, cache, index, *, apple_cache=None, budget=20, now=None, fetch=None):
     """Reuse unique MusicBrainz/Wikidata identities to obtain CC0 Discogs IDs."""
-    from collections import Counter, defaultdict
+    from collections import defaultdict
     from uuid import UUID
-    from engine.runtime_bundle import validate_wikidata_cache
+    from engine.runtime_bundle import validate_wikidata_cache, validate_apple_cache
+    from engine.wikipedia_genre import resolved_artist_entity
     validate_wikidata_cache(cache);validate_index(index)
+    if apple_cache is not None:validate_apple_cache(apple_cache)
     if isinstance(budget,bool) or not isinstance(budget,int) or not 1<=budget<=40:raise ValueError('Invalid Wikidata crosswalk budget')
     now=now or datetime.now(timezone.utc)
     if now.tzinfo is None:raise ValueError('Timezone required')
     out=deepcopy(cache);entries=out.setdefault('discogs_core',{});attempts=out.setdefault('discogs_wikidata_attempts',{})
-    identities=out.get('artists',{});counts=Counter(v.get('entity') for v in identities.values() if v.get('status')=='matched');jobs={}
+    jobs={}
     for row in releases:
         ids=row.get('artist_ids') or []
         if len(ids)!=1:continue
@@ -208,9 +210,9 @@ def refresh_wikidata(releases, cache, index, *, budget=20, now=None, fetch=None)
             if str(UUID(identifier))!=identifier:continue
         except (ValueError,TypeError,AttributeError):continue
         if identifier in entries or identifier in out.get('discogs',{}).get('artists',{}):continue
-        w=identities.get(identifier,{ });entity=w.get('entity') or '';m=re.fullmatch(r'https://www\.wikidata\.org/entity/(Q[1-9][0-9]*)',entity)
+        entity=resolved_artist_entity(row,out,apple_cache) or '';m=re.fullmatch(r'https://www\.wikidata\.org/entity/(Q[1-9][0-9]*)',entity)
         key=name_key(row.get('artist'));masters=index['candidates'].get(key,[]);dates=row.get('candidate_dates') or []
-        if w.get('status')!='matched' or not m or counts[entity]!=1 or not masters or not dates:continue
+        if not m or not masters or not dates:continue
         old=attempts.get(identifier,{})
         if old.get('dataset_date')==index['dataset_date'] and old.get('entity')==entity and old.get('retry_after','')>now.isoformat():continue
         previous=jobs.get(identifier)

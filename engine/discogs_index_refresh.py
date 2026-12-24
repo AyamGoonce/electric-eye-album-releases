@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime, timezone, timedelta
 import json
+import os
 from pathlib import Path
 import re
 import tempfile
@@ -14,6 +15,9 @@ from engine.metadata_refresh import USER_AGENT, _atomic_json
 
 BASE='https://data.discogs.com/'
 
+class IndexRollbackError(RuntimeError):
+    pass
+
 
 def _get(url, limit):
     with urlopen(Request(url,headers={'User-Agent':USER_AGENT}),timeout=30) as r:
@@ -22,7 +26,7 @@ def _get(url, limit):
     return data
 
 
-def refresh(current, releases, *, now=None, get=_get, download=None):
+def refresh(current, releases, *, now=None, get=_get, download=None, on_dump=None):
     validate_index(current)
     now=now or datetime.now(timezone.utc)
     if now.tzinfo is None: raise ValueError('Timezone required')
@@ -50,12 +54,13 @@ def refresh(current, releases, *, now=None, get=_get, download=None):
                     if total>2_000_000_000: raise ValueError('Discogs dump exceeds size cap')
                     out.write(chunk)
         candidate=build(path,lines[0],date,releases)
+        if on_dump:on_dump(path,lines[0],date)
     return candidate, {'status':'updated','dataset_date':date,'candidates':len(candidate['candidates'])}
 
 
 def main():
     from hashlib import sha256
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--export',required=True);p.add_argument('--preview',required=True);p.add_argument('--index',required=True);p.add_argument('--state',required=True);args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--export',required=True);p.add_argument('--preview',required=True);p.add_argument('--index',required=True);p.add_argument('--state',required=True);p.add_argument('--shards-pointer');p.add_argument('--repository');args=p.parse_args()
     path=Path(args.index);root=Path(args.preview)
     try: current=validate_index(json.loads(path.read_text()))
     except (OSError, ValueError, TypeError, KeyError) as exc:
@@ -75,9 +80,35 @@ def main():
             if retry.tzinfo is None: raise ValueError('Invalid Discogs retry timestamp')
             if retry > now:
                 print(json.dumps({'status':'provider_backoff'},sort_keys=True));return
-        updated,report=refresh(current,releases,now=now)
-        if updated != current:_atomic_json(path,updated)
+        shard_result=[]
+        def publish_shards(dump,source_sha,date):
+            if not args.shards_pointer or not args.repository: return
+            from engine.discogs_shards import build as build_shards, publish
+            from engine.github_state import GitHubState
+            with tempfile.TemporaryDirectory(prefix='ee-discogs-shards-') as directory:
+                manifest=build_shards(dump,source_sha,date,directory)
+                shard_result.append(publish(GitHubState(args.repository,os.environ.get('EE_STATE_TOKEN','')),directory,manifest))
+        updated,report=refresh(current,releases,now=now,on_dump=publish_shards)
+        if updated != current:
+            previous_pointer=None
+            pointer_path=Path(args.shards_pointer) if args.shards_pointer else None
+            if pointer_path:
+                if len(shard_result)!=1:raise ValueError('Missing verified shard generation')
+                previous_pointer=json.loads(pointer_path.read_text()) if pointer_path.exists() else None
+            try:
+                if pointer_path:_atomic_json(pointer_path,shard_result[0])
+                _atomic_json(path,updated)
+            except Exception:
+                # An unsuccessful rollback must abort publication, not commit mixed generations.
+                try:
+                    _atomic_json(path,current)
+                    if pointer_path and previous_pointer is not None:_atomic_json(pointer_path,previous_pointer)
+                    elif pointer_path and pointer_path.exists():pointer_path.unlink()
+                except Exception as exc:raise IndexRollbackError('Unable to restore previous index generation') from exc
+                raise
         state={'schema_version':1,'retry_after':None}
+    except IndexRollbackError:
+        raise
     except Exception as exc:
         # Keep the last known good index and allow all unrelated providers and publication to run.
         state={'schema_version':1,'retry_after':(now+timedelta(days=1)).isoformat()}

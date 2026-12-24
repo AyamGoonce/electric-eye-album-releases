@@ -1,1 +1,6 @@
-{"dataset_date": "20261201", "over_limit": [], "retry_after": null, "schema_version": 1}
+{
+  "dataset_date": "20261201",
+  "over_limit": [],
+  "retry_after": "2026-12-24T12:16:42.669917+00:00",
+  "schema_version": 1
+}

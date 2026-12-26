@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import re
 import sys
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, quote
 from zoneinfo import ZoneInfo
 
 if __package__ in (None, ""):
@@ -145,6 +145,23 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
         if (item.get("scope") == "artist" and item.get("status") == "strongly_supported" and
                 re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", item.get("source_url") or "")):
             genres.update(STYLE_MAP.get(normalize_genre(item.get("label", "")), set()))
+    dbpedia_album_source = []
+    if not manual_genre_lock and not album_genres and not genres:
+        from engine.open_genre_sources import evidence as open_evidence
+        album_facts = open_evidence(release, wikidata_cache or {}, 'dbpedia_album', apple_cache)
+        if album_facts:
+            album_genres.update(album_facts)
+            source_url=wikidata_cache['dbpedia_album_genres'][release['release_group_id']]['source_url']
+            dbpedia_album_source=[{'provider':'DBpedia','licence':'CC BY-SA 3.0','source_url':source_url,'scope':'album',
+                                   'attribution_url':'https://en.wikipedia.org/w/index.php?title='+quote(source_url.split('/resource/',1)[-1],safe='%')+'&action=history'}]
+    acoustic_source = []
+    if not manual_genre_lock and not album_genres and not genres:
+        from engine.acousticbrainz_genre import evidence as acoustic_evidence
+        acoustic = acoustic_evidence(release,wikidata_cache or {})
+        if acoustic:
+            album_genres.update(acoustic)
+            acoustic_source=[{'provider':'AcousticBrainz','licence':'CC0-1.0','source_url':'https://acousticbrainz.org/',
+                              'scope':'album','method':'aggregated recording classifier'}]
     discogs_genres = []
     discogs_album = None
     if not manual_genre_lock and not album_genres:
@@ -160,6 +177,19 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
         from engine.discogs_genre import core_evidence
         discogs_core = core_evidence(release, wikidata_cache, apple_cache)
         if discogs_core: genres.update(discogs_core['genres'])
+    open_sources = []
+    if not manual_genre_lock and not album_genres:
+        from engine.open_genre_sources import evidence as open_evidence
+        for source, provider, licence in [('dbpedia','DBpedia','CC BY-SA 3.0'),('emk','Electronic Music Knowledge','CC0-1.0')]:
+            found = open_evidence(release, wikidata_cache or {}, source, apple_cache)
+            if found:
+                genres.update(found)
+                identifier = release['artist_ids'][0]
+                item = wikidata_cache[source+'_artist_genres'][identifier]
+                entry={'provider':provider,'licence':licence,'source_url':item['source_url'],'scope':'artist'}
+                if source=='dbpedia':
+                    entry['attribution_url']='https://en.wikipedia.org/w/index.php?title='+quote(item['source_url'].split('/resource/',1)[-1],safe='%')+'&action=history'
+                open_sources.append(entry)
     if not manual_genre_lock and not album_genres and every_noise:
         from engine.every_noise import public_evidence
         evidence = public_evidence(release, every_noise.get('cache'), enabled=every_noise.get('enabled', False),
@@ -185,9 +215,9 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
                                 **({"master_url": "https://www.discogs.com/master/" + str(discogs_album["master_id"])} if discogs_album else {})}]
                               if discogs_album or (discogs_genres and not album_genres) else []) +
                              ([discogs_core['source']] if discogs_core and not album_genres else []) +
-                             (every_noise_sources if not album_genres else []),
+                             (every_noise_sources if not album_genres else []) + (open_sources if not album_genres else []) + dbpedia_album_source + acoustic_source,
             "genre_scope": ("album" if album_genres else "artist" if artist_genres else None),
-            "genre_status": ("confirmed" if album_genres else "strongly_supported" if genres else None)}
+            "genre_status": ("strongly_supported" if acoustic_source else "confirmed" if album_genres else "strongly_supported" if genres else None)}
 
 
 def reject_metadata_loss(rows, previous_rows, *, excluded_groups=(), excluded_images=(), purged_genre_sources=()):
@@ -331,7 +361,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
         apple_cache = {key: apple_cache[key] for key in ("schema_version", "records", "artists", "wikidata_artists") if key in apple_cache}
     if core_only and wikidata_cache is not None:
         from engine.runtime_bundle import validate_wikidata_cache
-        if set(wikidata_cache) - {"schema_version", "artists", "maintenance", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "wikipedia_reviewed_identities", "discogs", "discogs_attempts", "discogs_backoff_until", "discogs_core", "discogs_core_attempts", "discogs_core_backoff_until", "discogs_wikidata_attempts", "discogs_wikidata_backoff_until"}:
+        if set(wikidata_cache) - {"schema_version", "artists", "maintenance", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "wikipedia_reviewed_identities", "discogs", "discogs_attempts", "discogs_backoff_until", "discogs_core", "discogs_core_attempts", "discogs_core_backoff_until", "discogs_wikidata_attempts", "discogs_wikidata_backoff_until", "dbpedia_artist_genres", "dbpedia_album_genres", "emk_artist_genres", "dbpedia_genre_backoff_until", "dbpedia_album_genre_backoff_until", "emk_genre_backoff_until", "acousticbrainz_album_genres", "acousticbrainz_backoff_until"}:
             raise ValueError("Core-only preview rejects non-Wikidata research")
         validate_wikidata_cache(wikidata_cache)
     bundle = Path(bundle)
@@ -461,6 +491,9 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
         payload["attributions"].append({"text": "Wikipedia content licence: CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"})
     if any(source.get('provider') == 'Every Noise at Once' for row in rows for source in row.get('genre_sources', [])):
         payload.setdefault('attributions', []).append({'text':'Every Noise at Once', 'url':'https://everynoise.com/'})
+    if any(source.get('provider') == 'DBpedia' for row in rows for source in row.get('genre_sources', [])):
+        payload.setdefault('attributions', []).append({'text':'DBpedia and Wikipedia contributors; adapted under CC BY-SA 3.0', 'url':'https://creativecommons.org/licenses/by-sa/3.0/'})
+        payload['attributions'].extend({'text':'Wikipedia article contributors', 'url':url} for url in sorted({source['attribution_url'] for row in rows for source in row.get('genre_sources', []) if source.get('provider')=='DBpedia'}))
     encoded = (json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
     digest = hashlib.sha256(encoded).hexdigest()
     asset = "releases-" + digest + ".json"

@@ -76,6 +76,16 @@ def validate_apple_cache(value):
 def validate_wikidata_cache(value):
     if not isinstance(value, dict) or value.get("schema_version") != 1 or not isinstance(value.get("artists"), dict):
         raise ValueError("Invalid Wikidata cache")
+    from engine.open_genre_sources import validate as validate_open_genres
+    for source in ('dbpedia', 'emk'):
+        if source + '_artist_genres' in value: validate_open_genres(value[source + '_artist_genres'])
+        if source + '_genre_backoff_until' in value: _time(value[source + '_genre_backoff_until'])
+    if 'dbpedia_album_genres' in value: validate_open_genres(value['dbpedia_album_genres'])
+    if 'dbpedia_album_genre_backoff_until' in value: _time(value['dbpedia_album_genre_backoff_until'])
+    if 'acousticbrainz_album_genres' in value:
+        from engine.acousticbrainz_genre import validate as validate_acousticbrainz
+        validate_acousticbrainz(value['acousticbrainz_album_genres'])
+    if 'acousticbrainz_backoff_until' in value: _time(value['acousticbrainz_backoff_until'])
     for identifier, entry in value["artists"].items():
         try:
             if str(UUID(identifier)) != identifier:

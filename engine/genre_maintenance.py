@@ -147,6 +147,10 @@ def main():
     parser.add_argument("--discogs-budget", type=int, default=0)
     parser.add_argument("--discogs-core-budget", type=int, default=0)
     parser.add_argument("--discogs-wikidata-budget", type=int, default=0)
+    parser.add_argument("--dbpedia-budget", type=int, default=0)
+    parser.add_argument("--dbpedia-album-budget", type=int, default=0)
+    parser.add_argument("--emk-budget", type=int, default=0)
+    parser.add_argument("--acousticbrainz-budget", type=int, default=0)
     parser.add_argument("--every-noise-cache", help="separate private cache, only after retention approval")
     parser.add_argument("--every-noise-budget", type=int, default=0)
     parser.add_argument("--every-noise-retention-reviewed", action="store_true", help="attest source-specific private retention approval")
@@ -218,6 +222,21 @@ def main():
             _atomic_json(source_path, source_cache)
         except (OSError, ValueError, TypeError, KeyError) as exc:
             report["every_noise"] = {"failure":type(exc).__name__}
+    if args.acousticbrainz_budget:
+        try:
+            from engine.acousticbrainz_genre import refresh as acoustic_refresh
+            updated,report['acousticbrainz']=acoustic_refresh([row for row in export['releases'] if row['id'] in unclassified],updated,budget=args.acousticbrainz_budget)
+        except (OSError,ValueError,TypeError,KeyError) as exc:
+            report['acousticbrainz']={'failure':type(exc).__name__,'requests':0}
+    for source, source_budget in (('dbpedia_album',args.dbpedia_album_budget),('dbpedia',args.dbpedia_budget),('emk',args.emk_budget)):
+        if source_budget:
+            try:
+                from engine.open_genre_sources import refresh as refresh_open_genres
+                updated, report[source] = refresh_open_genres(
+                    [row for row in export['releases'] if row['id'] in unclassified], updated, source,
+                    apple=factual_apple, budget=source_budget)
+            except (OSError,ValueError,TypeError,KeyError) as exc:
+                report[source]={'failure':type(exc).__name__,'requests':0}
     if args.discogs_budget:
         if factual_apple is None or not args.discogs_index: parser.error("--discogs-budget requires --apple-cache and --discogs-index")
         from engine.discogs_maintenance import refresh as discogs_refresh

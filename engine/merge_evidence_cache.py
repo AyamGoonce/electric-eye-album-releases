@@ -47,7 +47,8 @@ def merge(base, incoming, kind):
         raise ValueError("Unknown evidence cache")
     validator(base)
     validator(incoming)
-    extra = {"maintenance", "wikipedia", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "wikipedia_reviewed_identities", "discogs", "discogs_attempts", "discogs_backoff_until", "discogs_core", "discogs_core_attempts", "discogs_core_backoff_until", "discogs_wikidata_attempts", "discogs_wikidata_backoff_until"} if kind == "wikidata" else {"genre_research"}
+    extra = {"maintenance", "wikipedia", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "wikipedia_reviewed_identities", "discogs", "discogs_attempts", "discogs_backoff_until", "discogs_core", "discogs_core_attempts", "discogs_core_backoff_until", "discogs_wikidata_attempts", "discogs_wikidata_backoff_until", "dbpedia_artist_genres", "emk_artist_genres", "dbpedia_genre_backoff_until", "emk_genre_backoff_until"} if kind == "wikidata" else {"genre_research"}
+    if kind == 'wikidata':extra |= {'dbpedia_album_genres','dbpedia_album_genre_backoff_until','acousticbrainz_album_genres','acousticbrainz_backoff_until'}
     if (set(base) | set(incoming)) - ({"schema_version"} | set(collections) | extra):
         raise ValueError("Unknown cache field")
     result = deepcopy(base)
@@ -80,7 +81,7 @@ def merge(base, incoming, kind):
             elif candidate["updated_at"] == old["updated_at"] and candidate != old:
                 raise ValueError("Conflicting genre maintenance entries")
     if kind == "wikidata":
-        for collection in ("historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "discogs_attempts", "discogs_core", "discogs_core_attempts", "discogs_wikidata_attempts"):
+        for collection in ("historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "discogs_attempts", "discogs_core", "discogs_core_attempts", "discogs_wikidata_attempts", "dbpedia_artist_genres", "emk_artist_genres", "dbpedia_album_genres", "acousticbrainz_album_genres"):
             target = result.setdefault(collection, {})
             for key, candidate in incoming.get(collection, {}).items():
                 old = target.get(key)
@@ -88,6 +89,8 @@ def merge(base, incoming, kind):
                     target[key] = deepcopy(candidate)
                 elif candidate["checked_at"] == old["checked_at"] and candidate != old:
                     raise ValueError("Conflicting factual evidence with equal timestamps")
+        for key in ('dbpedia_genre_backoff_until','dbpedia_album_genre_backoff_until','emk_genre_backoff_until','acousticbrainz_backoff_until'):
+            if incoming.get(key) and (not result.get(key) or incoming[key] > result[key]):result[key]=incoming[key]
     if kind == "wikidata" and "discogs" in incoming:
         candidate = incoming["discogs"]
         if "discogs" not in result:

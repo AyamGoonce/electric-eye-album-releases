@@ -8250,6 +8250,16 @@
       ],
       "relationship_url": "https://www.discogs.com/artist/3221561"
     },
+    "7a67aa9d-f4a4-47ef-843b-f1005a0939ec": {
+      "checked_at": "2026-12-26T17:54:41.659290+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 3639614,
+      "identity_name": "Eduard Topchjan",
+      "identity_url": "https://musicbrainz.org/artist/7a67aa9d-f4a4-47ef-843b-f1005a0939ec",
+      "masters": [],
+      "relationship_url": "https://www.discogs.com/artist/3639614"
+    },
     "812c46e5-3d65-4e80-ada8-269450c5621b": {
       "checked_at": "2026-12-23T19:17:27.860685+00:00",
       "dataset_date": "20261201",
@@ -10620,6 +10630,16 @@
         }
       ],
       "relationship_url": "https://www.discogs.com/artist/748858"
+    },
+    "f0dc3df7-2eae-43f9-8da7-f3c8d157e4f8": {
+      "checked_at": "2026-12-26T17:54:41.659290+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 17918454,
+      "identity_name": "Stone",
+      "identity_url": "https://musicbrainz.org/artist/f0dc3df7-2eae-43f9-8da7-f3c8d157e4f8",
+      "masters": [],
+      "relationship_url": "https://www.discogs.com/artist/17918454"
     },
     "f158712b-00e8-4c1c-a5ac-3729cc2c8940": {
       "checked_at": "2026-12-26T17:21:59.029614+00:00",
@@ -24251,6 +24271,33 @@
       "identity_name": "Sylo",
       "labels": [],
       "retry_after": "2027-01-25T17:53:03.945997+00:00",
+      "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
+      "status": "not_found"
+    },
+    "4c824aba-82a0-419d-a177-2d72f83596d6": {
+      "checked_at": "2026-12-26T17:54:46.278171+00:00",
+      "entity": "6300357",
+      "identity_name": "Tanith",
+      "labels": [],
+      "retry_after": "2027-01-25T17:54:46.278171+00:00",
+      "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
+      "status": "not_found"
+    },
+    "50fe3aa2-be5a-4323-a3bb-ad322f4deb14": {
+      "checked_at": "2026-12-26T17:54:46.278171+00:00",
+      "entity": "7839724",
+      "identity_name": "Eunuchs",
+      "labels": [],
+      "retry_after": "2027-01-25T17:54:46.278171+00:00",
+      "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
+      "status": "not_found"
+    },
+    "6844e996-6ff7-4f95-aa8c-4e7f4e5903f4": {
+      "checked_at": "2026-12-26T17:54:46.278171+00:00",
+      "entity": "2860486",
+      "identity_name": "Dischordia",
+      "labels": [],
+      "retry_after": "2027-01-25T17:54:46.278171+00:00",
       "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
       "status": "not_found"
     },

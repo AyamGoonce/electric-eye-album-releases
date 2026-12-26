@@ -220,9 +220,16 @@ AUXILIARY_V2 = {**AUXILIARY, "apple-cache.json": validate_apple_cache,
                 "wikidata-genre-cache.json": validate_wikidata_cache}
 
 
+def validate_every_noise_cache(value):
+    from engine.every_noise_schedule import validate_cache
+    return validate_cache(value)
+
+AUXILIARY_V3 = {**AUXILIARY_V2, "every-noise-cache.json": validate_every_noise_cache}
+AUXILIARY_SCHEMAS = {1: AUXILIARY, 2: AUXILIARY_V2, 3: AUXILIARY_V3}
+
 def _validate_aux(name, payload):
     value = json.loads(payload)
-    validator = AUXILIARY_V2[name]
+    validator = AUXILIARY_V3[name]
     if validator:
         validator(value)
     elif not isinstance(value, dict) or value.get("schema_version") != 1 or not isinstance(value.get("artists"), list):
@@ -235,13 +242,13 @@ def verify(root, generation):
         raise ValueError("Invalid runtime bundle generation")
     path = root / generation
     manifest = json.loads((path / "manifest.json").read_bytes())
-    if not isinstance(manifest, dict) or set(manifest) != {"schema_version", "generation", "checkpoint_generation", "files"} or manifest["schema_version"] not in {1, 2} or manifest["generation"] != generation:
+    if not isinstance(manifest, dict) or set(manifest) != {"schema_version", "generation", "checkpoint_generation", "files"} or manifest["schema_version"] not in AUXILIARY_SCHEMAS or manifest["generation"] != generation:
         raise ValueError("Invalid runtime bundle manifest")
     checkpoint_generation = manifest["checkpoint_generation"]
     if not isinstance(checkpoint_generation, str) or not checkpoint_generation or "/" in checkpoint_generation or checkpoint_generation in {".", ".."}:
         raise ValueError("Invalid bundled checkpoint generation")
     checkpoint_files = ["checkpoint/" + checkpoint_generation + "/" + name for name in (*FILES, "manifest.json")]
-    auxiliary = AUXILIARY if manifest["schema_version"] == 1 else AUXILIARY_V2
+    auxiliary = AUXILIARY_SCHEMAS[manifest["schema_version"]]
     expected_names = set(checkpoint_files) | {"cache/" + name for name in auxiliary}
     if not isinstance(manifest["files"], dict) or set(manifest["files"]) != expected_names:
         raise ValueError("Invalid runtime bundle file set")
@@ -261,9 +268,9 @@ def verify(root, generation):
 
 def capture(root, checkpoint_root, auxiliary):
     root = Path(root)
-    if set(auxiliary) not in (set(AUXILIARY), set(AUXILIARY_V2)):
+    schema_version = next((version for version, names in AUXILIARY_SCHEMAS.items() if set(auxiliary) == set(names)), None)
+    if schema_version is None:
         raise ValueError("All runtime cache paths are required")
-    schema_version = 2 if set(auxiliary) == set(AUXILIARY_V2) else 1
     with _lock(root):
         checkpoint = load_current(checkpoint_root)
         if checkpoint is None:

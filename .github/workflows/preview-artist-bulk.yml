@@ -1,4 +1,6 @@
 name: Join cached artist identifiers for isolated preview
+env:
+  EE_EVERY_NOISE_POLICY: ${{ vars.EE_EVERY_NOISE_POLICY }}
 on:
   workflow_dispatch:
   schedule:

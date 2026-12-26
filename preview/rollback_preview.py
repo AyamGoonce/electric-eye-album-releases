@@ -13,7 +13,7 @@ from engine.checkpoint import _encoded
 ASSET = re.compile(r"releases-([0-9a-f]{64})\.json\Z")
 
 
-def rollback(root, asset, expected_current):
+def rollback(root, asset, expected_current, *, every_noise_policy=None):
     root = Path(root)
     match = ASSET.fullmatch(asset) if isinstance(asset, str) else None
     if not match or not ASSET.fullmatch(expected_current or ""):
@@ -54,6 +54,8 @@ def rollback(root, asset, expected_current):
             raise ValueError("Incomplete rollback release")
         date.fromisoformat(row["date"])
         ids.add(row["id"])
+    from engine.every_noise_schedule import require_rollback_permission
+    require_rollback_permission(payload, every_noise_policy)
     next_pointer = {"schema_version": 1, "asset": asset, "sha256": digest,
                     "count": len(rows), "generated_at": payload["generated_at"]}
     _atomic_write(root / "current.json", _encoded(next_pointer))
@@ -66,7 +68,8 @@ def main():
     parser.add_argument("--asset", required=True)
     parser.add_argument("--expected-current", required=True)
     args = parser.parse_args()
-    print(json.dumps(rollback(args.root, args.asset, args.expected_current), sort_keys=True))
+    from engine.every_noise_schedule import policy_from_env
+    print(json.dumps(rollback(args.root, args.asset, args.expected_current, every_noise_policy=policy_from_env()), sort_keys=True))
 
 
 if __name__ == "__main__":

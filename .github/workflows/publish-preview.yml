@@ -1,4 +1,6 @@
 name: Publish isolated album release preview
+env:
+  EE_EVERY_NOISE_POLICY: ${{ vars.EE_EVERY_NOISE_POLICY }}
 on:
   # Automatic refresh is paused until a permission-cleared private seed exists.
   # Manual rollback remains available and does not require the deleted seed.

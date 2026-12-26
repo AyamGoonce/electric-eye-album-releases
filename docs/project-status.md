@@ -1,5 +1,36 @@
 # Project status
 
+## Genre throughput and identity audit (2026-12-26)
+
+Production run `51977862831` published 234 classified releases out of 485,
+up from 231, with no prior genre, artwork, artist-link, album-link or label
+loss. Resin Tomb and Philip Frobos gained Discogs classifications through a
+verified Apple identity plus a distinctive exact album/year match and unique
+Discogs ID; Delivery gained a classification from the existing CC0 EMK path.
+The immutable production asset SHA-256 is
+`e3b8d0b9bf9183e8e0f139f0810d0587b117c079c573541c609ac9c399a2dc31`.
+
+The full-inventory audit initially found 254 unclassified releases: 242 had
+one MusicBrainz artist ID, 226 had no Wikidata match, 157 had no exact-name
+Discogs masters, and 97 had indexed masters. These categories overlap. All
+33 eligible Apple-to-Wikidata bridges had already returned no match. A sampled
+DBpedia check found 14 absent records and the rejected Point North collision.
+Twenty-six bounded Apple catalogue requests under the revised identity policy
+resolved five artists, two with immediately usable genres; three identity-only
+crosswalks remain available for other sources. Provider backoff stopped the
+MusicBrainz relationship batch after three total requests; 199 candidates
+remained queued in hosted preview `51977680716`.
+
+New and returning artists now enter the same scheduled cycle, while aliases,
+expired candidates and cache reuse are handled in cohort diagnostics. The
+EMK path retains earlier successes after an individual failure. Historic
+AcousticBrainz recordings can supply separately attributed artist evidence,
+but its API still timed out; no live AcousticBrainz classification has been
+verified. The CC0 full dump is split into approximately 30 large archives;
+its 85 MB sample is not a practical substitute for an indexed full corpus.
+The hosted preview reported no new-release cohort in this run. Final hosted
+preview and production suites passed 458 and 471 tests respectively.
+
 ## Licensed genre-source integration (2026-12-26)
 
 Daily preview enrichment now includes the CC0 Discogs-derived Electronic Music

@@ -85,6 +85,9 @@ def validate_wikidata_cache(value):
     if 'acousticbrainz_album_genres' in value:
         from engine.acousticbrainz_genre import validate as validate_acousticbrainz
         validate_acousticbrainz(value['acousticbrainz_album_genres'])
+    if 'acousticbrainz_artist_genres' in value:
+        from engine.acousticbrainz_genre import validate_artists
+        validate_artists(value['acousticbrainz_artist_genres'])
     if 'acousticbrainz_backoff_until' in value: _time(value['acousticbrainz_backoff_until'])
     for identifier, entry in value["artists"].items():
         try:
@@ -108,7 +111,7 @@ def validate_wikidata_cache(value):
         for identifier, item in attempts.items():
             try:
                 if str(UUID(identifier)) != identifier or set(item) not in ({"status", "checked_at", "retry_after", "dataset_date", "apple_artist_id"}, {"status", "checked_at", "retry_after", "dataset_date", "apple_artist_id", "policy_revision"}): raise ValueError
-                if "policy_revision" in item and item["policy_revision"] != 2: raise ValueError
+                if "policy_revision" in item and item["policy_revision"] not in (2,3,4): raise ValueError
                 if item["status"] not in {"matched", "unresolved", "ambiguous", "provider_error"} or not re.fullmatch(r"20\d{6}", item["dataset_date"]): raise ValueError
                 if isinstance(item["apple_artist_id"], bool) or not isinstance(item["apple_artist_id"], int) or item["apple_artist_id"] < 1: raise ValueError
                 _time(item["checked_at"]); _time(item["retry_after"])

@@ -1,12 +1,41 @@
 from datetime import datetime, timedelta, timezone
 import unittest
 
-from engine.genre_maintenance import maintain
+from engine.genre_maintenance import maintain, eligible_from_preview, cohort_diagnostics
 from engine.merge_evidence_cache import merge
 from engine.runtime_bundle import validate_wikidata_cache
 
 
 class GenreMaintenanceTests(unittest.TestCase):
+    def test_new_and_returning_candidates_enter_without_expired_records(self):
+        public=[{'id':'returning','genres':['rock']},{'id':'unresolved','genres':[]}]
+        export={'releases':[{'id':'returning','status':'candidate','candidate_dates':['2027-01-01']},
+                            {'id':'unresolved','status':'candidate','candidate_dates':['2027-01-01']},
+                            {'id':'new','status':'candidate','candidate_dates':['2027-01-02']},
+                            {'id':'new-confirmed','status':'confirmed','candidate_dates':['2027-01-03']},
+                            {'id':'expired','status':'candidate','candidate_dates':['2026-01-01']}]}
+        eligible,unclassified=eligible_from_preview(export,public,'2026-12-26')
+        self.assertEqual(eligible,{'returning','unresolved','new','new-confirmed'})
+        self.assertEqual(unclassified,{'unresolved','new','new-confirmed'})
+    def test_cohorts_count_new_and_returning_without_expired_candidates(self):
+        returning='00000000-0000-4000-8000-000000000001';new='00000000-0000-4000-8000-000000000002'
+        def row(identifier,artist,date):return {'id':identifier,'artist':artist,'artist_ids':[returning if artist=='Old' else new],
+            'candidate_dates':[date],'status':'candidate','evidence':[],'genre_classifications':[],'artwork':[]}
+        public=[{'id':'prior','genres':['rock'],'date':'2027-01-01'}]
+        export={'releases':[row('prior','Old','2027-01-01'),row('returning','Old','2027-02-01'),
+                            row('new','New','2027-03-01'),row('expired','New','2026-01-01')]}
+        cache={'schema_version':1,'artists':{returning:{'status':'matched','entity':'https://www.wikidata.org/entity/Q10','labels':['rock']},
+                                             new:{'status':'matched','entity':'https://www.wikidata.org/entity/Q11','labels':['jazz']}}}
+        eligible,_=eligible_from_preview(export,public,'2026-12-26')
+        report=cohort_diagnostics(export,public,eligible,cache)
+        self.assertEqual(report,{'new_candidate_releases':2,'new_candidates_classified':2,'new_artists':1,'new_artists_classified':1,'returning_artist_candidates_classified':1})
+    def test_existing_presentation_alias_is_not_counted_as_new(self):
+        public=[{'id':'visible','genres':['rock'],'date':'2027-01-01'}]
+        export={'releases':[{'id':'alias','status':'candidate','candidate_dates':['2027-01-01']}]}
+        eligible,unclassified=eligible_from_preview(export,public,'2026-12-26',{'alias':'visible'})
+        self.assertIn('alias',eligible);self.assertNotIn('alias',unclassified)
+        report=cohort_diagnostics(export,public,eligible,{'schema_version':1,'artists':{}},aliases={'alias':'visible'})
+        self.assertEqual(report['new_candidate_releases'],0)
     def setUp(self):
         self.now = datetime(2026, 12, 6, tzinfo=timezone.utc)
         self.ids = ["00000000-0000-4000-8000-000000000001", "00000000-0000-4000-8000-000000000002"]

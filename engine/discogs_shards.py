@@ -202,7 +202,7 @@ def eligible_releases(public, export, today):
     published={r['id'] for r in public['releases']}
     unresolved={r['id'] for r in public['releases'] if not r.get('genres')}
     return [r for r in export['releases'] if r['id'] in unresolved or
-            (r['id'] not in published and r.get('status')=='candidate' and
+            (r['id'] not in published and r.get('status') in {'candidate','confirmed'} and
              any(isinstance(d,str) and d>=today for d in (r.get('candidate_dates') or [])))]
 
 

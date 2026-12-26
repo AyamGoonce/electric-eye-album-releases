@@ -42,6 +42,9 @@ def _get(url):
 def _core_discogs(row, cache, apple):
     ids=row.get('artist_ids') or []
     if len(ids)!=1:return None
+    from engine.discogs_genre import _verified_entry
+    verified=_verified_entry(row,cache,apple)
+    if verified:return verified[0]['discogs_artist_id']
     identifier=ids[0];items=cache.get('discogs_core',{});item=items.get(identifier)
     if not item or name_key(row.get('artist'))!=name_key(item.get('identity_name')):return None
     if sum(x.get('discogs_artist_id')==item.get('discogs_artist_id') for x in items.values())!=1:return None
@@ -69,7 +72,7 @@ def validate(entries):
     for key,item in entries.items():
         if str(UUID(key))!=key or not isinstance(item,dict) or set(item)!={'entity','identity_name','labels','source_url','checked_at','retry_after','status'}:raise ValueError('Invalid open genre entry')
         if not isinstance(item['entity'],str) or not item['entity'] or not name_key(item['identity_name']):raise ValueError('Invalid open genre identity')
-        if item['status'] not in {'matched','not_found'} or not isinstance(item['labels'],list) or any(not isinstance(x,str) for x in item['labels']) or item['labels']!=sorted(set(item['labels'])) or (item['status']=='matched')!=bool(item['labels']):raise ValueError('Invalid open genre labels')
+        if item['status'] not in {'matched','not_found','rejected'} or not isinstance(item['labels'],list) or any(not isinstance(x,str) for x in item['labels']) or item['labels']!=sorted(set(item['labels'])) or (item['status']=='matched')!=bool(item['labels']):raise ValueError('Invalid open genre labels')
         if any(x not in set().union(*STYLE_MAP.values()) for x in item['labels']):raise ValueError('Invalid genre family')
         url=item['source_url']
         dbpedia=(re.fullmatch(r'https://www\.wikidata\.org/entity/Q[1-9][0-9]*',item['entity']) and isinstance(url,str) and (url=='https://dbpedia.org/' or re.fullmatch(r'https://dbpedia\.org/resource/[^\s?#]+',url)))
@@ -140,19 +143,36 @@ def refresh(releases, cache, source, *, apple=None, budget=10, now=None, fetch=N
                 urls=resources[k];url=next(iter(urls),'http://dbpedia.org/').replace('http://','https://') if len(urls)<=1 else 'https://dbpedia.org/'
                 results[k]=(labels(grouped[k],source) if len(urls)==1 and _resource_name(url)==name_key(jobs[k][1]) else [],url)
         else:
-            results={}
-            for key in chosen:
+            results={};rejected=set()
+            for position,key in enumerate(chosen):
                 did=jobs[key][0];query=urlencode({'dataset':'NaturNestAI/electronic-music-knowledge','config':'artists','split':'train','where':'"discogs_artist_id"=\''+did+'\'','length':2})
-                data=(fetch or _get)('https://datasets-server.huggingface.co/filter?'+query);report['requests']+=1
-                rows=data['rows']
-                if data.get('num_rows_total',0)>1 or len(rows)>1:raise ValueError('Ambiguous EMK artist')
-                if rows:
-                    item=rows[0]['row']
-                    if item.get('source')!='discogs' or item.get('discogs_artist_id')!=did:raise ValueError('Incorrect EMK identity')
-                    values=re.split(r'\s*[,|;]\s*',item.get('primary_genres') or '')
-                else:values=[]
-                results[key]=(labels(values,source),'https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge')
+                try:
+                    report['requests']+=1
+                    data=(fetch or _get)('https://datasets-server.huggingface.co/filter?'+query)
+                    rows=data['rows']
+                    if not isinstance(rows,list) or data.get('num_rows_total',0)>1 or len(rows)>1:raise ValueError('Ambiguous EMK artist')
+                    if rows:
+                        item=rows[0]['row']
+                        if item.get('source')!='discogs' or item.get('discogs_artist_id')!=did:raise ValueError('Incorrect EMK identity')
+                        values=re.split(r'\s*[,|;]\s*',item.get('primary_genres') or '')
+                    else:values=[]
+                    results[key]=(labels(values,source),'https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge')
+                except OSError as exc:
+                    out[backoff]=(now+timedelta(hours=1)).isoformat();report['failure']=type(exc).__name__;report['http_status']=getattr(exc,'code',None)
+                    report['pending']+=len(chosen)-position-1
+                    break
+                except (ValueError,TypeError,KeyError):
+                    report['rejected']=report.get('rejected',0)+1
+                    rejected.add(key)
+                    continue
+            for key in rejected:
+                old=collection.get(key,{})
+                if old.get('status')=='matched' and old.get('entity')==jobs[key][0]:continue
+                collection[key]={'entity':jobs[key][0],'identity_name':jobs[key][1],'labels':[],
+                                 'source_url':'https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge',
+                                 'checked_at':now.isoformat(),'retry_after':(now+timedelta(days=30)).isoformat(),'status':'rejected'}
         for key in chosen:
+            if key not in results:continue
             found,url=results[key];old=collection.get(key,{})
             if not found and old.get('status')=='matched' and old.get('entity')==jobs[key][0]:continue
             collection[key]={'entity':jobs[key][0],'identity_name':jobs[key][1],'labels':found,'source_url':url,'checked_at':now.isoformat(),'retry_after':(now+timedelta(days=180 if found else 30)).isoformat(),'status':'matched' if found else 'not_found'}

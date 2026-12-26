@@ -26,7 +26,18 @@ class OpenGenreTests(unittest.TestCase):
   self.assertEqual(r['matched'],1);self.assertEqual(evidence(ROW,out,'emk'),['electronic','jazz'])
   self.assertEqual(evidence(dict(ROW,artist='Impostor'),out,'emk'),[])
   data['rows'][0]['row']['discogs_artist_id']='99'
-  _,r=refresh([ROW],c,'emk',now=NOW,fetch=lambda _:data);self.assertEqual(r['failure'],'ValueError')
+  _,r=refresh([ROW],c,'emk',now=NOW,fetch=lambda _:data);self.assertEqual(r['rejected'],1)
+ def test_emk_keeps_earlier_match_when_later_request_fails(self):
+  other='22222222-2222-4222-8222-222222222222'
+  c=dict(CACHE,discogs_core={ID:{'identity_name':'Example','discogs_artist_id':42},other:{'identity_name':'Second','discogs_artist_id':43}})
+  calls=[]
+  def get(_):
+   calls.append(1)
+   if len(calls)>1:raise OSError('unavailable')
+   return {'num_rows_total':1,'rows':[{'row':{'source':'discogs','discogs_artist_id':'42','primary_genres':'Deep House'}}]}
+  out,r=refresh([ROW,{'artist':'Second','artist_ids':[other]}],c,'emk',now=NOW,budget=2,fetch=get)
+  self.assertEqual(r['failure'],'OSError');self.assertEqual(evidence(ROW,out,'emk'),['electronic'])
+  self.assertEqual(r['matched'],1)
  def test_projection_preserves_prior_genres_and_source_attribution(self):
   from preview.build_preview import public_metadata
   data={'results':{'bindings':[{'entity':cell(Q.replace('https','http')),'resource':cell('http://dbpedia.org/resource/Example'),'label':cell('Jazz')}]}}

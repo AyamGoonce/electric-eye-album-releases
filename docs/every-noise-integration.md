@@ -35,3 +35,39 @@ hashes, and older private backups can remain until separately retired.
 An actual retroactive deletion of historical Git objects and external caches
 is not guaranteed; only enable publication if the reviewed clearance permits
 that historical retention. No source-specific permission is asserted here.
+
+## Source review and activation blocker (2026-12-26)
+
+The [source site](https://everynoise.com/) offers an accessible artist-genre
+lookup, but the reviewed page does not provide a source-specific licence or
+permission for automated extraction, private retention, or public republication.
+Access and attribution alone do not establish those permissions. Spotify's
+[account of the project](https://artists.spotify.com/pt/blog/how-spotify-discovers-the-genres-of-tomorrow?curator=MusicREDEF)
+describes the genre system's origin at The Echo Nest and Spotify; a
+[subsequent report](https://techcrunch.com/2024/02/12/every-noise-shut-down-spotify-layoffs/)
+describes its use of internal Spotify data. These reports do not establish
+who can grant the requested reuse rights. A third party's software licence or
+reuse of the site does not by itself license these artist classifications.
+
+Do not set `EE_EVERY_NOISE_POLICY` or add its cache to the retention policy
+until the owner has a source-specific documented basis covering the following:
+
+1. Automated, rate-limited retrieval of artist-level genre classifications.
+2. Private storage, derived broad-genre mappings and retention in backups.
+3. Commercial public display with the proposed attribution.
+4. Persistence of past public Git generations and cached copies, and any
+   required takedown or deletion conditions.
+
+Obtain permission from the relevant rights holder(s), or an appropriately
+documented legal review of the proposed factual use and applicable database
+rights. Record the evidence at a stable HTTPS URL suitable for `basis_url`;
+do not include private credentials or a third-party site's unrelated terms.
+Only then set the policy attestations and append the two cache entries listed
+above to the existing retention policy without deleting existing approvals.
+Run the private refresh, preview and production workflows in that order.
+
+The currently checked repository has no Every Noise policy variable and its
+private retention policy approves neither Every Noise cache entry. The current
+checksum-verified production asset has 485 releases, 229 with genres and zero
+Every Noise contributions. No source data was collected or deployed in this
+review.

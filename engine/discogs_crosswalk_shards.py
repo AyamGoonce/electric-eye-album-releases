@@ -83,7 +83,8 @@ def hydrate(cache,index,pointer,releases,state,adapter,*,budget=3,now=None):
         identifier=ids[0]
         try:bucket(identifier)
         except (ValueError,TypeError,AttributeError):continue
-        if identifier in entries or identifier in apple or newstate['attempted'].get(identifier,'')>now.isoformat():continue
+        attempt=newstate['attempted'].get(identifier,'')
+        if identifier in entries or identifier in apple or attempt=='name:'+name_key(name) or (isinstance(attempt,str) and not attempt.startswith('name:') and attempt>now.isoformat()):continue
         if identifier in pending and name_key(pending[identifier][0])!=name_key(name):pending[identifier]=('',min(dates));continue
         pending[identifier]=(name,min(dates))
     pending={k:v for k,v in pending.items() if v[0]};selected=[]
@@ -96,7 +97,7 @@ def hydrate(cache,index,pointer,releases,state,adapter,*,budget=3,now=None):
         ids=[k for k in pending if bucket(k)==number];info=manifest['shards'][number];found=extract(download(info['name'],LIMIT),manifest,number,ids)
         for identifier in ids:
             name,_=pending[identifier];pair=found.get(identifier);checked+=1
-            newstate['attempted'][identifier]=(now+timedelta(days=30)).isoformat()
+            newstate['attempted'][identifier]='name:'+name_key(name)
             if not pair or name_key(pair[0])!=name_key(name):continue
             did=pair[1]
             if any(k!=identifier and v.get('discogs_artist_id')==did for group in (entries,apple,out.get('discogs_release_genres',{})) for k,v in group.items()):continue

@@ -3,7 +3,8 @@
 The preview's normal daily run checks up to ten necessary private artist-ID shards after
 master-shard hydration. It uses only one-to-one MusicBrainz-to-Discogs URL
 crosswalks, checks the MusicBrainz canonical name and rejects conflicting IDs.
-Matches and 30-day negative attempts persist; provider failures retain existing
+Matches and negative attempts persist until the snapshot or artist name changes;
+provider failures retain existing
 evidence and back off for an hour. MusicBrainz's existing live relationship
 lookup remains a fallback. The 2026-12-01 generation contains 1,257,509 links,
 46,835,108 compressed bytes in 16 shards, with a 2,939,695-byte largest shard.

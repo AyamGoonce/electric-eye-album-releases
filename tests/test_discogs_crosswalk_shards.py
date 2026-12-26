@@ -44,6 +44,14 @@ class CrosswalkShardTests(unittest.TestCase):
         with patch('engine.discogs_crosswalk_shards._assets',self.assets):
             out,_,report=hydrate(self.cache,self.index,self.pointer,[self.row],self.state,None,now=self.now)
         self.assertEqual(report['matched'],1)
+    def test_negative_is_reused_until_snapshot_or_name_changes(self):
+        missing=dict(self.row,artist_ids=[self.other])
+        with patch('engine.discogs_crosswalk_shards._assets',self.assets):
+            out,state,report=hydrate(self.cache,self.index,self.pointer,[missing],self.state,None,now=self.now)
+        self.assertEqual(report['matched'],0)
+        with patch('engine.discogs_crosswalk_shards._assets',side_effect=AssertionError('repeated negative')):
+            _,_,report=hydrate(out,self.index,self.pointer,[missing],state,None,now=self.now.replace(year=2028))
+        self.assertEqual(report['status'],'current')
     def test_corruption_rejected(self):
         i=bucket(self.id);name=self.manifest['shards'][i]['name']
         with self.assertRaises(ValueError):extract(self.data[name]+b'x',self.manifest,i,[self.id])

@@ -1,5 +1,27 @@
 # Project status
 
+## Licensed genre-source integration (2026-12-26)
+
+Daily preview enrichment now includes the CC0 Discogs-derived Electronic Music
+Knowledge artist subset, CC BY-SA 3.0 DBpedia artist/album facts, and CC0
+AcousticBrainz recording predictions. Source rights and bounded retrieval are
+documented in `docs/open-genre-sources.md`. A verified production publication
+(`51966927634`) contains 485 releases, 231 classified, up from 229. DBpedia
+added Ralph; Electronic Music Knowledge added Baby Berserk. No previous
+classifications, artwork, artist links, album links or labels were lost.
+Production SHA-256: `b2dcd1c9fb6b47760eaee1c714a7ada9d3caf78ac9809cf18c269779ac73af1d`.
+
+The first preview incorrectly linked Point North to DBpedia's Points North.
+Production was rolled back (`51965570469`), the bad generations were revoked
+from both rollback allowlists, and commit `d1f8d12` added exact resource-name
+checks and regression tests. Corrected preview run `51966754866` rejected the
+match; the final public asset leaves that genre blank. AcousticBrainz timed
+out on its bounded hosted request and remains scheduled with backoff; it has
+not yet produced a public classification. The first hosted preview took 64
+seconds and the corrected run 36 seconds, versus 22 seconds for a previous
+preview run; provider latency varies. Final hosted preview and production
+suites passed 449 and 462 tests respectively.
+
 ## Every Noise provisional adapter (2026-12-26)
 
 The artist-genre retention fix `4a7b6ef` passed preview run `51945416802`

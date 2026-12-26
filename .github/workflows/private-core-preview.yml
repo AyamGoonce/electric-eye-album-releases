@@ -1,4 +1,6 @@
 name: Publish core-only isolated preview
+env:
+  EE_EVERY_NOISE_POLICY: ${{ vars.EE_EVERY_NOISE_POLICY }}
 on:
   schedule:
     - cron: '47 4 * * *'

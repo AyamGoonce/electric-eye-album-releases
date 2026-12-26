@@ -1,4 +1,6 @@
 name: Isolated production publisher rehearsal
+env:
+  EE_EVERY_NOISE_POLICY: ${{ vars.EE_EVERY_NOISE_POLICY }}
 on:
   workflow_dispatch:
 permissions:

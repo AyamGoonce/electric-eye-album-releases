@@ -1,5 +1,30 @@
 # Project status
 
+## Every Noise provisional adapter (2026-12-26)
+
+The artist-genre retention fix `4a7b6ef` passed preview run `51945416802`
+and production run `51945530216`; the checksum-verified production asset has
+485 releases and 229 classified. The immediately preceding production
+generation had the same counts and no retained-release genre losses.
+
+Every Noise support is disabled by default and stores nothing in the public
+preview cache. A bounded, memory-only pilot checked 17 existing verified
+Wikidata identities: five had a unique P1902 crosswalk; four returned genre
+labels and one matched the pre-existing exact taxonomy. The remaining 12 had
+no verified Spotify crosswalk in that pilot; this does not establish that the
+artists are absent from Spotify. No source response was retained or published.
+
+The adapter provides direct-ID batches, existing-identity and MusicBrainz
+relationship resolution, bounded retries, a separate source cache, purge,
+and a publication-clearance gate. The optional `genre_maintenance` cache path
+requires explicit private-retention review and refuses repository paths. It is
+not wired into the hosted schedule or durable private bundle because source
+retention permission has not been established. A defensible source-specific
+private-retention and public-reuse basis, followed by retention-policy and
+private-transport integration, is required before unattended persistent use
+or publication. Source removal and rights changes must also account for older
+immutable publication generations before enabling public output.
+
 ## Artist-level genre maintenance (2026-12-24)
 
 Production run `51582246637` published 232 classified releases out of 495,

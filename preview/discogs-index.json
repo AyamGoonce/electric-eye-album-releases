@@ -1134,6 +1134,22 @@
     ],
     "death parade": [],
     "delivery": [],
+    "delivery 2": [
+      {
+        "artist_id": 1863920,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 3664323,
+        "styles": [
+          "Industrial",
+          "Techno",
+          "Abstract"
+        ],
+        "title": "Technology Transplant",
+        "year": "2017"
+      }
+    ],
     "delivery 4": [],
     "denitia": [],
     "dischordia": [],
@@ -1515,6 +1531,7 @@
       }
     ],
     "feet": [],
+    "feet 2": [],
     "feet 3": [],
     "field guide": [],
     "film noir": [],
@@ -4566,6 +4583,8 @@
     ],
     "theodor": [],
     "theodor 2": [],
+    "theodor 3": [],
+    "theodor 4": [],
     "think about you": [
       {
         "artist_id": 15170792,

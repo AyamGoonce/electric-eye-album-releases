@@ -1,5 +1,6 @@
 {
   "acousticbrainz_album_genres": {},
+  "acousticbrainz_artist_genres": {},
   "acousticbrainz_backoff_until": "2026-12-26T16:02:45.715472+00:00",
   "artists": {
     "005fa26f-2c57-468b-b53e-f4bcc8abab5e": {
@@ -4304,6 +4305,8 @@
       "0ee5c6f2-0be1-4695-ad9a-42ca4addcf2d": {
         "apple_artist_id": 1132758566,
         "checked_at": "2026-12-23T18:06:06.349106+00:00",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
         "discogs_artist_id": 8322582,
         "identity_name": "Indigo Sparke",
         "masters": [
@@ -4348,6 +4351,8 @@
       "12937c9d-5439-47b1-add9-3d018e63e75f": {
         "apple_artist_id": 1197487622,
         "checked_at": "2026-12-23T16:35:00.676120+00:00",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
         "discogs_artist_id": 5539639,
         "identity_name": "Ishmael Ensemble",
         "masters": [
@@ -4444,6 +4449,8 @@
       "146c4bdb-df14-4468-baa8-c624cda7b6e3": {
         "apple_artist_id": 279098502,
         "checked_at": "2026-12-23T16:35:00.676305+00:00",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
         "discogs_artist_id": 927129,
         "identity_name": "Sui Zhen",
         "masters": [
@@ -4518,6 +4525,8 @@
       "40bc5461-eefe-4eb8-be6b-7011ff2bd28e": {
         "apple_artist_id": 370912601,
         "checked_at": "2026-12-23T18:06:06.350530+00:00",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
         "discogs_artist_id": 1881856,
         "identity_name": "Tim Reaper",
         "masters": [
@@ -4976,6 +4985,8 @@
       "59a86277-44a0-4e69-b784-77b93f35c1fe": {
         "apple_artist_id": 338125520,
         "checked_at": "2026-12-23T16:35:00.676850+00:00",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
         "discogs_artist_id": 1279816,
         "identity_name": "Dawn of Solace",
         "masters": [
@@ -5048,9 +5059,69 @@
           }
         ]
       },
+      "7670001b-1929-4c5c-b181-c8976caf510e": {
+        "apple_artist_id": 1518737451,
+        "candidate_artist_ids": [
+          8242893
+        ],
+        "checked_at": "2026-12-26T16:30:54.636195+00:00",
+        "corroboration": "single_distinctive_release",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+        "discogs_artist_id": 8242893,
+        "identity_name": "Resin Tomb",
+        "masters": [
+          {
+            "artist_id": 8242893,
+            "genres": [
+              "Rock"
+            ],
+            "id": 1833227,
+            "styles": [
+              "Grindcore",
+              "Death Metal"
+            ],
+            "title": "Resin Tomb",
+            "year": "2020"
+          },
+          {
+            "artist_id": 8242893,
+            "genres": [
+              "Rock"
+            ],
+            "id": 3379303,
+            "styles": [
+              "Death Metal"
+            ],
+            "title": "Unconsecrated // Ascendancy",
+            "year": "2023"
+          },
+          {
+            "artist_id": 8242893,
+            "genres": [
+              "Rock"
+            ],
+            "id": 3417001,
+            "styles": [
+              "Death Metal",
+              "Black Metal"
+            ],
+            "title": "Cerebral Purgatory",
+            "year": "2024"
+          }
+        ],
+        "matches": [
+          {
+            "title": "Cerebral Purgatory",
+            "year": "2024"
+          }
+        ]
+      },
       "86da1981-9d9a-49d5-b2f2-f968132e2a46": {
         "apple_artist_id": 1237016701,
         "checked_at": "2026-12-23T18:06:06.349325+00:00",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
         "discogs_artist_id": 7735925,
         "identity_name": "Jonah Yano",
         "masters": [
@@ -5117,6 +5188,8 @@
       "87a9bf1f-d4ff-4bd8-9aed-2d5c09598177": {
         "apple_artist_id": 959729923,
         "checked_at": "2026-12-23T18:06:06.349540+00:00",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
         "discogs_artist_id": 3438857,
         "identity_name": "Stick In The Wheel",
         "masters": [
@@ -5293,9 +5366,85 @@
           }
         ]
       },
+      "8a524041-b8b2-413c-a575-653b29d6dff0": {
+        "apple_artist_id": 766366918,
+        "checked_at": "2026-12-26T16:36:10.059503+00:00",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+        "discogs_artist_id": 6076347,
+        "identity_name": "Shida Shahabi",
+        "masters": [
+          {
+            "artist_id": 6076347,
+            "genres": [
+              "Electronic",
+              "Classical"
+            ],
+            "id": 1445177,
+            "styles": [
+              "Modern",
+              "Ambient"
+            ],
+            "title": "Homes",
+            "year": "2018"
+          },
+          {
+            "artist_id": 6076347,
+            "genres": [
+              "Classical"
+            ],
+            "id": 1835875,
+            "styles": [
+              "Contemporary"
+            ],
+            "title": "Shifts",
+            "year": "2019"
+          },
+          {
+            "artist_id": 6076347,
+            "genres": [
+              "Electronic",
+              "Classical"
+            ],
+            "id": 3159549,
+            "styles": [
+              "Experimental",
+              "Modern Classical",
+              "Ambient"
+            ],
+            "title": "Living Circle",
+            "year": "2023"
+          },
+          {
+            "artist_id": 6076347,
+            "genres": [
+              "Classical"
+            ],
+            "id": 3293068,
+            "styles": [
+              "Contemporary",
+              "Modern"
+            ],
+            "title": "Lake On Fire",
+            "year": "2020"
+          }
+        ],
+        "matches": [
+          {
+            "title": "Homes",
+            "year": "2018"
+          },
+          {
+            "title": "Living Circle",
+            "year": "2023"
+          }
+        ]
+      },
       "8f361989-206b-458e-b472-4f6d87bf1175": {
         "apple_artist_id": 1080057736,
         "checked_at": "2026-12-23T16:35:00.676765+00:00",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
         "discogs_artist_id": 5434536,
         "identity_name": "Luna Shadows",
         "masters": [
@@ -5339,6 +5488,8 @@
       "a7b01341-d18b-43a2-a8f4-534d4d9bce2c": {
         "apple_artist_id": 1228150158,
         "checked_at": "2026-12-23T18:06:06.350001+00:00",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
         "discogs_artist_id": 4957190,
         "identity_name": "The Golden Dregs",
         "masters": [
@@ -5405,6 +5556,8 @@
       "af8f7fdc-60f2-47f4-96c8-aa99bcbf2174": {
         "apple_artist_id": 953956165,
         "checked_at": "2026-12-23T18:06:06.349887+00:00",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
         "discogs_artist_id": 4441340,
         "identity_name": "Willie J Healey",
         "masters": [
@@ -5492,6 +5645,8 @@
       "c56c7010-8b8a-446b-b993-45e93dba4d97": {
         "apple_artist_id": 1095335882,
         "checked_at": "2026-12-23T16:35:00.676653+00:00",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
         "discogs_artist_id": 4649584,
         "identity_name": "Adeline Hotel",
         "masters": [
@@ -5586,6 +5741,8 @@
       "cc1338de-250a-4f62-ac40-85eac256ea49": {
         "apple_artist_id": 1438092177,
         "checked_at": "2026-12-23T18:06:06.349742+00:00",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
         "discogs_artist_id": 6763719,
         "identity_name": "This Eternal Decay",
         "masters": [
@@ -5687,6 +5844,8 @@
       "cf4e6105-7184-4d36-ac48-a0f07f1b49df": {
         "apple_artist_id": 1074167187,
         "checked_at": "2026-12-23T16:35:00.676933+00:00",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
         "discogs_artist_id": 5188620,
         "identity_name": "Bess Atwell",
         "masters": [
@@ -5754,9 +5913,113 @@
           }
         ]
       },
+      "d2701090-06bd-4159-8048-403bac1231d6": {
+        "apple_artist_id": 1455686496,
+        "candidate_artist_ids": [
+          3607437
+        ],
+        "checked_at": "2026-12-26T16:30:54.636195+00:00",
+        "corroboration": "single_distinctive_release",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+        "discogs_artist_id": 3607437,
+        "identity_name": "Philip Frobos",
+        "masters": [
+          {
+            "artist_id": 3607437,
+            "genres": [
+              "Rock"
+            ],
+            "id": 4404008,
+            "styles": [],
+            "title": "Vague Enough To Satisfy",
+            "year": "2021"
+          }
+        ],
+        "matches": [
+          {
+            "title": "Vague Enough to Satisfy",
+            "year": "2021"
+          }
+        ]
+      },
+      "d2f8f2de-5d5e-4970-97c8-9bd973edc932": {
+        "apple_artist_id": 1138120981,
+        "candidate_artist_ids": [
+          5687748
+        ],
+        "checked_at": "2026-12-26T16:39:59.103819+00:00",
+        "corroboration": "single_distinctive_release",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+        "discogs_artist_id": 5687748,
+        "identity_name": "Amelia Coburn",
+        "masters": [
+          {
+            "artist_id": 5687748,
+            "genres": [
+              "Folk, World, & Country"
+            ],
+            "id": 2520388,
+            "styles": [],
+            "title": "Perfect Storm",
+            "year": "2021"
+          },
+          {
+            "artist_id": 5687748,
+            "genres": [
+              "Folk, World, & Country"
+            ],
+            "id": 3422284,
+            "styles": [],
+            "title": "Between The Moon And The Milkman",
+            "year": "2024"
+          }
+        ],
+        "matches": [
+          {
+            "title": "Between the Moon and the Milkman",
+            "year": "2024"
+          }
+        ]
+      },
+      "ea57de56-4689-4957-8dbe-7794922b454e": {
+        "apple_artist_id": 1381317778,
+        "candidate_artist_ids": [
+          5912404
+        ],
+        "checked_at": "2026-12-26T16:39:59.103819+00:00",
+        "corroboration": "single_distinctive_release",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+        "discogs_artist_id": 5912404,
+        "identity_name": "Mia Joy",
+        "masters": [
+          {
+            "artist_id": 5912404,
+            "genres": [
+              "Electronic"
+            ],
+            "id": 2267401,
+            "styles": [
+              "Indie Pop"
+            ],
+            "title": "Spirit Tamer",
+            "year": "2021"
+          }
+        ],
+        "matches": [
+          {
+            "title": "Spirit Tamer",
+            "year": "2021"
+          }
+        ]
+      },
       "ed3cb034-c5f8-4148-8769-5e8105b0f602": {
         "apple_artist_id": 919344595,
         "checked_at": "2026-12-23T16:35:00.677079+00:00",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
         "discogs_artist_id": 4092922,
         "identity_name": "USA Nails",
         "masters": [
@@ -5905,6 +6168,8 @@
       "f8eee948-327e-4aa5-82d6-529fd2fdde3b": {
         "apple_artist_id": 1174719296,
         "checked_at": "2026-12-23T16:35:00.677164+00:00",
+        "dataset_date": "20261201",
+        "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
         "discogs_artist_id": 6774330,
         "identity_name": "Amaro Freitas",
         "masters": [
@@ -5987,26 +6252,26 @@
   "discogs_attempts": {
     "00da9825-11b7-4976-bce2-9b969e478db4": {
       "apple_artist_id": 932561246,
-      "checked_at": "2026-12-23T19:12:18.737451+00:00",
+      "checked_at": "2026-12-26T16:39:59.103819+00:00",
       "dataset_date": "20261201",
-      "policy_revision": 2,
-      "retry_after": "2027-01-22T19:12:18.737451+00:00",
+      "policy_revision": 4,
+      "retry_after": "2027-01-25T16:39:59.103819+00:00",
       "status": "unresolved"
     },
     "21db5853-8622-4eb7-b318-2dacdb65ba78": {
       "apple_artist_id": 1120338738,
-      "checked_at": "2026-12-23T19:12:18.737451+00:00",
+      "checked_at": "2026-12-26T16:39:59.103819+00:00",
       "dataset_date": "20261201",
-      "policy_revision": 2,
-      "retry_after": "2027-01-22T19:12:18.737451+00:00",
+      "policy_revision": 4,
+      "retry_after": "2027-01-25T16:39:59.103819+00:00",
       "status": "unresolved"
     },
     "27a1f2ee-2e1e-47cb-9f34-68c9c50b01c7": {
       "apple_artist_id": 1347442247,
-      "checked_at": "2026-12-23T19:13:31.866419+00:00",
+      "checked_at": "2026-12-26T16:39:59.103819+00:00",
       "dataset_date": "20261201",
-      "policy_revision": 2,
-      "retry_after": "2027-01-22T19:13:31.866419+00:00",
+      "policy_revision": 4,
+      "retry_after": "2027-01-25T16:39:59.103819+00:00",
       "status": "unresolved"
     },
     "2e1c52f0-71c4-47fe-a1a4-fc025b083672": {
@@ -6027,34 +6292,34 @@
     },
     "5473e666-9dba-45bb-a6f1-bfc5f8e3fc5f": {
       "apple_artist_id": 1740806160,
-      "checked_at": "2026-12-23T19:12:18.737451+00:00",
+      "checked_at": "2026-12-26T16:39:59.103819+00:00",
       "dataset_date": "20261201",
-      "policy_revision": 2,
-      "retry_after": "2027-01-22T19:12:18.737451+00:00",
+      "policy_revision": 4,
+      "retry_after": "2027-01-25T16:39:59.103819+00:00",
       "status": "unresolved"
     },
     "6160beca-4623-4b31-999e-431a229883e8": {
       "apple_artist_id": 676870123,
-      "checked_at": "2026-12-23T19:12:18.737451+00:00",
+      "checked_at": "2026-12-26T16:39:59.103819+00:00",
       "dataset_date": "20261201",
-      "policy_revision": 2,
-      "retry_after": "2027-01-22T19:12:18.737451+00:00",
+      "policy_revision": 4,
+      "retry_after": "2027-01-25T16:39:59.103819+00:00",
       "status": "unresolved"
     },
     "6ec0420f-62db-4ce5-91c1-c2dfb5efadf1": {
       "apple_artist_id": 1549087955,
-      "checked_at": "2026-12-23T19:13:31.866419+00:00",
+      "checked_at": "2026-12-26T16:39:59.103819+00:00",
       "dataset_date": "20261201",
-      "policy_revision": 2,
-      "retry_after": "2027-01-22T19:13:31.866419+00:00",
+      "policy_revision": 4,
+      "retry_after": "2027-01-25T16:39:59.103819+00:00",
       "status": "unresolved"
     },
     "73b8bacb-a128-4544-915a-7ba88183b2d5": {
       "apple_artist_id": 1738275197,
-      "checked_at": "2026-12-23T19:13:31.866419+00:00",
+      "checked_at": "2026-12-26T16:39:59.103819+00:00",
       "dataset_date": "20261201",
-      "policy_revision": 2,
-      "retry_after": "2027-01-22T19:13:31.866419+00:00",
+      "policy_revision": 4,
+      "retry_after": "2027-01-25T16:39:59.103819+00:00",
       "status": "unresolved"
     },
     "7621d315-cc2e-40c5-ac86-9a62fa8accb0": {
@@ -6067,59 +6332,59 @@
     },
     "7670001b-1929-4c5c-b181-c8976caf510e": {
       "apple_artist_id": 1518737451,
-      "checked_at": "2026-12-23T19:12:18.737451+00:00",
+      "checked_at": "2026-12-26T16:30:54.636195+00:00",
       "dataset_date": "20261201",
-      "policy_revision": 2,
-      "retry_after": "2027-01-22T19:12:18.737451+00:00",
-      "status": "unresolved"
+      "policy_revision": 3,
+      "retry_after": "2027-01-25T16:30:54.636195+00:00",
+      "status": "matched"
     },
     "8a524041-b8b2-413c-a575-653b29d6dff0": {
       "apple_artist_id": 766366918,
-      "checked_at": "2026-12-23T19:12:18.737451+00:00",
+      "checked_at": "2026-12-26T16:36:10.059503+00:00",
       "dataset_date": "20261201",
-      "policy_revision": 2,
-      "retry_after": "2027-01-22T19:12:18.737451+00:00",
-      "status": "unresolved"
+      "policy_revision": 4,
+      "retry_after": "2027-01-25T16:36:10.059503+00:00",
+      "status": "matched"
     },
     "ab926775-85a9-4b30-a712-87a8818ba2c6": {
       "apple_artist_id": 539463539,
-      "checked_at": "2026-12-23T19:13:31.866419+00:00",
+      "checked_at": "2026-12-26T16:39:59.103819+00:00",
       "dataset_date": "20261201",
-      "policy_revision": 2,
-      "retry_after": "2027-01-22T19:13:31.866419+00:00",
+      "policy_revision": 4,
+      "retry_after": "2027-01-25T16:39:59.103819+00:00",
       "status": "unresolved"
     },
     "ac469e81-a30c-4d59-89f0-334e71a7b648": {
       "apple_artist_id": 1569299277,
-      "checked_at": "2026-12-23T19:13:31.866419+00:00",
+      "checked_at": "2026-12-26T16:39:59.103819+00:00",
       "dataset_date": "20261201",
-      "policy_revision": 2,
-      "retry_after": "2027-01-22T19:13:31.866419+00:00",
+      "policy_revision": 4,
+      "retry_after": "2027-01-25T16:39:59.103819+00:00",
       "status": "unresolved"
     },
     "d2701090-06bd-4159-8048-403bac1231d6": {
       "apple_artist_id": 1455686496,
-      "checked_at": "2026-12-23T19:13:31.866419+00:00",
+      "checked_at": "2026-12-26T16:30:54.636195+00:00",
       "dataset_date": "20261201",
-      "policy_revision": 2,
-      "retry_after": "2027-01-22T19:13:31.866419+00:00",
-      "status": "unresolved"
+      "policy_revision": 3,
+      "retry_after": "2027-01-25T16:30:54.636195+00:00",
+      "status": "matched"
     },
     "d2f8f2de-5d5e-4970-97c8-9bd973edc932": {
       "apple_artist_id": 1138120981,
-      "checked_at": "2026-12-23T19:12:18.737451+00:00",
+      "checked_at": "2026-12-26T16:39:59.103819+00:00",
       "dataset_date": "20261201",
-      "policy_revision": 2,
-      "retry_after": "2027-01-22T19:12:18.737451+00:00",
-      "status": "unresolved"
+      "policy_revision": 4,
+      "retry_after": "2027-01-25T16:39:59.103819+00:00",
+      "status": "matched"
     },
     "ea57de56-4689-4957-8dbe-7794922b454e": {
       "apple_artist_id": 1381317778,
-      "checked_at": "2026-12-23T19:13:31.866419+00:00",
+      "checked_at": "2026-12-26T16:39:59.103819+00:00",
       "dataset_date": "20261201",
-      "policy_revision": 2,
-      "retry_after": "2027-01-22T19:13:31.866419+00:00",
-      "status": "unresolved"
+      "policy_revision": 4,
+      "retry_after": "2027-01-25T16:39:59.103819+00:00",
+      "status": "matched"
     },
     "ec80bc0a-c081-40bf-b65c-472651a40783": {
       "apple_artist_id": 1488363414,
@@ -6796,6 +7061,16 @@
       "wikidata_entity": "https://www.wikidata.org/entity/Q30727150",
       "wikidata_name": "Sarah Lancman"
     },
+    "955e3ae8-e77d-4c83-8bc9-071b53ca98e7": {
+      "checked_at": "2026-12-26T16:32:50.302166+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 5954901,
+      "identity_name": "Illusion",
+      "identity_url": "https://musicbrainz.org/artist/955e3ae8-e77d-4c83-8bc9-071b53ca98e7",
+      "masters": [],
+      "relationship_url": "https://www.discogs.com/artist/5954901"
+    },
     "98a986b6-0aa4-49d8-9f24-77893afef2ae": {
       "checked_at": "2026-12-24T12:05:42.311039+00:00",
       "dataset_date": "20261201",
@@ -7424,11 +7699,23 @@
       "retry_after": "2026-12-26T16:03:25.310551+00:00",
       "status": "provider_error"
     },
+    "2076da9a-2437-4694-815a-f58057628115": {
+      "checked_at": "2026-12-26T16:33:32.433689+00:00",
+      "dataset_date": "20261201",
+      "retry_after": "2027-01-25T16:33:32.433689+00:00",
+      "status": "unresolved"
+    },
     "27b8adca-1d33-406e-8cf3-906b9a69073c": {
       "checked_at": "2026-12-24T10:56:23.461203+00:00",
       "dataset_date": "20261201",
       "retry_after": "2026-12-24T11:56:23.461203+00:00",
       "status": "provider_error"
+    },
+    "955e3ae8-e77d-4c83-8bc9-071b53ca98e7": {
+      "checked_at": "2026-12-26T16:32:50.302166+00:00",
+      "dataset_date": "20261201",
+      "retry_after": "2027-01-25T16:32:50.302166+00:00",
+      "status": "matched"
     },
     "9984b0ce-1055-47a2-8a37-6df2e3e02211": {
       "checked_at": "2026-12-23T19:26:26.806209+00:00",
@@ -7447,9 +7734,15 @@
       "dataset_date": "20261201",
       "retry_after": "2026-12-25T12:50:53.546057+00:00",
       "status": "provider_error"
+    },
+    "f0dc3df7-2eae-43f9-8da7-f3c8d157e4f8": {
+      "checked_at": "2026-12-26T16:33:32.433689+00:00",
+      "dataset_date": "20261201",
+      "retry_after": "2026-12-26T17:33:32.433689+00:00",
+      "status": "provider_error"
     }
   },
-  "discogs_core_backoff_until": "2026-12-26T16:03:25.310551+00:00",
+  "discogs_core_backoff_until": "2026-12-26T17:33:32.433689+00:00",
   "discogs_wikidata_attempts": {
     "09aa5de0-f295-497e-8308-63b7a9653e6d": {
       "checked_at": "2026-12-24T10:59:24.940608+00:00",
@@ -7607,6 +7900,15 @@
     }
   },
   "emk_artist_genres": {
+    "7670001b-1929-4c5c-b181-c8976caf510e": {
+      "checked_at": "2026-12-26T16:40:50.537799+00:00",
+      "entity": "8242893",
+      "identity_name": "Resin Tomb",
+      "labels": [],
+      "retry_after": "2027-01-25T16:40:50.537799+00:00",
+      "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
+      "status": "not_found"
+    },
     "82799747-1c25-4df6-92e1-6803e330b7f7": {
       "checked_at": "2026-12-26T15:03:24.251740+00:00",
       "entity": "583138",
@@ -7616,12 +7918,30 @@
       "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
       "status": "not_found"
     },
+    "8a524041-b8b2-413c-a575-653b29d6dff0": {
+      "checked_at": "2026-12-26T16:36:10.153061+00:00",
+      "entity": "6076347",
+      "identity_name": "Shida Shahabi",
+      "labels": [],
+      "retry_after": "2027-01-25T16:36:10.153061+00:00",
+      "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
+      "status": "not_found"
+    },
     "908d9ac2-5187-4b9e-b281-601c6afb0791": {
       "checked_at": "2026-12-26T15:03:24.251740+00:00",
       "entity": "5977901",
       "identity_name": "あいみょん",
       "labels": [],
       "retry_after": "2027-01-25T15:03:24.251740+00:00",
+      "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
+      "status": "not_found"
+    },
+    "955e3ae8-e77d-4c83-8bc9-071b53ca98e7": {
+      "checked_at": "2026-12-26T16:40:50.537799+00:00",
+      "entity": "5954901",
+      "identity_name": "Illusion",
+      "labels": [],
+      "retry_after": "2027-01-25T16:40:50.537799+00:00",
       "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
       "status": "not_found"
     },
@@ -7636,6 +7956,15 @@
       "retry_after": "2027-06-24T15:03:24.251740+00:00",
       "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
       "status": "matched"
+    },
+    "a4db26ab-42e0-4015-9bd6-495637fbe5a7": {
+      "checked_at": "2026-12-26T16:40:50.537799+00:00",
+      "entity": "1619282",
+      "identity_name": "Theodor",
+      "labels": [],
+      "retry_after": "2027-01-25T16:40:50.537799+00:00",
+      "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
+      "status": "not_found"
     }
   },
   "emk_genre_backoff_until": "2026-12-26T16:16:18.737117+00:00",

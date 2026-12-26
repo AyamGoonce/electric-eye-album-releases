@@ -35,6 +35,18 @@ class OpenGenreTests(unittest.TestCase):
   result=public_metadata(dict(ROW,artwork=[],evidence=[],genre_classifications=[]),wikidata_cache=out)
   self.assertEqual(result['genres'],['jazz','rock']);self.assertEqual(result['genre_sources'][0]['licence'],'CC BY-SA 3.0')
   self.assertIn('action=history',result['genre_sources'][0]['attribution_url'])
+ def test_dbpedia_rejects_point_north_points_north_collision(self):
+  row=dict(ROW,artist='Point North')
+  data={'results':{'bindings':[{'entity':cell(Q.replace('https','http')),'resource':cell('http://dbpedia.org/resource/Points_North'),'label':cell('Rock')}]}}
+  out,r=refresh([row],CACHE,'dbpedia',now=NOW,fetch=lambda _:data)
+  self.assertEqual(r['matched'],0);self.assertEqual(evidence(row,out,'dbpedia'),[])
+  out['dbpedia_artist_genres'][ID].update(status='matched',labels=['rock'])
+  self.assertEqual(evidence(row,out,'dbpedia'),[])
+ def test_dbpedia_accepts_exact_name_with_disambiguation(self):
+  row=dict(ROW,artist='Ralph')
+  data={'results':{'bindings':[{'entity':cell(Q.replace('https','http')),'resource':cell('http://dbpedia.org/resource/Ralph_(singer)'),'label':cell('Pop')}]}}
+  out,r=refresh([row],CACHE,'dbpedia',now=NOW,fetch=lambda _:data)
+  self.assertEqual(r['matched'],1);self.assertEqual(evidence(row,out,'dbpedia'),['pop'])
  def test_dbpedia_album_requires_verified_album_and_artist(self):
   from preview.build_preview import public_metadata
   group='22222222-2222-4222-8222-222222222222';album='https://www.wikidata.org/entity/Q456'

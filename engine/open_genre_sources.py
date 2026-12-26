@@ -3,7 +3,7 @@ from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import json
 import re
-from urllib.parse import urlencode
+from urllib.parse import urlencode, unquote, urlsplit
 from urllib.request import Request, urlopen
 from uuid import UUID
 
@@ -13,6 +13,13 @@ from engine.wikipedia_genre import resolved_artist_entity
 from engine.metadata_refresh import USER_AGENT
 
 EMK_ELECTRONIC = {'house','deep house','tech house','progressive house','techno','minimal techno','dark electro','electro','electro house','breakbeat','drum n bass','drum and bass','trance','dubstep','electronica','synthwave','ambient','downtempo','idm','electroclash','hard trance','hard techno','acid house'}
+
+
+def _resource_name(url):
+    path=urlsplit(url).path
+    if not path.startswith('/resource/'):return ''
+    title=unquote(path[len('/resource/'):]).replace('_',' ')
+    return name_key(re.sub(r'\s*\([^()]*\)\s*$', '', title))
 
 
 def labels(values, source):
@@ -76,13 +83,13 @@ def validate(entries):
 def evidence(row, cache, source, apple=None):
     if source=='dbpedia_album':
         item=cache.get('dbpedia_album_genres',{}).get(row.get('release_group_id'))
-        return item['labels'] if item and item['status']=='matched' and name_key(row.get('title'))==name_key(item['identity_name']) and _album_entity(row,cache,apple)==item['entity'] else []
+        return item['labels'] if item and item['status']=='matched' and name_key(row.get('title'))==name_key(item['identity_name'])==_resource_name(item['source_url']) and _album_entity(row,cache,apple)==item['entity'] else []
     ids=row.get('artist_ids') or []
     if len(ids)!=1:return []
     item=cache.get(source+'_artist_genres',{}).get(ids[0])
     if not item or item['status']!='matched' or name_key(row.get('artist'))!=name_key(item['identity_name']):return []
     if source=='dbpedia':
-        if resolved_artist_entity(row,cache,apple)!=item['entity']:return []
+        if resolved_artist_entity(row,cache,apple)!=item['entity'] or _resource_name(item['source_url'])!=name_key(row.get('artist')):return []
     elif source=='emk':
         if str(_core_discogs(row,cache,apple))!=item['entity']:return []
     else:return []
@@ -92,6 +99,10 @@ def evidence(row, cache, source, apple=None):
 def refresh(releases, cache, source, *, apple=None, budget=10, now=None, fetch=None):
     if source not in {'dbpedia','dbpedia_album','emk'} or not 1<=budget<=20:raise ValueError('Invalid source or budget')
     now=now or datetime.now(timezone.utc);out=deepcopy(cache);collection=out.setdefault('dbpedia_album_genres' if source=='dbpedia_album' else source+'_artist_genres',{});validate(collection)
+    if source in {'dbpedia','dbpedia_album'}:
+        for key,item in list(collection.items()):
+            if item['status']=='matched' and _resource_name(item['source_url'])!=name_key(item['identity_name']):
+                del collection[key]
     backoff=source+'_genre_backoff_until';report={'requests':0,'matched':0,'unresolved':0,'pending':0,'failure':None}
     if out.get(backoff,'')>now.isoformat():report['failure']='provider_backoff';return out,report
     jobs={}
@@ -124,7 +135,10 @@ def refresh(releases, cache, source, *, apple=None, budget=10, now=None, fetch=N
                 ent=row['entity']['value'];resource=row['resource']['value'];label=row['label']['value']
                 if ent not in entities or not re.fullmatch(r'http://dbpedia\.org/resource/[^\s]+',resource) or not isinstance(label,str):raise ValueError('Unexpected DBpedia row')
                 key=entities[ent];grouped[key].append(label);resources[key].add(resource)
-            results={k:(labels(grouped[k],source) if len(resources[k])<=1 else [],next(iter(resources[k]),'http://dbpedia.org/').replace('http://','https://') if len(resources[k])<=1 else 'https://dbpedia.org/') for k in chosen}
+            results={}
+            for k in chosen:
+                urls=resources[k];url=next(iter(urls),'http://dbpedia.org/').replace('http://','https://') if len(urls)<=1 else 'https://dbpedia.org/'
+                results[k]=(labels(grouped[k],source) if len(urls)==1 and _resource_name(url)==name_key(jobs[k][1]) else [],url)
         else:
             results={}
             for key in chosen:

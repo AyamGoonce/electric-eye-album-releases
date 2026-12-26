@@ -58,11 +58,11 @@ def build(dump, expected_sha, date, directory):
     return manifest
 
 
-def validate_manifest(value):
+def validate_manifest(value, *, kind="masters"):
     if not isinstance(value,dict) or set(value)!={'schema_version','dataset_date','dataset_sha256','shards'} or value['schema_version']!=1:raise ValueError('Invalid shard manifest')
     if not re.fullmatch(r'20\d{6}',value['dataset_date']) or not re.fullmatch(r'[0-9a-f]{64}',value['dataset_sha256']) or not isinstance(value['shards'],list) or len(value['shards'])!=COUNT:raise ValueError('Invalid shard provenance')
     for i,row in enumerate(value['shards']):
-        if not isinstance(row,dict) or set(row)!={'bucket','name','sha256','size','records'} or row['bucket']!=i or row['name']!=f"masters-{value['dataset_date']}-{i:02x}.jsonl.gz" or not re.fullmatch(r'[0-9a-f]{64}',row['sha256']):raise ValueError('Invalid shard entry')
+        if not isinstance(row,dict) or set(row)!={'bucket','name','sha256','size','records'} or row['bucket']!=i or row['name']!=f"{kind}-{value['dataset_date']}-{i:02x}.jsonl.gz" or not re.fullmatch(r'[0-9a-f]{64}',row['sha256']):raise ValueError('Invalid shard entry')
         if any(isinstance(row[k],bool) or not isinstance(row[k],int) or row[k]<0 for k in ('size','records')) or row['size']>LIMIT:raise ValueError('Invalid shard bounds')
     return value
 
@@ -90,27 +90,27 @@ def extract(data, manifest, number, names):
     return {name:result[name] for name in wanted if len(result[name])<=500}
 
 
-def validate_pointer(p):
+def validate_pointer(p, *, kind="masters"):
     if not isinstance(p,dict) or set(p)!={'schema_version','dataset_date','dataset_sha256','tag','manifest_sha256'} or p['schema_version']!=1:raise ValueError('Invalid shard pointer')
-    if not re.fullmatch(r'20\d{6}',p['dataset_date']) or not re.fullmatch(r'[0-9a-f]{64}',p['dataset_sha256']) or not re.fullmatch(r'[0-9a-f]{64}',p['manifest_sha256']) or p['tag']!='discogs-masters-v1-'+p['dataset_date']+'-'+p['dataset_sha256'][:12]:raise ValueError('Invalid shard pointer provenance')
+    if not re.fullmatch(r'20\d{6}',p['dataset_date']) or not re.fullmatch(r'[0-9a-f]{64}',p['dataset_sha256']) or not re.fullmatch(r'[0-9a-f]{64}',p['manifest_sha256']) or p['tag']!='discogs-'+kind+'-v1-'+p['dataset_date']+'-'+p['dataset_sha256'][:12]:raise ValueError('Invalid shard pointer provenance')
     return p
 
 
-def publish(adapter, directory, manifest):
+def publish(adapter, directory, manifest, *, kind="masters"):
     """Publish a complete immutable shard generation in the verified private repo."""
-    validate_manifest(manifest);adapter._require_private();directory=Path(directory)
-    tag='discogs-masters-v1-'+manifest['dataset_date']+'-'+manifest['dataset_sha256'][:12]
+    validate_manifest(manifest,kind=kind);adapter._require_private();directory=Path(directory)
+    tag='discogs-'+kind+'-v1-'+manifest['dataset_date']+'-'+manifest['dataset_sha256'][:12]
     manifest_bytes=(json.dumps(manifest,sort_keys=True,separators=(',',':'))+'\n').encode()
-    pointer=validate_pointer({'schema_version':1,'dataset_date':manifest['dataset_date'],'dataset_sha256':manifest['dataset_sha256'],'tag':tag,'manifest_sha256':sha256(manifest_bytes).hexdigest()})
+    pointer=validate_pointer({'schema_version':1,'dataset_date':manifest['dataset_date'],'dataset_sha256':manifest['dataset_sha256'],'tag':tag,'manifest_sha256':sha256(manifest_bytes).hexdigest()},kind=kind)
     try:
         existing=adapter._json('GET','/releases/tags/'+quote(tag,safe=''))
     except FileNotFoundError:
         existing=None
     if existing is not None:
-        verified,_=_assets(adapter,pointer)
+        verified,_=_assets(adapter,pointer,kind=kind)
         if verified!=manifest:raise ValueError('Conflicting existing shard release')
         return pointer
-    release=adapter._json('POST','/releases',{'tag_name':tag,'name':tag,'draft':True,'body':'Compact CC0 Discogs master metadata; checksum-verified source.'})
+    release=adapter._json('POST','/releases',{'tag_name':tag,'name':tag,'draft':True,'body':'Compact CC0 Discogs '+kind+' metadata; checksum-verified source.'})
     rid=release.get('id')
     if isinstance(rid,bool) or not isinstance(rid,int) or rid<1:raise ValueError('Invalid release identity')
     sources=[(x['name'],directory/x['name'],x['sha256'],x['size']) for x in manifest['shards']]
@@ -131,8 +131,8 @@ def publish(adapter, directory, manifest):
     return pointer
 
 
-def _assets(adapter,pointer):
-    validate_pointer(pointer);adapter._require_private()
+def _assets(adapter,pointer,*,kind="masters"):
+    validate_pointer(pointer,kind=kind);adapter._require_private()
     release=adapter._json('GET','/releases/tags/'+quote(pointer['tag'],safe=''))
     if release.get('tag_name')!=pointer['tag'] or release.get('draft') is not False:raise ValueError('Invalid shard release')
     assets=release.get('assets')
@@ -146,7 +146,7 @@ def _assets(adapter,pointer):
         return adapter._request('GET',adapter._url('/releases/assets/'+str(aid)),accept='application/octet-stream',limit=limit)
     data=download('manifest.json',100_000)
     if sha256(data).hexdigest()!=pointer['manifest_sha256']:raise ValueError('Shard manifest checksum mismatch')
-    manifest=validate_manifest(json.loads(data))
+    manifest=validate_manifest(json.loads(data),kind=kind)
     if (manifest['dataset_date'],manifest['dataset_sha256'])!=(pointer['dataset_date'],pointer['dataset_sha256']):raise ValueError('Shard dataset mismatch')
     return manifest,download
 

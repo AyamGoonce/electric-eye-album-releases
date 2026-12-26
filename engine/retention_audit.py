@@ -63,6 +63,8 @@ def audit(root, generation):
                                               "retention_permission":"not_established"}
             if payload.get('acousticbrainz_album_genres') or payload.get('acousticbrainz_artist_genres'):
                 cache[name+'#acousticbrainz']={"collection_counts":{"albums":len(payload.get('acousticbrainz_album_genres',{})),"artists":len(payload.get('acousticbrainz_artist_genres',{}))},"retention_permission":"not_established"}
+            if payload.get('discogs_release_genres'):
+                cache[name+'#discogs-releases']={"collection_counts":{"artists":len(payload['discogs_release_genres'])},"retention_permission":"not_established"}
         if name == "cache/apple-cache.json" and payload.get("genre_research"):
             cache[name + "#genre-research"] = {"collection_counts": {"artists": len(payload["genre_research"])},
                                                 "retention_permission": "not_established"}

@@ -89,6 +89,11 @@ def validate_wikidata_cache(value):
         from engine.acousticbrainz_genre import validate_artists
         validate_artists(value['acousticbrainz_artist_genres'])
     if 'acousticbrainz_backoff_until' in value: _time(value['acousticbrainz_backoff_until'])
+    if 'discogs_release_genres' in value or 'discogs_release_attempts' in value:
+        from engine.discogs_release_refresh import validate as validate_releases, validate_attempts
+        validate_releases(value.get('discogs_release_genres',{}));validate_attempts(value.get('discogs_release_attempts',{}))
+    for key in ('discogs_release_last_run','discogs_release_backoff_until'):
+        if key in value:_time(value[key])
     for identifier, entry in value["artists"].items():
         try:
             if str(UUID(identifier)) != identifier:

@@ -177,6 +177,11 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
         from engine.discogs_genre import core_evidence
         discogs_core = core_evidence(release, wikidata_cache, apple_cache)
         if discogs_core: genres.update(discogs_core['genres'])
+    discogs_release = None
+    if not manual_genre_lock and not album_genres and not genres:
+        from engine.discogs_release_refresh import evidence as release_evidence
+        discogs_release=release_evidence(release,wikidata_cache or {},apple_cache)
+        if discogs_release:genres.update(discogs_release['genres'])
     open_sources = []
     if not manual_genre_lock and not album_genres:
         from engine.open_genre_sources import evidence as open_evidence
@@ -222,6 +227,7 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
                                 **({"master_url": "https://www.discogs.com/master/" + str(discogs_album["master_id"])} if discogs_album else {})}]
                               if discogs_album or (discogs_genres and not album_genres) else []) +
                              ([discogs_core['source']] if discogs_core and not album_genres else []) +
+                             ([discogs_release['source']] if discogs_release and not album_genres else []) +
                              (every_noise_sources if not album_genres else []) + (open_sources if not album_genres else []) + dbpedia_album_source + acoustic_source,
             "genre_scope": ("album" if album_genres else "artist" if artist_genres else None),
             "genre_status": ("strongly_supported" if acoustic_source else "confirmed" if album_genres else "strongly_supported" if genres else None)}
@@ -368,7 +374,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
         apple_cache = {key: apple_cache[key] for key in ("schema_version", "records", "artists", "wikidata_artists") if key in apple_cache}
     if core_only and wikidata_cache is not None:
         from engine.runtime_bundle import validate_wikidata_cache
-        if set(wikidata_cache) - {"schema_version", "artists", "maintenance", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "wikipedia_reviewed_identities", "discogs", "discogs_attempts", "discogs_backoff_until", "discogs_core", "discogs_core_attempts", "discogs_core_backoff_until", "discogs_wikidata_attempts", "discogs_wikidata_backoff_until", "dbpedia_artist_genres", "dbpedia_album_genres", "emk_artist_genres", "dbpedia_genre_backoff_until", "dbpedia_album_genre_backoff_until", "emk_genre_backoff_until", "acousticbrainz_album_genres", "acousticbrainz_artist_genres", "acousticbrainz_backoff_until"}:
+        if set(wikidata_cache) - {"schema_version", "artists", "maintenance", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "wikipedia_reviewed_identities", "discogs", "discogs_attempts", "discogs_backoff_until", "discogs_core", "discogs_core_attempts", "discogs_core_backoff_until", "discogs_wikidata_attempts", "discogs_wikidata_backoff_until", "dbpedia_artist_genres", "dbpedia_album_genres", "emk_artist_genres", "dbpedia_genre_backoff_until", "dbpedia_album_genre_backoff_until", "emk_genre_backoff_until", "acousticbrainz_album_genres", "acousticbrainz_artist_genres", "acousticbrainz_backoff_until", "discogs_release_genres", "discogs_release_attempts", "discogs_release_last_run", "discogs_release_backoff_until"}:
             raise ValueError("Core-only preview rejects non-Wikidata research")
         validate_wikidata_cache(wikidata_cache)
     bundle = Path(bundle)

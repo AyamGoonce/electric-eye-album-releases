@@ -147,6 +147,9 @@ def main():
     parser.add_argument("--discogs-budget", type=int, default=0)
     parser.add_argument("--discogs-core-budget", type=int, default=0)
     parser.add_argument("--discogs-wikidata-budget", type=int, default=0)
+    parser.add_argument("--every-noise-cache", help="separate private cache, only after retention approval")
+    parser.add_argument("--every-noise-budget", type=int, default=0)
+    parser.add_argument("--every-noise-retention-reviewed", action="store_true", help="attest source-specific private retention approval")
     parser.add_argument("--wikipedia-reviewed-identities")
     parser.add_argument("--wikipedia-identity-budget", type=int, default=0)
     parser.add_argument("--wikipedia-facts-budget", type=int, default=0)
@@ -200,6 +203,21 @@ def main():
         from engine.wikipedia_genre import refresh_album_facts
         updated, report["wikipedia_album_facts"] = refresh_album_facts(
             [row for row in export["releases"] if row["id"] in unclassified], updated, apple_cache=factual_apple, budget=args.wikipedia_album_facts_budget)
+    if args.every_noise_budget:
+        if not args.every_noise_cache or not args.every_noise_retention_reviewed:
+            parser.error("Every Noise requires a separate private cache and retention approval")
+        source_path = Path(args.every_noise_cache).resolve()
+        if source_path.is_relative_to(Path(__file__).resolve().parent.parent):
+            parser.error("Every Noise cache cannot be stored in the repository")
+        from engine.every_noise import maintain as every_noise_maintain
+        try:
+            source_cache = json.loads(source_path.read_text()) if source_path.exists() else {"schema_version":1,"artists":{}}
+            source_cache, report["every_noise"] = every_noise_maintain(
+                [row for row in export["releases"] if row["id"] in unclassified], updated, source_cache,
+                apple=factual_apple, enabled=True, budget=args.every_noise_budget)
+            _atomic_json(source_path, source_cache)
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            report["every_noise"] = {"failure":type(exc).__name__}
     if args.discogs_budget:
         if factual_apple is None or not args.discogs_index: parser.error("--discogs-budget requires --apple-cache and --discogs-index")
         from engine.discogs_maintenance import refresh as discogs_refresh

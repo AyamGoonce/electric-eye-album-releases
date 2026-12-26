@@ -39,7 +39,7 @@ def _safe_url(value):
         return None
 
 
-def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, owned_genres=None, core_cover=None):
+def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, owned_genres=None, core_cover=None, every_noise=None):
     """Project only independently cleared metadata; never expose provenance."""
     labels = {}
     # These are the label's own release announcements, not retailer or
@@ -126,6 +126,7 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
                             "genres" in item.get("manual_protected_fields", [])
                             for item in release.get("evidence", []))
     wikipedia_evidence = []
+    every_noise_sources = []
     if not manual_genre_lock:
         from engine.wikipedia_genre import factual_artist_evidence, factual_album_evidence
         artist_evidence = factual_artist_evidence(release, wikidata_cache, apple_cache)
@@ -159,6 +160,15 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
         from engine.discogs_genre import core_evidence
         discogs_core = core_evidence(release, wikidata_cache, apple_cache)
         if discogs_core: genres.update(discogs_core['genres'])
+    if not manual_genre_lock and not album_genres and every_noise:
+        from engine.every_noise import public_evidence
+        evidence = public_evidence(release, every_noise.get('cache'), enabled=every_noise.get('enabled', False),
+                                   clearance=every_noise.get('clearance'), verified_bindings=every_noise.get('bindings'))
+        source_genres = set().union(*(STYLE_MAP.get(normalize_genre(item['label']), set()) for item in evidence))
+        if source_genres:
+            every_noise_sources = [{**{key:evidence[0][key] for key in ('provider','scope','source_url','rights_basis')},
+                                    'exclusive_genres': sorted(source_genres - genres)}]
+            genres.update(source_genres)
     artist_genres = set(genres)
     if album_genres:
         genres = set(album_genres)
@@ -174,12 +184,13 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
                                 "scope": "album" if discogs_album else "artist",
                                 **({"master_url": "https://www.discogs.com/master/" + str(discogs_album["master_id"])} if discogs_album else {})}]
                               if discogs_album or (discogs_genres and not album_genres) else []) +
-                             ([discogs_core['source']] if discogs_core and not album_genres else []),
+                             ([discogs_core['source']] if discogs_core and not album_genres else []) +
+                             (every_noise_sources if not album_genres else []),
             "genre_scope": ("album" if album_genres else "artist" if artist_genres else None),
             "genre_status": ("confirmed" if album_genres else "strongly_supported" if genres else None)}
 
 
-def reject_metadata_loss(rows, previous_rows, *, excluded_groups=(), excluded_images=()):
+def reject_metadata_loss(rows, previous_rows, *, excluded_groups=(), excluded_images=(), purged_genre_sources=()):
     old_by_id = {row["id"]: row for row in previous_rows}
     for row in rows:
         old = old_by_id.get(row["id"], {})
@@ -193,7 +204,10 @@ def reject_metadata_loss(rows, previous_rows, *, excluded_groups=(), excluded_im
         new_artist = urlsplit(row.get("artist_url") or "")
         if old_artist.hostname == "archive.electriceyerock.com" and new_artist.hostname != "archive.electriceyerock.com":
             raise ValueError("Preview Electric Eye artist link loss: " + row["id"])
-        if not set(old.get("genres", [])) <= set(row.get("genres", [])):
+        lost = set(old.get("genres", [])) - set(row.get("genres", []))
+        removable = {genre for source in old.get('genre_sources', []) if source.get('provider') in purged_genre_sources
+                     for genre in source.get('exclusive_genres', [])}
+        if lost - removable:
             raise ValueError("Preview genre loss: " + row["id"])
         old_labels = {item["name"] for item in old.get("labels", [])}
         if not old_labels <= {item["name"] for item in row["labels"]}:
@@ -302,7 +316,7 @@ def validate_presentation_policy(policy):
     return policy
 
 
-def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, separate=(), reviewed_groups=(), *, core_only=False, allow_core_reseed=False, allow_apple_promotional=False, owned_genres=None):
+def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, separate=(), reviewed_groups=(), *, core_only=False, allow_core_reseed=False, allow_apple_promotional=False, owned_genres=None, every_noise=None):
     if owned_genres is not None:
         validate_owned_genres(owned_genres)
     if allow_core_reseed and not core_only:
@@ -395,7 +409,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
                     cover["release_id"] + "/" + cover["image_id"] not in exclusions["images"]):
                 core_cover = cover
         rows.append({"id": r["id"], "artist": r["artist"], "title": r["title"],
-                     "date": date, **public_metadata(projected, apple_cache, wikidata_cache, label_mappings, electric_eye_cache, owned_genres, core_cover),
+                     "date": date, **public_metadata(projected, apple_cache, wikidata_cache, label_mappings, electric_eye_cache, owned_genres, core_cover, every_noise),
                      "source": "", "source_url": "",
                      "date_verified": bool(official and not protected_manual)})
     rows.sort(key=lambda r: (r["date"], r["artist"].casefold(), r["title"].casefold(), r["id"]))
@@ -431,7 +445,8 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
             reject_upcoming_identity_loss(rows, old_payload["releases"], export, today, presentation_aliases)
             exclusions = (label_cache or {}).get("cover_art_exclusions", {"release_groups": [], "images": []})
             excluded_urls = {"https://coverartarchive.org/release/" + image + "-500.jpg" for image in exclusions["images"]}
-            reject_metadata_loss(rows, old_payload["releases"], excluded_groups=exclusions["release_groups"], excluded_images=excluded_urls)
+            purged = ('Every Noise at Once',) if every_noise and every_noise.get('purge') is True else ()
+            reject_metadata_loss(rows, old_payload["releases"], excluded_groups=exclusions["release_groups"], excluded_images=excluded_urls, purged_genre_sources=purged)
     payload = {"schema_version": 1, "mode": "public-test", "generated_at": export["generated_at"],
                "count": len(rows), "backend_count": len(export["releases"]),
                "attribution": "", "presentation_aliases": presentation_aliases,
@@ -440,6 +455,8 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
     if credits:
         payload["attributions"] = [{"text": "Wikipedia (" + lang + ") — CC BY-SA 4.0", "url": url} for url, lang in credits]
         payload["attributions"].append({"text": "Wikipedia content licence: CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"})
+    if any(source.get('provider') == 'Every Noise at Once' for row in rows for source in row.get('genre_sources', [])):
+        payload.setdefault('attributions', []).append({'text':'Every Noise at Once', 'url':'https://everynoise.com/'})
     encoded = (json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
     digest = hashlib.sha256(encoded).hexdigest()
     asset = "releases-" + digest + ".json"

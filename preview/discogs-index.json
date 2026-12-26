@@ -102,6 +102,7 @@
     ],
     "acidgvrl": [],
     "acidgvrl 2": [],
+    "acidgvrl 3": [],
     "acidgvrl snwbass": [],
     "aetherian": [
       {
@@ -254,6 +255,9 @@
     ],
     "ancestral maloence": [],
     "andama": [],
+    "andama 2": [],
+    "andama 3": [],
+    "andama 4": [],
     "ando san": [
       {
         "artist_id": 13351386,
@@ -1472,6 +1476,21 @@
       }
     ],
     "eunuchs": [],
+    "eunuchs 3": [
+      {
+        "artist_id": 9312709,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3176877,
+        "styles": [
+          "Punk"
+        ],
+        "title": "Antidisestablishmentarianism",
+        "year": "2012"
+      }
+    ],
+    "eunuchs 4": [],
     "extinction a d": [
       {
         "artist_id": 4139059,

@@ -1,7 +1,7 @@
 {
   "acousticbrainz_album_genres": {},
   "acousticbrainz_artist_genres": {},
-  "acousticbrainz_backoff_until": "2026-12-26T16:02:45.715472+00:00",
+  "acousticbrainz_backoff_until": "2026-12-26T18:49:40.523202+00:00",
   "artists": {
     "005fa26f-2c57-468b-b53e-f4bcc8abab5e": {
       "checked_at": "2026-12-21T12:23:56.098748+00:00",
@@ -6934,6 +6934,16 @@
       "masters": [],
       "relationship_url": "https://www.discogs.com/artist/18488271"
     },
+    "1be9cf9d-d70d-4159-a347-b589d51a4216": {
+      "checked_at": "2026-12-26T17:49:34.000017+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 6374215,
+      "identity_name": "Death Parade",
+      "identity_url": "https://musicbrainz.org/artist/1be9cf9d-d70d-4159-a347-b589d51a4216",
+      "masters": [],
+      "relationship_url": "https://www.discogs.com/artist/6374215"
+    },
     "1f16f132-d52d-4f1b-9e87-2905b9bb0f27": {
       "checked_at": "2026-12-26T17:21:59.029614+00:00",
       "dataset_date": "20261201",
@@ -7081,6 +7091,16 @@
       "identity_url": "https://musicbrainz.org/artist/2673f767-9ec6-4b3b-8d7f-8b997c42388b",
       "masters": [],
       "relationship_url": "https://www.discogs.com/artist/8324595"
+    },
+    "27a1f2ee-2e1e-47cb-9f34-68c9c50b01c7": {
+      "checked_at": "2026-12-26T17:49:34.000017+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 4939810,
+      "identity_name": "Dancing Plague",
+      "identity_url": "https://musicbrainz.org/artist/27a1f2ee-2e1e-47cb-9f34-68c9c50b01c7",
+      "masters": [],
+      "relationship_url": "https://www.discogs.com/artist/4939810"
     },
     "27b8adca-1d33-406e-8cf3-906b9a69073c": {
       "checked_at": "2026-12-26T17:21:59.029614+00:00",
@@ -8027,6 +8047,16 @@
         }
       ],
       "relationship_url": "https://www.discogs.com/artist/2655830"
+    },
+    "6844e996-6ff7-4f95-aa8c-4e7f4e5903f4": {
+      "checked_at": "2026-12-26T17:49:34.000017+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 2860486,
+      "identity_name": "Dischordia",
+      "identity_url": "https://musicbrainz.org/artist/6844e996-6ff7-4f95-aa8c-4e7f4e5903f4",
+      "masters": [],
+      "relationship_url": "https://www.discogs.com/artist/2860486"
     },
     "6e802495-4381-4e6a-bdb0-cfe9ccb80873": {
       "checked_at": "2026-12-23T19:17:27.860295+00:00",
@@ -9690,6 +9720,16 @@
       "masters": [],
       "relationship_url": "https://www.discogs.com/artist/9641914"
     },
+    "c91bc0cc-7cf3-4f2f-95b6-68427394d782": {
+      "checked_at": "2026-12-26T17:49:34.000017+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 12550706,
+      "identity_name": "noisetripper",
+      "identity_url": "https://musicbrainz.org/artist/c91bc0cc-7cf3-4f2f-95b6-68427394d782",
+      "masters": [],
+      "relationship_url": "https://www.discogs.com/artist/12550706"
+    },
     "cd5a1637-d504-45f9-893a-0128b89d14bd": {
       "checked_at": "2026-12-26T17:21:59.029614+00:00",
       "dataset_date": "20261201",
@@ -10690,6 +10730,12 @@
       "retry_after": "2026-12-23T20:26:26.806209+00:00",
       "status": "provider_error"
     },
+    "d322bf03-ae70-47ee-b9c8-17febaef7ab0": {
+      "checked_at": "2026-12-26T17:49:52.543406+00:00",
+      "dataset_date": "20261201",
+      "retry_after": "2026-12-26T18:49:52.543406+00:00",
+      "status": "provider_error"
+    },
     "d407ae0a-d53b-4f69-98ba-bbe9ed04d000": {
       "checked_at": "2026-12-26T11:19:27.788052+00:00",
       "dataset_date": "20261201",
@@ -10709,7 +10755,7 @@
       "status": "provider_error"
     }
   },
-  "discogs_core_backoff_until": "2026-12-26T17:33:32.433689+00:00",
+  "discogs_core_backoff_until": "2026-12-26T18:49:52.543406+00:00",
   "discogs_release_attempts": {
     "005fa26f-2c57-468b-b53e-f4bcc8abab5e": {
       "checked_at": "2026-12-26T17:21:59.029614+00:00",
@@ -24116,6 +24162,38 @@
       "retry_after": "2027-01-25T17:29:38.111099+00:00",
       "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
       "status": "not_found"
+    },
+    "194229eb-eac8-462b-a723-5f3141dbc3b7": {
+      "checked_at": "2026-12-26T17:49:41.156118+00:00",
+      "entity": "18488271",
+      "identity_name": "ANDAMA",
+      "labels": [],
+      "retry_after": "2027-01-25T17:49:41.156118+00:00",
+      "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
+      "status": "not_found"
+    },
+    "1be9cf9d-d70d-4159-a347-b589d51a4216": {
+      "checked_at": "2026-12-26T17:49:41.156118+00:00",
+      "entity": "6374215",
+      "identity_name": "Death Parade",
+      "labels": [
+        "alternative",
+        "rock"
+      ],
+      "retry_after": "2027-06-24T17:49:41.156118+00:00",
+      "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
+      "status": "matched"
+    },
+    "264ab4d8-9b83-4c37-8c2a-a3fcdc11e6f0": {
+      "checked_at": "2026-12-26T17:49:41.156118+00:00",
+      "entity": "10258222",
+      "identity_name": "Acidgvrl",
+      "labels": [
+        "electronic"
+      ],
+      "retry_after": "2027-06-24T17:49:41.156118+00:00",
+      "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
+      "status": "matched"
     },
     "7670001b-1929-4c5c-b181-c8976caf510e": {
       "checked_at": "2026-12-26T16:40:50.537799+00:00",

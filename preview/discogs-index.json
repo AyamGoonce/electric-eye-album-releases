@@ -101,6 +101,7 @@
       }
     ],
     "acidgvrl": [],
+    "acidgvrl 2": [],
     "acidgvrl snwbass": [],
     "aetherian": [
       {
@@ -528,6 +529,7 @@
     ],
     "awning": [],
     "azamiah": [],
+    "azamiah 3": [],
     "baby berserk": [],
     "baby berserk 2": [],
     "baby berserk 3": [],
@@ -535,6 +537,7 @@
     "balaclava": [],
     "banana pitch club": [],
     "battlesnake": [],
+    "battlesnake 3": [],
     "beyond the dark": [],
     "bipolar architecture": [
       {
@@ -1158,6 +1161,7 @@
     "doctor yusuf safi": [],
     "domy castellano": [],
     "don bolo": [],
+    "don bolo 2": [],
     "drift into black": [],
     "dubinski": [],
     "eduard topchjan": [],
@@ -1552,6 +1556,7 @@
         "year": "2011"
       }
     ],
+    "floating 2": [],
     "foam giant": [
       {
         "artist_id": 10241044,
@@ -1695,6 +1700,7 @@
         "year": "2000"
       }
     ],
+    "gans 4": [],
     "gatta morta": [
       {
         "artist_id": 18114864,
@@ -2360,8 +2366,41 @@
       }
     ],
     "kareem ali": [],
+    "kareem ali 4": [],
     "kenny flav presents wayne kounty": [],
     "key": [],
+    "key 2": [
+      {
+        "artist_id": 456514,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 201833,
+        "styles": [
+          "Synth-pop",
+          "Experimental",
+          "Italo-Disco",
+          "Euro-Disco"
+        ],
+        "title": "Key",
+        "year": "1989"
+      }
+    ],
+    "key 3": [],
+    "key 4": [
+      {
+        "artist_id": 4567269,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 496832,
+        "styles": [
+          "Progressive Trance"
+        ],
+        "title": "Spirit Of The Party",
+        "year": "1999"
+      }
+    ],
     "khateÿm": [],
     "kid tar": [],
     "knoll": [],
@@ -2866,6 +2905,7 @@
       }
     ],
     "mynolia": [],
+    "mynolia 4": [],
     "mòlo sâyat": [
       {
         "artist_id": 6894941,
@@ -3848,7 +3888,37 @@
     ],
     "sister pearl": [],
     "sister wives": [],
+    "sister wives 2": [
+      {
+        "artist_id": 8272999,
+        "genres": [
+          "Rock",
+          "Folk, World, & Country"
+        ],
+        "id": 1841192,
+        "styles": [
+          "Post-Punk",
+          "Psychedelic Rock",
+          "Krautrock"
+        ],
+        "title": "Gweler Ein Gofid",
+        "year": "2020"
+      },
+      {
+        "artist_id": 8272999,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2896666,
+        "styles": [
+          "Psychedelic Rock"
+        ],
+        "title": "Y Gawres",
+        "year": "2022"
+      }
+    ],
     "six missing": [],
+    "six missing 2": [],
     "slowly slowly": [
       {
         "artist_id": 6050574,
@@ -4425,6 +4495,7 @@
         "year": "1992"
       }
     ],
+    "tanith 2": [],
     "the gentle lurch": [
       {
         "artist_id": 748858,

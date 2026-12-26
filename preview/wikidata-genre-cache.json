@@ -8750,7 +8750,35 @@
       "discogs_artist_id": 8272999,
       "identity_name": "Sister Wives",
       "identity_url": "https://musicbrainz.org/artist/8e45dc89-496e-4ff2-9218-3720f96b05d6",
-      "masters": [],
+      "masters": [
+        {
+          "artist_id": 8272999,
+          "genres": [
+            "Rock",
+            "Folk, World, & Country"
+          ],
+          "id": 1841192,
+          "styles": [
+            "Post-Punk",
+            "Psychedelic Rock",
+            "Krautrock"
+          ],
+          "title": "Gweler Ein Gofid",
+          "year": "2020"
+        },
+        {
+          "artist_id": 8272999,
+          "genres": [
+            "Rock"
+          ],
+          "id": 2896666,
+          "styles": [
+            "Psychedelic Rock"
+          ],
+          "title": "Y Gawres",
+          "year": "2022"
+        }
+      ],
       "relationship_url": "https://www.discogs.com/artist/8272999"
     },
     "8e5c16ed-5bd1-4614-bede-41f594abf8d8": {
@@ -24062,6 +24090,33 @@
     }
   },
   "emk_artist_genres": {
+    "00da9825-11b7-4976-bce2-9b969e478db4": {
+      "checked_at": "2026-12-26T17:29:38.111099+00:00",
+      "entity": "4950126",
+      "identity_name": "Julián Mayorga",
+      "labels": [],
+      "retry_after": "2027-01-25T17:29:38.111099+00:00",
+      "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
+      "status": "not_found"
+    },
+    "06aeaca5-c65b-46df-ac4d-fe8820ddcf8e": {
+      "checked_at": "2026-12-26T17:29:38.111099+00:00",
+      "entity": "6914826",
+      "identity_name": "Youth Fountain",
+      "labels": [],
+      "retry_after": "2027-01-25T17:29:38.111099+00:00",
+      "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
+      "status": "not_found"
+    },
+    "07c7e786-9ab7-4371-bd11-78a129f379f0": {
+      "checked_at": "2026-12-26T17:29:38.111099+00:00",
+      "entity": "6295061",
+      "identity_name": "The Grogans",
+      "labels": [],
+      "retry_after": "2027-01-25T17:29:38.111099+00:00",
+      "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
+      "status": "not_found"
+    },
     "7670001b-1929-4c5c-b181-c8976caf510e": {
       "checked_at": "2026-12-26T16:40:50.537799+00:00",
       "entity": "8242893",

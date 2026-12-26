@@ -7262,6 +7262,16 @@
       ],
       "relationship_url": "https://www.discogs.com/artist/764091"
     },
+    "2b062b0c-5324-40a6-b437-0692a099cfa9": {
+      "checked_at": "2026-12-26T17:52:47.649395+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 1282125,
+      "identity_name": "Denitia",
+      "identity_url": "https://musicbrainz.org/artist/2b062b0c-5324-40a6-b437-0692a099cfa9",
+      "masters": [],
+      "relationship_url": "https://www.discogs.com/artist/1282125"
+    },
     "2e1c52f0-71c4-47fe-a1a4-fc025b083672": {
       "checked_at": "2026-12-24T10:59:24.940608+00:00",
       "dataset_date": "20261201",
@@ -7342,6 +7352,16 @@
       "identity_url": "https://musicbrainz.org/artist/38b0abeb-edf7-4f7b-b487-db74925eabd2",
       "masters": [],
       "relationship_url": "https://www.discogs.com/artist/724918"
+    },
+    "3dbc95a9-a241-4364-8651-8f0770075d4f": {
+      "checked_at": "2026-12-26T17:52:47.649395+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 8877892,
+      "identity_name": "Sylo",
+      "identity_url": "https://musicbrainz.org/artist/3dbc95a9-a241-4364-8651-8f0770075d4f",
+      "masters": [],
+      "relationship_url": "https://www.discogs.com/artist/8877892"
     },
     "3fc922d5-b1af-4252-82ae-c6939a220b93": {
       "checked_at": "2026-12-26T17:21:59.029614+00:00",
@@ -8183,6 +8203,16 @@
         }
       ],
       "relationship_url": "https://www.discogs.com/artist/7470320"
+    },
+    "7436b312-01d5-43e8-9bca-c2d1bbdf6be0": {
+      "checked_at": "2026-12-26T17:52:47.649395+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 4872725,
+      "identity_name": "Ingi Bjarni",
+      "identity_url": "https://musicbrainz.org/artist/7436b312-01d5-43e8-9bca-c2d1bbdf6be0",
+      "masters": [],
+      "relationship_url": "https://www.discogs.com/artist/4872725"
     },
     "767a65bb-00b6-4d04-a26c-26454e9140f3": {
       "checked_at": "2026-12-26T17:21:59.029614+00:00",
@@ -24194,6 +24224,35 @@
       "retry_after": "2027-06-24T17:49:41.156118+00:00",
       "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
       "status": "matched"
+    },
+    "27a1f2ee-2e1e-47cb-9f34-68c9c50b01c7": {
+      "checked_at": "2026-12-26T17:53:03.945997+00:00",
+      "entity": "4939810",
+      "identity_name": "Dancing Plague",
+      "labels": [],
+      "retry_after": "2027-01-25T17:53:03.945997+00:00",
+      "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
+      "status": "not_found"
+    },
+    "2b062b0c-5324-40a6-b437-0692a099cfa9": {
+      "checked_at": "2026-12-26T17:53:03.945997+00:00",
+      "entity": "1282125",
+      "identity_name": "Denitia",
+      "labels": [
+        "electronic"
+      ],
+      "retry_after": "2027-06-24T17:53:03.945997+00:00",
+      "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
+      "status": "matched"
+    },
+    "3dbc95a9-a241-4364-8651-8f0770075d4f": {
+      "checked_at": "2026-12-26T17:53:03.945997+00:00",
+      "entity": "8877892",
+      "identity_name": "Sylo",
+      "labels": [],
+      "retry_after": "2027-01-25T17:53:03.945997+00:00",
+      "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
+      "status": "not_found"
     },
     "7670001b-1929-4c5c-b181-c8976caf510e": {
       "checked_at": "2026-12-26T16:40:50.537799+00:00",

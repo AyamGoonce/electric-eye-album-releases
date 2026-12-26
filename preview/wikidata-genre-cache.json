@@ -1,4 +1,5 @@
 {
+  "acousticbrainz_album_genres": {},
   "acousticbrainz_backoff_until": "2026-12-26T16:02:45.715472+00:00",
   "artists": {
     "005fa26f-2c57-468b-b53e-f4bcc8abab5e": {
@@ -4232,15 +4233,13 @@
       "status": "not_found"
     },
     "af063224-5624-46d9-a2cd-d0374b55382e": {
-      "checked_at": "2026-12-26T15:03:03.289073+00:00",
+      "checked_at": "2026-12-26T15:16:14.502961+00:00",
       "entity": "https://www.wikidata.org/entity/Q28403902",
       "identity_name": "Point North",
-      "labels": [
-        "rock"
-      ],
-      "retry_after": "2027-06-24T15:03:03.289073+00:00",
+      "labels": [],
+      "retry_after": "2027-01-25T15:16:14.502961+00:00",
       "source_url": "https://dbpedia.org/resource/Points_North",
-      "status": "matched"
+      "status": "not_found"
     },
     "bc36faef-aa44-4758-9263-002091f22b0c": {
       "checked_at": "2026-12-26T15:03:03.289073+00:00",
@@ -7639,6 +7638,7 @@
       "status": "matched"
     }
   },
+  "emk_genre_backoff_until": "2026-12-26T16:16:18.737117+00:00",
   "historical": {
     "0399582e-6437-4f23-a684-5707d92b32d9": {
       "albums": [],

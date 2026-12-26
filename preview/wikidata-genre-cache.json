@@ -7269,6 +7269,12 @@
       "retry_after": "2026-12-23T20:26:26.806209+00:00",
       "status": "provider_error"
     },
+    "d407ae0a-d53b-4f69-98ba-bbe9ed04d000": {
+      "checked_at": "2026-12-26T11:19:27.788052+00:00",
+      "dataset_date": "20261201",
+      "retry_after": "2026-12-26T12:19:27.788052+00:00",
+      "status": "provider_error"
+    },
     "d5055bdf-dac3-4a83-afef-83f72bcbc01f": {
       "checked_at": "2026-12-25T11:50:53.546057+00:00",
       "dataset_date": "20261201",
@@ -7276,7 +7282,7 @@
       "status": "provider_error"
     }
   },
-  "discogs_core_backoff_until": "2026-12-25T12:50:53.546057+00:00",
+  "discogs_core_backoff_until": "2026-12-26T12:19:27.788052+00:00",
   "discogs_wikidata_attempts": {
     "09aa5de0-f295-497e-8308-63b7a9653e6d": {
       "checked_at": "2026-12-24T10:59:24.940608+00:00",
@@ -8685,9 +8691,9 @@
         "attempts": 0,
         "checked_at": "2026-12-06T11:20:17.209600+00:00",
         "due_at": "2027-01-05T11:20:17.209600+00:00",
-        "release_date": "2026-12-25",
+        "release_date": "2027-01-23",
         "state": "unresolved",
-        "updated_at": "2026-12-13T13:03:21.957724+00:00"
+        "updated_at": "2026-12-26T11:19:27.684439+00:00"
       },
       "2658e382-d40a-4580-9b84-27334da4d06c": {
         "attempts": 0,

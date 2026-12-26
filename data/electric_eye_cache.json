@@ -1484,9 +1484,11 @@
       "alternate_spellings": [],
       "ambiguity": "distinctive",
       "article_ids": [
+        "5570562086517315816",
         "4565100155642790558"
       ],
       "article_urls": [
+        "https://www.electriceyerock.com/2026/12/pop-album-of-2026-beabadoobee-pylon.html",
         "https://www.electriceyerock.com/2026/11/beabadoobee-le-zenith-paris-november.html"
       ],
       "evidence": [],
@@ -1902,11 +1904,13 @@
       "alternate_spellings": [],
       "ambiguity": "distinctive",
       "article_ids": [
+        "3346932053096057049",
         "2953564678727348647",
         "8559899497440126712",
         "1354673036229952316"
       ],
       "article_urls": [
+        "https://www.electriceyerock.com/2026/12/jazz-album-of-2026-bireli-lagrene.html",
         "https://www.electriceyerock.com/2026/10/birelia-lagrene-elegant-people-in.html",
         "https://www.electriceyerock.com/2026/03/bireli-lagrene-studio-sextan-malakoff.html",
         "https://www.electriceyerock.com/2026/03/album-review-bireli-lagrene-elegant.html"
@@ -3105,11 +3109,13 @@
       "ambiguity": "distinctive",
       "article_ids": [
         "4150677811369885457",
-        "352112205585716231"
+        "352112205585716231",
+        "6738311452493419943"
       ],
       "article_urls": [
         "https://www.electriceyerock.com/2021/09/fridays-playlist-rhythm-in-peace.html",
-        "https://www.electriceyerock.com/2021/08/rhythm-in-peace-charlie-watts.html"
+        "https://www.electriceyerock.com/2021/08/rhythm-in-peace-charlie-watts.html",
+        "https://www.electriceyerock.com/2016/12/rolling-stones-exhibitionism-industrie.html"
       ],
       "evidence": [],
       "has_direct_articles": true,
@@ -3382,8 +3388,8 @@
     },
     {
       "aliases": [
-        "Clipping",
-        "clipping."
+        "clipping.",
+        "Clipping"
       ],
       "all_articles_direct": true,
       "alternate_spellings": [],
@@ -4185,25 +4191,6 @@
       "name": "Decapitated",
       "review": null,
       "slug": "decapitated"
-    },
-    {
-      "aliases": [],
-      "all_articles_direct": true,
-      "alternate_spellings": [],
-      "ambiguity": "distinctive",
-      "article_ids": [
-        "8398104954844766472"
-      ],
-      "article_urls": [
-        "https://www.electriceyerock.com/2026/12/renaud-dedicaces-fnac-bercy-village.html"
-      ],
-      "evidence": [],
-      "has_direct_articles": true,
-      "members": [],
-      "musicbrainz_id": null,
-      "name": "Dédicaces",
-      "review": null,
-      "slug": "dedicaces"
     },
     {
       "aliases": [],
@@ -5182,9 +5169,11 @@
       "alternate_spellings": [],
       "ambiguity": "distinctive",
       "article_ids": [
+        "1191275634545645537",
         "240477900134663706"
       ],
       "article_urls": [
+        "https://www.electriceyerock.com/2026/12/hip-hop-rap-album-of-2026-earl.html",
         "https://www.electriceyerock.com/2026/09/earl-sweatshirt-and-mike-elysee.html"
       ],
       "evidence": [],
@@ -5655,7 +5644,8 @@
         "5232616791650033278",
         "2438256936409907234",
         "2390240941853052409",
-        "4842623793717574221"
+        "4842623793717574221",
+        "7829326842414138496"
       ],
       "article_urls": [
         "https://www.electriceyerock.com/2026/09/eric-claptons-crossroads-guitar.html",
@@ -5669,7 +5659,8 @@
         "https://www.electriceyerock.com/2021/10/fridays-playlist-mixing-desk-hero-tom.html",
         "https://www.electriceyerock.com/2020/03/fridays-playlist-eric-clapton-sessions.html",
         "https://www.electriceyerock.com/2020/02/fridays-playlist-awesome-guitar-solos.html",
-        "https://www.electriceyerock.com/2020/01/fridays-playlist-layla-and-assorted.html"
+        "https://www.electriceyerock.com/2020/01/fridays-playlist-layla-and-assorted.html",
+        "https://www.electriceyerock.com/2019/08/play-it-loud-metropolitan-museum-of-art.html"
       ],
       "evidence": [],
       "has_direct_articles": true,
@@ -5868,25 +5859,6 @@
       "alternate_spellings": [],
       "ambiguity": "distinctive",
       "article_ids": [
-        "6738311452493419943"
-      ],
-      "article_urls": [
-        "https://www.electriceyerock.com/2016/12/rolling-stones-exhibitionism-industrie.html"
-      ],
-      "evidence": [],
-      "has_direct_articles": true,
-      "members": [],
-      "musicbrainz_id": null,
-      "name": "Exhibitionism",
-      "review": null,
-      "slug": "exhibitionism"
-    },
-    {
-      "aliases": [],
-      "all_articles_direct": true,
-      "alternate_spellings": [],
-      "ambiguity": "distinctive",
-      "article_ids": [
         "6562805180669595722",
         "8279895402948590902"
       ],
@@ -5947,44 +5919,6 @@
       "name": "Exodus",
       "review": null,
       "slug": "exodus"
-    },
-    {
-      "aliases": [],
-      "all_articles_direct": true,
-      "alternate_spellings": [],
-      "ambiguity": "distinctive",
-      "article_ids": [
-        "8936115794068836505"
-      ],
-      "article_urls": [
-        "https://www.electriceyerock.com/2020/10/renaud-putain-dexpo-la-cite-de-la.html"
-      ],
-      "evidence": [],
-      "has_direct_articles": true,
-      "members": [],
-      "musicbrainz_id": null,
-      "name": "Expo",
-      "review": null,
-      "slug": "expo"
-    },
-    {
-      "aliases": [],
-      "all_articles_direct": true,
-      "alternate_spellings": [],
-      "ambiguity": "distinctive",
-      "article_ids": [
-        "8936115794068836505"
-      ],
-      "article_urls": [
-        "https://www.electriceyerock.com/2020/10/renaud-putain-dexpo-la-cite-de-la.html"
-      ],
-      "evidence": [],
-      "has_direct_articles": true,
-      "members": [],
-      "musicbrainz_id": null,
-      "name": "Exposition",
-      "review": null,
-      "slug": "exposition"
     },
     {
       "aliases": [],
@@ -6935,8 +6869,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk All-Stars",
+        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -7280,10 +7214,12 @@
       "alternate_spellings": [],
       "ambiguity": "distinctive",
       "article_ids": [
+        "4887715814217909240",
         "2972220050263909725",
         "805696197317024340"
       ],
       "article_urls": [
+        "https://www.electriceyerock.com/2026/12/metal-album-of-2026-green-lung.html",
         "https://www.electriceyerock.com/2026/12/green-lung-bataclan-paris-december-14th.html",
         "https://www.electriceyerock.com/2026/09/green-lung-bring-necropolitan-to.html"
       ],
@@ -9529,6 +9465,7 @@
       "alternate_spellings": [],
       "ambiguity": "distinctive",
       "article_ids": [
+        "8115250436207859770",
         "4676192889937112119",
         "6685372077905901333",
         "9102061057880445300",
@@ -9538,6 +9475,7 @@
         "7025511646121489325"
       ],
       "article_urls": [
+        "https://www.electriceyerock.com/2026/12/blues-album-of-2026-keb-mo-breakdown.html",
         "https://www.electriceyerock.com/2026/11/keb-mo-and-pynk-beard-revisit-bring-it.html",
         "https://www.electriceyerock.com/2026/09/eric-claptons-crossroads-guitar.html",
         "https://www.electriceyerock.com/2026/06/keb-mo-bataclan-paris-june-12th-2026.html",
@@ -9579,21 +9517,25 @@
       "alternate_spellings": [],
       "ambiguity": "distinctive",
       "article_ids": [
+        "7413898430745189781",
         "4762478676979091786",
         "2894364394187213454",
         "5627431620676614447",
         "352112205585716231",
-        "138781247809978800"
+        "138781247809978800",
+        "6738311452493419943"
       ],
       "article_urls": [
+        "https://www.electriceyerock.com/2026/12/watch-keith-richards-holiday-message.html",
         "https://www.electriceyerock.com/2026/12/the-rolling-stones-celebrate-keith-with.html",
         "https://www.electriceyerock.com/2026/09/fender-celebrates-75-years-of.html",
         "https://www.electriceyerock.com/2023/10/listen-to-hackney-diamonds-new-album-by.html",
         "https://www.electriceyerock.com/2021/08/rhythm-in-peace-charlie-watts.html",
-        "https://www.electriceyerock.com/2019/08/fridays-playlist-children-of-stones.html"
+        "https://www.electriceyerock.com/2019/08/fridays-playlist-children-of-stones.html",
+        "https://www.electriceyerock.com/2016/12/rolling-stones-exhibitionism-industrie.html"
       ],
       "evidence": [],
-      "has_direct_articles": false,
+      "has_direct_articles": true,
       "members": [],
       "musicbrainz_id": null,
       "name": "Keith Richards",
@@ -10578,8 +10520,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and the Disciples of Soul",
         "Little Steven and The Disciples of Soul",
+        "Little Steven and the Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -11753,13 +11695,15 @@
         "8590369735103407303",
         "5627431620676614447",
         "352112205585716231",
-        "138781247809978800"
+        "138781247809978800",
+        "6738311452493419943"
       ],
       "article_urls": [
         "https://www.electriceyerock.com/2026/05/ronnie-wood-at-olympia-with-imelda-may.html",
         "https://www.electriceyerock.com/2023/10/listen-to-hackney-diamonds-new-album-by.html",
         "https://www.electriceyerock.com/2021/08/rhythm-in-peace-charlie-watts.html",
-        "https://www.electriceyerock.com/2019/08/fridays-playlist-children-of-stones.html"
+        "https://www.electriceyerock.com/2019/08/fridays-playlist-children-of-stones.html",
+        "https://www.electriceyerock.com/2016/12/rolling-stones-exhibitionism-industrie.html"
       ],
       "evidence": [],
       "has_direct_articles": false,
@@ -11828,8 +11772,8 @@
     },
     {
       "aliases": [
-        "Mikkey Dee and Friends play Motörhead",
         "Mikkey Dee and Friends Play Motörhead",
+        "Mikkey Dee and Friends play Motörhead",
         "Mikkey Dee & Friends play Motörhead",
         "Mikkey Dee & Friends Play Motörhead"
       ],
@@ -12824,9 +12768,11 @@
       "alternate_spellings": [],
       "ambiguity": "distinctive",
       "article_ids": [
+        "255474317135654546",
         "752717331627828553"
       ],
       "article_urls": [
+        "https://www.electriceyerock.com/2026/08/shred-fest-with-obscura-and-pestilence.html",
         "https://www.electriceyerock.com/2026/06/obscura-hellfest-clisson-june-20th-2026.html"
       ],
       "evidence": [],
@@ -13157,9 +13103,11 @@
       "alternate_spellings": [],
       "ambiguity": "distinctive",
       "article_ids": [
+        "3419013933905286711",
         "1664759816246187865"
       ],
       "article_urls": [
+        "https://www.electriceyerock.com/2026/12/prog-album-of-2026-papangu-celestial.html",
         "https://www.electriceyerock.com/2026/08/papangu-le-klub-paris-august-21st-2026.html"
       ],
       "evidence": [],
@@ -13909,16 +13857,16 @@
     },
     {
       "aliases": [
-        "P.I.L.",
         "P.I.L",
+        "P.I.L.",
         "PiL",
         "PIL",
         "Public Image",
         "Public Image Limited.",
         "Public Image Limited",
         "Public Image, Ltd",
-        "Public Image Ltd",
-        "Public Image, Ltd."
+        "Public Image, Ltd.",
+        "Public Image Ltd"
       ],
       "all_articles_direct": false,
       "alternate_spellings": [],
@@ -14004,25 +13952,6 @@
         "review_date": "2026-12-03"
       },
       "slug": "pure-reason-revolution"
-    },
-    {
-      "aliases": [],
-      "all_articles_direct": true,
-      "alternate_spellings": [],
-      "ambiguity": "distinctive",
-      "article_ids": [
-        "8936115794068836505"
-      ],
-      "article_urls": [
-        "https://www.electriceyerock.com/2020/10/renaud-putain-dexpo-la-cite-de-la.html"
-      ],
-      "evidence": [],
-      "has_direct_articles": true,
-      "members": [],
-      "musicbrainz_id": null,
-      "name": "Putain d'Expo",
-      "review": null,
-      "slug": "putain-d-expo"
     },
     {
       "aliases": [],
@@ -14239,6 +14168,7 @@
       "alternate_spellings": [],
       "ambiguity": "distinctive",
       "article_ids": [
+        "7533221531186356962",
         "8207512140508742371",
         "617211008258441786",
         "9206221106692276338",
@@ -14248,6 +14178,7 @@
         "5849253261480266950"
       ],
       "article_urls": [
+        "https://www.electriceyerock.com/2026/12/country-folk-americana-album-of-2026.html",
         "https://www.electriceyerock.com/2026/09/rhiannon-giddens-l-alhambra-paris.html",
         "https://www.electriceyerock.com/2026/08/album-review-rhiannon-giddens-hope-is.html",
         "https://www.electriceyerock.com/2026/05/rhiannon-giddens-in-paris-in-fall.html",
@@ -14772,14 +14703,16 @@
         "4580191959139692605",
         "8590369735103407303",
         "5627431620676614447",
-        "138781247809978800"
+        "138781247809978800",
+        "6738311452493419943"
       ],
       "article_urls": [
         "https://www.electriceyerock.com/2026/09/ozzys-final-goodbye-comes-to-big-screen.html",
         "https://www.electriceyerock.com/2026/09/ronnie-wood-and-his-band-featuring.html",
         "https://www.electriceyerock.com/2026/05/ronnie-wood-at-olympia-with-imelda-may.html",
         "https://www.electriceyerock.com/2023/10/listen-to-hackney-diamonds-new-album-by.html",
-        "https://www.electriceyerock.com/2019/08/fridays-playlist-children-of-stones.html"
+        "https://www.electriceyerock.com/2019/08/fridays-playlist-children-of-stones.html",
+        "https://www.electriceyerock.com/2016/12/rolling-stones-exhibitionism-industrie.html"
       ],
       "evidence": [],
       "has_direct_articles": true,
@@ -15745,10 +15678,12 @@
       "alternate_spellings": [],
       "ambiguity": "distinctive",
       "article_ids": [
+        "4066924598008132427",
         "671767642800541207",
         "293224054782444096"
       ],
       "article_urls": [
+        "https://www.electriceyerock.com/2026/12/skynd-revisit-thirty-year-old-cold-case.html",
         "https://www.electriceyerock.com/2026/04/skynd-la-machine-du-moulin-rouge-paris.html",
         "https://www.electriceyerock.com/2025/08/skynds-to-slay-paris-on-upcoming-murder.html"
       ],
@@ -15762,8 +15697,8 @@
     },
     {
       "aliases": [
-        "Slash feat. Myles Kennedy & the Conspirators",
-        "Slash feat. Myles Kennedy & The Conspirators"
+        "Slash feat. Myles Kennedy & The Conspirators",
+        "Slash feat. Myles Kennedy & the Conspirators"
       ],
       "all_articles_direct": false,
       "alternate_spellings": [],
@@ -17039,9 +16974,11 @@
       "alternate_spellings": [],
       "ambiguity": "distinctive",
       "article_ids": [
+        "8592569844533947834",
         "4874483575732631289"
       ],
       "article_urls": [
+        "https://www.electriceyerock.com/2026/12/alternative-punk-album-of-2026-teenage.html",
         "https://www.electriceyerock.com/2026/10/teenage-fanclub-petit-bain-paris.html"
       ],
       "evidence": [
@@ -18604,6 +18541,8 @@
       "alternate_spellings": [],
       "ambiguity": "distinctive",
       "article_ids": [
+        "8706251169791555257",
+        "7413898430745189781",
         "4762478676979091786",
         "8590369735103407303",
         "4309324364434171160",
@@ -18620,6 +18559,8 @@
         "189464433969378974"
       ],
       "article_urls": [
+        "https://www.electriceyerock.com/2026/12/rock-album-of-2026-rolling-stones.html",
+        "https://www.electriceyerock.com/2026/12/watch-keith-richards-holiday-message.html",
         "https://www.electriceyerock.com/2026/12/the-rolling-stones-celebrate-keith-with.html",
         "https://www.electriceyerock.com/2026/05/ronnie-wood-at-olympia-with-imelda-may.html",
         "https://www.electriceyerock.com/2026/05/the-rolling-stones-officially-share-new.html",
@@ -18822,8 +18763,8 @@
     },
     {
       "aliases": [
-        "Tedeschi Trucks Band",
-        "Tedeschi/Trucks Band"
+        "Tedeschi/Trucks Band",
+        "Tedeschi Trucks Band"
       ],
       "all_articles_direct": false,
       "alternate_spellings": [],
@@ -19776,8 +19717,8 @@
     },
     {
       "aliases": [
-        "Uncle Acid & the Deadbeats",
-        "Uncle Acid & The Deadbeats"
+        "Uncle Acid & The Deadbeats",
+        "Uncle Acid & the Deadbeats"
       ],
       "all_articles_direct": true,
       "alternate_spellings": [],
@@ -60552,7 +60493,7 @@
       "status": "error"
     }
   },
-  "index_revision": "aaa6fcfc684317e452e7821138d69e7c966326f0",
+  "index_revision": "e4944a6a0bd5f84debe011039aab8bd68fd743e1",
   "payload_identity_attempts": {
     "88d17133-abbc-42db-9526-4e2c1db60336": {
       "checked_at": "2026-12-23T20:02:09.923788+00:00",

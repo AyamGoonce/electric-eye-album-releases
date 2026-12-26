@@ -287,6 +287,9 @@ def main(argv=None):
                     else:
                         paths[name] = Path(temp) / name
                         _atomic_json(paths[name], value)
+                if args.cache_directory:
+                    noise = Path(args.cache_directory) / "every-noise-cache.json"
+                    if noise.is_file(): paths[noise.name] = noise
                 bundle = capture(args.bundle_root, args.checkpoint_root, paths)
             report["bundle_generation"] = bundle["generation"]
     print(json.dumps({**report, "generation": manifest["generation"], "inventory": len(export["releases"])}, sort_keys=True))

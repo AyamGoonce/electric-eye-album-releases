@@ -116,7 +116,7 @@ def sanitize_bundle(root, generation, destination, *, permissions, registry, pol
                   "genre-queue.json": {"schema_version": 1, "jobs": {}},
                   "release-metadata-cache.json": {"schema_version": 1, "records": {}, "release_groups": {}, "wikidata": {}},
                   "electric-eye-cache.json": {"schema_version": 1, "artists": []}}
-        if manifest["schema_version"] == 2:
+        if manifest["schema_version"] >= 2:
             values.update({"apple-cache.json": {"schema_version": 1, "records": {}},
                            "wikidata-genre-cache.json": {"schema_version": 1, "artists": {}}})
         paths = {}

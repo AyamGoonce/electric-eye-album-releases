@@ -316,7 +316,7 @@ def validate_presentation_policy(policy):
     return policy
 
 
-def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, separate=(), reviewed_groups=(), *, core_only=False, allow_core_reseed=False, allow_apple_promotional=False, owned_genres=None, every_noise=None):
+def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=None, electric_eye_cache=None, separate=(), reviewed_groups=(), *, core_only=False, allow_core_reseed=False, allow_apple_promotional=False, owned_genres=None, every_noise=None, every_noise_policy=None):
     if owned_genres is not None:
         validate_owned_genres(owned_genres)
     if allow_core_reseed and not core_only:
@@ -344,6 +344,9 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
     if export_path not in manifest["files"]:
         raise ValueError("Export is not covered by manifest")
     export = json.loads((base / export_path).read_text())
+    if every_noise is None:
+        from engine.every_noise_schedule import project
+        every_noise = project(bundle, generation, manifest, export["releases"], wikidata_cache, apple_cache, every_noise_policy)
     label_cache = None
     if "cache/release-metadata-cache.json" in manifest["files"]:
         from engine.core_label_refresh import validate as validate_core_labels
@@ -419,6 +422,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     pointer = output / "current.json"
+    previous = None
     if pointer.exists():
         previous = json.loads(pointer.read_text())
         if not re.fullmatch(r"releases-[a-f0-9]{64}\.json", previous.get("asset", "")):
@@ -475,6 +479,9 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
             raise ValueError("Invalid preview rollback approvals")
         from preview.artwork_exclusions import prune
         approvals = prune(output, approvals, (label_cache or {}).get("cover_art_exclusions", {}))
+        from engine.every_noise_schedule import prune_approvals
+        if every_noise.get("purge") and previous and any(source.get("provider") == "Every Noise at Once" for row in old_payload["releases"] for source in row.get("genre_sources", [])):
+            approvals = prune_approvals(output, approvals)
         if asset not in approvals["assets"]:
             approvals["assets"].append(asset)
         _atomic_write(approval_path, _encoded(approvals))
@@ -513,4 +520,5 @@ if __name__ == "__main__":
     policy = json.loads(Path(args.presentation_policy).read_text())
     validate_presentation_policy(policy)
     owned = validate_owned_genres(json.loads(Path(args.owned_genres).read_text()))
-    build(args.bundle, args.output, cache, genre_cache, mappings, eye, set(policy["separate"]), policy.get("groups", []), core_only=args.core_only, allow_core_reseed=args.allow_core_reseed, allow_apple_promotional=args.allow_apple_promotional, owned_genres=owned)
+    from engine.every_noise_schedule import policy_from_env
+    build(args.bundle, args.output, cache, genre_cache, mappings, eye, set(policy["separate"]), policy.get("groups", []), core_only=args.core_only, allow_core_reseed=args.allow_core_reseed, allow_apple_promotional=args.allow_apple_promotional, owned_genres=owned, every_noise_policy=policy_from_env())

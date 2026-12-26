@@ -73,6 +73,8 @@ def publish(bundle, output, policy, *, expected_current, wikidata_cache=None, el
             payload["attribution_sources"] = [{"name": "MusicBrainz", "url": "https://musicbrainz.org/", "license": "CC0"}]
             if any(row.get("genres") for row in payload["releases"]):
                 payload["attribution_sources"].append({"name": "Wikidata", "url": "https://www.wikidata.org/", "license": "CC0"})
+            if any(source.get('provider')=='DBpedia' for row in payload['releases'] for source in row.get('genre_sources', [])):
+                payload['attribution_sources'].append({'name':'DBpedia and Wikipedia contributors','url':'https://dbpedia.org/','license':'CC BY-SA 3.0'})
             raw = (json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
         digest = sha256(raw).hexdigest()
         asset = "releases-" + digest + ".json"

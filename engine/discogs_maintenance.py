@@ -59,7 +59,7 @@ def refresh(releases, cache, apple_cache, index, *, budget=10, now=None, fetch=N
         # record only when that record independently verifies the same Apple ID.
         if evidence_source(row,out,apple_cache): continue
         old = attempts.get(identifier,{})
-        reconsider = old.get('status') == 'unresolved' and old.get('policy_revision') != 2
+        reconsider = old.get('status') == 'unresolved' and old.get('policy_revision') != 4 and bool(ids)
         if not reconsider and old.get('dataset_date') == index['dataset_date'] and old.get('apple_artist_id') == aid and old.get('retry_after','') > now.isoformat(): continue
         dates=row.get('candidate_dates') or []
         if not dates: continue
@@ -87,10 +87,9 @@ def refresh(releases, cache, apple_cache, index, *, budget=10, now=None, fetch=N
             rows=response.get('results')
             if not isinstance(rows,list): raise ValueError('Invalid Apple catalogue response')
             historical=[m for m in job['masters'] if int(m['year']) < int(job['date'][:4])]
-            discogs_id=corroborate(job['artist'],job['id'],rows,historical)
-            genres=consensus(historical,discogs_id) if discogs_id else []
+            discogs_id=corroborate(job['artist'],job['id'],rows,historical,allow_single=job['identity_scope']=='artist')
             status='unresolved'
-            if discogs_id and genres:
+            if discogs_id:
                 masters=[m for m in job['masters'] if m['artist_id']==discogs_id]
                 keys={(name_key(m['title']),m['year']) for m in masters}; seen=set(); matches=[]
                 for r in rows:
@@ -100,15 +99,22 @@ def refresh(releases, cache, apple_cache, index, *, budget=10, now=None, fetch=N
                         matches.append({'title':title,'year':year});seen.add(key)
                 candidate={'identity_name':job['artist'],'apple_artist_id':job['id'],'discogs_artist_id':discogs_id,'checked_at':now.isoformat(),'matches':matches,'masters':masters}
                 if job['identity_scope']=='record':candidate['identity_scope']='record'
+                historical_keys={(name_key(m['title']),m['year']) for m in historical if m['artist_id']==discogs_id}
+                if len({name_key(m['title']) for m in matches if (name_key(m['title']),m['year']) in historical_keys})==1 and job['identity_scope']=='artist':
+                    candidate['corroboration']='single_distinctive_release'
+                    candidate['candidate_artist_ids']=sorted({m['artist_id'] for m in historical})
                 validate_cache({'schema_version':1,'dataset_date':index['dataset_date'],'dataset_sha256':index['dataset_sha256'],'artists':{identifier:candidate}})
-                if any(x.get('discogs_artist_id')==discogs_id or x.get('apple_artist_id')==job['id'] for x in discogs['artists'].values()):
+                core=out.get('discogs_core',{})
+                conflict=any(k!=identifier and x.get('discogs_artist_id')==discogs_id for k,x in core.items())
+                conflict|=identifier in core and core[identifier].get('discogs_artist_id')!=discogs_id
+                if conflict or any(x.get('discogs_artist_id')==discogs_id or x.get('apple_artist_id')==job['id'] for x in discogs['artists'].values()):
                     status='ambiguous'
                 else:
                     discogs['artists'][identifier]=candidate;status='matched';report['matched']+=1
             if status != 'matched': report['unresolved']+=1
-            attempts[identifier]={'status':status,'checked_at':now.isoformat(),'retry_after':(now+timedelta(days=30)).isoformat(),'dataset_date':index['dataset_date'],'apple_artist_id':job['id'],'policy_revision':2}
+            attempts[identifier]={'status':status,'checked_at':now.isoformat(),'retry_after':(now+timedelta(days=30)).isoformat(),'dataset_date':index['dataset_date'],'apple_artist_id':job['id'],'policy_revision':4}
         except Exception as exc:
-            attempts[identifier]={'status':'provider_error','checked_at':now.isoformat(),'retry_after':(now+timedelta(hours=1)).isoformat(),'dataset_date':index['dataset_date'],'apple_artist_id':job['id'],'policy_revision':2}
+            attempts[identifier]={'status':'provider_error','checked_at':now.isoformat(),'retry_after':(now+timedelta(hours=1)).isoformat(),'dataset_date':index['dataset_date'],'apple_artist_id':job['id'],'policy_revision':4}
             out['discogs_backoff_until']=(now+timedelta(hours=1)).isoformat();report['failure']=type(exc).__name__;break
     validate_wikidata_cache(out)
     return out,report

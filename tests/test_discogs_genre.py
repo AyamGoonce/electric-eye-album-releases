@@ -23,6 +23,15 @@ class DiscogsGenreTests(unittest.TestCase):
         self.assertIsNone(corroborate('Other',5,apple,rows))
         self.assertIsNone(corroborate('Alpha',True,apple,rows))
 
+    def test_single_distinctive_release_requires_unique_artist_and_explicit_opt_in(self):
+        rows=[{'artist_id':9,'title':'Cerebral Purgatory','year':'2024'}]
+        apple=[{'wrapperType':'collection','artistId':5,'artistName':'Alpha','collectionName':'Cerebral Purgatory','releaseDate':'2024-01-01'}]
+        self.assertIsNone(corroborate('Alpha',5,apple,rows))
+        self.assertEqual(corroborate('Alpha',5,apple,rows,allow_single=True),9)
+        self.assertIsNone(corroborate('Alpha',5,apple,rows+[dict(rows[0],artist_id=10,title='Other')],allow_single=True))
+        self.assertIsNone(corroborate('Alpha',5,[dict(apple[0],collectionName='Greatest Hits')],[dict(rows[0],title='Greatest Hits')],allow_single=True))
+        self.assertIsNone(corroborate('Alpha',5,[dict(apple[0],collectionName='Chak Chak Chak')],[dict(rows[0],title='Chak Chak Chak')],allow_single=True))
+
     def test_consensus_uses_distinct_historical_releases_and_specific_styles(self):
         def m(title,styles,genres=['Rock'],year='2020'):
             return {'title':title,'year':year,'artist_id':9,'styles':styles,'genres':genres}

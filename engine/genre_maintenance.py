@@ -110,6 +110,41 @@ def _states(jobs, current):
     return dict(sorted(Counter(jobs[i]["state"] for i in current).items()))
 
 
+def eligible_from_preview(export, public_rows, today, aliases=None):
+    """Include new forthcoming candidates as well as previous public rows."""
+    from engine.discogs_shards import eligible_releases
+    current=[row for row in public_rows if not row.get('date') or row['date']>=today]
+    by_id={row['id']:row for row in current}
+    current += [{'id':alias,'genres':by_id[target].get('genres',[])} for alias,target in (aliases or {}).items() if target in by_id]
+    eligible={row['id'] for row in current}
+    unclassified={row['id'] for row in current if not row.get('genres')}
+    fresh={row['id'] for row in eligible_releases({'releases':current},export,today)}
+    return eligible|fresh,unclassified|fresh
+
+
+def cohort_diagnostics(export, public_rows, eligible, cache, apple=None, owned=None, aliases=None):
+    """Report candidate cohorts; publication remains the final authority."""
+    from preview.build_preview import public_metadata
+    previous={row['id'] for row in public_rows}
+    actual_previous=set(previous)
+    previous.update(alias for alias,target in (aliases or {}).items() if target in actual_previous)
+    prior_artists={ids[0] for row in export['releases'] if row['id'] in previous
+                   for ids in [row.get('artist_ids') or []] if len(ids)==1}
+    fresh=[row for row in export['releases'] if row['id'] in eligible and row['id'] not in previous]
+    classified=0;reused=0;new_artists=set();classified_artists=set()
+    for row in fresh:
+        ids=row.get('artist_ids') or [];artist=ids[0] if len(ids)==1 else None
+        genres=public_metadata(row,apple,cache,owned_genres=owned)['genres']
+        classified+=bool(genres)
+        if artist and artist not in prior_artists:
+            new_artists.add(artist)
+            if genres:classified_artists.add(artist)
+        elif artist and genres:reused+=1
+    return {'new_candidate_releases':len(fresh),'new_candidates_classified':classified,
+            'new_artists':len(new_artists),'new_artists_classified':len(classified_artists),
+            'returning_artist_candidates_classified':reused}
+
+
 def validate_queue(queue):
     if not isinstance(queue, dict) or set(queue) != {"schema_version", "artists"} or queue["schema_version"] != 1 or not isinstance(queue["artists"], dict):
         raise ValueError("Invalid genre maintenance queue")
@@ -176,9 +211,13 @@ def main():
         data = (root / asset).read_bytes()
         if sha256(data).hexdigest() != pointer.get("sha256"):
             raise ValueError("Preview checksum mismatch")
-        public_rows = json.loads(data)["releases"]
-        eligible = {row["id"] for row in public_rows}
-        unclassified = {row["id"] for row in public_rows if not row.get("genres")}
+        public_payload = json.loads(data)
+        public_rows = public_payload["releases"]
+        # Include newly discovered forthcoming candidates in the same run;
+        # otherwise they wait until tomorrow's preview before entering queues.
+        from zoneinfo import ZoneInfo
+        today=datetime.now(ZoneInfo('Europe/Paris')).date().isoformat()
+        eligible,unclassified=eligible_from_preview(export,public_rows,today,public_payload.get('presentation_aliases'))
     else:
         eligible = {row["id"] for row in export["releases"] if row.get("status") == "candidate"}
         unclassified = eligible
@@ -226,6 +265,8 @@ def main():
         try:
             from engine.acousticbrainz_genre import refresh as acoustic_refresh
             updated,report['acousticbrainz']=acoustic_refresh([row for row in export['releases'] if row['id'] in unclassified],updated,budget=args.acousticbrainz_budget)
+            from engine.acousticbrainz_genre import refresh_historical
+            updated,report['acousticbrainz_historical']=refresh_historical([row for row in export['releases'] if row['id'] in unclassified],updated)
         except (OSError,ValueError,TypeError,KeyError) as exc:
             report['acousticbrainz']={'failure':type(exc).__name__,'requests':0}
     for source, source_budget in (('dbpedia_album',args.dbpedia_album_budget),('dbpedia',args.dbpedia_budget),('emk',args.emk_budget)):
@@ -278,6 +319,12 @@ def main():
         apple, report["itunes"] = itunes_refresh(
             [row for row in export["releases"] if row["id"] in eligible], apple, updated, budget=args.itunes_budget)
         _atomic_json(apple_path, apple)
+    if args.eligible_preview:
+        from engine.reviewed_artist_genres import validate as validate_owned
+        owned_path=Path('data/owned_artist_genres.json')
+        owned=validate_owned(json.loads(owned_path.read_text())) if owned_path.exists() else None
+        report['cohorts']=cohort_diagnostics(export,public_rows,eligible,updated,factual_apple,owned,public_payload.get('presentation_aliases'))
+        report['unclassified_input_releases']=len(unclassified)
     _atomic_json(path, updated)
     print(json.dumps(report, sort_keys=True))
 

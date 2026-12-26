@@ -56,8 +56,8 @@ def stream_masters(path, names):
     return dict(result)
 
 
-def corroborate(artist_name, apple_artist_id, apple_results, masters):
-    """Return the unique Discogs artist ID backed by two distinct albums."""
+def corroborate(artist_name, apple_artist_id, apple_results, masters, *, allow_single=False):
+    """Match two albums, or one distinctive exact album with unique artist ID."""
     if not name_key(artist_name) or isinstance(apple_artist_id, bool) or not isinstance(apple_artist_id, int) or apple_artist_id < 1:
         return None
     if not isinstance(apple_results, list) or not isinstance(masters, list):
@@ -71,7 +71,16 @@ def corroborate(artist_name, apple_artist_id, apple_results, masters):
         if title and year and isinstance(ident, int) and not isinstance(ident, bool) and (title, year) in titles:
             matches[ident].add((title, year))
     candidates = [ident for ident, records in matches.items() if len({title for title, _ in records}) >= 2]
-    return candidates[0] if len(candidates) == 1 else None
+    if len(candidates)==1:return candidates[0]
+    if candidates or not allow_single:return None
+    all_ids={row.get('artist_id') for row in masters if isinstance(row.get('artist_id'),int) and not isinstance(row.get('artist_id'),bool)}
+    if len(all_ids)!=1:return None
+    ident=next(iter(all_ids));records=matches.get(ident,set())
+    if len(records)!=1:return None
+    title,_=next(iter(records));words=title.split()
+    generic={'greatest','hits','best','collection','live','remastered','deluxe','compilation'}
+    if len(title)<12 or len(words)<2 or len(set(words))<2 or title==name_key(artist_name) or generic.intersection(words):return None
+    return ident
 
 
 def consensus(masters, artist_id, *, before_year=None):
@@ -137,9 +146,14 @@ def validate_cache(value):
         raise ValueError('Invalid Discogs dump provenance')
     for key, item in value['artists'].items():
         try:
-            if str(UUID(key)) != key or set(item) not in ({'identity_name','apple_artist_id','discogs_artist_id','checked_at','matches','masters'}, {'identity_name','apple_artist_id','discogs_artist_id','checked_at','matches','masters','dataset_date','dataset_sha256'}, {'identity_name','apple_artist_id','discogs_artist_id','checked_at','matches','masters','identity_scope'}, {'identity_name','apple_artist_id','discogs_artist_id','checked_at','matches','masters','identity_scope','dataset_date','dataset_sha256'}):
+            required={'identity_name','apple_artist_id','discogs_artist_id','checked_at','matches','masters'}
+            optional={'dataset_date','dataset_sha256','identity_scope','corroboration','candidate_artist_ids'}
+            if str(UUID(key)) != key or not required<=set(item) or set(item)-required-optional or (('dataset_date' in item)!=('dataset_sha256' in item)):
                 raise ValueError
             if 'identity_scope' in item and item['identity_scope'] != 'record': raise ValueError
+            if 'corroboration' in item:
+                if item['corroboration']!='single_distinctive_release' or item.get('identity_scope')=='record' or item.get('candidate_artist_ids')!=[item['discogs_artist_id']]:raise ValueError
+            elif 'candidate_artist_ids' in item:raise ValueError
             if not name_key(item['identity_name']) or any(isinstance(item[k], bool) or not isinstance(item[k], int) or item[k] < 1 for k in ('apple_artist_id','discogs_artist_id')):
                 raise ValueError
             if 'dataset_date' in item and (not re.fullmatch(r'20\d{6}',item['dataset_date']) or not re.fullmatch(r'[0-9a-f]{64}',item['dataset_sha256'])): raise ValueError
@@ -153,7 +167,7 @@ def validate_cache(value):
             if any(not isinstance(m,dict) or set(m) != {'title','year'} or not name_key(m['title']) or not _year(m['year']) for m in item['matches']):
                 raise ValueError
             apple = [{'wrapperType':'collection','artistId':item['apple_artist_id'],'artistName':item['identity_name'],'collectionName':m['title'],'releaseDate':m['year']+'-01-01'} for m in item['matches']]
-            if corroborate(item['identity_name'],item['apple_artist_id'],apple,item['masters']) != item['discogs_artist_id']:
+            if corroborate(item['identity_name'],item['apple_artist_id'],apple,item['masters'],allow_single=item.get('corroboration')=='single_distinctive_release') != item['discogs_artist_id']:
                 raise ValueError
         except (ValueError, KeyError, TypeError, AttributeError) as exc:
             raise ValueError('Invalid Discogs artist evidence') from exc
@@ -205,6 +219,9 @@ def _verified_entry(release, cache, apple_cache):
     else:
         return None
     if not item or aid != item['apple_artist_id'] or name_key(release.get('artist')) != name_key(item['identity_name']): return None
+    core=(cache or {}).get('discogs_core',{})
+    if key in core and core[key].get('discogs_artist_id')!=item['discogs_artist_id']:return None
+    if any(other_key!=key and other.get('discogs_artist_id')==item['discogs_artist_id'] for other_key,other in core.items()):return None
     candidates = release.get('candidate_dates') or []
     years = [_year(str(x)[:4]) for x in candidates]
     years = [int(x) for x in years if x]
@@ -215,7 +232,7 @@ def _verified_entry(release, cache, apple_cache):
     historical = [m for m in item['masters'] if int(m['year']) < cutoff]
     apple = [{'wrapperType':'collection','artistId':aid,'artistName':item['identity_name'],
               'collectionName':m['title'],'releaseDate':m['year']+'-01-01'} for m in item['matches'] if int(m['year']) < cutoff]
-    if corroborate(item['identity_name'], aid, apple, historical) != item['discogs_artist_id']:
+    if corroborate(item['identity_name'], aid, apple, historical, allow_single=item.get('corroboration')=='single_distinctive_release') != item['discogs_artist_id']:
         return None
     return item, cutoff, key
 

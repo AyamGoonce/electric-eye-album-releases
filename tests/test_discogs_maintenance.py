@@ -16,6 +16,38 @@ class DiscogsMaintenanceTests(unittest.TestCase):
         self.assertEqual(report['matched'],1);self.assertEqual(artist_evidence(self.row,updated,self.apple),['punk'])
         _, next_report=refresh([self.row],updated,self.apple,self.index,now=self.now,fetch=lambda url:self.fail('unexpected request'),pause=lambda _:None)
         self.assertEqual(next_report['requests'],0)
+    def test_distinctive_release_identity_persists_across_inventory_changes(self):
+        from engine.merge_evidence_cache import merge
+        from engine.discogs_genre import artist_evidence
+        import json
+        masters=[dict(self.masters[0],title='Cerebral Purgatory')]
+        index=dict(self.index,candidates={'alpha':masters})
+        result={'results':[{'wrapperType':'collection','artistId':5,'artistName':'Alpha','collectionName':'Cerebral Purgatory','releaseDate':'2020-01-01'}]}
+        cached,report=refresh([self.row],self.cache,self.apple,index,now=self.now,fetch=lambda _:result,pause=lambda _:None)
+        self.assertEqual(report['matched'],1)
+        self.assertEqual(cached['discogs']['artists'][self.key]['corroboration'],'single_distinctive_release')
+        restored=merge(self.cache,json.loads(json.dumps(cached)),'wikidata')
+        future=dict(self.row,title='Later album',candidate_dates=['2028-05-01'])
+        self.assertEqual(artist_evidence(future,restored,self.apple),['punk'])
+        unseen='22222222-2222-4222-8222-222222222222'
+        other=dict(self.row,artist='New Artist',artist_ids=[unseen],title='Debut')
+        self.assertEqual(artist_evidence(other,restored,self.apple),[])
+        _,report=refresh([future,other],restored,self.apple,index,now=self.now+timedelta(days=1),fetch=lambda _:self.fail('cached artist queried again'))
+        self.assertEqual(report['requests'],0)
+    def test_single_release_rejects_competing_discogs_identity(self):
+        masters=[dict(self.masters[0],title='Cerebral Purgatory'),dict(self.masters[1],artist_id=10,title='Other Album')]
+        index=dict(self.index,candidates={'alpha':masters})
+        result={'results':[{'wrapperType':'collection','artistId':5,'artistName':'Alpha','collectionName':'Cerebral Purgatory','releaseDate':'2020-01-01'}]}
+        out,report=refresh([self.row],self.cache,self.apple,index,now=self.now,fetch=lambda _:result,pause=lambda _:None)
+        self.assertEqual(report['matched'],0);self.assertEqual(out['discogs']['artists'],{})
+    def test_identity_survives_without_supported_genre(self):
+        from engine.open_genre_sources import _core_discogs
+        masters=[dict(self.masters[0],title='Cerebral Purgatory',genres=['Unmapped'],styles=['Unmapped'])]
+        index=dict(self.index,candidates={'alpha':masters})
+        result={'results':[{'wrapperType':'collection','artistId':5,'artistName':'Alpha','collectionName':'Cerebral Purgatory','releaseDate':'2020-01-01'}]}
+        out,report=refresh([self.row],self.cache,self.apple,index,now=self.now,fetch=lambda _:result,pause=lambda _:None)
+        self.assertEqual(report['matched'],1);self.assertEqual(artist_evidence(self.row,out,self.apple),[])
+        self.assertEqual(_core_discogs(self.row,out,self.apple),9)
     def test_failure_retains_positive_and_backoff(self):
         good,_=refresh([self.row],self.cache,self.apple,self.index,now=self.now,fetch=lambda url:self.results,pause=lambda _:None)
         other='22222222-2222-4222-8222-222222222222'; apple=dict(self.apple,artists={**self.apple['artists'],other:{'artist_id':6,'checked_at':self.now.isoformat()}})
@@ -74,6 +106,6 @@ class DiscogsMaintenanceTests(unittest.TestCase):
         old=dict(self.cache,discogs_attempts={self.key:{'status':'unresolved','checked_at':self.now.isoformat(),'retry_after':(self.now+timedelta(days=30)).isoformat(),'dataset_date':'20261201','apple_artist_id':5}})
         updated,report=refresh([self.row],old,self.apple,self.index,now=self.now+timedelta(seconds=1),fetch=lambda _:self.results,pause=lambda _:None)
         self.assertEqual(report['requests'],1);self.assertEqual(report['matched'],1)
-        self.assertEqual(updated['discogs_attempts'][self.key]['policy_revision'],2)
+        self.assertEqual(updated['discogs_attempts'][self.key]['policy_revision'],4)
         _,report=refresh([self.row],updated,self.apple,self.index,now=self.now+timedelta(seconds=2),fetch=lambda _:self.fail('repeated'))
         self.assertEqual(report['requests'],0)

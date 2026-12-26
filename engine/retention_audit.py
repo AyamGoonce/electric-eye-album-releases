@@ -61,8 +61,8 @@ def audit(root, generation):
                 if payload.get(source+'_artist_genres') or (source=='dbpedia' and payload.get('dbpedia_album_genres')):
                     cache[name+'#'+source] = {"collection_counts": {"artists":len(payload.get(source+'_artist_genres',{})),"albums":len(payload.get('dbpedia_album_genres',{})) if source=='dbpedia' else 0},
                                               "retention_permission":"not_established"}
-            if payload.get('acousticbrainz_album_genres'):
-                cache[name+'#acousticbrainz']={"collection_counts":{"albums":len(payload['acousticbrainz_album_genres'])},"retention_permission":"not_established"}
+            if payload.get('acousticbrainz_album_genres') or payload.get('acousticbrainz_artist_genres'):
+                cache[name+'#acousticbrainz']={"collection_counts":{"albums":len(payload.get('acousticbrainz_album_genres',{})),"artists":len(payload.get('acousticbrainz_artist_genres',{}))},"retention_permission":"not_established"}
         if name == "cache/apple-cache.json" and payload.get("genre_research"):
             cache[name + "#genre-research"] = {"collection_counts": {"artists": len(payload["genre_research"])},
                                                 "retention_permission": "not_established"}

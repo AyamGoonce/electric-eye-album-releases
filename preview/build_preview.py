@@ -190,6 +190,13 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
                 if source=='dbpedia':
                     entry['attribution_url']='https://en.wikipedia.org/w/index.php?title='+quote(item['source_url'].split('/resource/',1)[-1],safe='%')+'&action=history'
                 open_sources.append(entry)
+    if not manual_genre_lock and not album_genres:
+        from engine.acousticbrainz_genre import artist_evidence as acoustic_artist_evidence
+        acoustic_artist = acoustic_artist_evidence(release,wikidata_cache or {})
+        if acoustic_artist:
+            genres.update(acoustic_artist)
+            open_sources.append({'provider':'AcousticBrainz','licence':'CC0-1.0','source_url':'https://acousticbrainz.org/',
+                                 'scope':'artist','method':'aggregated historical recording classifier'})
     if not manual_genre_lock and not album_genres and every_noise:
         from engine.every_noise import public_evidence
         evidence = public_evidence(release, every_noise.get('cache'), enabled=every_noise.get('enabled', False),
@@ -361,7 +368,7 @@ def build(bundle, output, apple_cache=None, wikidata_cache=None, label_mappings=
         apple_cache = {key: apple_cache[key] for key in ("schema_version", "records", "artists", "wikidata_artists") if key in apple_cache}
     if core_only and wikidata_cache is not None:
         from engine.runtime_bundle import validate_wikidata_cache
-        if set(wikidata_cache) - {"schema_version", "artists", "maintenance", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "wikipedia_reviewed_identities", "discogs", "discogs_attempts", "discogs_backoff_until", "discogs_core", "discogs_core_attempts", "discogs_core_backoff_until", "discogs_wikidata_attempts", "discogs_wikidata_backoff_until", "dbpedia_artist_genres", "dbpedia_album_genres", "emk_artist_genres", "dbpedia_genre_backoff_until", "dbpedia_album_genre_backoff_until", "emk_genre_backoff_until", "acousticbrainz_album_genres", "acousticbrainz_backoff_until"}:
+        if set(wikidata_cache) - {"schema_version", "artists", "maintenance", "historical", "wikipedia_facts", "wikipedia_facts_attempts", "wikipedia_facts_backoff_until", "wikipedia_album_facts", "wikipedia_album_attempts", "wikipedia_identity_crosswalks", "wikipedia_identity_attempts", "wikipedia_reviewed_identities", "discogs", "discogs_attempts", "discogs_backoff_until", "discogs_core", "discogs_core_attempts", "discogs_core_backoff_until", "discogs_wikidata_attempts", "discogs_wikidata_backoff_until", "dbpedia_artist_genres", "dbpedia_album_genres", "emk_artist_genres", "dbpedia_genre_backoff_until", "dbpedia_album_genre_backoff_until", "emk_genre_backoff_until", "acousticbrainz_album_genres", "acousticbrainz_artist_genres", "acousticbrainz_backoff_until"}:
             raise ValueError("Core-only preview rejects non-Wikidata research")
         validate_wikidata_cache(wikidata_cache)
     bundle = Path(bundle)

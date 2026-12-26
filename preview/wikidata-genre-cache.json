@@ -1,4 +1,5 @@
 {
+  "acousticbrainz_backoff_until": "2026-12-26T16:02:45.715472+00:00",
   "artists": {
     "005fa26f-2c57-468b-b53e-f4bcc8abab5e": {
       "checked_at": "2026-12-21T12:23:56.098748+00:00",
@@ -4138,6 +4139,167 @@
       "status": "matched"
     }
   },
+  "dbpedia_album_genres": {},
+  "dbpedia_artist_genres": {
+    "38b0abeb-edf7-4f7b-b487-db74925eabd2": {
+      "checked_at": "2026-12-26T15:03:03.289073+00:00",
+      "entity": "https://www.wikidata.org/entity/Q1143528",
+      "identity_name": "Key",
+      "labels": [],
+      "retry_after": "2027-01-25T15:03:03.289073+00:00",
+      "source_url": "https://dbpedia.org/",
+      "status": "not_found"
+    },
+    "5b468602-86b9-433e-bf80-d7aac2c20b2f": {
+      "checked_at": "2026-12-26T15:03:03.289073+00:00",
+      "entity": "https://www.wikidata.org/entity/Q140050330",
+      "identity_name": "smush",
+      "labels": [],
+      "retry_after": "2027-01-25T15:03:03.289073+00:00",
+      "source_url": "https://dbpedia.org/",
+      "status": "not_found"
+    },
+    "7436b312-01d5-43e8-9bca-c2d1bbdf6be0": {
+      "checked_at": "2026-12-26T15:03:03.289073+00:00",
+      "entity": "https://www.wikidata.org/entity/Q126720598",
+      "identity_name": "Ingi Bjarni",
+      "labels": [],
+      "retry_after": "2027-01-25T15:03:03.289073+00:00",
+      "source_url": "https://dbpedia.org/",
+      "status": "not_found"
+    },
+    "767a65bb-00b6-4d04-a26c-26454e9140f3": {
+      "checked_at": "2026-12-26T15:03:03.289073+00:00",
+      "entity": "https://www.wikidata.org/entity/Q52586487",
+      "identity_name": "Tusks",
+      "labels": [],
+      "retry_after": "2027-01-25T15:03:03.289073+00:00",
+      "source_url": "https://dbpedia.org/",
+      "status": "not_found"
+    },
+    "7a67aa9d-f4a4-47ef-843b-f1005a0939ec": {
+      "checked_at": "2026-12-26T15:03:03.289073+00:00",
+      "entity": "https://www.wikidata.org/entity/Q5340483",
+      "identity_name": "Eduard Topchjan",
+      "labels": [],
+      "retry_after": "2027-01-25T15:03:03.289073+00:00",
+      "source_url": "https://dbpedia.org/",
+      "status": "not_found"
+    },
+    "817950ac-6f64-471f-8e36-c45ecf4471d9": {
+      "checked_at": "2026-12-26T15:03:03.289073+00:00",
+      "entity": "https://www.wikidata.org/entity/Q112980141",
+      "identity_name": "Julia Rocka",
+      "labels": [],
+      "retry_after": "2027-01-25T15:03:03.289073+00:00",
+      "source_url": "https://dbpedia.org/",
+      "status": "not_found"
+    },
+    "82799747-1c25-4df6-92e1-6803e330b7f7": {
+      "checked_at": "2026-12-26T15:03:03.289073+00:00",
+      "entity": "https://www.wikidata.org/entity/Q1052606",
+      "identity_name": "The Tabernacle Choir at Temple Square",
+      "labels": [],
+      "retry_after": "2027-01-25T15:03:03.289073+00:00",
+      "source_url": "https://dbpedia.org/",
+      "status": "not_found"
+    },
+    "908d9ac2-5187-4b9e-b281-601c6afb0791": {
+      "checked_at": "2026-12-26T15:03:03.289073+00:00",
+      "entity": "https://www.wikidata.org/entity/Q20038377",
+      "identity_name": "あいみょん",
+      "labels": [],
+      "retry_after": "2027-01-25T15:03:03.289073+00:00",
+      "source_url": "https://dbpedia.org/",
+      "status": "not_found"
+    },
+    "98a986b6-0aa4-49d8-9f24-77893afef2ae": {
+      "checked_at": "2026-12-26T15:03:03.289073+00:00",
+      "entity": "https://www.wikidata.org/entity/Q124301327",
+      "identity_name": "Baby Berserk",
+      "labels": [],
+      "retry_after": "2027-01-25T15:03:03.289073+00:00",
+      "source_url": "https://dbpedia.org/",
+      "status": "not_found"
+    },
+    "a4db26ab-42e0-4015-9bd6-495637fbe5a7": {
+      "checked_at": "2026-12-26T15:03:03.289073+00:00",
+      "entity": "https://www.wikidata.org/entity/Q9358375",
+      "identity_name": "Theodor",
+      "labels": [],
+      "retry_after": "2027-01-25T15:03:03.289073+00:00",
+      "source_url": "https://dbpedia.org/",
+      "status": "not_found"
+    },
+    "af063224-5624-46d9-a2cd-d0374b55382e": {
+      "checked_at": "2026-12-26T15:03:03.289073+00:00",
+      "entity": "https://www.wikidata.org/entity/Q28403902",
+      "identity_name": "Point North",
+      "labels": [
+        "rock"
+      ],
+      "retry_after": "2027-06-24T15:03:03.289073+00:00",
+      "source_url": "https://dbpedia.org/resource/Points_North",
+      "status": "matched"
+    },
+    "bc36faef-aa44-4758-9263-002091f22b0c": {
+      "checked_at": "2026-12-26T15:03:03.289073+00:00",
+      "entity": "https://www.wikidata.org/entity/Q115805740",
+      "identity_name": "Delivery",
+      "labels": [],
+      "retry_after": "2027-01-25T15:03:03.289073+00:00",
+      "source_url": "https://dbpedia.org/",
+      "status": "not_found"
+    },
+    "ce20d815-0708-484f-a12a-5e0bf02f8bed": {
+      "checked_at": "2026-12-26T15:03:03.289073+00:00",
+      "entity": "https://www.wikidata.org/entity/Q142391864",
+      "identity_name": "Tony Njoku",
+      "labels": [],
+      "retry_after": "2027-01-25T15:03:03.289073+00:00",
+      "source_url": "https://dbpedia.org/",
+      "status": "not_found"
+    },
+    "d393c207-0e06-4496-a663-1cea48c91176": {
+      "checked_at": "2026-12-26T15:03:03.289073+00:00",
+      "entity": "https://www.wikidata.org/entity/Q41256249",
+      "identity_name": "Ralph",
+      "labels": [
+        "electronic",
+        "pop"
+      ],
+      "retry_after": "2027-06-24T15:03:03.289073+00:00",
+      "source_url": "https://dbpedia.org/resource/Ralph_(singer)",
+      "status": "matched"
+    },
+    "d87a86cb-6e57-45fa-abbc-b82259927b06": {
+      "checked_at": "2026-12-26T15:03:03.289073+00:00",
+      "entity": "https://www.wikidata.org/entity/Q3355262",
+      "identity_name": "Orchestre national d’Auvergne",
+      "labels": [],
+      "retry_after": "2027-01-25T15:03:03.289073+00:00",
+      "source_url": "https://dbpedia.org/",
+      "status": "not_found"
+    },
+    "e9e02b3f-67d1-42de-9fd4-ef351da13aca": {
+      "checked_at": "2026-12-26T15:03:03.289073+00:00",
+      "entity": "https://www.wikidata.org/entity/Q138829483",
+      "identity_name": "FEET",
+      "labels": [],
+      "retry_after": "2027-01-25T15:03:03.289073+00:00",
+      "source_url": "https://dbpedia.org/",
+      "status": "not_found"
+    },
+    "f1d9fd6c-b5fc-497f-ac0f-37ad0e39f90c": {
+      "checked_at": "2026-12-26T15:03:03.289073+00:00",
+      "entity": "https://www.wikidata.org/entity/Q141884624",
+      "identity_name": "NIHLNØTHING",
+      "labels": [],
+      "retry_after": "2027-01-25T15:03:03.289073+00:00",
+      "source_url": "https://dbpedia.org/",
+      "status": "not_found"
+    }
+  },
   "discogs": {
     "artists": {
       "0ee5c6f2-0be1-4695-ad9a-42ca4addcf2d": {
@@ -7257,6 +7419,12 @@
     }
   },
   "discogs_core_attempts": {
+    "0debb7d2-a090-478c-a099-24381640613b": {
+      "checked_at": "2026-12-26T15:03:25.310551+00:00",
+      "dataset_date": "20261201",
+      "retry_after": "2026-12-26T16:03:25.310551+00:00",
+      "status": "provider_error"
+    },
     "27b8adca-1d33-406e-8cf3-906b9a69073c": {
       "checked_at": "2026-12-24T10:56:23.461203+00:00",
       "dataset_date": "20261201",
@@ -7282,7 +7450,7 @@
       "status": "provider_error"
     }
   },
-  "discogs_core_backoff_until": "2026-12-26T12:19:27.788052+00:00",
+  "discogs_core_backoff_until": "2026-12-26T16:03:25.310551+00:00",
   "discogs_wikidata_attempts": {
     "09aa5de0-f295-497e-8308-63b7a9653e6d": {
       "checked_at": "2026-12-24T10:59:24.940608+00:00",
@@ -7437,6 +7605,38 @@
       "entity": "https://www.wikidata.org/entity/Q141884624",
       "retry_after": "2027-01-23T12:05:42.311039+00:00",
       "status": "unresolved"
+    }
+  },
+  "emk_artist_genres": {
+    "82799747-1c25-4df6-92e1-6803e330b7f7": {
+      "checked_at": "2026-12-26T15:03:24.251740+00:00",
+      "entity": "583138",
+      "identity_name": "The Tabernacle Choir at Temple Square",
+      "labels": [],
+      "retry_after": "2027-01-25T15:03:24.251740+00:00",
+      "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
+      "status": "not_found"
+    },
+    "908d9ac2-5187-4b9e-b281-601c6afb0791": {
+      "checked_at": "2026-12-26T15:03:24.251740+00:00",
+      "entity": "5977901",
+      "identity_name": "あいみょん",
+      "labels": [],
+      "retry_after": "2027-01-25T15:03:24.251740+00:00",
+      "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
+      "status": "not_found"
+    },
+    "98a986b6-0aa4-49d8-9f24-77893afef2ae": {
+      "checked_at": "2026-12-26T15:03:24.251740+00:00",
+      "entity": "8272707",
+      "identity_name": "Baby Berserk",
+      "labels": [
+        "alternative",
+        "rock"
+      ],
+      "retry_after": "2027-06-24T15:03:24.251740+00:00",
+      "source_url": "https://huggingface.co/datasets/NaturNestAI/electronic-music-knowledge",
+      "status": "matched"
     }
   },
   "historical": {

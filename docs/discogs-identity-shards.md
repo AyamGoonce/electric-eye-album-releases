@@ -1,6 +1,6 @@
 # Discogs identity shards
 
-The preview's normal daily run checks up to three private artist-ID shards after
+The preview's normal daily run checks up to ten necessary private artist-ID shards after
 master-shard hydration. It uses only one-to-one MusicBrainz-to-Discogs URL
 crosswalks, checks the MusicBrainz canonical name and rejects conflicting IDs.
 Matches and 30-day negative attempts persist; provider failures retain existing

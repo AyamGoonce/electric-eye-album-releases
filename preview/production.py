@@ -45,7 +45,7 @@ def _approvals(root):
     return value
 
 
-def publish(bundle, output, policy, *, expected_current, wikidata_cache=None, electric_eye_cache=None, apple_cache=None, allow_apple_promotional=False, presentation_policy=None, owned_genres=None, label_mappings=None):
+def publish(bundle, output, policy, *, expected_current, wikidata_cache=None, electric_eye_cache=None, apple_cache=None, allow_apple_promotional=False, presentation_policy=None, owned_genres=None, label_mappings=None, every_noise_policy=None):
     """Validate, project, and atomically stage a production generation."""
     bundle, output = Path(bundle), Path(output)
     generation = (bundle / "CURRENT").read_text().strip()
@@ -63,7 +63,7 @@ def publish(bundle, output, policy, *, expected_current, wikidata_cache=None, el
             if previous:
                 shutil.copyfile(output / "current.json", staging / "current.json")
                 shutil.copyfile(output / previous["asset"], staging / previous["asset"])
-            build(bundle, staging, apple_cache=apple_cache, wikidata_cache=wikidata_cache, label_mappings=label_mappings, electric_eye_cache=electric_eye_cache, separate=set(presentation["separate"]), reviewed_groups=presentation.get("groups", []), core_only=True, allow_apple_promotional=allow_apple_promotional, owned_genres=owned_genres)
+            build(bundle, staging, apple_cache=apple_cache, wikidata_cache=wikidata_cache, label_mappings=label_mappings, electric_eye_cache=electric_eye_cache, separate=set(presentation["separate"]), reviewed_groups=presentation.get("groups", []), core_only=True, allow_apple_promotional=allow_apple_promotional, owned_genres=owned_genres, every_noise_policy=every_noise_policy)
             projected_pointer = json.loads((staging / "current.json").read_bytes())
             payload = json.loads((staging / projected_pointer["asset"]).read_bytes())
             payload["mode"] = "public-production"
@@ -81,6 +81,11 @@ def publish(bundle, output, policy, *, expected_current, wikidata_cache=None, el
         cache_path = bundle / generation / "cache" / "release-metadata-cache.json"
         cache = json.loads(cache_path.read_bytes())
         approvals = prune(output, approvals, cache.get("cover_art_exclusions", {}))
+        from engine.every_noise_schedule import prune_approvals
+        if previous and (not every_noise_policy or not every_noise_policy["publication_approved"]):
+            from engine.every_noise_schedule import contains_source
+            if contains_source(json.loads((output / previous["asset"]).read_bytes())):
+                approvals = prune_approvals(output, approvals)
         if asset not in approvals["assets"]: approvals["assets"].append(asset)
         _atomic_write(output / "approved-assets.json", _encoded(approvals))
         pointer = {"schema_version": 1, "asset": asset, "sha256": digest,
@@ -89,7 +94,7 @@ def publish(bundle, output, policy, *, expected_current, wikidata_cache=None, el
         return pointer
 
 
-def rollback(output, asset, *, expected_current):
+def rollback(output, asset, *, expected_current, every_noise_policy=None):
     """Roll back only to a previously approved and checksum-valid asset."""
     root = Path(output)
     with _lock(root):
@@ -104,6 +109,8 @@ def rollback(output, asset, *, expected_current):
         payload = json.loads(raw)
         if payload.get("schema_version") != 1 or payload.get("mode") != "public-production" or not isinstance(payload.get("releases"), list) or not payload["releases"] or payload.get("count") != len(payload["releases"]):
             raise ValueError("Invalid production rollback payload")
+        from engine.every_noise_schedule import require_rollback_permission
+        require_rollback_permission(payload, every_noise_policy)
         pointer = {"schema_version": 1, "asset": asset, "sha256": ASSET.fullmatch(asset).group(1), "count": payload["count"], "generated_at": payload["generated_at"]}
         _atomic_write(root / "current.json", _encoded(pointer))
         return pointer
@@ -125,10 +132,12 @@ def main(argv=None):
     parser.add_argument("--label-mappings", default="data/label_mappings.json")
     parser.add_argument("--rollback-asset", help="previously approved production asset")
     args = parser.parse_args(argv)
+    from engine.every_noise_schedule import policy_from_env
+    every_noise_policy = policy_from_env()
     if args.rollback_asset:
         if args.bundle or args.policy or args.policy_env or args.wikidata_cache or args.electric_eye_cache or args.apple_cache or args.allow_apple_promotional or args.presentation_policy:
             parser.error("rollback does not accept publication inputs")
-        print(json.dumps(rollback(args.output, args.rollback_asset, expected_current=args.expected_current), sort_keys=True))
+        print(json.dumps(rollback(args.output, args.rollback_asset, expected_current=args.expected_current, every_noise_policy=every_noise_policy), sort_keys=True))
         return
     if not args.bundle:
         parser.error("--bundle is required for publication")
@@ -142,7 +151,7 @@ def main(argv=None):
     from engine.release_metadata import validate_label_mappings
     mappings = validate_label_mappings(json.loads(Path(args.label_mappings).read_bytes()))
     policy = json.loads(Path(args.policy).read_bytes()) if args.policy else json.loads(os.environ[args.policy_env])
-    print(json.dumps(publish(args.bundle, args.output, policy, expected_current=args.expected_current, wikidata_cache=wiki, electric_eye_cache=eye, apple_cache=apple, allow_apple_promotional=args.allow_apple_promotional, presentation_policy=presentation, owned_genres=owned, label_mappings=mappings), sort_keys=True))
+    print(json.dumps(publish(args.bundle, args.output, policy, expected_current=args.expected_current, wikidata_cache=wiki, electric_eye_cache=eye, apple_cache=apple, allow_apple_promotional=args.allow_apple_promotional, presentation_policy=presentation, owned_genres=owned, label_mappings=mappings, every_noise_policy=every_noise_policy), sort_keys=True))
 
 
 if __name__ == "__main__": main()

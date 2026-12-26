@@ -1,4 +1,6 @@
 name: Private core-only incremental rehearsal
+env:
+  EE_EVERY_NOISE_POLICY: ${{ vars.EE_EVERY_NOISE_POLICY }}
 on:
   # Private state only; this does not publish or activate production.
   schedule:
@@ -91,6 +93,20 @@ jobs:
             args=(--preview-root "$RUNNER_TEMP/preview")
           fi
           python -m engine.core_artwork_refresh --export "$RUNNER_TEMP/restored/checkpoint/$checkpoint/export.json" --cache "$RUNNER_TEMP/restored/cache/release-metadata-cache.json" --budget 50 "${args[@]}"
+      - name: Maintain approved Every Noise genre evidence privately
+        run: |
+          checkpoint="$(cat "$RUNNER_TEMP/restored/checkpoint/CURRENT")"
+          if [ -n "$EE_EVERY_NOISE_POLICY" ]; then
+            git fetch origin test-publication:refs/remotes/origin/test-publication
+            git show refs/remotes/origin/test-publication:preview/wikidata-genre-cache.json > "$RUNNER_TEMP/noise-wikidata.json"
+            git show refs/remotes/origin/test-publication:preview/apple-cache.json > "$RUNNER_TEMP/noise-apple.json"
+            mkdir -p "$RUNNER_TEMP/noise-preview"
+            git show refs/remotes/origin/test-publication:preview/public/current.json > "$RUNNER_TEMP/noise-preview/current.json"
+            asset="$(jq -er .asset "$RUNNER_TEMP/noise-preview/current.json")"
+            [[ "$asset" =~ ^releases-[0-9a-f]{64}\.json$ ]]
+            git show "refs/remotes/origin/test-publication:preview/public/$asset" > "$RUNNER_TEMP/noise-preview/$asset"
+          fi
+          python -m engine.every_noise_schedule --export "$RUNNER_TEMP/restored/checkpoint/$checkpoint/export.json" --cache "$RUNNER_TEMP/restored/cache/every-noise-cache.json" --wiki "$RUNNER_TEMP/noise-wikidata.json" --apple "$RUNNER_TEMP/noise-apple.json" --preview-root "$RUNNER_TEMP/noise-preview" --budget 20
       - name: Refresh approved official announcements
         run: |
           [[ "$CORE_BUDGET" =~ ^[0-9]{1,2}$ ]]

@@ -95,6 +95,24 @@ class EveryNoiseTests(unittest.TestCase):
         reject_metadata_loss([new],[old],purged_genre_sources=['Every Noise at Once'])
         with self.assertRaises(ValueError):reject_metadata_loss([dict(new,genres=[])],[old],purged_genre_sources=['Every Noise at Once'])
 
+    def test_conflicting_names_block_all_provider_requests_and_reuse(self):
+        empty={'schema_version':1,'artists':{}}
+        cache,_=maintain([ROW],WIKI,empty,enabled=True,now=NOW,
+                         fetch_wiki=lambda _: {'entities':ENTITY_DATA},
+                         fetch_genres=lambda _: {SPOTIFY:['rock']})
+        rows=[ROW,dict(ROW,artist='Different'),ROW]
+        def unexpected(_): self.fail('conflicting identity must not query a provider')
+        for existing in (empty, cache):
+            with self.subTest(cached=bool(existing['artists'])):
+                out,report=maintain(rows,WIKI,existing,enabled=True,
+                                    now=NOW+timedelta(days=181),
+                                    fetch_wiki=unexpected,fetch_mb=unexpected,
+                                    fetch_genres=unexpected)
+                self.assertEqual(report['identity_requests'],0)
+                self.assertNotIn('musicbrainz_requests',report)
+                self.assertEqual(report['genre']['requested'],0)
+                self.assertEqual(out['artists'],existing['artists'])
+
     def test_musicbrainz_fallback_and_shared_provider_backoff(self):
         empty={'schema_version':1,'artists':{}}
         wiki={'artists':{}}

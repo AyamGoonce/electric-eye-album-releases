@@ -193,16 +193,25 @@ def maintain(releases, wiki, cache, *, apple=None, enabled=False, budget=20, now
     identities = out.setdefault('identities', {})
     attempts = out.setdefault('identity_attempts', {})
     jobs = {}
+    artist_names = {}
+    conflicts = set()
     for row in releases:
         ids = row.get('artist_ids') or []
         if len(ids) != 1: continue
+        mbid = ids[0]
+        try:
+            if str(UUID(mbid)) != mbid: continue
+        except (ValueError, TypeError, AttributeError): continue
+        name = name_key(row.get('artist'))
+        if not name or (mbid in artist_names and artist_names[mbid] != name):
+            conflicts.add(mbid)
+        artist_names.setdefault(mbid, name)
         entity = resolved_artist_entity(row, wiki, apple)
         if not entity: continue
-        mbid = ids[0]
-        if mbid in jobs and (name_key(jobs[mbid][0].get('artist')) != name_key(row.get('artist')) or jobs[mbid][1] != entity):
-            jobs[mbid] = (None, None)
+        if mbid in jobs and jobs[mbid][1] != entity:
+            conflicts.add(mbid)
         elif mbid not in jobs: jobs[mbid] = (row, entity)
-    jobs = {k:v for k,v in jobs.items() if v[0] is not None}
+    jobs = {k:v for k,v in jobs.items() if k not in conflicts}
     due = []
     for mbid,(row,entity) in jobs.items():
         known=identities.get(mbid, {})
@@ -240,7 +249,7 @@ def maintain(releases, wiki, cache, *, apple=None, enabled=False, budget=20, now
     missing=[]
     for row in releases:
         ids=row.get('artist_ids') or []
-        if len(ids)!=1 or ids[0] in identities:continue
+        if len(ids)!=1 or ids[0] in identities or ids[0] in conflicts:continue
         try:
             if str(UUID(ids[0]))!=ids[0]:continue
         except (ValueError,TypeError,AttributeError):continue
@@ -270,7 +279,7 @@ def maintain(releases, wiki, cache, *, apple=None, enabled=False, budget=20, now
     current={}
     for row in releases:
         ids=row.get('artist_ids') or []
-        if len(ids)!=1 or ids[0] not in identities:continue
+        if len(ids)!=1 or ids[0] not in identities or ids[0] in conflicts:continue
         mbid=ids[0];item=identities[mbid]
         valid_wiki=mbid in jobs and item.get('identity_type')=='wikidata' and item.get('identity_url')==jobs[mbid][1]
         valid_mb=item.get('identity_type')=='musicbrainz' and item.get('identity_url')=='https://musicbrainz.org/artist/'+mbid

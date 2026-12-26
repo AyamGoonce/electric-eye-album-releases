@@ -1,4 +1,6 @@
 name: Publish production album release calendar
+env:
+  EE_EVERY_NOISE_POLICY: ${{ vars.EE_EVERY_NOISE_POLICY }}
 on:
   schedule:
     - cron: '17 5 * * *'

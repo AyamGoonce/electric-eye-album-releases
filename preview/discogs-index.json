@@ -1961,6 +1961,51 @@
         "year": "1994"
       }
     ],
+    "illusion 2": [
+      {
+        "artist_id": 84180,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 195487,
+        "styles": [
+          "Disco"
+        ],
+        "title": "Why Can't We Live Together",
+        "year": "1982"
+      }
+    ],
+    "illusion 3": [
+      {
+        "artist_id": 105968,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 551446,
+        "styles": [
+          "House",
+          "Italodance"
+        ],
+        "title": "Be Together",
+        "year": "1998"
+      }
+    ],
+    "illusion 4": [
+      {
+        "artist_id": 100571,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 185939,
+        "styles": [
+          "Euro House",
+          "Progressive Trance",
+          "Hard Trance"
+        ],
+        "title": "Wind Of Change 2003",
+        "year": "2003"
+      }
+    ],
     "indigo sparke": [
       {
         "artist_id": 8322582,

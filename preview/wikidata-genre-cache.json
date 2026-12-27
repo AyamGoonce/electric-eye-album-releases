@@ -1,7 +1,7 @@
 {
   "acousticbrainz_album_genres": {},
   "acousticbrainz_artist_genres": {},
-  "acousticbrainz_backoff_until": "2026-12-26T18:49:40.523202+00:00",
+  "acousticbrainz_backoff_until": "2026-12-27T12:28:47.820387+00:00",
   "artists": {
     "005fa26f-2c57-468b-b53e-f4bcc8abab5e": {
       "checked_at": "2026-12-21T12:23:56.098748+00:00",
@@ -10756,6 +10756,18 @@
       "retry_after": "2026-12-26T16:03:25.310551+00:00",
       "status": "provider_error"
     },
+    "18696c37-c6b4-47c0-898b-5db77305b6a7": {
+      "checked_at": "2026-12-27T11:29:12.541085+00:00",
+      "dataset_date": "20261201",
+      "retry_after": "2027-01-26T11:29:12.541085+00:00",
+      "status": "unresolved"
+    },
+    "20236cf7-d81e-4d84-b4bb-eb3d38cce8c7": {
+      "checked_at": "2026-12-27T11:29:12.541085+00:00",
+      "dataset_date": "20261201",
+      "retry_after": "2027-01-26T11:29:12.541085+00:00",
+      "status": "unresolved"
+    },
     "2076da9a-2437-4694-815a-f58057628115": {
       "checked_at": "2026-12-26T16:33:32.433689+00:00",
       "dataset_date": "20261201",
@@ -10780,6 +10792,12 @@
       "retry_after": "2026-12-23T20:26:26.806209+00:00",
       "status": "provider_error"
     },
+    "c21ddb38-90e1-40cd-97fc-a04ab586b504": {
+      "checked_at": "2026-12-27T11:29:12.541085+00:00",
+      "dataset_date": "20261201",
+      "retry_after": "2027-01-26T11:29:12.541085+00:00",
+      "status": "unresolved"
+    },
     "d322bf03-ae70-47ee-b9c8-17febaef7ab0": {
       "checked_at": "2026-12-26T17:49:52.543406+00:00",
       "dataset_date": "20261201",
@@ -10798,6 +10816,12 @@
       "retry_after": "2026-12-25T12:50:53.546057+00:00",
       "status": "provider_error"
     },
+    "e96896f5-45c2-46a1-889c-8f5ffc701f46": {
+      "checked_at": "2026-12-27T11:29:12.541085+00:00",
+      "dataset_date": "20261201",
+      "retry_after": "2026-12-27T12:29:12.541085+00:00",
+      "status": "provider_error"
+    },
     "f0dc3df7-2eae-43f9-8da7-f3c8d157e4f8": {
       "checked_at": "2026-12-26T16:33:32.433689+00:00",
       "dataset_date": "20261201",
@@ -10805,7 +10829,7 @@
       "status": "provider_error"
     }
   },
-  "discogs_core_backoff_until": "2026-12-26T18:49:52.543406+00:00",
+  "discogs_core_backoff_until": "2026-12-27T12:29:12.541085+00:00",
   "discogs_release_attempts": {
     "005fa26f-2c57-468b-b53e-f4bcc8abab5e": {
       "checked_at": "2026-12-26T17:21:59.029614+00:00",
@@ -24397,7 +24421,7 @@
       "status": "not_found"
     }
   },
-  "emk_genre_backoff_until": "2026-12-26T16:16:18.737117+00:00",
+  "emk_genre_backoff_until": "2026-12-27T12:28:57.343069+00:00",
   "historical": {
     "0399582e-6437-4f23-a684-5707d92b32d9": {
       "albums": [],

@@ -1164,6 +1164,7 @@
     "delivery 4": [],
     "denitia": [],
     "dischordia": [],
+    "dischordia 3": [],
     "dischordia 4": [],
     "doctor yusuf safi": [],
     "domy castellano": [],
@@ -2063,6 +2064,9 @@
       }
     ],
     "ingi bjarni": [],
+    "ingi bjarni 2": [],
+    "ingi bjarni 3": [],
+    "ingi bjarni 4": [],
     "isaac burdiss": [],
     "isaiah chase cole": [],
     "izzurp": [],
@@ -2504,6 +2508,7 @@
         "year": "2024"
       }
     ],
+    "lil killer boy": [],
     "limbes": [
       {
         "artist_id": 9676612,
@@ -3494,6 +3499,21 @@
       }
     ],
     "quetzal tirado unit": [],
+    "radioactive mammals": [],
+    "radiolaria": [
+      {
+        "artist_id": 94304,
+        "genres": [
+          "Rock"
+        ],
+        "id": 4269534,
+        "styles": [
+          "Indie Rock"
+        ],
+        "title": "Radiolaria",
+        "year": "1995"
+      }
+    ],
     "ralph": [],
     "ralph 2": [],
     "ralph 3": [],
@@ -3516,6 +3536,7 @@
         "year": "2023"
       }
     ],
+    "ravage club": [],
     "raven hale": [],
     "reliqa": [
       {
@@ -3601,6 +3622,33 @@
       }
     ],
     "righteous rooster": [],
+    "ring noord": [
+      {
+        "artist_id": 16447435,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 4273806,
+        "styles": [
+          "Techno"
+        ],
+        "title": "Everything Is Still To Come",
+        "year": "2026"
+      },
+      {
+        "artist_id": 16447435,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 4310238,
+        "styles": [
+          "Bass Music",
+          "Drum n Bass"
+        ],
+        "title": "Another Road",
+        "year": "2025"
+      }
+    ],
     "rouge pompier": [
       {
         "artist_id": 3103377,
@@ -4186,6 +4234,7 @@
         "year": "2023"
       }
     ],
+    "squeeth": [],
     "stick in the wheel": [
       {
         "artist_id": 3438857,
@@ -5619,6 +5668,7 @@
       }
     ],
     "uv ghost": [],
+    "various artists": [],
     "vel raine": [
       {
         "artist_id": 17788869,

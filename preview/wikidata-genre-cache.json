@@ -19,9 +19,37 @@
       ],
       "retry_after": "2027-01-27T13:44:29.273638+00:00",
       "status": "not_found"
+    },
+    "002ee401-c854-48a4-a67f-1cff675225a8": {
+      "artist_id": "aa5069f5-1e46-47d3-b1a7-bb318f18586d",
+      "checked_at": "2026-12-29T13:09:31.776022+00:00",
+      "identity_name": "Life Living",
+      "labels": [],
+      "recording_ids": [
+        "0a07ba4b-6535-4e4b-8e7a-f29627bfc34d",
+        "40d180da-cf10-4645-81bd-e9ffb04fad2e",
+        "4e4cd8e5-dd7c-482c-ae2b-5cce9d467505",
+        "a8b225e4-fa6b-4d73-a863-924d8791c442",
+        "cd88636b-f974-4566-b60b-74ae991bafe3",
+        "7ee1336e-cea4-4768-a30f-57ce0331fa66",
+        "66a85ab0-d4a2-4aba-9777-2784b8c8f7e2",
+        "db07607f-602b-4ea7-9903-d78e722ba1f8"
+      ],
+      "retry_after": "2027-01-28T13:09:31.776022+00:00",
+      "status": "not_found"
     }
   },
-  "acousticbrainz_artist_genres": {},
+  "acousticbrainz_artist_genres": {
+    "005fa26f-2c57-468b-b53e-f4bcc8abab5e": {
+      "checked_at": "2026-12-29T13:09:43.567977+00:00",
+      "identity_name": "Ida Gillner",
+      "labels": [],
+      "recording_ids": [],
+      "retry_after": "2027-01-28T13:09:43.567977+00:00",
+      "source_group": null,
+      "status": "not_found"
+    }
+  },
   "acousticbrainz_backoff_until": "2026-12-28T14:44:39.838496+00:00",
   "artists": {
     "005fa26f-2c57-468b-b53e-f4bcc8abab5e": {
@@ -4406,6 +4434,15 @@
       "source_url": "https://dbpedia.org/",
       "status": "not_found"
     },
+    "96bd51a4-b7b7-4996-9a69-9891cd882043": {
+      "checked_at": "2026-12-29T13:09:44.044172+00:00",
+      "entity": "https://www.wikidata.org/entity/Q100453838",
+      "identity_name": "Total Hip Replacement & Anyankofo",
+      "labels": [],
+      "retry_after": "2027-01-28T13:09:44.044172+00:00",
+      "source_url": "https://dbpedia.org/",
+      "status": "not_found"
+    },
     "98a986b6-0aa4-49d8-9f24-77893afef2ae": {
       "checked_at": "2026-12-26T15:03:03.289073+00:00",
       "entity": "https://www.wikidata.org/entity/Q124301327",
@@ -4469,6 +4506,15 @@
       "identity_name": "Orchestre national d’Auvergne",
       "labels": [],
       "retry_after": "2027-01-25T15:03:03.289073+00:00",
+      "source_url": "https://dbpedia.org/",
+      "status": "not_found"
+    },
+    "e7622bdb-b662-4228-b398-20cd2d4b6dbb": {
+      "checked_at": "2026-12-29T13:09:44.044172+00:00",
+      "entity": "https://www.wikidata.org/entity/Q105094036",
+      "identity_name": "Patricia Brennan Trio",
+      "labels": [],
+      "retry_after": "2027-01-28T13:09:44.044172+00:00",
       "source_url": "https://dbpedia.org/",
       "status": "not_found"
     },
@@ -9700,6 +9746,16 @@
       "wikidata_entity": "https://www.wikidata.org/entity/Q116312065",
       "wikidata_name": "Bonny Doon"
     },
+    "bc27c66a-8958-498e-aa8b-e75220d0a208": {
+      "checked_at": "2026-12-29T13:09:22.968021+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 7339744,
+      "identity_name": "Blarg",
+      "identity_url": "https://musicbrainz.org/artist/bc27c66a-8958-498e-aa8b-e75220d0a208",
+      "masters": [],
+      "relationship_url": "https://www.discogs.com/artist/7339744"
+    },
     "bc36faef-aa44-4758-9263-002091f22b0c": {
       "checked_at": "2026-12-24T12:05:42.311039+00:00",
       "dataset_date": "20261201",
@@ -10246,7 +10302,34 @@
       "discogs_artist_id": 12236107,
       "identity_name": "Floating",
       "identity_url": "https://musicbrainz.org/artist/d1e8c93b-cebd-40b3-a444-b89c89ba3bfb",
-      "masters": [],
+      "masters": [
+        {
+          "artist_id": 12236107,
+          "genres": [
+            "Rock"
+          ],
+          "id": 2906290,
+          "styles": [
+            "Death Metal"
+          ],
+          "title": "The Waves Have Teeth",
+          "year": "2022"
+        },
+        {
+          "artist_id": 12236107,
+          "genres": [
+            "Rock"
+          ],
+          "id": 4007893,
+          "styles": [
+            "Death Metal",
+            "Goth Rock",
+            "Progressive Metal"
+          ],
+          "title": "Hesitating Lights",
+          "year": "2025"
+        }
+      ],
       "relationship_url": "https://www.discogs.com/artist/12236107"
     },
     "d393c207-0e06-4496-a663-1cea48c91176": {
@@ -11011,6 +11094,18 @@
       "retry_after": "2026-12-28T14:45:08.802772+00:00",
       "status": "provider_error"
     },
+    "50a378bf-0d48-4215-afac-fd369521fdd6": {
+      "checked_at": "2026-12-29T13:09:59.814116+00:00",
+      "dataset_date": "20261201",
+      "retry_after": "2027-01-28T13:09:59.814116+00:00",
+      "status": "unresolved"
+    },
+    "73b8bacb-a128-4544-915a-7ba88183b2d5": {
+      "checked_at": "2026-12-29T13:09:59.814116+00:00",
+      "dataset_date": "20261201",
+      "retry_after": "2026-12-29T14:09:59.814116+00:00",
+      "status": "provider_error"
+    },
     "955e3ae8-e77d-4c83-8bc9-071b53ca98e7": {
       "checked_at": "2026-12-26T16:32:50.302166+00:00",
       "dataset_date": "20261201",
@@ -11066,7 +11161,7 @@
       "status": "provider_error"
     }
   },
-  "discogs_core_backoff_until": "2026-12-28T14:45:08.802772+00:00",
+  "discogs_core_backoff_until": "2026-12-29T14:09:59.814116+00:00",
   "discogs_release_attempts": {
     "005fa26f-2c57-468b-b53e-f4bcc8abab5e": {
       "checked_at": "2026-12-26T17:21:59.029614+00:00",
@@ -24431,6 +24526,13 @@
       "retry_after": "2027-01-23T12:05:42.311039+00:00",
       "status": "matched"
     },
+    "e7622bdb-b662-4228-b398-20cd2d4b6dbb": {
+      "checked_at": "2026-12-29T13:09:59.633848+00:00",
+      "dataset_date": "20261201",
+      "entity": "https://www.wikidata.org/entity/Q105094036",
+      "retry_after": "2027-01-28T13:09:59.633848+00:00",
+      "status": "unresolved"
+    },
     "e9e02b3f-67d1-42de-9fd4-ef351da13aca": {
       "checked_at": "2026-12-24T12:05:42.311039+00:00",
       "dataset_date": "20261201",
@@ -24658,7 +24760,7 @@
       "status": "not_found"
     }
   },
-  "emk_genre_backoff_until": "2026-12-28T14:44:53.610641+00:00",
+  "emk_genre_backoff_until": "2026-12-29T14:09:44.473424+00:00",
   "historical": {
     "0399582e-6437-4f23-a684-5707d92b32d9": {
       "albums": [],

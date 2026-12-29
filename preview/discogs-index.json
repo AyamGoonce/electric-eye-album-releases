@@ -175,6 +175,7 @@
         "year": "1979"
       }
     ],
+    "amanda vale": [],
     "amelia coburn": [
       {
         "artist_id": 5687748,
@@ -572,6 +573,7 @@
         "year": "2024"
       }
     ],
+    "blarg": [],
     "bleu reine": [
       {
         "artist_id": 6917915,
@@ -1173,6 +1175,9 @@
     "drift into black": [],
     "dubinski": [],
     "eduard topchjan": [],
+    "eduard topchjan 2": [],
+    "eduard topchjan 3": [],
+    "eduard topchjan 4": [],
     "el huervo": [
       {
         "artist_id": 3374257,
@@ -1559,6 +1564,7 @@
         "year": "2024"
       }
     ],
+    "fake space fog machine": [],
     "feet": [],
     "feet 2": [],
     "feet 3": [],
@@ -1580,6 +1586,34 @@
       }
     ],
     "floating 2": [],
+    "floating 3": [
+      {
+        "artist_id": 12236107,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2906290,
+        "styles": [
+          "Death Metal"
+        ],
+        "title": "The Waves Have Teeth",
+        "year": "2022"
+      },
+      {
+        "artist_id": 12236107,
+        "genres": [
+          "Rock"
+        ],
+        "id": 4007893,
+        "styles": [
+          "Death Metal",
+          "Goth Rock",
+          "Progressive Metal"
+        ],
+        "title": "Hesitating Lights",
+        "year": "2025"
+      }
+    ],
     "foam giant": [
       {
         "artist_id": 10241044,
@@ -2610,6 +2644,7 @@
     ],
     "micoto": [],
     "midwest dream": [],
+    "mike mol": [],
     "miki berenyi trio": [
       {
         "artist_id": 14553664,
@@ -3038,6 +3073,7 @@
         "year": "2024"
       }
     ],
+    "pajamaland": [],
     "palantyr": [
       {
         "artist_id": 16135245,
@@ -3093,6 +3129,7 @@
         "year": "2022"
       }
     ],
+    "patricia brennan trio": [],
     "paul parking": [],
     "pesadilla eterna": [],
     "philip frobos": [
@@ -3108,6 +3145,7 @@
       }
     ],
     "philippe joumard": [],
+    "phonebox": [],
     "pins": [
       {
         "artist_id": 764481,
@@ -3537,6 +3575,8 @@
       }
     ],
     "ravage club": [],
+    "ravage club 2": [],
+    "ravage club 4": [],
     "raven hale": [],
     "reliqa": [
       {
@@ -4576,6 +4616,7 @@
       }
     ],
     "tanith 2": [],
+    "tanith 4": [],
     "the gentle lurch": [
       {
         "artist_id": 748858,

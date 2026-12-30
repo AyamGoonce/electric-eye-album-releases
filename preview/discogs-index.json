@@ -52,6 +52,21 @@
       }
     ],
     "2quro": [],
+    "abstract concrete": [
+      {
+        "artist_id": 13817467,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3316207,
+        "styles": [
+          "Post-Punk",
+          "Experimental"
+        ],
+        "title": "Abstract Concrete",
+        "year": "2023"
+      }
+    ],
     "abyssic": [
       {
         "artist_id": 4934317,
@@ -574,6 +589,9 @@
       }
     ],
     "blarg": [],
+    "blarg 2": [],
+    "blarg 3": [],
+    "blarg 4": [],
     "bleu reine": [
       {
         "artist_id": 6917915,
@@ -1095,6 +1113,22 @@
       }
     ],
     "cunt krusher": [],
+    "cvlt ov the svn": [
+      {
+        "artist_id": 9283513,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2118220,
+        "styles": [
+          "Gothic Metal",
+          "Black Metal",
+          "Post-Metal"
+        ],
+        "title": "We Are The Dragon",
+        "year": "2021"
+      }
+    ],
     "dancing plague": [
       {
         "artist_id": 6431557,
@@ -1485,6 +1519,22 @@
       }
     ],
     "eunuchs": [],
+    "eunuchs 2": [
+      {
+        "artist_id": 7839724,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3519937,
+        "styles": [
+          "Avantgarde",
+          "Baroque Pop",
+          "Experimental"
+        ],
+        "title": "Harbour Century",
+        "year": "2024"
+      }
+    ],
     "eunuchs 3": [
       {
         "artist_id": 9312709,
@@ -2069,6 +2119,7 @@
         "year": "2003"
       }
     ],
+    "incómodo": [],
     "indigo sparke": [
       {
         "artist_id": 8322582,
@@ -3051,11 +3102,13 @@
     "olivia wolf": [],
     "or best offer": [],
     "orbitost": [],
+    "orbrose": [],
     "orchestre national d auvergne": [],
     "orchestre national d auvergne 2": [],
     "orchestre national d auvergne 3": [],
     "orchestre national d auvergne 4": [],
     "oren ambarchi johan berthling andreas werliin": [],
+    "organic rock band": [],
     "oriana ikomo": [],
     "ougoldenchris": [],
     "painted vein": [
@@ -3367,6 +3420,7 @@
         "year": "2023"
       }
     ],
+    "porchlight parade": [],
     "prima queen": [
       {
         "artist_id": 7850616,
@@ -4822,6 +4876,7 @@
         "year": "2023"
       }
     ],
+    "theadelaidean steve roach": [],
     "theodor": [],
     "theodor 2": [],
     "theodor 3": [],
@@ -5472,6 +5527,7 @@
         "year": "2025"
       }
     ],
+    "total hip replacement anyankofo": [],
     "trampolene": [
       {
         "artist_id": 3584906,

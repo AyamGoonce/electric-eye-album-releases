@@ -37,6 +37,15 @@
       ],
       "retry_after": "2027-01-28T13:09:31.776022+00:00",
       "status": "not_found"
+    },
+    "01a86a68-960d-486f-967b-0f765f80443d": {
+      "artist_id": "2f5bb2c8-ef50-410c-89ce-67501b3bdb2b",
+      "checked_at": "2026-12-30T12:21:42.739755+00:00",
+      "identity_name": "Death On Nine 2",
+      "labels": [],
+      "recording_ids": [],
+      "retry_after": "2027-01-29T12:21:42.739755+00:00",
+      "status": "not_found"
     }
   },
   "acousticbrainz_artist_genres": {
@@ -50,7 +59,7 @@
       "status": "not_found"
     }
   },
-  "acousticbrainz_backoff_until": "2026-12-28T14:44:39.838496+00:00",
+  "acousticbrainz_backoff_until": "2026-12-30T13:21:43.385701+00:00",
   "artists": {
     "005fa26f-2c57-468b-b53e-f4bcc8abab5e": {
       "checked_at": "2026-12-21T12:23:56.098748+00:00",
@@ -7205,6 +7214,31 @@
       "masters": [],
       "relationship_url": "https://www.discogs.com/artist/6374215"
     },
+    "1e26e450-a206-483f-b66a-05655e5af574": {
+      "checked_at": "2026-12-30T12:21:36.041349+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 9283513,
+      "identity_name": "Cvlt Ov the Svn",
+      "identity_url": "https://musicbrainz.org/artist/1e26e450-a206-483f-b66a-05655e5af574",
+      "masters": [
+        {
+          "artist_id": 9283513,
+          "genres": [
+            "Rock"
+          ],
+          "id": 2118220,
+          "styles": [
+            "Gothic Metal",
+            "Black Metal",
+            "Post-Metal"
+          ],
+          "title": "We Are The Dragon",
+          "year": "2021"
+        }
+      ],
+      "relationship_url": "https://www.discogs.com/artist/9283513"
+    },
     "1f16f132-d52d-4f1b-9e87-2905b9bb0f27": {
       "checked_at": "2026-12-26T17:21:59.029614+00:00",
       "dataset_date": "20261201",
@@ -7882,7 +7916,22 @@
       "discogs_artist_id": 7839724,
       "identity_name": "Eunuchs",
       "identity_url": "https://musicbrainz.org/artist/50fe3aa2-be5a-4323-a3bb-ad322f4deb14",
-      "masters": [],
+      "masters": [
+        {
+          "artist_id": 7839724,
+          "genres": [
+            "Rock"
+          ],
+          "id": 3519937,
+          "styles": [
+            "Avantgarde",
+            "Baroque Pop",
+            "Experimental"
+          ],
+          "title": "Harbour Century",
+          "year": "2024"
+        }
+      ],
       "relationship_url": "https://www.discogs.com/artist/7839724"
     },
     "523d9697-e202-4d46-9e51-44b837fcf666": {
@@ -8416,6 +8465,30 @@
         }
       ],
       "relationship_url": "https://www.discogs.com/artist/10747363"
+    },
+    "71278eaa-a48f-41ee-b2b9-4d39207b769e": {
+      "checked_at": "2026-12-30T12:21:36.041349+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 13817467,
+      "identity_name": "Abstract Concrete",
+      "identity_url": "https://musicbrainz.org/artist/71278eaa-a48f-41ee-b2b9-4d39207b769e",
+      "masters": [
+        {
+          "artist_id": 13817467,
+          "genres": [
+            "Rock"
+          ],
+          "id": 3316207,
+          "styles": [
+            "Post-Punk",
+            "Experimental"
+          ],
+          "title": "Abstract Concrete",
+          "year": "2023"
+        }
+      ],
+      "relationship_url": "https://www.discogs.com/artist/13817467"
     },
     "734e5ba9-f148-4d93-9e3d-526bf172ceb6": {
       "checked_at": "2026-12-26T17:21:59.029614+00:00",
@@ -11106,6 +11179,12 @@
       "retry_after": "2026-12-29T14:09:59.814116+00:00",
       "status": "provider_error"
     },
+    "892ecc10-2980-479f-8a07-b9d54ff82cd6": {
+      "checked_at": "2026-12-30T12:21:59.252717+00:00",
+      "dataset_date": "20261201",
+      "retry_after": "2026-12-30T13:21:59.252717+00:00",
+      "status": "provider_error"
+    },
     "955e3ae8-e77d-4c83-8bc9-071b53ca98e7": {
       "checked_at": "2026-12-26T16:32:50.302166+00:00",
       "dataset_date": "20261201",
@@ -11161,7 +11240,7 @@
       "status": "provider_error"
     }
   },
-  "discogs_core_backoff_until": "2026-12-29T14:09:59.814116+00:00",
+  "discogs_core_backoff_until": "2026-12-30T13:21:59.252717+00:00",
   "discogs_release_attempts": {
     "005fa26f-2c57-468b-b53e-f4bcc8abab5e": {
       "checked_at": "2026-12-26T17:21:59.029614+00:00",
@@ -24463,6 +24542,13 @@
       "retry_after": "2027-01-23T12:05:42.311039+00:00",
       "status": "matched"
     },
+    "96bd51a4-b7b7-4996-9a69-9891cd882043": {
+      "checked_at": "2026-12-30T12:21:59.045147+00:00",
+      "dataset_date": "20261201",
+      "entity": "https://www.wikidata.org/entity/Q100453838",
+      "retry_after": "2027-01-29T12:21:59.045147+00:00",
+      "status": "unresolved"
+    },
     "98a986b6-0aa4-49d8-9f24-77893afef2ae": {
       "checked_at": "2026-12-24T12:05:42.311039+00:00",
       "dataset_date": "20261201",
@@ -24760,7 +24846,7 @@
       "status": "not_found"
     }
   },
-  "emk_genre_backoff_until": "2026-12-29T14:09:44.473424+00:00",
+  "emk_genre_backoff_until": "2026-12-30T13:21:43.941046+00:00",
   "historical": {
     "0399582e-6437-4f23-a684-5707d92b32d9": {
       "albums": [],

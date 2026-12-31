@@ -380,6 +380,12 @@
       "identity_entity": "https://www.wikidata.org/entity/Q1323653",
       "method": "two_album_wikidata"
     },
+    "459b9fee-845d-44df-becc-127a1a793576": {
+      "artist_id": 1844238020,
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
+      "method": "exact_album_date",
+      "source_release_id": "5359e867-3896-5544-bfde-47fa1e122183"
+    },
     "4687c208-023c-432d-8169-a22302367f5c": {
       "artist_id": 382655540,
       "checked_at": "2026-12-14T15:19:40.386022+00:00",
@@ -998,6 +1004,12 @@
       "method": "exact_album_date",
       "source_release_id": "ed732d35-aa11-55f8-9c7f-96b22a8737f2"
     },
+    "fc64e6bb-e63a-44a3-9bf4-adbee03d2967": {
+      "artist_id": 1895933399,
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
+      "method": "exact_album_date",
+      "source_release_id": "0a7ed16d-719d-585a-b9bb-5ea457e5fd1b"
+    },
     "fcb6b8af-028a-415c-a4d6-01ddb47dbaff": {
       "artist_id": 289974870,
       "checked_at": "2026-12-15T07:22:00.176634+00:00",
@@ -1092,7 +1104,7 @@
       "status": "absent"
     },
     "029f329d-5397-5dfe-8a14-ebe3b05e7198": {
-      "checked_at": "2026-12-29T11:31:46.903450+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Toria Wooff",
         "artist_ids": [
@@ -1246,7 +1258,7 @@
       "status": "absent"
     },
     "084ed501-7b67-559b-80ad-a749a66870bd": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Sex Week",
         "artist_ids": [
@@ -1263,7 +1275,7 @@
       "status": "rejected"
     },
     "084f0fd1-6bf3-58d8-8953-0371665316ac": {
-      "checked_at": "2026-12-30T11:10:54.193452+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Quetzal Tirado Unit",
         "artist_ids": [
@@ -1297,7 +1309,7 @@
       "status": "rejected"
     },
     "0a7ed16d-719d-585a-b9bb-5ea457e5fd1b": {
-      "checked_at": "2026-12-29T11:31:46.903450+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Raven Hale",
         "artist_ids": [
@@ -1311,7 +1323,7 @@
         "title": "Grau",
         "verified_date": null
       },
-      "status": "rejected"
+      "status": "verified"
     },
     "0b02bed3-3331-58b7-add9-685ff0eced9c": {
       "checked_at": "2026-12-06T11:59:57.126000+00:00",
@@ -1331,7 +1343,7 @@
       "status": "rejected"
     },
     "0b6366ab-a275-5361-9212-5b8d6f78c33f": {
-      "checked_at": "2026-12-29T11:31:46.903450+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Seeker James",
         "artist_ids": [
@@ -1382,7 +1394,7 @@
       "status": "rejected"
     },
     "0d7ee7e3-fb8f-51df-a496-021b2175c496": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Still Ruins",
         "artist_ids": [
@@ -1450,7 +1462,7 @@
       "status": "absent"
     },
     "10f6e415-0699-5906-a249-4ccee87ab519": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Left At London",
         "artist_ids": [
@@ -1507,7 +1519,7 @@
       "status": "verified"
     },
     "13ff1409-6c87-52ee-8c65-52dfebd0e363": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "System Shock",
         "artist_ids": [
@@ -1541,7 +1553,7 @@
       "status": "absent"
     },
     "14cad1b6-cf47-57a3-940f-2afc11336da9": {
-      "checked_at": "2026-12-30T11:10:54.193452+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Kosta Jevtić",
         "artist_ids": [
@@ -1580,7 +1592,7 @@
       "status": "rejected"
     },
     "1529cc79-67ca-53dc-a2c1-ecd3f373db6a": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Dead End Finland",
         "artist_ids": [
@@ -1631,7 +1643,7 @@
       "status": "verified"
     },
     "18c4f663-d619-58fa-ab9a-8b790b816d41": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Everything Everything",
         "artist_ids": [
@@ -1818,7 +1830,7 @@
       "status": "verified"
     },
     "20156c5e-7913-559f-b075-a6ddbf273102": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Oriana Ikomo",
         "artist_ids": [
@@ -1923,7 +1935,7 @@
       "status": "absent"
     },
     "2250253a-1a23-5921-82d1-9dac43f77bcd": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Kerry King",
         "artist_ids": [
@@ -2062,7 +2074,7 @@
       "status": "verified"
     },
     "25d1a114-2556-5daa-8415-b7edb820d32c": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Psychedelic Porn Crumpets",
         "artist_ids": [
@@ -2402,7 +2414,7 @@
       "status": "rejected"
     },
     "310f6d3f-4971-5722-b6bc-e0547466f418": {
-      "checked_at": "2026-12-29T11:31:46.903450+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Tashaki Miyaki",
         "artist_ids": [
@@ -2649,7 +2661,7 @@
       "status": "rejected"
     },
     "384de715-c5e3-5a9d-8b10-6a360de72c40": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Annie Dressner",
         "artist_ids": [
@@ -2721,7 +2733,7 @@
       "status": "verified"
     },
     "3cbdeb69-dbd8-5384-b27e-0a22d1d94ddc": {
-      "checked_at": "2026-12-30T11:10:54.193452+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Midwest Dream",
         "artist_ids": [
@@ -2789,7 +2801,7 @@
       "status": "verified"
     },
     "3efac75f-ca1c-5006-a3d1-b15502db6f4c": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Bipolar Architecture",
         "artist_ids": [
@@ -3115,7 +3127,7 @@
       "status": "verified"
     },
     "50b9cebd-42e5-5a73-b69d-e97b8206cd0c": {
-      "checked_at": "2026-12-29T11:31:46.903450+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Magnetik Slaughter Enterprise",
         "artist_ids": [
@@ -3149,7 +3161,7 @@
       "status": "absent"
     },
     "5359e867-3896-5544-bfde-47fa1e122183": {
-      "checked_at": "2026-12-28T12:17:47.788168+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "RadioActive Mammals",
         "artist_ids": [
@@ -3163,7 +3175,7 @@
         "title": "Road To Midnight",
         "verified_date": null
       },
-      "status": "absent"
+      "status": "verified"
     },
     "53760ba3-fcc3-55ee-966f-763a85972198": {
       "checked_at": "2026-12-14T15:06:20.413442+00:00",
@@ -3518,7 +3530,7 @@
       "status": "absent"
     },
     "5f656f86-2213-5748-a300-f92be3afb9ac": {
-      "checked_at": "2026-12-29T11:31:46.903450+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Man The Van",
         "artist_ids": [
@@ -3698,7 +3710,7 @@
       "status": "absent"
     },
     "6d677494-787e-5ec5-9eb1-c9cfca4d3d8c": {
-      "checked_at": "2026-12-29T11:31:46.903450+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Kid$tar",
         "artist_ids": [
@@ -3800,7 +3812,7 @@
       "status": "rejected"
     },
     "7007dd4c-ab25-5bac-ba51-60b1a794d2ee": {
-      "checked_at": "2026-12-29T11:31:46.903450+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Nik Martin",
         "artist_ids": [
@@ -3960,7 +3972,7 @@
       "status": "absent"
     },
     "7a885696-1dfa-54d7-a2e0-1016d9f93e72": {
-      "checked_at": "2026-12-28T12:17:47.788168+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "The Cherry Blues Project",
         "artist_ids": [
@@ -4066,7 +4078,7 @@
       "status": "verified"
     },
     "7f6cb89b-1811-5faa-8be7-fb3f5d869ab5": {
-      "checked_at": "2026-12-29T11:31:46.903450+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Carissa’s Wierd",
         "artist_ids": [
@@ -4185,7 +4197,7 @@
       "status": "absent"
     },
     "84d7b183-207f-5df7-ad3e-fc03613babba": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Horse Vision",
         "artist_ids": [
@@ -4304,7 +4316,7 @@
       "status": "verified"
     },
     "8a0f684f-e951-5991-8feb-4e63d95c3375": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Isaac Burdiss",
         "artist_ids": [
@@ -4406,7 +4418,7 @@
       "status": "verified"
     },
     "8e62e4aa-c0b8-5bcb-9cd9-81e09f90fa6a": {
-      "checked_at": "2026-12-28T12:17:47.788168+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Lil Killer Boy",
         "artist_ids": [
@@ -4440,7 +4452,7 @@
       "status": "verified"
     },
     "8e8876c0-b6a1-5184-aff0-d013e17f7c0b": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Hollow Ship",
         "artist_ids": [
@@ -4559,7 +4571,7 @@
       "status": "rejected"
     },
     "940ed3ad-72d2-5d16-b7b8-48d11d466340": {
-      "checked_at": "2026-12-29T11:31:46.903450+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Pesadilla Eterna",
         "artist_ids": [
@@ -5130,7 +5142,7 @@
       "status": "verified"
     },
     "a912de43-8044-5a06-90e0-a6b83398a568": {
-      "checked_at": "2026-12-28T12:17:47.788168+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Fake Space Fog Machine",
         "artist_ids": [
@@ -5164,7 +5176,7 @@
       "status": "absent"
     },
     "ad4914e8-71b0-5d22-b02f-216ab9be4518": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Wailing Banshee",
         "artist_ids": [
@@ -5283,7 +5295,7 @@
       "status": "verified"
     },
     "b3b3a5e5-b3b2-5628-9d44-4b9883413354": {
-      "checked_at": "2026-12-29T11:31:46.903450+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Banana Pitch Club",
         "artist_ids": [
@@ -5439,7 +5451,7 @@
       "status": "rejected"
     },
     "baf9fc43-4cf2-5d1b-9a52-83c4b8574934": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "The Kairos",
         "artist_ids": [
@@ -5473,7 +5485,7 @@
       "status": "absent"
     },
     "bbb15bc0-6683-56b4-9921-a3287f0b3fb6": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Beyond the Dark",
         "artist_ids": [
@@ -5629,7 +5641,7 @@
       "status": "verified"
     },
     "bfd6c4a2-bd84-56fe-81ae-f8127f894b1b": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Tony Njoku",
         "artist_ids": [
@@ -5646,7 +5658,7 @@
       "status": "rejected"
     },
     "c045f135-3a0f-5f77-b416-248911987b03": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Ryley Walker",
         "artist_ids": [
@@ -5714,7 +5726,7 @@
       "status": "rejected"
     },
     "c1a67fc8-c89c-5e03-a00b-b0665089bc2e": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Bleu Reine",
         "artist_ids": [
@@ -5854,7 +5866,7 @@
       "status": "verified"
     },
     "c75a990f-b0f0-55ef-a733-64fc64e110a6": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Steve Hackett",
         "artist_ids": [
@@ -5956,7 +5968,7 @@
       "status": "absent"
     },
     "cc5ba6dc-d5f8-5d43-95f3-714c2a3e8fe6": {
-      "checked_at": "2026-12-29T11:31:46.903450+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "ICE NINE KILLERS",
         "artist_ids": [
@@ -6160,7 +6172,7 @@
       "status": "rejected"
     },
     "d42dd309-1140-5cc1-98c3-908b69ccb093": {
-      "checked_at": "2026-12-29T11:31:46.903450+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Cascade Effect",
         "artist_ids": [
@@ -6347,7 +6359,7 @@
       "status": "absent"
     },
     "da8ea95d-31ff-5621-9433-24d0fbe62a72": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Jamie Hutchings",
         "artist_ids": [
@@ -6381,7 +6393,7 @@
       "status": "rejected"
     },
     "dbe99a6c-3e1c-5ab6-8e23-9e8f01212095": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Cody Jinks",
         "artist_ids": [
@@ -6398,7 +6410,7 @@
       "status": "rejected"
     },
     "dc41a696-8d60-5fdd-8fdf-e8714654300a": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Destroy Boys",
         "artist_ids": [
@@ -6469,7 +6481,7 @@
       "status": "verified"
     },
     "dfca2c42-6bdb-575d-893b-6f0b523b1a79": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Bloody Valkyria",
         "artist_ids": [
@@ -6486,7 +6498,7 @@
       "status": "rejected"
     },
     "e0c811c9-4335-51d3-bbcd-b27de4e0bbce": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Sonic Boom",
         "artist_ids": [
@@ -6503,7 +6515,7 @@
       "status": "rejected"
     },
     "e0ff814c-9ea0-5d88-b1fa-8373c20d078f": {
-      "checked_at": "2026-12-29T11:31:46.903450+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Dutch Uncles",
         "artist_ids": [
@@ -6575,7 +6587,7 @@
       "status": "verified"
     },
     "e3bef040-b636-5d03-ab67-c3c122834fca": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "She Keeps Bees",
         "artist_ids": [
@@ -6884,7 +6896,7 @@
       "status": "rejected"
     },
     "ef5993a5-3130-536b-afd8-9b4bf9e77650": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Shane Leonard",
         "artist_ids": [
@@ -7181,7 +7193,7 @@
       "status": "verified"
     },
     "fd64819f-62c0-5ecc-b807-a0a787832228": {
-      "checked_at": "2026-12-27T10:40:04.878540+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "200 Stab Wounds",
         "artist_ids": [
@@ -8048,7 +8060,7 @@
       }
     },
     "0a7ed16d-719d-585a-b9bb-5ea457e5fd1b": {
-      "checked_at": "2026-12-06T11:11:30.516542+00:00",
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
       "identity": {
         "artist": "Raven Hale",
         "artist_ids": [
@@ -8063,7 +8075,20 @@
         "verified_date": null
       },
       "result": {
-        "status": "artist_unresolved"
+        "album_id": 6791149916,
+        "album_url": "https://music.apple.com/fr/album/grau/6791149916?uo=4&l=en&at=1010lScn",
+        "artist_id": 1895933399,
+        "artist_url": "https://music.apple.com/fr/artist/raven-hale/1895933399?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ad/39/8f/ad398fa9-da96-4a26-e046-f8ea7f7b649b/artwork.jpg/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "Raven Hale",
+          "date": "2026-12-31",
+          "title": "Grau"
+        },
+        "status": "verified",
+        "storefront": "fr"
       }
     },
     "0ac9ee24-999a-5da6-bb77-f7ff3bb29889": {
@@ -9765,6 +9790,38 @@
       },
       "result": {
         "status": "artist_unresolved"
+      }
+    },
+    "5359e867-3896-5544-bfde-47fa1e122183": {
+      "checked_at": "2026-12-31T11:29:08.387624+00:00",
+      "identity": {
+        "artist": "RadioActive Mammals",
+        "artist_ids": [
+          "459b9fee-845d-44df-becc-127a1a793576"
+        ],
+        "candidate_dates": [
+          "2026-12-31"
+        ],
+        "edition": "original",
+        "release_type": "album",
+        "title": "Road To Midnight",
+        "verified_date": null
+      },
+      "result": {
+        "album_id": 6844336585,
+        "album_url": "https://music.apple.com/fr/album/road-to-midnight/6844336585?uo=4&l=en&at=1010lScn",
+        "artist_id": 1844238020,
+        "artist_url": "https://music.apple.com/fr/artist/radioactive-mammals/1844238020?uo=4&l=en&at=1010lScn",
+        "artwork_provenance": "Apple Search API",
+        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/72/c4/8b/72c48b6c-4adf-5128-a18d-5ad1420689e0/059442403597.png/100x100bb.jpg",
+        "artwork_usage": "apple_promotional_badge_required",
+        "direct_album_identity": {
+          "artist": "RadioActive Mammals",
+          "date": "2026-12-31",
+          "title": "Road To Midnight"
+        },
+        "status": "verified",
+        "storefront": "fr"
       }
     },
     "53760ba3-fcc3-55ee-966f-763a85972198": {

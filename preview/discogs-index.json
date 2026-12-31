@@ -1200,6 +1200,20 @@
     "delivery 4": [],
     "denitia": [],
     "dischordia": [],
+    "dischordia 2": [
+      {
+        "artist_id": 11183600,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2666870,
+        "styles": [
+          "Technical Death Metal"
+        ],
+        "title": "Triptych",
+        "year": "2022"
+      }
+    ],
     "dischordia 3": [],
     "dischordia 4": [],
     "doctor yusuf safi": [],
@@ -1966,6 +1980,32 @@
         "year": "2025"
       }
     ],
+    "houle": [
+      {
+        "artist_id": 12111028,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3095340,
+        "styles": [
+          "Black Metal"
+        ],
+        "title": "Houle",
+        "year": "2022"
+      },
+      {
+        "artist_id": 12111028,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3524933,
+        "styles": [
+          "Black Metal"
+        ],
+        "title": "Ciel Cendre Et Misère Noire",
+        "year": "2024"
+      }
+    ],
     "hounding": [],
     "ice nine killers": [],
     "ida gillner": [],
@@ -2156,6 +2196,7 @@
     "isaiah chase cole": [],
     "izzurp": [],
     "izzy outerspace": [],
+    "jack hoban": [],
     "jake zimkiewicz": [],
     "jiri jiri": [],
     "johanna warren": [
@@ -3630,6 +3671,7 @@
     ],
     "ravage club": [],
     "ravage club 2": [],
+    "ravage club 3": [],
     "ravage club 4": [],
     "raven hale": [],
     "reliqa": [
@@ -4671,6 +4713,78 @@
     ],
     "tanith 2": [],
     "tanith 4": [],
+    "the cherry blues project": [
+      {
+        "artist_id": 919105,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 503490,
+        "styles": [
+          "Ambient",
+          "Experimental"
+        ],
+        "title": "Antarctica",
+        "year": "2012"
+      },
+      {
+        "artist_id": 919105,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 602344,
+        "styles": [
+          "Dark Ambient",
+          "Glitch",
+          "Abstract",
+          "Drone",
+          "Ambient"
+        ],
+        "title": "Dead Hours",
+        "year": "2009"
+      },
+      {
+        "artist_id": 919105,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1252819,
+        "styles": [
+          "Abstract",
+          "Ambient",
+          "Dark Ambient"
+        ],
+        "title": "Odisea Nueve",
+        "year": "2017"
+      },
+      {
+        "artist_id": 919105,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1269404,
+        "styles": [
+          "Abstract",
+          "Ambient",
+          "Dark Ambient"
+        ],
+        "title": "Odisea Bancaria",
+        "year": "2017"
+      },
+      {
+        "artist_id": 919105,
+        "genres": [
+          "Electronic"
+        ],
+        "id": 1390742,
+        "styles": [
+          "Ambient",
+          "Experimental"
+        ],
+        "title": "In Memory of Roman Tate: Selections",
+        "year": "2017"
+      }
+    ],
     "the gentle lurch": [
       {
         "artist_id": 748858,

@@ -59,7 +59,7 @@
       "status": "not_found"
     }
   },
-  "acousticbrainz_backoff_until": "2026-12-30T13:21:43.385701+00:00",
+  "acousticbrainz_backoff_until": "2026-12-31T13:45:34.625626+00:00",
   "artists": {
     "005fa26f-2c57-468b-b53e-f4bcc8abab5e": {
       "checked_at": "2026-12-21T12:23:56.098748+00:00",
@@ -7909,6 +7909,41 @@
       "wikidata_entity": "https://www.wikidata.org/entity/Q119056086",
       "wikidata_name": "Brimheim"
     },
+    "4f5d224d-1e04-446e-b8a2-80b89051b468": {
+      "checked_at": "2026-12-31T12:45:29.658743+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 12111028,
+      "identity_name": "Houle",
+      "identity_url": "https://musicbrainz.org/artist/4f5d224d-1e04-446e-b8a2-80b89051b468",
+      "masters": [
+        {
+          "artist_id": 12111028,
+          "genres": [
+            "Rock"
+          ],
+          "id": 3095340,
+          "styles": [
+            "Black Metal"
+          ],
+          "title": "Houle",
+          "year": "2022"
+        },
+        {
+          "artist_id": 12111028,
+          "genres": [
+            "Rock"
+          ],
+          "id": 3524933,
+          "styles": [
+            "Black Metal"
+          ],
+          "title": "Ciel Cendre Et Misère Noire",
+          "year": "2024"
+        }
+      ],
+      "relationship_url": "https://www.discogs.com/artist/12111028"
+    },
     "50fe3aa2-be5a-4323-a3bb-ad322f4deb14": {
       "checked_at": "2026-12-26T17:21:59.029614+00:00",
       "dataset_date": "20261201",
@@ -9064,6 +9099,87 @@
         }
       ],
       "relationship_url": "https://www.discogs.com/artist/764481"
+    },
+    "87546615-6344-4829-8f8d-6dafcf65e3df": {
+      "checked_at": "2026-12-31T12:45:29.658743+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 919105,
+      "identity_name": "The Cherry Blues Project",
+      "identity_url": "https://musicbrainz.org/artist/87546615-6344-4829-8f8d-6dafcf65e3df",
+      "masters": [
+        {
+          "artist_id": 919105,
+          "genres": [
+            "Electronic"
+          ],
+          "id": 503490,
+          "styles": [
+            "Ambient",
+            "Experimental"
+          ],
+          "title": "Antarctica",
+          "year": "2012"
+        },
+        {
+          "artist_id": 919105,
+          "genres": [
+            "Electronic"
+          ],
+          "id": 602344,
+          "styles": [
+            "Dark Ambient",
+            "Glitch",
+            "Abstract",
+            "Drone",
+            "Ambient"
+          ],
+          "title": "Dead Hours",
+          "year": "2009"
+        },
+        {
+          "artist_id": 919105,
+          "genres": [
+            "Electronic"
+          ],
+          "id": 1252819,
+          "styles": [
+            "Abstract",
+            "Ambient",
+            "Dark Ambient"
+          ],
+          "title": "Odisea Nueve",
+          "year": "2017"
+        },
+        {
+          "artist_id": 919105,
+          "genres": [
+            "Electronic"
+          ],
+          "id": 1269404,
+          "styles": [
+            "Abstract",
+            "Ambient",
+            "Dark Ambient"
+          ],
+          "title": "Odisea Bancaria",
+          "year": "2017"
+        },
+        {
+          "artist_id": 919105,
+          "genres": [
+            "Electronic"
+          ],
+          "id": 1390742,
+          "styles": [
+            "Ambient",
+            "Experimental"
+          ],
+          "title": "In Memory of Roman Tate: Selections",
+          "year": "2017"
+        }
+      ],
+      "relationship_url": "https://www.discogs.com/artist/919105"
     },
     "88eeeaa3-1347-4f3b-b7cd-770d783c6190": {
       "checked_at": "2026-12-26T17:21:59.029614+00:00",
@@ -11197,6 +11313,12 @@
       "retry_after": "2026-12-23T20:26:26.806209+00:00",
       "status": "provider_error"
     },
+    "a36f921f-c30b-4ae5-8255-e1743d5b64e4": {
+      "checked_at": "2026-12-31T12:46:07.669115+00:00",
+      "dataset_date": "20261201",
+      "retry_after": "2026-12-31T13:46:07.669115+00:00",
+      "status": "provider_error"
+    },
     "c21ddb38-90e1-40cd-97fc-a04ab586b504": {
       "checked_at": "2026-12-27T11:29:12.541085+00:00",
       "dataset_date": "20261201",
@@ -11240,7 +11362,7 @@
       "status": "provider_error"
     }
   },
-  "discogs_core_backoff_until": "2026-12-30T13:21:59.252717+00:00",
+  "discogs_core_backoff_until": "2026-12-31T13:46:07.669115+00:00",
   "discogs_release_attempts": {
     "005fa26f-2c57-468b-b53e-f4bcc8abab5e": {
       "checked_at": "2026-12-26T17:21:59.029614+00:00",
@@ -24846,7 +24968,7 @@
       "status": "not_found"
     }
   },
-  "emk_genre_backoff_until": "2026-12-30T13:21:43.941046+00:00",
+  "emk_genre_backoff_until": "2026-12-31T13:45:52.451207+00:00",
   "historical": {
     "0399582e-6437-4f23-a684-5707d92b32d9": {
       "albums": [],
@@ -33222,6 +33344,11 @@
       "retry_after": "2027-01-22T18:04:23.786128+00:00",
       "status": "not_found"
     },
+    "459b9fee-845d-44df-becc-127a1a793576": {
+      "checked_at": "2026-12-31T12:45:34.345701+00:00",
+      "retry_after": "2027-01-30T12:45:34.345701+00:00",
+      "status": "not_found"
+    },
     "512e1173-0a0b-4936-9357-b2cc8649b677": {
       "checked_at": "2026-12-23T18:04:23.786128+00:00",
       "retry_after": "2027-01-22T18:04:23.786128+00:00",
@@ -33380,6 +33507,11 @@
     "ed3cb034-c5f8-4148-8769-5e8105b0f602": {
       "checked_at": "2026-12-23T18:04:23.786128+00:00",
       "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "fc64e6bb-e63a-44a3-9bf4-adbee03d2967": {
+      "checked_at": "2026-12-31T12:45:34.345701+00:00",
+      "retry_after": "2027-01-30T12:45:34.345701+00:00",
       "status": "not_found"
     },
     "fd1bf52a-26cb-43c9-b53e-9fdb82bbace1": {

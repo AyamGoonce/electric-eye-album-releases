@@ -101,26 +101,47 @@ and https://docs.github.com/en/actions/tutorials/store-and-share-data .
 
 1. Finish the separate +82 actual preview and main/production promotion.
    Nothing in this branch touches those live refs.
-2. On idle workflow branches, stage exact reviewed source/validator/tests on
-   main first (support all new cache keys but not enable new workflow gates
-   yet), then the matching source on test-publication. Use leases and do not
-   overwrite other concurrent source, cache or public-data commits.
-3. For an isolated hosted rehearsal, the intermediate staged workflow
-   revision in commit 0661506dc5cdd3842955d23fb69043096e5bf20e uses the original
-   cron/manual preview trigger and produces a validation stamp with no
-   production workflow change required. This demonstrates real cache,
-   reviewed bindings and public preview coverage before the final
-   orchestration change; repeat after final stamp schema if needed.
-4. Only when the deployed source is identical and the rehearsal passes,
-   atomically replace all three default-branch workflow definitions from
-   this isolated branch (private refresh, preview, production). Do not
-   enable a chained preview before the refresh receipt producer exists.
-   Ensure no active/queued legacy job before switching. The next normal
-   scheduled private refresh automatically invokes both guards in sequence.
-   Verify the exact upstream run/artifact receipts, digest-matching hosted
-   preview and actual production immutable asset. Old public calendar remains
-   accessible if a provider or any validation stage fails. No direct writes
-   to production or manual trigger to bypass the validated chain.
+2. On idle workflow branches, stage exact final source/validator/tests on
+   main together with BOTH intermediate scheduled workflow definitions
+   (private-core-preview.yml and production-publish.yml, from commit
+   0661506dc5cdd3842955d23fb69043096e5bf20e). This main commit first enables
+   the guard, before test-publication can emit any new cache fields. The
+   intermediate preview invocation is CLI-compatible with the final stamp
+   schema, including the generation digest. Existing independent crons and
+   manual dispatch remain. Do not enable a stamp producer while production
+   remains unguarded. A production run before the first stamped preview
+   fails safely and leaves the previous production calendar available.
+3. Stage the same final source/validator/tests on test-publication using a
+   nonforce expected-HEAD lease; preserve its current generated cache and
+   public-asset files. Its workflow checkout may retain the legacy YAML
+   definitions during this source rehearsal; the scheduled definition is
+   read from main and explicitly checks out test-publication. Verify the
+   full main-specific CI and test-publication-specific CI. A preview in the
+   short interval before this checkout is ready would fail before its
+   immutable cache/asset commit, not publish anything.
+4. Wait for the real isolated preview (original scheduled private refresh →
+   original scheduled preview), or a user-authorized manual workflow
+   dispatch specifically on main. Verify the checked-out test-publication
+   source revision, successful build/validation, exact stamped immutable
+   asset checksum and count, canonical digests of all four inputs, and
+   the retained-cohort genre/metadata guards before activating the chain.
+   The new public preview must demonstrate actual enrichment and report the
+   reviewed-artist bindings and still-unclassified new cohort; a completed
+   regression test job alone does not suffice. If the intermediate guarded
+   production runs at this stage, it can only publish that very same current
+   generation and matching projection. Verify live publication when it occurs.
+5. Stage the three final workflow files on test-publication first (no
+   scheduled effect since it isn't the default branch), and verify its
+   tests. Ensure no active/queued legacy job and source/reviewed evidence
+   compatibility on the current main, then atomically replace all three
+   main workflow definitions from the final isolated branch (private
+   refresh, preview, production). Do not enable a chained preview before
+   the refresh receipt producer exists. The next normal scheduled private
+   refresh automatically invokes both guards in sequence. Verify exact
+   upstream run/artifact receipts, digest-matching hosted preview and live
+   production immutable asset. Previous production remains accessible if
+   all providers fail or if any integrity validation stage fails. No direct
+   writes to production or manual trigger to bypass the validated chain.
 
 ## Validation
 

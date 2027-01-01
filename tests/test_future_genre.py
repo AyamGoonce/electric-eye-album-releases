@@ -45,6 +45,54 @@ def wikidata(group=NEW_GROUP, performer_id=ARTIST, entity="Q11", genre="rock", t
 
 
 class FutureGenreTests(unittest.TestCase):
+    def test_actual_maintenance_cli_enriches_new_release_before_preview(self):
+        import contextlib
+        import hashlib
+        import io
+        import json
+        import os
+        from pathlib import Path
+        import tempfile
+        from unittest.mock import patch
+        from engine.genre_maintenance import main
+        old = row(OLD_GROUP, ANCHOR, title="Original Album", date="2027-02-01")
+        fresh = row(date="2099-06-01")
+        # A valid same-day core observation still counts when the legacy
+        # candidate_dates field is empty.
+        fresh["candidate_dates"] = []
+        fresh["verified_date"] = "2099-06-01"
+        export = {"releases": [old, fresh]}
+        public = {"releases": [{"id": ANCHOR, "date": "2027-02-01", "genres": ["jazz"]}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/"data").mkdir()
+            (root/"data"/"owned_artist_genres.json").write_text(json.dumps(reviewed()))
+            (root/"export.json").write_text(json.dumps(export))
+            (root/"public").mkdir()
+            raw = json.dumps(public).encode()
+            digest = hashlib.sha256(raw).hexdigest()
+            name = "releases-" + digest + ".json"
+            (root/"public"/name).write_bytes(raw)
+            (root/"public"/"current.json").write_text(json.dumps({"asset": name, "sha256": digest}))
+            current = os.getcwd()
+            try:
+                os.chdir(root)
+                args = ["genre_maintenance", "--export", "export.json", "--cache", "cache.json", "--eligible-preview", "public"]
+                with patch("sys.argv", args), patch("engine.export.validate_export", side_effect=lambda x: x), \
+                     patch("engine.genre_maintenance.refresh", side_effect=lambda rows, cache, **kw: (cache, {"requested_artists": 0})), \
+                     patch("engine.future_genre._fetch", return_value={"results": {"bindings": [wikidata()]}}), \
+                     contextlib.redirect_stdout(io.StringIO()) as stdout:
+                    main()
+                report = json.loads(stdout.getvalue())
+                cache = json.loads(Path("cache.json").read_text())
+                self.assertEqual(report["wikidata_albums"]["requested"], 1)
+                self.assertEqual(report["prepublication_genre_audit"]["fresh_candidates_still_unclassified"], 0)
+                self.assertEqual(report["cohorts"]["new_candidate_releases"], 1)
+                self.assertEqual(public_metadata(fresh, wikidata_cache=cache, owned_genres=reviewed())["genres"], ["rock"])
+                self.assertEqual(report["reviewed_artist_bindings"]["bound"], 1)
+            finally:
+                os.chdir(current)
+
     def test_artists_reuse_review_when_original_leaves_inventory(self):
         old = row(OLD_GROUP, ANCHOR, title="Original Album", date="2027-02-01")
         owned = reviewed()

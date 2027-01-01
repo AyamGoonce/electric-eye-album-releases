@@ -27,7 +27,7 @@ class PreviewValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
             payload = self.fixture(path)
-            with patch("engine.preview_validation.export_digest", return_value="a"*64):
+            with patch("engine.preview_validation.snapshot", return_value={"export_sha256":"a"*64,"generation_sha256":"b"*64}):
                 proof = stamp(tmp, path, inputs, report)
                 (path / "genre-validation.json").write_text(json.dumps(proof))
                 self.assertEqual(check(tmp, path, inputs), payload)
@@ -35,7 +35,7 @@ class PreviewValidationTests(unittest.TestCase):
                     check(tmp, path, dict(inputs, wikidata={"modified": 1}))
                 with self.assertRaisesRegex(ValueError, "Missing validation"):
                     check(tmp, path, {"wikidata": {}})
-            with patch("engine.preview_validation.export_digest", return_value="b"*64):
+            with patch("engine.preview_validation.snapshot", return_value={"export_sha256":"a"*64,"generation_sha256":"c"*64}):
                 with self.assertRaisesRegex(ValueError, "matching validated preview"):
                     check(tmp, path, inputs)
             pointer = json.loads((path / "current.json").read_text())

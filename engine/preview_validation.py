@@ -26,7 +26,7 @@ def canonical(value):
                              separators=(",", ":"), allow_nan=False).encode()).hexdigest()
 
 
-def export_digest(bundle):
+def snapshot(bundle):
     bundle = Path(bundle)
     generation = (bundle / "CURRENT").read_text().strip()
     if not SHA.fullmatch(generation):
@@ -35,7 +35,8 @@ def export_digest(bundle):
     relative = "checkpoint/" + manifest["checkpoint_generation"] + "/export.json"
     if relative not in manifest["files"]:
         raise ValueError("Runtime export is not verified")
-    return sha256((bundle / generation / relative).read_bytes()).hexdigest()
+    return {"export_sha256": sha256((bundle / generation / relative).read_bytes()).hexdigest(),
+            "generation_sha256": sha256(generation.encode()).hexdigest()}
 
 
 def asset(root):
@@ -74,7 +75,7 @@ def input_digests(inputs):
 
 def stamp(bundle, preview, inputs, report):
     pointer, _ = asset(preview)
-    return {"schema_version": 1, "export_sha256": export_digest(bundle),
+    return {"schema_version": 1, **snapshot(bundle),
             "asset_sha256": pointer["sha256"], "input_digests": input_digests(inputs),
             "maintenance": diagnostics(report["prepublication_genre_audit"])}
 
@@ -82,13 +83,14 @@ def stamp(bundle, preview, inputs, report):
 def check(bundle, preview, inputs):
     """Fail before any production asset changes if preview and inputs differ."""
     value = json.loads((Path(preview) / "genre-validation.json").read_bytes())
-    if (not isinstance(value, dict) or set(value) != {"schema_version", "export_sha256", "asset_sha256", "input_digests", "maintenance"}
+    if (not isinstance(value, dict) or set(value) != {"schema_version", "export_sha256", "generation_sha256", "asset_sha256", "input_digests", "maintenance"}
             or value["schema_version"] != 1 or not SHA.fullmatch(value.get("asset_sha256", ""))
-            or not SHA.fullmatch(value.get("export_sha256", ""))):
+            or not SHA.fullmatch(value.get("export_sha256", "")) or not SHA.fullmatch(value.get("generation_sha256", ""))):
         raise ValueError("Invalid prepublication validation stamp")
     diagnostics(value["maintenance"])
     pointer, payload = asset(preview)
-    if (pointer["sha256"] != value["asset_sha256"] or value["export_sha256"] != export_digest(bundle)
+    if (pointer["sha256"] != value["asset_sha256"]
+            or any(value[key] != digest for key, digest in snapshot(bundle).items())
             or value["input_digests"] != input_digests(inputs)):
         raise ValueError("Production enrichment inputs lack a matching validated preview")
     return payload

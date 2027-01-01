@@ -54,6 +54,22 @@
     }
   },
   "releases": {
+    "01f7a26c-31b2-5c56-996a-9ae41434f1e4": {
+      "artist": "wormboys",
+      "confidence": "strongly_supported",
+      "date": "2027-02-12",
+      "genre_evidence": "Artist self-identifies genre as noise-pop.",
+      "identity_evidence": "Artist page links exact album https://wormboys.bandcamp.com/album/does-someone-have-my-music-stuff ; source album date differs from calendar. Artist fallback only.",
+      "labels": [
+        "noise-pop"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_artist",
+      "source_url": "https://wormboys.bandcamp.com/",
+      "title": "Does Someone Have My Music Stuff?"
+    },
     "0238fd51-1140-5f29-9cba-413d8447960e": {
       "artist": "Charlotte Adigéry & Bolis Pupul",
       "confidence": "confirmed",
@@ -71,6 +87,22 @@
       "source_type": "official_label",
       "source_url": "https://charlotteandbolis.bandcamp.com/album/mainland-madinina",
       "title": "Mainland Madinina"
+    },
+    "029f329d-5397-5dfe-8a14-ebe3b05e7198": {
+      "artist": "Toria Wooff",
+      "confidence": "strongly_supported",
+      "date": "2027-01-12",
+      "genre_evidence": "Artist page describes her own sound as grounded in traditional folk music.",
+      "identity_evidence": "Artist page identifies exact credited artist and album; date 15 January differs from calendar 12 January. Artist fallback only, no date claim.",
+      "labels": [
+        "traditional folk"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_artist",
+      "source_url": "https://toriawooff.bandcamp.com/album/aleister",
+      "title": "Aleister"
     },
     "0d2ccdb2-e189-5283-b0fd-d585c1693756": {
       "artist": "No Idols",
@@ -228,6 +260,22 @@
       "source_type": "official_label",
       "source_url": "https://orianaikomo.bandcamp.com/album/motema?label=1432725081&tab=music",
       "title": "MOTEMA"
+    },
+    "2342de1c-edac-5df5-8395-2d67cb08f0f6": {
+      "artist": "Gatta Morta",
+      "confidence": "strongly_supported",
+      "date": "2027-02-01",
+      "genre_evidence": "Official Ipecac artist announcement describes the group as rock: https://www.youtube.com/watch?v=60BwpAfgUeE .",
+      "identity_evidence": "Label store confirms artist and exact album; official source date 12 February differs from calendar 1 February. Artist fallback only.",
+      "labels": [
+        "rock"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_label",
+      "source_url": "https://ipecac.tmstor.es/product/immaculator-cd",
+      "title": "Immaculator"
     },
     "241b6222-a126-5bc3-93b7-1828a4b798e9": {
       "artist": "Collective Fear",
@@ -539,6 +587,22 @@
       "source_url": "https://publicuniversalfriend.band/epk/",
       "title": "Take A Witches Pleasure"
     },
+    "6e5420c9-94e7-5384-98c6-c094ada82d7e": {
+      "artist": "Theodor",
+      "confidence": "confirmed",
+      "date": "2027-02-12",
+      "genre_evidence": "Album explicitly characterized as psychedelic sweet soul.",
+      "identity_evidence": "Official website https://theodor-band.com/ links exact artist album, 12 February 2027; artist-operated album page confirms title, date, and Pilli Records.",
+      "labels": [
+        "psychedelic sweet soul"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_artist",
+      "source_url": "https://theodorband.bandcamp.com/album/blue-heights",
+      "title": "Blue Heights"
+    },
     "718ed25e-ad60-5115-ab0d-17bf635909f0": {
       "artist": "Pugilist",
       "confidence": "confirmed",
@@ -832,6 +896,23 @@
       "source_url": "https://cosmicleaf.bandcamp.com/album/out-of-town-vol-4",
       "title": "Out of Town, Vol. 4"
     },
+    "a482616c-a05c-5a0d-a36b-32e1440896c4": {
+      "artist": "Sasha Cay",
+      "confidence": "strongly_supported",
+      "date": "2027-01-17",
+      "genre_evidence": "Official artist profile describes artist sound as art-rock and shoegaze.",
+      "identity_evidence": "Official label profile identifies artist and exact title Will Tell Trick; calendar January 17, label February. Artist fallback only.",
+      "labels": [
+        "art rock",
+        "shoegaze"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_label",
+      "source_url": "https://mintrecs.com/artist/sasha-cay",
+      "title": "Will Tell Trick"
+    },
     "a50c252a-0626-5358-90ab-b015e2f71756": {
       "artist": "Velvet",
       "confidence": "confirmed",
@@ -850,6 +931,22 @@
       "source_type": "official_label",
       "source_url": "https://velvetnewyork.bandcamp.com/album/life-living",
       "title": "Life Living"
+    },
+    "a61ab2e4-f79a-5a0d-97ec-9718e1fecef1": {
+      "artist": "Hex Girlfriend",
+      "confidence": "strongly_supported",
+      "date": "2027-04-02",
+      "genre_evidence": "Artist self-identifies project as rave-rock.",
+      "identity_evidence": "Official artist channel https://www.youtube.com/channel/UC2MR2vTjuZ7n7wO3bZ6LO9w announces exact album; physical catalogue https://www.roughtrade.com/en-us/product/hex-girlfriend/pattern-recognition-1 matches named duo and 2 April.",
+      "labels": [
+        "rave-rock"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_artist",
+      "source_url": "https://hex-girlfriend.bandcamp.com/",
+      "title": "Pattern Recognition"
     },
     "a73d1188-a09f-55ea-a969-c566227133af": {
       "artist": "SYAYOS",
@@ -1014,6 +1111,22 @@
       "source_url": "https://hallan.bandcamp.com/album/whats-a-heaven-for",
       "title": "What's a Heaven For?"
     },
+    "baf9fc43-4cf2-5d1b-9a52-83c4b8574934": {
+      "artist": "The Kairos",
+      "confidence": "strongly_supported",
+      "date": "2027-03-05",
+      "genre_evidence": "Official promoter explicitly describes artist sound as rock and roll.",
+      "identity_evidence": "Official promoter identifies Liverpool group and exact forthcoming album; official artist channel https://www.youtube.com/channel/UCoGQb-76uWDYDxZ6M3bGOjw confirms title/date.",
+      "labels": [
+        "rock ’n’ roll"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_promoter",
+      "source_url": "https://www.giveitsomewelly.com/event/the-kairos/",
+      "title": "Scuzzed Up, Fuzzed Up"
+    },
     "bbb15bc0-6683-56b4-9921-a3287f0b3fb6": {
       "artist": "Beyond the Dark",
       "confidence": "confirmed",
@@ -1085,6 +1198,22 @@
       "source_url": "https://augustyourstruly.bandcamp.com/album/laughterhouse",
       "title": "LAUGHTERHOUSE"
     },
+    "c2cc3873-d5df-5619-b306-09fe84309cf9": {
+      "artist": "Cate Hortl",
+      "confidence": "strongly_supported",
+      "date": "2027-02-18",
+      "genre_evidence": "Artist self-description identifies techno. No individual-track genre promoted to album or artist scope.",
+      "identity_evidence": "Exact name/title on label album https://hearec.bandcamp.com/album/and-from-there-deviant-hear0076 ; exact primary artist profile, label date conflicts with calendar, so only artist scope.",
+      "labels": [
+        "techno"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_artist",
+      "source_url": "https://catehortl.bandcamp.com/",
+      "title": "And From There, Deviant"
+    },
     "c7a3b825-ced5-5a10-a438-b5a8b128cd70": {
       "artist": "Pledge Of Healing",
       "confidence": "confirmed",
@@ -1136,6 +1265,25 @@
       "source_type": "official_label",
       "source_url": "https://www.youtube.com/watch?v=kKeI3DXWGAg",
       "title": "Worldview"
+    },
+    "ce2522e7-524c-54b9-8f4e-5fa1753890c6": {
+      "artist": "Laudare",
+      "confidence": "strongly_supported",
+      "date": "2027-01-30",
+      "genre_evidence": "Label profile describes the artist as combining post/progressive rock, metal and folk. No classical bucket inferred.",
+      "identity_evidence": "Artist page https://laudare.bandcamp.com/album/i-am-the-wood-i-burn-to-warm-my-bones-2 confirms artist/title; official label profile and upcoming release https://shop.momentofcollapse.com/collections/laudare corroborate. Calendar date differs, artist fallback only.",
+      "labels": [
+        "post rock",
+        "progressive rock",
+        "metal",
+        "folk"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_label",
+      "source_url": "https://shop.momentofcollapse.com/products/laudare-reqiuem-lp",
+      "title": "I Am the Wood I Burn to Warm My Bones"
     },
     "d1548404-c1d6-5696-8b38-e3ded80327b0": {
       "artist": "Awning",
@@ -1225,6 +1373,22 @@
       "source_type": "official_label",
       "source_url": "https://everlastingspew.bandcamp.com/album/the-endless-loss",
       "title": "The Endless Loss"
+    },
+    "e2ba7367-c8f0-5984-b9cb-3070db8eac8b": {
+      "artist": "Cloudy June",
+      "confidence": "strongly_supported",
+      "date": "2027-04-02",
+      "genre_evidence": "Promoter explicitly identifies performer as alt-pop artist.",
+      "identity_evidence": "Promoter identifies artist, exact second album title, and matching tour https://www.cloudyjune.com/tour .",
+      "labels": [
+        "alt-pop"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_promoter",
+      "source_url": "https://arcadia-live.com/en/artists/detail/cloudy-june/",
+      "title": "Berlin Melancholia"
     },
     "e3130326-9bcd-507b-b216-2afc3edb3ed0": {
       "artist": "True Summit",

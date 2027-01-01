@@ -9,6 +9,17 @@ from uuid import UUID
 from engine.genres import STYLE_MAP, normalize as normalize_style
 from engine.identity import normalize as normalize_identity
 
+# Explicitly reviewed, complete subgenre labels only. Restrict these additions
+# to manually reviewed rows so legacy caches are not silently reclassified.
+REVIEWED_STYLE_MAP = {**STYLE_MAP, **{
+    normalize_style('sweet soul'): {'soul'},
+    normalize_style('psychedelic sweet soul'): {'soul'},
+    normalize_style('noise-pop'): {'pop', 'alternative'},
+    normalize_style('alt-pop'): {'pop'},
+    normalize_style('rave-rock'): {'rock', 'electronic'},
+    normalize_style('rock ’n’ roll'): {'rock'},
+}}
+
 
 def validate(entries):
     if not isinstance(entries,dict): raise ValueError('Invalid reviewed release genres')
@@ -24,7 +35,7 @@ def validate(entries):
             if url.scheme!='https' or not url.hostname or url.username or url.password or url.port not in (None,443) or url.fragment:raise ValueError
             if item['source_type']=='wikidata' and url.hostname not in {'www.wikidata.org','wikidata.org'}:raise ValueError
             if item['source_type']=='discogs_cc0' and url.hostname not in {'www.discogs.com','discogs.com'}:raise ValueError
-            if not isinstance(item['labels'],list) or not 1<=len(item['labels'])<=12 or any(not isinstance(x,str) or normalize_style(x) not in STYLE_MAP for x in item['labels']):raise ValueError
+            if not isinstance(item['labels'],list) or not 1<=len(item['labels'])<=12 or any(not isinstance(x,str) or normalize_style(x) not in REVIEWED_STYLE_MAP for x in item['labels']):raise ValueError
             for k in ('date','reviewed_at'):
                 if date.fromisoformat(item[k]).isoformat()!=item[k]:raise ValueError
         except (ValueError,TypeError,KeyError,AttributeError) as exc:raise ValueError('Invalid reviewed release genre entry: '+str(ident)) from exc
@@ -36,5 +47,5 @@ def evidence(release, owned):
     if not item or normalize_identity(item['artist'])!=normalize_identity(release.get('artist') or '') or normalize_identity(item['title'])!=normalize_identity(release.get('title') or ''):return None
     dates={release['verified_date']} if release.get('verified_date') else set(release.get('candidate_dates') or [])
     if dates!={item['date']}:return None
-    labels=sorted(set().union(*(STYLE_MAP[normalize_style(x)] for x in item['labels'])))
+    labels=sorted(set().union(*(REVIEWED_STYLE_MAP[normalize_style(x)] for x in item['labels'])))
     return {'scope':item['scope'],'genres':labels,'source':{'provider':'Electric Eye editorial genre review','licence':item['rights_basis'],'source_url':item['source_url'],'scope':item['scope'],'confidence':item['confidence'],'source_type':item['source_type'],'reviewed_at':item['reviewed_at']}}

@@ -35,3 +35,17 @@ class ReviewedReleaseGenres(unittest.TestCase):
         for key,val in [('labels',['unmapped']),('rights_basis','unsupported'),('source_url','http://artist.example'),('confidence','strongly_supported'),('source_type','unknown')]:
             c=deepcopy(self.cache);c['releases'][self.id][key]=val
             with self.assertRaises(ValueError):validate(c)
+
+    def test_reviewed_exact_style_synonyms_only(self):
+        from engine.genres import STYLE_MAP, normalize
+        examples = {'sweet soul': ['soul'], 'psychedelic sweet soul': ['soul'],
+                    'noise-pop': ['alternative', 'pop'], 'alt-pop': ['pop'],
+                    'rave-rock': ['electronic', 'rock'], 'rock ’n’ roll': ['rock']}
+        for style, expected in examples.items():
+            self.item['labels'] = [style]
+            validate(self.cache)
+            self.assertEqual(evidence(self.row, self.cache)['genres'], expected)
+            self.assertNotIn(normalize(style), STYLE_MAP)
+        for invalid in ('noise-pop influenced', 'rave-rock adjacent', 'almost sweet soul', 'world', 'classical'):
+            self.item['labels'] = [invalid]
+            with self.assertRaises(ValueError): validate(self.cache)

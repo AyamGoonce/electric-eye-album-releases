@@ -13,7 +13,7 @@ from engine.wikidata_genre import refresh
 from engine.wikidata_evidence import style_label
 
 
-def maintain(releases, cache, *, budget=20, now=None, fetch=None):
+def maintain(releases, cache, *, budget=20, now=None, fetch=None, fresh_ids=()):
     from engine.runtime_bundle import validate_wikidata_cache
     validate_wikidata_cache(cache)
     if not isinstance(budget, int) or isinstance(budget, bool) or not 1 <= budget <= 50:
@@ -75,7 +75,17 @@ def maintain(releases, cache, *, budget=20, now=None, fetch=None):
     # Oldest due work goes first. Dates break ties without allowing an endless
     # stream of newly discovered artists to starve previously deferred work.
     due.sort(key=lambda i: (jobs[i]["due_at"], jobs[i]["release_date"], i))
-    selected = due[:budget]
+    # Fresh upcoming releases are entitled to a first attempt in their own
+    # publication cycle. Keep at least one older due job if budget permits.
+    fresh_ids = set(fresh_ids)
+    newest = {identifier for identifier, rows in current.items()
+              if any(row.get("id") in fresh_ids for row in rows)}
+    first = [identifier for identifier in due if identifier in newest]
+    older = [identifier for identifier in due if identifier not in newest]
+    if first and older and budget > 1:
+        selected = first[:budget - 1] + older[:max(1, budget - len(first[:budget - 1]))]
+    else:
+        selected = (first + older)[:budget]
     if not selected:
         return result, {"requested": 0, "pending": len(due), "states": _states(jobs, current)}
     # Existing successful cache entries are accounted for without a request;
@@ -178,6 +188,7 @@ def main():
     parser.add_argument("--eligible-preview")
     parser.add_argument("--budget", type=int, default=20)
     parser.add_argument("--historical-budget", type=int, default=0, help="CC0 historical artist-album genre budget")
+    parser.add_argument("--wikidata-album-budget", type=int, default=None, help="Exact CC0 release-group genre lookups (default 30 for a publication preview, otherwise disabled)")
     parser.add_argument("--discogs-index", help="validated selective CC0 Discogs master index")
     parser.add_argument("--discogs-budget", type=int, default=0)
     parser.add_argument("--discogs-core-budget", type=int, default=0)
@@ -223,7 +234,26 @@ def main():
         unclassified = eligible
     path = Path(args.cache)
     cache = json.loads(path.read_text()) if path.exists() else {"schema_version": 1, "artists": {}}
-    updated, report = maintain([row for row in export["releases"] if row["id"] in eligible], cache, budget=args.budget)
+    fresh_ids = set()
+    owned = None
+    if args.eligible_preview:
+        from engine.reviewed_artist_genres import validate as validate_owned
+        previous_ids = {row["id"] for row in public_rows}
+        previous_ids.update(alias for alias, target in (public_payload.get("presentation_aliases") or {}).items() if target in previous_ids)
+        fresh_ids = eligible - previous_ids
+        owned_path = Path("data/owned_artist_genres.json")
+        owned = validate_owned(json.loads(owned_path.read_text())) if owned_path.exists() else None
+    updated, report = maintain([row for row in export["releases"] if row["id"] in eligible], cache, budget=args.budget, fresh_ids=fresh_ids)
+    if args.eligible_preview:
+        from engine.future_genre import bind_reviews
+        updated, report["reviewed_artist_bindings"] = bind_reviews(export["releases"], updated, owned)
+    album_budget = args.wikidata_album_budget if args.wikidata_album_budget is not None else (30 if args.eligible_preview else 0)
+    if album_budget:
+        from engine.future_genre import refresh_albums
+        updated, report["wikidata_albums"] = refresh_albums(
+            [row for row in export["releases"] if row["id"] in unclassified], updated,
+            budget=album_budget, fresh_ids=fresh_ids)
+
     if args.historical_budget:
         from engine.wikidata_historical_genres import refresh as historical_refresh
         updated, report["historical"] = historical_refresh(
@@ -320,11 +350,19 @@ def main():
             [row for row in export["releases"] if row["id"] in eligible], apple, updated, budget=args.itunes_budget)
         _atomic_json(apple_path, apple)
     if args.eligible_preview:
-        from engine.reviewed_artist_genres import validate as validate_owned
-        owned_path=Path('data/owned_artist_genres.json')
-        owned=validate_owned(json.loads(owned_path.read_text())) if owned_path.exists() else None
         report['cohorts']=cohort_diagnostics(export,public_rows,eligible,updated,factual_apple,owned,public_payload.get('presentation_aliases'))
         report['unclassified_input_releases']=len(unclassified)
+        from engine.future_genre import identity
+        from preview.build_preview import public_metadata
+        audited = [row for row in export["releases"] if row["id"] in unclassified]
+        unresolved = [row for row in audited
+                      if not public_metadata(row, factual_apple, updated, owned_genres=owned)["genres"]]
+        report["prepublication_genre_audit"] = {
+            "evaluated_candidates": len(audited), "unclassified_candidates": len(unresolved),
+            "without_exact_core_identity": sum(identity(row) is None for row in unresolved),
+            "fresh_candidates_still_unclassified": sum(row["id"] in fresh_ids for row in unresolved)}
+    from engine.runtime_bundle import validate_wikidata_cache
+    validate_wikidata_cache(updated)
     _atomic_json(path, updated)
     print(json.dumps(report, sort_keys=True))
 

@@ -76,6 +76,10 @@ def validate_apple_cache(value):
 def validate_wikidata_cache(value):
     if not isinstance(value, dict) or value.get("schema_version") != 1 or not isinstance(value.get("artists"), dict):
         raise ValueError("Invalid Wikidata cache")
+    from engine.future_genre import validate_albums, validate_bindings
+    if "wikidata_album_genres" in value: validate_albums(value["wikidata_album_genres"])
+    if "reviewed_artist_bindings" in value: validate_bindings(value["reviewed_artist_bindings"])
+    if "wikidata_album_backoff_until" in value: _time(value["wikidata_album_backoff_until"])
     from engine.open_genre_sources import validate as validate_open_genres
     for source in ('dbpedia', 'emk'):
         if source + '_artist_genres' in value: validate_open_genres(value[source + '_artist_genres'])

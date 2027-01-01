@@ -1,0 +1,18 @@
+{
+  "asset_sha256": "e4438679495ff6b3b4cfe9a770b787afea5b1a7f0e90870369a5a020f9175865",
+  "export_sha256": "3e567b7cec2c6757ef3e40bf4b6e8aea4907b72a27b2081b9e8ee074da49b947",
+  "generation_sha256": "85c9d8b54ba715e87f551bab8a038b1fa638604dd88a39389066d9135edba0a6",
+  "input_digests": {
+    "apple": "1007c680eb2b0ed15de3c9eb7900e946774903519cd1e8baefe90c81cd3d4836",
+    "electric_eye": "fc365d6b935c0e4253177ffed7f9b7fb6ab72f3cd713458fb959621bb45443a1",
+    "reviewed": "5a93bfbb45c29b7deb0ee2adfcad26b976f50236e05ef063e586d383534051ae",
+    "wikidata": "0adb52d70645bc1f6ef266b64d9302ec68a1b88505d8c439237c17ac5ea27d40"
+  },
+  "maintenance": {
+    "evaluated_candidates": 99,
+    "fresh_candidates_still_unclassified": 0,
+    "unclassified_candidates": 99,
+    "without_exact_core_identity": 7
+  },
+  "schema_version": 1
+}

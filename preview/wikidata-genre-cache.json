@@ -46,6 +46,26 @@
       "recording_ids": [],
       "retry_after": "2027-01-29T12:21:42.739755+00:00",
       "status": "not_found"
+    },
+    "0419baa7-4065-452c-a480-c07f359217b3": {
+      "artist_id": "042c707d-75f5-4236-8ac0-24bad9ebbe9e",
+      "checked_at": "2027-01-01T10:57:14.456024+00:00",
+      "identity_name": "combat lvl 3",
+      "labels": [],
+      "recording_ids": [
+        "91407431-a11c-49a4-9aa1-700349ef2f0e",
+        "4e5f3e57-5734-4ad7-8aed-4e7c3a123170",
+        "a4da1f62-7e0b-4183-825b-b32c13aa7bd8",
+        "d0e92211-9949-49c5-910d-91cfd4a3e630",
+        "3852a52d-9818-4af7-9c7b-d34642b22bb5",
+        "56956ec1-5e22-4f31-bf52-567bfd5d4db3",
+        "f7266bf3-c861-4896-848d-3600ed02e058",
+        "604e2424-e38c-4533-9c83-ba748082e540",
+        "9865f3d6-d95d-4003-8650-a466c0a1d717",
+        "5ed35265-4bf5-4876-b750-1f5d3cf3134f"
+      ],
+      "retry_after": "2027-01-31T10:57:14.456024+00:00",
+      "status": "not_found"
     }
   },
   "acousticbrainz_artist_genres": {
@@ -55,6 +75,15 @@
       "labels": [],
       "recording_ids": [],
       "retry_after": "2027-01-28T13:09:43.567977+00:00",
+      "source_group": null,
+      "status": "not_found"
+    },
+    "042c707d-75f5-4236-8ac0-24bad9ebbe9e": {
+      "checked_at": "2027-01-01T10:57:23.606524+00:00",
+      "identity_name": "scoreboard",
+      "labels": [],
+      "recording_ids": [],
+      "retry_after": "2027-01-31T10:57:23.606524+00:00",
       "source_group": null,
       "status": "not_found"
     }
@@ -11016,6 +11045,53 @@
       ],
       "relationship_url": "https://www.discogs.com/artist/7794830"
     },
+    "e9c4965a-d5ec-4a66-b494-347aca7f7983": {
+      "checked_at": "2027-01-01T10:57:10.781209+00:00",
+      "dataset_date": "20261201",
+      "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+      "discogs_artist_id": 11217473,
+      "identity_name": "Serpent Corpse",
+      "identity_url": "https://musicbrainz.org/artist/e9c4965a-d5ec-4a66-b494-347aca7f7983",
+      "masters": [
+        {
+          "artist_id": 11217473,
+          "genres": [
+            "Rock"
+          ],
+          "id": 2821643,
+          "styles": [
+            "Death Metal"
+          ],
+          "title": "Demo",
+          "year": "2021"
+        },
+        {
+          "artist_id": 11217473,
+          "genres": [
+            "Rock"
+          ],
+          "id": 3174756,
+          "styles": [
+            "Death Metal"
+          ],
+          "title": "Blood Sabbath",
+          "year": "2023"
+        },
+        {
+          "artist_id": 11217473,
+          "genres": [
+            "Rock"
+          ],
+          "id": 4035823,
+          "styles": [
+            "Death Metal"
+          ],
+          "title": "Retaliate",
+          "year": "2025"
+        }
+      ],
+      "relationship_url": "https://www.discogs.com/artist/11217473"
+    },
     "e9e02b3f-67d1-42de-9fd4-ef351da13aca": {
       "checked_at": "2026-12-24T12:05:42.311039+00:00",
       "dataset_date": "20261201",
@@ -11343,6 +11419,12 @@
       "retry_after": "2026-12-25T12:50:53.546057+00:00",
       "status": "provider_error"
     },
+    "d55a1849-9297-480a-988f-118ffbe366b5": {
+      "checked_at": "2027-01-01T10:57:39.366917+00:00",
+      "dataset_date": "20261201",
+      "retry_after": "2027-01-01T11:57:39.366917+00:00",
+      "status": "provider_error"
+    },
     "e96896f5-45c2-46a1-889c-8f5ffc701f46": {
       "checked_at": "2026-12-27T11:29:12.541085+00:00",
       "dataset_date": "20261201",
@@ -11362,7 +11444,7 @@
       "status": "provider_error"
     }
   },
-  "discogs_core_backoff_until": "2026-12-31T13:46:07.669115+00:00",
+  "discogs_core_backoff_until": "2027-01-01T11:57:39.366917+00:00",
   "discogs_release_attempts": {
     "005fa26f-2c57-468b-b53e-f4bcc8abab5e": {
       "checked_at": "2026-12-26T17:21:59.029614+00:00",
@@ -24968,7 +25050,7 @@
       "status": "not_found"
     }
   },
-  "emk_genre_backoff_until": "2026-12-31T13:45:52.451207+00:00",
+  "emk_genre_backoff_until": "2027-01-01T11:57:24.119007+00:00",
   "historical": {
     "0399582e-6437-4f23-a684-5707d92b32d9": {
       "albums": [],
@@ -30171,9 +30253,9 @@
         "attempts": 0,
         "checked_at": "2026-12-06T11:34:57.337786+00:00",
         "due_at": "2027-01-05T11:34:57.337786+00:00",
-        "release_date": "2026-12-31",
+        "release_date": "2027-01-29",
         "state": "unresolved",
-        "updated_at": "2026-12-06T17:13:13.130568+00:00"
+        "updated_at": "2027-01-01T10:57:14.283129+00:00"
       },
       "fcb6b8af-028a-415c-a4d6-01ddb47dbaff": {
         "attempts": 0,

@@ -1146,6 +1146,7 @@
       }
     ],
     "dancing plague 2": [],
+    "dancing plague 3": [],
     "dancing plague 4": [],
     "datasal": [
       {
@@ -3900,6 +3901,44 @@
     "scoreboard": [],
     "scott kyle": [],
     "seeker james": [],
+    "serpent corpse": [
+      {
+        "artist_id": 11217473,
+        "genres": [
+          "Rock"
+        ],
+        "id": 2821643,
+        "styles": [
+          "Death Metal"
+        ],
+        "title": "Demo",
+        "year": "2021"
+      },
+      {
+        "artist_id": 11217473,
+        "genres": [
+          "Rock"
+        ],
+        "id": 3174756,
+        "styles": [
+          "Death Metal"
+        ],
+        "title": "Blood Sabbath",
+        "year": "2023"
+      },
+      {
+        "artist_id": 11217473,
+        "genres": [
+          "Rock"
+        ],
+        "id": 4035823,
+        "styles": [
+          "Death Metal"
+        ],
+        "title": "Retaliate",
+        "year": "2025"
+      }
+    ],
     "sex week": [],
     "shane leonard": [],
     "shida shahabi": [
@@ -4712,6 +4751,7 @@
       }
     ],
     "tanith 2": [],
+    "tanith 3": [],
     "tanith 4": [],
     "the cherry blues project": [
       {

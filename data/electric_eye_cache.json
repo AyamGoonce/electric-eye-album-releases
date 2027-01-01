@@ -859,6 +859,25 @@
       "alternate_spellings": [],
       "ambiguity": "distinctive",
       "article_ids": [
+        "2303056862064571504"
+      ],
+      "article_urls": [
+        "https://www.electriceyerock.com/2019/02/andy-cairns-from-therapy-checks-in.html"
+      ],
+      "evidence": [],
+      "has_direct_articles": true,
+      "members": [],
+      "musicbrainz_id": null,
+      "name": "Andy Cairns",
+      "review": null,
+      "slug": "andy-cairns"
+    },
+    {
+      "aliases": [],
+      "all_articles_direct": true,
+      "alternate_spellings": [],
+      "ambiguity": "distinctive",
+      "article_ids": [
         "4049128371056553853"
       ],
       "article_urls": [
@@ -1222,13 +1241,13 @@
           "audited": true,
           "label": "Black Metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/artist_identity_overrides.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/artist_identity_overrides.json"
         },
         {
           "audited": true,
           "label": "Metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/artist_identity_overrides.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/artist_identity_overrides.json"
         }
       ],
       "has_direct_articles": true,
@@ -2879,7 +2898,7 @@
           "audited": true,
           "label": "Death Metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/artist_identity_overrides.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/artist_identity_overrides.json"
         }
       ],
       "has_direct_articles": true,
@@ -3604,27 +3623,6 @@
       "name": "Conquer Divide",
       "review": null,
       "slug": "conquer-divide"
-    },
-    {
-      "aliases": [],
-      "all_articles_direct": true,
-      "alternate_spellings": [],
-      "ambiguity": "distinctive",
-      "article_ids": [
-        "3750876521017871710",
-        "1192072344279455854"
-      ],
-      "article_urls": [
-        "https://www.electriceyerock.com/2026/12/atheist-conversation-with-kelly-shaefer.html",
-        "https://www.electriceyerock.com/2025/10/a-conversation-with-eugene-hutz-of.html"
-      ],
-      "evidence": [],
-      "has_direct_articles": true,
-      "members": [],
-      "musicbrainz_id": null,
-      "name": "Conversation",
-      "review": null,
-      "slug": "conversation"
     },
     {
       "aliases": [],
@@ -6038,7 +6036,7 @@
       "aliases": [],
       "all_articles_direct": true,
       "alternate_spellings": [],
-      "ambiguity": "distinctive",
+      "ambiguity": "ambiguous",
       "article_ids": [
         "5560118024484060769"
       ],
@@ -6933,8 +6931,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk All-Stars",
+        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -7740,7 +7738,7 @@
           "audited": true,
           "label": "Power Metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/artist_identity_overrides.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/artist_identity_overrides.json"
         }
       ],
       "has_direct_articles": true,
@@ -8127,19 +8125,19 @@
           "audited": true,
           "label": "Thrash Metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/artist_identity_overrides.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/artist_identity_overrides.json"
         },
         {
           "audited": true,
           "label": "Heavy Metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/artist_identity_overrides.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/artist_identity_overrides.json"
         },
         {
           "audited": true,
           "label": "Metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/artist_identity_overrides.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/artist_identity_overrides.json"
         }
       ],
       "has_direct_articles": true,
@@ -8718,8 +8716,8 @@
     {
       "aliases": [
         "Jesse ‘Ed’ Davis",
-        "Jesse Ed Davis",
-        "Jesse \"Ed\" Davis"
+        "Jesse \"Ed\" Davis",
+        "Jesse Ed Davis"
       ],
       "all_articles_direct": true,
       "alternate_spellings": [],
@@ -10066,13 +10064,13 @@
           "audited": true,
           "label": "Thrash Metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/artist_identity_overrides.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/artist_identity_overrides.json"
         },
         {
           "audited": true,
           "label": "Heavy Metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/artist_identity_overrides.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/artist_identity_overrides.json"
         }
       ],
       "has_direct_articles": true,
@@ -10628,8 +10626,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and the Disciples of Soul",
         "Little Steven and The Disciples of Soul",
+        "Little Steven and the Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -11901,8 +11899,8 @@
       "aliases": [
         "Mikkey Dee and Friends play Motörhead",
         "Mikkey Dee and Friends Play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead"
+        "Mikkey Dee & Friends play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead"
       ],
       "all_articles_direct": true,
       "alternate_spellings": [],
@@ -13520,6 +13518,32 @@
     },
     {
       "aliases": [],
+      "all_articles_direct": true,
+      "alternate_spellings": [],
+      "ambiguity": "ambiguous",
+      "article_ids": [
+        "255474317135654546"
+      ],
+      "article_urls": [
+        "https://www.electriceyerock.com/2026/08/shred-fest-with-obscura-and-pestilence.html"
+      ],
+      "evidence": [
+        {
+          "audited": true,
+          "label": "Death Metal",
+          "scope": "artist",
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/artist_identity_overrides.json"
+        }
+      ],
+      "has_direct_articles": true,
+      "members": [],
+      "musicbrainz_id": null,
+      "name": "Pestilence",
+      "review": null,
+      "slug": "pestilence"
+    },
+    {
+      "aliases": [],
       "all_articles_direct": false,
       "alternate_spellings": [],
       "ambiguity": "distinctive",
@@ -13815,7 +13839,7 @@
           "audited": true,
           "label": "Power Metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/artist_identity_overrides.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/artist_identity_overrides.json"
         }
       ],
       "has_direct_articles": true,
@@ -14005,14 +14029,14 @@
       "aliases": [
         "P.I.L",
         "P.I.L.",
-        "PIL",
         "PiL",
+        "PIL",
         "Public Image",
-        "Public Image Limited.",
         "Public Image Limited",
+        "Public Image Limited.",
         "Public Image, Ltd.",
-        "Public Image Ltd",
-        "Public Image, Ltd"
+        "Public Image, Ltd",
+        "Public Image Ltd"
       ],
       "all_articles_direct": false,
       "alternate_spellings": [],
@@ -15866,8 +15890,8 @@
     },
     {
       "aliases": [
-        "Slash feat. Myles Kennedy & The Conspirators",
-        "Slash feat. Myles Kennedy & the Conspirators"
+        "Slash feat. Myles Kennedy & the Conspirators",
+        "Slash feat. Myles Kennedy & The Conspirators"
       ],
       "all_articles_direct": false,
       "alternate_spellings": [],
@@ -16154,19 +16178,19 @@
           "audited": true,
           "label": "Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/artist_identity_overrides.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/artist_identity_overrides.json"
         },
         {
           "audited": true,
           "label": "Blues Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/artist_identity_overrides.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/artist_identity_overrides.json"
         },
         {
           "audited": true,
           "label": "Soul",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/artist_identity_overrides.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/artist_identity_overrides.json"
         }
       ],
       "has_direct_articles": true,
@@ -18958,8 +18982,8 @@
     },
     {
       "aliases": [
-        "Tedeschi Trucks Band",
-        "Tedeschi/Trucks Band"
+        "Tedeschi/Trucks Band",
+        "Tedeschi Trucks Band"
       ],
       "all_articles_direct": false,
       "alternate_spellings": [],
@@ -19204,12 +19228,14 @@
       "alternate_spellings": [],
       "ambiguity": "distinctive",
       "article_ids": [
+        "8675281416958811293",
         "7317617811454782659",
         "6778507636949637902",
         "4876874756519699693",
         "5491913680070058092"
       ],
       "article_urls": [
+        "https://www.electriceyerock.com/2026/12/the-song-isnt-over-who-announce-new.html",
         "https://www.electriceyerock.com/2026/05/the-who-share-you-better-you-bet-live.html",
         "https://www.electriceyerock.com/2025/04/the-who-reportedly-sack-zak.html",
         "https://www.electriceyerock.com/2023/06/the-who-la-defense-arena-nanterre-june.html",
@@ -22268,7 +22294,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -22297,7 +22323,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -22326,7 +22352,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -22355,7 +22381,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -22384,7 +22410,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -22413,7 +22439,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -22442,7 +22468,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -22471,7 +22497,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -22903,13 +22929,13 @@
           "audited": true,
           "label": "Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "art rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -22982,13 +23008,13 @@
           "audited": true,
           "label": "Alternative",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "indie rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -23017,13 +23043,13 @@
           "audited": true,
           "label": "Alternative",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "post-punk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -23328,13 +23354,13 @@
           "audited": true,
           "label": "Alternative",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "post-punk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -23363,19 +23389,19 @@
           "audited": true,
           "label": "Alternative",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "indie pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "art pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -23404,43 +23430,43 @@
           "audited": true,
           "label": "Electronic",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Experimental",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "dubstep",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Metalcore",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "techno",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Deep House",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -23614,13 +23640,13 @@
           "audited": true,
           "label": "Experimental",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Jazz",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -23788,97 +23814,97 @@
           "audited": true,
           "label": "Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "psychedelic rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "experimental rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "progressive rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Punk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "emo",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Electronic",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "dance music",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Experimental",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "post-rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Progressive Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Jazz",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "jazz",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Jazz Fusion",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Hip Hop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -23929,7 +23955,7 @@
           "audited": true,
           "label": "Deep House",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -24068,19 +24094,19 @@
           "audited": true,
           "label": "Electronic",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "dance",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "soul",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -24109,19 +24135,19 @@
           "audited": true,
           "label": "Folk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Country",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Americana",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -24172,7 +24198,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -24325,19 +24351,19 @@
           "audited": true,
           "label": "Alternative",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Shoegaze",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Indie",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -24545,25 +24571,25 @@
           "audited": true,
           "label": "Metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "progressive metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Metalcore",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "progressive metalcore",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -24621,19 +24647,19 @@
           "audited": true,
           "label": "Metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Metalcore",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Deathcore",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -24725,7 +24751,7 @@
           "audited": true,
           "label": "indie folk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -24776,25 +24802,25 @@
           "audited": true,
           "label": "Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "indie rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "hard rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "indie",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -25152,25 +25178,25 @@
           "audited": true,
           "label": "Jazz",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "jazz",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "nu-jazz",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "post bop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -25309,31 +25335,31 @@
           "audited": true,
           "label": "Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "emo",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "post-rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "dream pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "shoegaze",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -25406,7 +25432,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -25435,25 +25461,25 @@
           "audited": true,
           "label": "Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Blues",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Roots",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Americana",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -25731,85 +25757,85 @@
           "audited": true,
           "label": "Metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Death metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "metalcore",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "alternative metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Death Metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Grindcore",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "doom metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Metalcore",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Deathcore",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Progressive Metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "black metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Alternative",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -25838,19 +25864,19 @@
           "audited": true,
           "label": "Jazz",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "electronica",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Dance",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -25967,49 +25993,49 @@
           "audited": true,
           "label": "Pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Electronic",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "experimental",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Experimental",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "house music",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "alternative rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -26126,19 +26152,19 @@
           "audited": true,
           "label": "Experimental",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Jazz",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "free jazz",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -26240,37 +26266,37 @@
           "audited": true,
           "label": "Punk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "hardcore punk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "punk-rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "riot grrrl",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "nu-metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -26504,25 +26530,25 @@
           "audited": true,
           "label": "Folk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "indie folk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "alt-country",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "americana",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -26683,19 +26709,19 @@
           "audited": true,
           "label": "Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -26753,19 +26779,19 @@
           "audited": true,
           "label": "Alternative",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Rap",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Hip-Hop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -26816,31 +26842,31 @@
           "audited": true,
           "label": "Alternative",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "post-punk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "indie rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Electronic",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "techno",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -26891,13 +26917,13 @@
           "audited": true,
           "label": "Folk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "indie folk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -26999,7 +27025,7 @@
           "audited": true,
           "label": "Indie",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -27372,13 +27398,13 @@
           "audited": true,
           "label": "Alternative",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -27530,13 +27556,13 @@
           "audited": true,
           "label": "Uk Rap",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Hip Hop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -27653,13 +27679,13 @@
           "audited": true,
           "label": "Alternative",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "alternative rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -27688,19 +27714,19 @@
           "audited": true,
           "label": "Alternative",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Experimental",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "post-punk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -27773,31 +27799,31 @@
           "audited": true,
           "label": "Punk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "punk rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Pop Punk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Indie Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Pop-Punk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -28022,13 +28048,13 @@
           "audited": true,
           "label": "Folk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Indie Folk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -28145,13 +28171,13 @@
           "audited": true,
           "label": "Metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "grindcore",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -28224,7 +28250,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -28304,7 +28330,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -28333,13 +28359,13 @@
           "audited": true,
           "label": "Alternative",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "post-punk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -28390,7 +28416,7 @@
           "audited": true,
           "label": "Rap",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -28624,13 +28650,13 @@
           "audited": true,
           "label": "Metal",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "punk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -28827,13 +28853,13 @@
           "audited": true,
           "label": "Folk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "freak folk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -29089,7 +29115,7 @@
           "audited": true,
           "label": "Experimental",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -29162,13 +29188,13 @@
           "audited": true,
           "label": "Blues",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -29263,13 +29289,13 @@
           "audited": true,
           "label": "Electronic",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "soul",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -29298,7 +29324,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -29349,7 +29375,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -29378,19 +29404,19 @@
           "audited": true,
           "label": "Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "alternative rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "art pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -29441,13 +29467,13 @@
           "audited": true,
           "label": "Alternative",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Electronic",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -29564,25 +29590,25 @@
           "audited": true,
           "label": "Alternative",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "post-punk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "indie",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -29677,13 +29703,13 @@
           "audited": true,
           "label": "Experimental",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "synth pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -30019,7 +30045,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -30158,7 +30184,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -30341,7 +30367,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -32622,19 +32648,19 @@
           "audited": true,
           "label": "Electronic",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "funk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "dance",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -32773,7 +32799,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -33409,7 +33435,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -34131,7 +34157,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -35051,7 +35077,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -36191,7 +36217,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -36549,7 +36575,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -37620,55 +37646,55 @@
           "audited": true,
           "label": "Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "power pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "pop rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Alternative",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Emo",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Punk Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Punk",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "punk rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -37741,7 +37767,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -37821,7 +37847,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -38450,7 +38476,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -38699,7 +38725,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -38808,7 +38834,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -38859,7 +38885,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -39711,7 +39737,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -39791,7 +39817,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -39849,7 +39875,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -40090,7 +40116,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -40185,7 +40211,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -40514,7 +40540,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -41026,7 +41052,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -41419,7 +41445,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -41448,7 +41474,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -42215,7 +42241,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -42793,7 +42819,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -43172,7 +43198,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -44033,7 +44059,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -44135,7 +44161,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -44382,7 +44408,7 @@
           "audited": true,
           "label": "Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -45485,7 +45511,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -46135,7 +46161,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -46347,7 +46373,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -46566,13 +46592,13 @@
           "audited": true,
           "label": "Electronic",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "house music",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -46740,7 +46766,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -47289,7 +47315,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -47384,7 +47410,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -47566,7 +47592,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -48267,7 +48293,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -48697,7 +48723,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -49055,7 +49081,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -49084,7 +49110,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -49406,7 +49432,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -50507,7 +50533,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -50624,7 +50650,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -52210,7 +52236,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -52480,7 +52506,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -52963,7 +52989,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -53212,7 +53238,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -53753,7 +53779,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -53840,7 +53866,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -54395,7 +54421,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -55097,7 +55123,7 @@
           "audited": true,
           "label": "Rock",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -56900,7 +56926,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -57127,7 +57153,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -57559,13 +57585,13 @@
           "audited": true,
           "label": "Electronic",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         },
         {
           "audited": true,
           "label": "Experimental",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -57989,7 +58015,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -58252,7 +58278,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -58576,7 +58602,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -59564,7 +59590,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -60207,7 +60233,7 @@
           "audited": true,
           "label": "pop",
           "scope": "artist",
-          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/3f76efd949a3abf03be41d394ed643dc857cac78/concert_calendar/genre_mappings.json"
+          "source_url": "https://github.com/AyamGoonce/electric-eye-concert-calendar/blob/6e93c0321aa844c4f16ac44aeebdf293b47d5b56/concert_calendar/genre_mappings.json"
         }
       ],
       "has_direct_articles": false,
@@ -60713,7 +60739,7 @@
       "status": "error"
     }
   },
-  "index_revision": "ec98d2ea0da23ada2360f3c4e8ebb1e658363462",
+  "index_revision": "19895147d0e30835e77ed06a8559ba2d50c8900f",
   "payload_identity_attempts": {
     "88d17133-abbc-42db-9526-4e2c1db60336": {
       "checked_at": "2026-12-23T20:02:09.923788+00:00",
@@ -60723,5 +60749,5 @@
     }
   },
   "schema_version": 1,
-  "source_revision": "3f76efd949a3abf03be41d394ed643dc857cac78"
+  "source_revision": "6e93c0321aa844c4f16ac44aeebdf293b47d5b56"
 }

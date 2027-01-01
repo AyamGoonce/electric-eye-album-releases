@@ -295,7 +295,7 @@ def validate_core(entries):
     return entries
 
 
-def core_evidence(release, cache, apple_cache=None):
+def _core_entry(release, cache, apple_cache=None):
     ids=release.get('artist_ids') or []
     if len(ids)!=1:return None
     identifier=ids[0]; entries=(cache or {}).get('discogs_core',{}); item=entries.get(identifier)
@@ -309,6 +309,32 @@ def core_evidence(release, cache, apple_cache=None):
     if apple_item and apple_item.get('discogs_artist_id')!=item['discogs_artist_id']:return None
     other_apple=(cache or {}).get('discogs',{}).get('artists',{})
     if any(key!=identifier and other.get('discogs_artist_id')==item['discogs_artist_id'] for key,other in other_apple.items()):return None
+    return item
+
+
+def core_album_evidence(release, cache, apple_cache=None):
+    """Unique exact title/year master with independently verified artist crosswalk."""
+    item = _core_entry(release, cache, apple_cache)
+    title = name_key(release.get('title'))
+    if not item or not title: return None
+    dates = {x for x in (release.get('candidate_dates') or []) if isinstance(x,str) and re.fullmatch(r'20\d{2}-\d{2}-\d{2}',x)}
+    if release.get('verified_date'):
+        dates = {release['verified_date']} if re.fullmatch(r'20\d{2}-\d{2}-\d{2}',release['verified_date']) else set()
+    if len(dates) != 1: return None
+    year = next(iter(dates))[:4]
+    rows = [m for m in item['masters'] if m['artist_id'] == item['discogs_artist_id'] and name_key(m['title']) == title and m['year'] == year]
+    if len(rows) != 1: return None
+    row = rows[0]
+    styles = set().union(*(STYLE_MAP.get(genre_key(x), set()) for x in row['styles']))
+    genres = set().union(*(STYLE_MAP.get(genre_key(x), set()) for x in row['genres']))
+    labels = sorted(styles or genres)
+    if not labels: return None
+    return {'genres': labels, 'source': {'provider':'Discogs data dump','licence':'CC0-1.0','dataset_date':item['dataset_date'],'artist_url':item['relationship_url'],'identity_url':item['identity_url'],'master_url':'https://www.discogs.com/master/'+str(row['id']),'scope':'album'}}
+
+
+def core_evidence(release, cache, apple_cache=None):
+    item = _core_entry(release, cache, apple_cache)
+    if not item: return None
     dates=release.get('candidate_dates') or []
     years=[int(str(date)[:4]) for date in dates if _year(str(date)[:4])]
     if not years:return None

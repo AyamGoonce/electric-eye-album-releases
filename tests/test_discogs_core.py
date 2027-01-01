@@ -23,6 +23,23 @@ class DiscogsCoreTests(unittest.TestCase):
         self.assertEqual(public['genre_sources'][0]['identity_url'],'https://musicbrainz.org/artist/'+self.id)
         _,report=refresh_core([self.row],updated,self.index,now=self.now,fetch=lambda _:self.fail('repeated'))
         self.assertEqual(report['requests'],0)
+    def test_exact_core_album_precedes_historical_artist_fallback(self):
+        from engine.discogs_genre import core_album_evidence
+        row=dict(self.row,title='New')
+        index=deepcopy(self.index)
+        index['candidates']['alpha'].append(dict(self.master,id=11,title='New',year='2027',genres=['Rock'],styles=['Metal']))
+        cache,_=refresh_core([row],self.cache,index,now=self.now,fetch=lambda _:self.response,pause=lambda _:None)
+        self.assertEqual(core_album_evidence(row,cache)['genres'],['metal'])
+        public=public_metadata(row,None,cache)
+        self.assertEqual(public['genres'],['metal']); self.assertEqual(public['genre_scope'],'album')
+        self.assertEqual(public['genre_sources'][0]['master_url'],'https://www.discogs.com/master/11')
+        self.assertEqual(public['genre_sources'][0]['scope'],'album')
+        self.assertIsNone(core_album_evidence(dict(row,candidate_dates=['2027-01-01','2027-01-02']),cache))
+        self.assertIsNone(core_album_evidence(dict(row,artist='Different'),cache))
+        self.assertIsNone(core_album_evidence(dict(row,artist_ids=[]),cache))
+        cache['discogs_core'][self.id]['masters'].append(dict(index['candidates']['alpha'][-1],id=12))
+        self.assertIsNone(core_album_evidence(row,cache))
+
     def test_name_only_ambiguous_relationship_and_other_artist_fail_closed(self):
         for response in ({'id':self.id,'name':'Alpha','relations':[]}, {'id':self.id,'name':'Alpha','relations':self.response['relations']+[{'type':'discogs','url':{'resource':'https://www.discogs.com/artist/10'}}]}):
             c,r=refresh_core([self.row],self.cache,self.index,now=self.now,fetch=lambda _,v=response:v,pause=lambda _:None)

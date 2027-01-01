@@ -1,4 +1,6 @@
 name: Private core-only incremental rehearsal
+env:
+  EE_EVERY_NOISE_POLICY: ${{ vars.EE_EVERY_NOISE_POLICY }}
 on:
   # Private state only; this does not publish or activate production.
   schedule:
@@ -13,6 +15,22 @@ on:
         description: Maximum release groups to check (1–30)
         required: false
         default: '10'
+        type: string
+      caa_exclude_group:
+        description: Optional release-group UUID to exclude from archive artwork
+        required: false
+        type: string
+      caa_restore_group:
+        description: Optional excluded release-group UUID to restore
+        required: false
+        type: string
+      caa_exclude_image:
+        description: Optional release-UUID/image-ID to exclude
+        required: false
+        type: string
+      caa_restore_image:
+        description: Optional excluded release-UUID/image-ID to restore
+        required: false
         type: string
 permissions:
   contents: read
@@ -31,6 +49,10 @@ jobs:
       STATE_REPOSITORY: ${{ inputs.state_repository || 'AyamGoonce/electric-eye-album-releases-state' }}
       CORE_BUDGET: ${{ inputs.budget || '10' }}
       EE_STATE_RETENTION_POLICY: ${{ vars.EE_PRIVATE_STATE_RETENTION_POLICY }}
+      CAA_EXCLUDE_GROUP: ${{ inputs.caa_exclude_group || '' }}
+      CAA_RESTORE_GROUP: ${{ inputs.caa_restore_group || '' }}
+      CAA_EXCLUDE_IMAGE: ${{ inputs.caa_exclude_image || '' }}
+      CAA_RESTORE_IMAGE: ${{ inputs.caa_restore_image || '' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -44,6 +66,47 @@ jobs:
           python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/previous" > "$RUNNER_TEMP/recovered.json"
           generation="$(jq -er .generation "$RUNNER_TEMP/recovered.json")"
           python -m engine.runtime_bundle restore --bundle-root "$RUNNER_TEMP/previous" --generation "$generation" --destination "$RUNNER_TEMP/restored"
+      - name: Refresh bounded MusicBrainz core label facts
+        run: |
+          checkpoint="$(cat "$RUNNER_TEMP/restored/checkpoint/CURRENT")"
+          python -m engine.core_label_refresh --export "$RUNNER_TEMP/restored/checkpoint/$checkpoint/export.json" --cache "$RUNNER_TEMP/restored/cache/release-metadata-cache.json" --budget 20
+      - name: Apply optional Cover Art Archive exclusion
+        run: |
+          args=()
+          if [ -n "$CAA_EXCLUDE_GROUP" ]; then args+=(--exclude-group "$CAA_EXCLUDE_GROUP"); fi
+          if [ -n "$CAA_RESTORE_GROUP" ]; then args+=(--restore-group "$CAA_RESTORE_GROUP"); fi
+          if [ -n "$CAA_EXCLUDE_IMAGE" ]; then args+=(--exclude-image "$CAA_EXCLUDE_IMAGE"); fi
+          if [ -n "$CAA_RESTORE_IMAGE" ]; then args+=(--restore-image "$CAA_RESTORE_IMAGE"); fi
+          if [ "${#args[@]}" -gt 0 ]; then
+            python -m engine.core_artwork_refresh --cache "$RUNNER_TEMP/restored/cache/release-metadata-cache.json" "${args[@]}"
+          fi
+      - name: Refresh bounded Cover Art Archive metadata
+        run: |
+          checkpoint="$(cat "$RUNNER_TEMP/restored/checkpoint/CURRENT")"
+          args=()
+          if git fetch origin test-publication:refs/remotes/origin/test-publication; then
+            mkdir -p "$RUNNER_TEMP/preview"
+            git show refs/remotes/origin/test-publication:preview/public/current.json > "$RUNNER_TEMP/preview/current.json"
+            asset="$(jq -er .asset "$RUNNER_TEMP/preview/current.json")"
+            [[ "$asset" =~ ^releases-[0-9a-f]{64}\.json$ ]]
+            git show "refs/remotes/origin/test-publication:preview/public/$asset" > "$RUNNER_TEMP/preview/$asset"
+            args=(--preview-root "$RUNNER_TEMP/preview")
+          fi
+          python -m engine.core_artwork_refresh --export "$RUNNER_TEMP/restored/checkpoint/$checkpoint/export.json" --cache "$RUNNER_TEMP/restored/cache/release-metadata-cache.json" --budget 50 "${args[@]}"
+      - name: Maintain approved Every Noise genre evidence privately
+        run: |
+          checkpoint="$(cat "$RUNNER_TEMP/restored/checkpoint/CURRENT")"
+          if [ -n "$EE_EVERY_NOISE_POLICY" ]; then
+            git fetch origin test-publication:refs/remotes/origin/test-publication
+            git show refs/remotes/origin/test-publication:preview/wikidata-genre-cache.json > "$RUNNER_TEMP/noise-wikidata.json"
+            git show refs/remotes/origin/test-publication:preview/apple-cache.json > "$RUNNER_TEMP/noise-apple.json"
+            mkdir -p "$RUNNER_TEMP/noise-preview"
+            git show refs/remotes/origin/test-publication:preview/public/current.json > "$RUNNER_TEMP/noise-preview/current.json"
+            asset="$(jq -er .asset "$RUNNER_TEMP/noise-preview/current.json")"
+            [[ "$asset" =~ ^releases-[0-9a-f]{64}\.json$ ]]
+            git show "refs/remotes/origin/test-publication:preview/public/$asset" > "$RUNNER_TEMP/noise-preview/$asset"
+          fi
+          python -m engine.every_noise_schedule --export "$RUNNER_TEMP/restored/checkpoint/$checkpoint/export.json" --cache "$RUNNER_TEMP/restored/cache/every-noise-cache.json" --wiki "$RUNNER_TEMP/noise-wikidata.json" --apple "$RUNNER_TEMP/noise-apple.json" --preview-root "$RUNNER_TEMP/noise-preview" --budget 20
       - name: Refresh approved official announcements
         run: |
           [[ "$CORE_BUDGET" =~ ^[0-9]{1,2}$ ]]
@@ -76,3 +139,15 @@ jobs:
           python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/recovered" --generation "$EXPECTED_GENERATION"
           python -m engine.runtime_bundle restore --bundle-root "$RUNNER_TEMP/recovered" --generation "$EXPECTED_GENERATION" --destination "$RUNNER_TEMP/restored"
           python -m engine.diagnostics --checkpoint-root "$RUNNER_TEMP/restored/checkpoint"
+
+      - name: attest independently recovered scheduled generation
+        if: github.event_name == 'schedule'
+        run: python -m engine.workflow_proof write --kind refresh --generation "$EXPECTED_GENERATION" --output "$RUNNER_TEMP/refresh-generation-receipt.json"
+      - name: Transfer generation digest only
+        if: github.event_name == 'schedule'
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-core-refresh-receipt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/refresh-generation-receipt.json
+          retention-days: 3
+          if-no-files-found: error

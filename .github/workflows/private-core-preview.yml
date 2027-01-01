@@ -2,8 +2,10 @@ name: Publish core-only isolated preview
 env:
   EE_EVERY_NOISE_POLICY: ${{ vars.EE_EVERY_NOISE_POLICY }}
 on:
-  schedule:
-    - cron: '47 4 * * *'
+  workflow_run:
+    workflows: ["Private core-only incremental rehearsal"]
+    branches: [main]
+    types: [completed]
   workflow_dispatch:
     inputs:
       allow_core_reseed:
@@ -24,6 +26,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   preview:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -39,18 +46,26 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Require a recent successful scheduled private refresh
-        if: github.event_name == 'schedule'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api 'repos/${{ github.repository }}/actions/workflows/private-core-refresh.yml/runs?branch=main&event=schedule&per_page=1' > "$RUNNER_TEMP/private-runs.json"
-          python -c 'import json,sys; from datetime import datetime,timezone; runs=json.load(open(sys.argv[1]))["workflow_runs"]; assert runs, "No scheduled private refresh"; run=runs[0]; assert run["status"] == "completed" and run["conclusion"] == "success", "Latest scheduled private refresh incomplete or failed"; age=(datetime.now(timezone.utc)-datetime.fromisoformat(run["updated_at"].replace("Z","+00:00"))).total_seconds(); assert 0 <= age <= 21600, "Scheduled private refresh is stale"' "$RUNNER_TEMP/private-runs.json"
+      - name: Download exact scheduled refresh receipt
+        if: github.event_name == 'workflow_run'
+        uses: actions/download-artifact@v4
+        with:
+          name: private-core-refresh-receipt-${{ github.event.workflow_run.run_attempt }}
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ github.event.workflow_run.id }}
+          path: ${{ runner.temp }}/refresh-receipt
+      - name: Verify the upstream scheduled refresh receipt
+        if: github.event_name == 'workflow_run'
+        run: python -m engine.workflow_proof verify --kind refresh --receipt "$RUNNER_TEMP/refresh-receipt/refresh-generation-receipt.json" > "$RUNNER_TEMP/verified-refresh.json"
       - run: python -m unittest discover
       - name: Recover and audit private state
         run: |
           python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/runtime" > "$RUNNER_TEMP/manifest.json"
           generation="$(jq -er .generation "$RUNNER_TEMP/manifest.json")"
+          if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+            test "$generation" = "$(jq -er .generation "$RUNNER_TEMP/verified-refresh.json")"
+          fi
           BUNDLE_ID="$generation" python -c 'import json,os; from engine.retention_audit import audit,enforce; enforce(audit(os.path.join(os.environ["RUNNER_TEMP"],"runtime"),os.environ["BUNDLE_ID"]),json.loads(os.environ["EE_STATE_RETENTION_POLICY"]))'
           printf '%s\n' "$generation" > "$RUNNER_TEMP/runtime/CURRENT"
       - name: Verify private Discogs shard
@@ -69,16 +84,31 @@ jobs:
           python -m engine.discogs_index_refresh --export "$export_file" --preview preview/public --index preview/discogs-index.json --state preview/discogs-index-state.json --shards-pointer preview/discogs-shards.json --repository "$STATE_REPOSITORY"
           python -m engine.discogs_shards --export "$export_file" --preview preview/public --index preview/discogs-index.json --pointer preview/discogs-shards.json --state preview/discogs-shards-state.json --repository "$STATE_REPOSITORY" --genre-cache preview/wikidata-genre-cache.json --budget 3
           python -m engine.discogs_crosswalk_shards --export "$export_file" --preview preview/public --index preview/discogs-index.json --cache preview/wikidata-genre-cache.json --pointer preview/discogs-crosswalk-shards.json --state preview/discogs-crosswalk-state.json --repository "$STATE_REPOSITORY" --budget 10
-          python -m engine.genre_maintenance --export "$export_file" --cache preview/wikidata-genre-cache.json --eligible-preview preview/public --budget 50 --historical-budget 40 --apple-cache preview/apple-cache.json --wikipedia-reviewed-identities data/reviewed_wikipedia_identities.json --wikipedia-identity-budget 40 --wikipedia-facts-budget 20 --wikipedia-album-facts-budget 20 --discogs-index preview/discogs-index.json --discogs-budget 15 --discogs-core-budget 20 --discogs-wikidata-budget 20 --dbpedia-budget 20 --dbpedia-album-budget 10 --emk-budget 3 --acousticbrainz-budget 1
+          set -o pipefail
+          python -m engine.genre_maintenance --export "$export_file" --cache preview/wikidata-genre-cache.json --eligible-preview preview/public --budget 50 --historical-budget 40 --apple-cache preview/apple-cache.json --wikipedia-reviewed-identities data/reviewed_wikipedia_identities.json --wikipedia-identity-budget 40 --wikipedia-facts-budget 20 --wikipedia-album-facts-budget 20 --discogs-index preview/discogs-index.json --discogs-budget 15 --discogs-core-budget 20 --discogs-wikidata-budget 20 --dbpedia-budget 20 --dbpedia-album-budget 10 --emk-budget 3 --acousticbrainz-budget 1 | tee "$RUNNER_TEMP/genre-maintenance-report.json"
           args=(--core-only)
           if [ "$ALLOW_CORE_RESEED" = true ]; then args+=(--allow-core-reseed); fi
           python -m preview.build_preview --bundle "$RUNNER_TEMP/runtime" --output preview/public --wikidata-cache preview/wikidata-genre-cache.json --apple-cache preview/apple-cache.json --allow-apple-promotional "${args[@]}"
+          python -m engine.preview_validation --bundle "$RUNNER_TEMP/runtime" --preview preview/public --output preview/genre-validation.json --report "$RUNNER_TEMP/genre-maintenance-report.json" --wikidata preview/wikidata-genre-cache.json --apple preview/apple-cache.json --electric-eye data/electric_eye_cache.json --reviewed data/owned_artist_genres.json
       - name: Commit immutable generation and pointer together
         run: |
-          git add preview/public preview/wikidata-genre-cache.json preview/discogs-index.json preview/discogs-index-state.json preview/discogs-shards.json preview/discogs-shards-state.json data/electric_eye_cache.json
+          git add preview/public preview/genre-validation.json preview/wikidata-genre-cache.json preview/discogs-index.json preview/discogs-index-state.json preview/discogs-shards.json preview/discogs-shards-state.json data/electric_eye_cache.json
           if test -f preview/discogs-crosswalk-state.json; then git add preview/discogs-crosswalk-state.json; fi
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh core-only isolated album preview"
           git push origin HEAD:refs/heads/test-publication
+
+      - name: Attest the exact successful automatic preview commit
+        if: github.event_name == 'workflow_run'
+        run: |
+          python -m engine.workflow_proof write --kind preview --generation "$(cat "$RUNNER_TEMP/runtime/CURRENT")" --commit "$(git rev-parse HEAD)" --stamp preview/genre-validation.json --output "$RUNNER_TEMP/preview-validation-receipt.json"
+      - name: Transfer preview commit and validation digests only
+        if: github.event_name == 'workflow_run'
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-core-preview-receipt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/preview-validation-receipt.json
+          retention-days: 3
+          if-no-files-found: error

@@ -139,3 +139,15 @@ jobs:
           python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/recovered" --generation "$EXPECTED_GENERATION"
           python -m engine.runtime_bundle restore --bundle-root "$RUNNER_TEMP/recovered" --generation "$EXPECTED_GENERATION" --destination "$RUNNER_TEMP/restored"
           python -m engine.diagnostics --checkpoint-root "$RUNNER_TEMP/restored/checkpoint"
+
+      - name: attest independently recovered scheduled generation
+        if: github.event_name == 'schedule'
+        run: python -m engine.workflow_proof write --kind refresh --generation "$EXPECTED_GENERATION" --output "$RUNNER_TEMP/refresh-generation-receipt.json"
+      - name: Transfer generation digest only
+        if: github.event_name == 'schedule'
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-core-refresh-receipt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/refresh-generation-receipt.json
+          retention-days: 3
+          if-no-files-found: error

@@ -2,8 +2,10 @@ name: Publish production album release calendar
 env:
   EE_EVERY_NOISE_POLICY: ${{ vars.EE_EVERY_NOISE_POLICY }}
 on:
-  schedule:
-    - cron: '17 5 * * *'
+  workflow_run:
+    workflows: ["Publish core-only isolated preview"]
+    branches: [main]
+    types: [completed]
   workflow_dispatch:
     inputs:
       confirm_activation:
@@ -21,13 +23,19 @@ on:
         type: string
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: electric-eye-production-publication
   cancel-in-progress: false
 jobs:
   publish:
     # This variable must remain absent/false until the owner authorizes launch.
-    if: vars.EE_PRODUCTION_PUBLICATION_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.confirm_activation == true)
+    if: >-
+      vars.EE_PRODUCTION_PUBLICATION_ENABLED == 'true' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.confirm_activation == true) ||
+       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'workflow_run' && github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -41,25 +49,54 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover
+      - name: Download exact automatic preview receipt
+        if: github.event_name == 'workflow_run'
+        uses: actions/download-artifact@v4
+        with:
+          name: private-core-preview-receipt-${{ github.event.workflow_run.run_attempt }}
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ github.event.workflow_run.id }}
+          path: ${{ runner.temp }}/preview-receipt
+      - name: Verify the upstream automatic preview receipt
+        if: github.event_name == 'workflow_run'
+        run: python -m engine.workflow_proof verify --kind preview --receipt "$RUNNER_TEMP/preview-receipt/preview-validation-receipt.json" > "$RUNNER_TEMP/verified-preview.json"
       - name: Recover verified private state
-        if: inputs.rollback_asset == ''
+        if: github.event_name == 'workflow_run' || inputs.rollback_asset == ''
         run: |
           python -m engine.github_state recover --repository "$STATE_REPOSITORY" --root "$RUNNER_TEMP/runtime" > "$RUNNER_TEMP/manifest.json"
           generation="$(jq -er .generation "$RUNNER_TEMP/manifest.json")"
+          if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+            test "$generation" = "$(jq -er .generation "$RUNNER_TEMP/verified-preview.json")"
+          fi
           printf '%s\n' "$generation" > "$RUNNER_TEMP/runtime/CURRENT"
       - name: Load latest validated preview enrichment snapshot
-        if: inputs.rollback_asset == ''
+        if: github.event_name == 'workflow_run' || inputs.rollback_asset == ''
         run: |
+          set -o pipefail
           git fetch origin test-publication:refs/remotes/origin/test-publication
-          git show refs/remotes/origin/test-publication:preview/wikidata-genre-cache.json > "$RUNNER_TEMP/wikidata-genre-cache.json"
-          git show refs/remotes/origin/test-publication:preview/apple-cache.json > "$RUNNER_TEMP/apple-cache.json"
-          git show refs/remotes/origin/test-publication:data/electric_eye_cache.json > "$RUNNER_TEMP/electric-eye-cache.json"
+          source_ref=refs/remotes/origin/test-publication
+          if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+            source_ref="$(jq -er .commit_sha "$RUNNER_TEMP/verified-preview.json")"
+            [[ "$source_ref" =~ ^[0-9a-f]{40}$ ]]
+            git merge-base --is-ancestor "$source_ref" refs/remotes/origin/test-publication
+            expected_stamp="$(jq -er .stamp_sha256 "$RUNNER_TEMP/verified-preview.json")"
+            # A later documentation-only commit is fine; a superseding preview
+            # generation is not. Read the immutable exact upstream commit.
+            test "$(git show refs/remotes/origin/test-publication:preview/genre-validation.json | sha256sum | cut -d' ' -f1)" = "$expected_stamp"
+          fi
+          git show "$source_ref:preview/wikidata-genre-cache.json" > "$RUNNER_TEMP/wikidata-genre-cache.json"
+          git show "$source_ref:preview/apple-cache.json" > "$RUNNER_TEMP/apple-cache.json"
+          git show "$source_ref:data/electric_eye_cache.json" > "$RUNNER_TEMP/electric-eye-cache.json"
           mkdir -p "$RUNNER_TEMP/validated-preview"
-          git show refs/remotes/origin/test-publication:preview/genre-validation.json > "$RUNNER_TEMP/validated-preview/genre-validation.json"
-          git show refs/remotes/origin/test-publication:preview/public/current.json > "$RUNNER_TEMP/validated-preview/current.json"
+          git show "$source_ref:preview/genre-validation.json" > "$RUNNER_TEMP/validated-preview/genre-validation.json"
+          if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+            test "$(sha256sum "$RUNNER_TEMP/validated-preview/genre-validation.json" | cut -d' ' -f1)" = "$expected_stamp"
+          fi
+          git show "$source_ref:preview/public/current.json" > "$RUNNER_TEMP/validated-preview/current.json"
           asset="$(jq -er .asset "$RUNNER_TEMP/validated-preview/current.json")"
           [[ "$asset" =~ ^releases-[0-9a-f]{64}\.json$ ]]
-          git show "refs/remotes/origin/test-publication:preview/public/$asset" > "$RUNNER_TEMP/validated-preview/$asset"
+          git show "$source_ref:preview/public/$asset" > "$RUNNER_TEMP/validated-preview/$asset"
       - name: Prepare isolated production branch worktree
         run: |
           if git ls-remote --exit-code --heads origin refs/heads/production >/dev/null; then

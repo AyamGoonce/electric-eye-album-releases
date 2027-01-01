@@ -53,5 +53,1436 @@
       "source_url": "https://www.electriceyerock.com/2021/11/ayron-jones-new-morning-paris-november.html"
     }
   },
+  "releases": {
+    "01f7a26c-31b2-5c56-996a-9ae41434f1e4": {
+      "artist": "wormboys",
+      "confidence": "strongly_supported",
+      "date": "2027-02-12",
+      "genre_evidence": "Artist self-identifies genre as noise-pop.",
+      "identity_evidence": "Artist page links exact album https://wormboys.bandcamp.com/album/does-someone-have-my-music-stuff ; source album date differs from calendar. Artist fallback only.",
+      "labels": [
+        "noise-pop"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_artist",
+      "source_url": "https://wormboys.bandcamp.com/",
+      "title": "Does Someone Have My Music Stuff?"
+    },
+    "0238fd51-1140-5f29-9cba-413d8447960e": {
+      "artist": "Charlotte Adigéry & Bolis Pupul",
+      "confidence": "confirmed",
+      "date": "2027-02-05",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release metadata and short genre labels only, artist/label supplied; no audio or expressive prose reused.",
+      "identity_evidence": "Public artist or record-label Bandcamp album metadata shows exact artist and title: Mainland Madinina | Charlotte Adigéry & Bolis Pupul, release date February 5, 2027; exact source tags listed.",
+      "labels": [
+        "electronic",
+        "pop",
+        "soul"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://charlotteandbolis.bandcamp.com/album/mainland-madinina",
+      "title": "Mainland Madinina"
+    },
+    "029f329d-5397-5dfe-8a14-ebe3b05e7198": {
+      "artist": "Toria Wooff",
+      "confidence": "strongly_supported",
+      "date": "2027-01-12",
+      "genre_evidence": "Artist page describes her own sound as grounded in traditional folk music.",
+      "identity_evidence": "Artist page identifies exact credited artist and album; date 15 January differs from calendar 12 January. Artist fallback only, no date claim.",
+      "labels": [
+        "traditional folk"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_artist",
+      "source_url": "https://toriawooff.bandcamp.com/album/aleister",
+      "title": "Aleister"
+    },
+    "0d2ccdb2-e189-5283-b0fd-d585c1693756": {
+      "artist": "No Idols",
+      "confidence": "confirmed",
+      "date": "2027-01-29",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release metadata and short genre labels only, artist/label supplied; no audio or expressive prose reused.",
+      "identity_evidence": "Public artist or record-label Bandcamp album metadata shows exact artist and title: No Path (LUNGS-331) | NO IDOLS | IRON LUNG Records, release date January 29, 2027; exact source tags listed.",
+      "labels": [
+        "punk"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://ironlungrecords.bandcamp.com/album/no-path-lungs-331",
+      "title": "No Path"
+    },
+    "0d7ee7e3-fb8f-51df-a496-021b2175c496": {
+      "artist": "Still Ruins",
+      "confidence": "strongly_supported",
+      "date": "2027-02-26",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Official Born Losers Records exact CD/title and February 26 release; describes artist sound as new wave and post-punk.",
+      "labels": [
+        "new wave",
+        "post-punk"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_label",
+      "source_url": "https://bornlosersrecords.com/products/still-ruins-through-the-glass-cd?variant=50970495549633",
+      "title": "Through The Glass"
+    },
+    "0d91dfaa-e9ed-5792-bf3d-db4151f9d303": {
+      "artist": "Palantyr",
+      "confidence": "confirmed",
+      "date": "2027-02-26",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Exact PALANTYR release title and February 26 date; record label album tags.",
+      "labels": [
+        "heavy metal",
+        "metal",
+        "thrash metal"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://dyingvictimsproductions.bandcamp.com/album/the-whispering-stone",
+      "title": "The Whispering Stone"
+    },
+    "0ed9f285-4389-5c1f-90ad-831cf7645816": {
+      "artist": "SimplyDogpack",
+      "confidence": "confirmed",
+      "date": "2027-02-26",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Exact artist/title and February 26 date; self-released artist album tags.",
+      "labels": [
+        "alternative",
+        "electronic",
+        "electropop",
+        "techno"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://simplydogpack.bandcamp.com/album/i-69?from=com-lr",
+      "title": "I-69"
+    },
+    "12a3ef9a-8c67-524d-9fc3-be1e1bc73974": {
+      "artist": "Luggage",
+      "confidence": "confirmed",
+      "date": "2027-02-12",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Exact artist/title, February 12 release, AMI069 catalogue; rock music explicitly stated.",
+      "labels": [
+        "rock music"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://luggagechicago.bandcamp.com/album/you",
+      "title": "You"
+    },
+    "13ff1409-6c87-52ee-8c65-52dfebd0e363": {
+      "artist": "System Shock",
+      "confidence": "confirmed",
+      "date": "2027-03-05",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Exact label release article for System Shock Across the Sky March 5 describes Swedish melodic death metal roots carried into the album.",
+      "labels": [
+        "melodic death metal"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://artgatesrecords.com/system-shock-set-a-new-course-with-across-the-sky",
+      "title": "Across the Sky"
+    },
+    "19443c70-c54c-5d5c-83c8-e973ecf812d7": {
+      "artist": "Classic Trucks",
+      "confidence": "confirmed",
+      "date": "2027-02-04",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release metadata and short genre labels only, artist/label supplied; no audio or expressive prose reused.",
+      "identity_evidence": "Public artist or record-label Bandcamp album metadata shows exact artist and title: Eventually | Classic Trucks, release date February 4, 2027; exact source tags listed.",
+      "labels": [
+        "folk",
+        "alt-country",
+        "art pop",
+        "indie",
+        "indie folk",
+        "indie rock",
+        "pop"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://classictrucks.bandcamp.com/album/eventually",
+      "title": "Eventually"
+    },
+    "1c981505-5b26-58a6-85c0-db177e16e51c": {
+      "artist": "scoreboard",
+      "confidence": "confirmed",
+      "date": "2027-01-12",
+      "genre_evidence": "Explicit source factual genre labels; Manually verified short factual genre labels from publicly accessible artist/label/catalogue metadata; no copying of protected text, artwork or audio.",
+      "identity_evidence": "Original label Fysisk Format page exact artist/title January 12 2027 explicitly describes album tracks as shoegaze.",
+      "labels": [
+        "shoegaze"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://scoreboardmusic.bandcamp.com/album/combat-lvl-3",
+      "title": "combat lvl 3"
+    },
+    "20156c5e-7913-559f-b075-a6ddbf273102": {
+      "artist": "Oriana Ikomo",
+      "confidence": "confirmed",
+      "date": "2027-02-12",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Exact artist/title, February 12 release, label catalogue; public album tags.",
+      "labels": [
+        "jazz",
+        "pop"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://orianaikomo.bandcamp.com/album/motema?label=1432725081&tab=music",
+      "title": "MOTEMA"
+    },
+    "2342de1c-edac-5df5-8395-2d67cb08f0f6": {
+      "artist": "Gatta Morta",
+      "confidence": "strongly_supported",
+      "date": "2027-02-01",
+      "genre_evidence": "Official Ipecac artist announcement describes the group as rock: https://www.youtube.com/watch?v=60BwpAfgUeE .",
+      "identity_evidence": "Label store confirms artist and exact album; official source date 12 February differs from calendar 1 February. Artist fallback only.",
+      "labels": [
+        "rock"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_label",
+      "source_url": "https://ipecac.tmstor.es/product/immaculator-cd",
+      "title": "Immaculator"
+    },
+    "241b6222-a126-5bc3-93b7-1828a4b798e9": {
+      "artist": "Collective Fear",
+      "confidence": "confirmed",
+      "date": "2027-01-15",
+      "genre_evidence": "Explicit source factual genre labels; Manually verified short factual genre labels from publicly accessible artist/label/catalogue metadata; no copying of protected text, artwork or audio.",
+      "identity_evidence": "Original label preorder matches exact title, artist and January 15 2027; album tags.",
+      "labels": [
+        "electronic",
+        "indie rock",
+        "shoegaze"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://candlepinrecords.bandcamp.com/album/doomed-to-repeat",
+      "title": "Doomed to Repeat"
+    },
+    "260461fb-7925-5faf-bccc-7b140ea09750": {
+      "artist": "Pamphlets",
+      "confidence": "strongly_supported",
+      "date": "2027-01-29",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release genre metadata supplied by artist, label or official publicist; no audio or expressive prose reused.",
+      "identity_evidence": "Artist Bandcamp Lost Future label release exact title/date Jan 29 2027; album page band bio explicitly identifies their punk sound. Artist fallback because statement describes project not specifically album.",
+      "labels": [
+        "punk"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_label",
+      "source_url": "https://pamphletsisaband.bandcamp.com/album/somewhere-in-zacatecas",
+      "title": "Somewhere in Zacatecas"
+    },
+    "2a1064ff-d12c-5829-83dc-2e2e0c0f5fa2": {
+      "artist": "Serpent Corpse",
+      "confidence": "strongly_supported",
+      "date": "2027-03-01",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Official Transcending Obscurity label identifies exact band and title, explicitly identifies Canadian death metal band. Label release date March 12 differs from calendar March 1; artist fallback only.",
+      "labels": [
+        "death metal"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_label",
+      "source_url": "https://eu.tometal.com/product/serpent-corpse-dungeons-lp-with-insert/",
+      "title": "Dungeons"
+    },
+    "2d00ee2c-b299-55fc-ad32-82cdc34af831": {
+      "artist": "Fur Trader",
+      "confidence": "confirmed",
+      "date": "2027-02-05",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release metadata and short genre labels only, artist/label supplied; no audio or expressive prose reused.",
+      "identity_evidence": "Public artist or record-label Bandcamp album metadata shows exact artist and title: Claws of Light, Pt. 1 | Fur Trader, release date February 5, 2027; exact source tags listed.",
+      "labels": [
+        "rock",
+        "folk",
+        "folk rock",
+        "garage rock",
+        "indie",
+        "indie folk",
+        "indie rock"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://furtrader.bandcamp.com/album/claws-of-light-pt-1",
+      "title": "Claws of Light, Pt. 1"
+    },
+    "2da077d7-adb8-51c6-91a3-131297985f0d": {
+      "artist": "Hounding",
+      "confidence": "strongly_supported",
+      "date": "2027-01-15",
+      "genre_evidence": "Explicit source factual genre labels; Manually verified short factual genre labels from publicly accessible artist/label/catalogue metadata; no copying of protected text, artwork or audio.",
+      "identity_evidence": "Official label product identifies exact title/artist Jan 15 2027, label describes artist post-punk sound in studio with producer Robert Jønnum.",
+      "labels": [
+        "post-punk"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_label",
+      "source_url": "https://sheepchaserecords.com/products/hounding-battle-music-lp",
+      "title": "Battle Music"
+    },
+    "31d88a52-f99b-5e60-8358-f5ad7893fc97": {
+      "artist": "Painted Vein",
+      "confidence": "strongly_supported",
+      "date": "2027-01-29",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release/genre metadata supplied by artist, label, authorized distributor/publicist; no audio or expressive text reused.",
+      "identity_evidence": "Official artist site identifies Sinners’ Paradise, Jan 29 2027, WWNBB/AWAL and Symphonic Distribution; header identifies Painted Vein as indie rock. Artist fallback not album-level.",
+      "labels": [
+        "indie rock"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_artist",
+      "source_url": "https://paintedvein.com/",
+      "title": "Sinners' Paradise"
+    },
+    "384de715-c5e3-5a9d-8b10-6a360de72c40": {
+      "artist": "Annie Dressner",
+      "confidence": "confirmed",
+      "date": "2027-02-12",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release/genre metadata supplied directly by musician, label, authorized festival or agent; no expressive prose or audio reused.",
+      "identity_evidence": "Artist homepage announces pre-order Trying to Be Cool, describes next February 2027 fifth studio album produced with Peter Bruntnell and explicitly describes the forthcoming songs as indie pop folk; title and date corroborated by English Folk Expo and distributor listing https://www.jacarandarecordstore.com/products/annie-dressner-trying-to-be-cool.",
+      "labels": [
+        "indie pop"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://anniedressner.com/",
+      "title": "Trying to Be Cool"
+    },
+    "3b92e79e-e5b2-5457-9529-ea29c755c43c": {
+      "artist": "The Joy Hotel",
+      "confidence": "confirmed",
+      "date": "2027-01-29",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release/genre metadata supplied by artist, label, authorized distributor/publicist; no audio or expressive text reused.",
+      "identity_evidence": "Distributor release announcement exact The Joy Hotel Consume explicitly lists psychedelic rock, folk, Americana, indie and experimental textures. Cached Apple exact release ID 6796310155 binds title/artist.",
+      "labels": [
+        "psychedelic rock",
+        "folk",
+        "Americana",
+        "indie",
+        "experimental"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_distributor",
+      "source_url": "https://www.republicofmusic.net/news/announcing-the-joy-hotel---consume",
+      "title": "Consume"
+    },
+    "42c0f7bd-4ee7-53b0-89f0-be2295fe672a": {
+      "artist": "Vestige",
+      "confidence": "confirmed",
+      "date": "2027-02-12",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Official Season of Mist exact artist/title/date release page explicitly describes shoegaze in the music.",
+      "labels": [
+        "shoegaze"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://www.season-of-mist.com/release/mara/",
+      "title": "Mara"
+    },
+    "44e5593c-e415-51c7-bb2f-cc0dbcbfecb8": {
+      "artist": "Antibody",
+      "confidence": "confirmed",
+      "date": "2027-01-15",
+      "genre_evidence": "Explicit source factual genre labels; Manually verified short factual genre labels from publicly accessible artist/label/catalogue metadata; no copying of protected text, artwork or audio.",
+      "identity_evidence": "Artist label release confirms exact title, artist and January 15 2027; album tags.",
+      "labels": [
+        "alternative",
+        "electronic"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://antibodymusic.bandcamp.com/album/nightclub-thrill-vol-1",
+      "title": "Nightclub & Thrill (Vol.1)"
+    },
+    "491e7493-5843-584d-911d-b93d10a87b6f": {
+      "artist": "Sam Nera",
+      "confidence": "confirmed",
+      "date": "2027-01-29",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release/genre metadata supplied by artist, label, authorized distributor/publicist; no audio or expressive text reused.",
+      "identity_evidence": "Official distributor for PIP Records describes exact Space Between Sam Nera debut as experimental indie pop; artist official bio https://samnera.com/about/ confirms title, January 2027 and label.",
+      "labels": [
+        "indie pop"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_distributor",
+      "source_url": "https://clonedistribution.com/release/84633",
+      "title": "Space Between"
+    },
+    "49d42054-6ac0-5a9a-92cf-9c32930aafc9": {
+      "artist": "or best offer",
+      "confidence": "confirmed",
+      "date": "2027-01-15",
+      "genre_evidence": "Explicit source factual genre labels; Manually verified short factual genre labels from publicly accessible artist/label/catalogue metadata; no copying of protected text, artwork or audio.",
+      "identity_evidence": "Artist-authored release confirms exact title, artist and January 15 2027; album tags.",
+      "labels": [
+        "experimental",
+        "jazz fusion",
+        "post rock",
+        "art rock",
+        "indie"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_artist",
+      "source_url": "https://orbestoffer.bandcamp.com/album/it-will-appear",
+      "title": "It Will Appear"
+    },
+    "5359e867-3896-5544-bfde-47fa1e122183": {
+      "artist": "RadioActive Mammals",
+      "confidence": "strongly_supported",
+      "date": "2026-12-31",
+      "genre_evidence": "Explicit source factual genre labels; Manually verified short factual genre labels from publicly accessible artist/label/catalogue metadata; no copying of protected text, artwork or audio.",
+      "identity_evidence": "Artist-controlled link page identifies Columbia SC indie rock group and explicitly advertises exact Road To Midnight album December 31 with catalogue links.",
+      "labels": [
+        "Indie Rock"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_artist",
+      "source_url": "https://linktr.ee/radioactivemammals",
+      "title": "Road To Midnight"
+    },
+    "54997fb4-12b8-5240-af94-4a7ad90987b3": {
+      "artist": "smush",
+      "confidence": "confirmed",
+      "date": "2027-01-22",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release genre metadata supplied by artist, label or official publicist; no audio or expressive prose reused.",
+      "identity_evidence": "Artist publicist Chromatic PR describes exact second album i’ll always wish,, as weaving shoegaze guitars and pop melodies; independent exact date announcement Jan 22, 2027; label/artist package tied by artist names and project. Source labels limited to explicit shoegaze, not inferred pop.",
+      "labels": [
+        "shoegaze"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://chromaticpr.com/smush/",
+      "title": "i’ll always wish,,"
+    },
+    "56e7d2b7-6583-54ec-91ae-400c8de7406d": {
+      "artist": "Pales",
+      "confidence": "confirmed",
+      "date": "2027-02-19",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Exact PALES title and February 19 release date, Howlin Banana Records album tags.",
+      "labels": [
+        "rock",
+        "noise rock",
+        "post-punk"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://howlinbananarecords.bandcamp.com/album/shift?from=label_sub",
+      "title": "SHIFT"
+    },
+    "5b50e186-9b00-554f-b6af-6bd83f6379ca": {
+      "artist": "Khateÿm",
+      "confidence": "strongly_supported",
+      "date": "2027-01-08",
+      "genre_evidence": "Explicit source factual genre labels; Manually verified short factual genre labels from publicly accessible artist/label/catalogue metadata; no copying of protected text, artwork or audio.",
+      "identity_evidence": "Artist project describes black metal and alternative style, same three tracks Soukout, Lattensi and Whispering on Jumuud track list and artist identity corroborated by release report https://wrszw.net/albums/khateym-jumuud/.",
+      "labels": [
+        "black metal",
+        "alternative"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_label",
+      "source_url": "https://khateym.bandcamp.com/album/demo-2024",
+      "title": "Jumuud"
+    },
+    "5e004ac0-bb59-5631-bab1-31a88498c999": {
+      "artist": "Avery Cochrane",
+      "confidence": "confirmed",
+      "date": "2027-01-29",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release/genre metadata supplied directly by musician, label, authorized festival or agent; no expressive prose or audio reused.",
+      "identity_evidence": "Official S-Curve release announcement explicitly states Vengeance Through My Omnipresence by Avery Cochrane Jan 29 2027 and describes debut album era as pop. Do not assign genres of specific songs to whole album.",
+      "labels": [
+        "pop"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://s-curverecords.com/self-made-pop-star-avery-cochrane-releases-new-singleyoure-the-only-one-i-never-performed-for/",
+      "title": "Vengeance Through My Omnipresence"
+    },
+    "62b5133f-ca99-5390-9c39-de4e2446d179": {
+      "artist": "Public Universal Friend",
+      "confidence": "strongly_supported",
+      "date": "2027-03-12",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Official artist EPK identifies rock band with post-punk and indie rock sound; names Take a Witches Pleasure, companion album page confirms band and title. Artist site dates it 2026 so no album-level date reconciliation attempted.",
+      "labels": [
+        "rock",
+        "post-punk",
+        "indie rock"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_artist",
+      "source_url": "https://publicuniversalfriend.band/epk/",
+      "title": "Take A Witches Pleasure"
+    },
+    "6e5420c9-94e7-5384-98c6-c094ada82d7e": {
+      "artist": "Theodor",
+      "confidence": "confirmed",
+      "date": "2027-02-12",
+      "genre_evidence": "Album explicitly characterized as psychedelic sweet soul.",
+      "identity_evidence": "Official website https://theodor-band.com/ links exact artist album, 12 February 2027; artist-operated album page confirms title, date, and Pilli Records.",
+      "labels": [
+        "psychedelic sweet soul"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_artist",
+      "source_url": "https://theodorband.bandcamp.com/album/blue-heights",
+      "title": "Blue Heights"
+    },
+    "718ed25e-ad60-5115-ab0d-17bf635909f0": {
+      "artist": "Pugilist",
+      "confidence": "confirmed",
+      "date": "2027-02-05",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release metadata and short genre labels only, artist/label supplied; no audio or expressive prose reused.",
+      "identity_evidence": "Public artist or record-label Bandcamp album metadata shows exact artist and title: Earth Elemental 🜃 | Pugilist, release date February 5, 2027; exact source tags listed.",
+      "labels": [
+        "electronic",
+        "techno",
+        "dubstep"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://pugilist.bandcamp.com/album/earth-elemental",
+      "title": "Earth Elemental 🜃"
+    },
+    "73f10eed-b3e5-5d73-940a-1612cbd95123": {
+      "artist": "LUMIÈRE",
+      "confidence": "confirmed",
+      "date": "2027-02-12",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Exact artist/title and February 12 release date; Bonsound credits; public album tags.",
+      "labels": [
+        "alternative folk",
+        "folk",
+        "indie pop",
+        "pop"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://quelalumieresoit.bandcamp.com/album/tilly",
+      "title": "Tilly"
+    },
+    "74243d3a-520c-5977-b0d9-d0299820a39e": {
+      "artist": "Zipper",
+      "confidence": "confirmed",
+      "date": "2027-01-22",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release/genre metadata supplied by artist, label, authorized distributor/publicist; no audio or expressive text reused.",
+      "identity_evidence": "Artist Bandcamp exact Shooting Star is in the Water by Zipper, Jan 22 2027; explicitly states the album encompasses post-punk and new-wave.",
+      "labels": [
+        "post-punk",
+        "new-wave"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://zipperunzipped.bandcamp.com/album/shooting-star-is-in-the-water",
+      "title": "Shooting Star is in the Water"
+    },
+    "7c647df9-7961-573b-895c-d671472f8be4": {
+      "artist": "Patricia Brennan Trio",
+      "confidence": "confirmed",
+      "date": "2027-01-29",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release metadata and short genre labels only, artist/label supplied; no audio or expressive prose reused.",
+      "identity_evidence": "Public artist or record-label Bandcamp album metadata shows exact artist and title: States Of Limit | Patricia Brennan Trio | Patricia Brennan, release date January 29, 2027; exact source tags listed.",
+      "labels": [
+        "experimental",
+        "jazz",
+        "electronic music",
+        "electronic-music"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://patriciabrennan.bandcamp.com/album/states-of-limit",
+      "title": "States Of Limit"
+    },
+    "8385ec0e-d3d2-5ed3-8a85-f1c629714c84": {
+      "artist": "claire rousay and zander raymond",
+      "confidence": "confirmed",
+      "date": "2027-01-29",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release genre metadata supplied by artist, label or official publicist; no audio or expressive prose reused.",
+      "identity_evidence": "Artist-operated Bandcamp release title and both artists match exact Jan 29, 2027; experimental tag explicit; Thrill Jockey exact release https://www.thrilljockey.com/products/something-good.",
+      "labels": [
+        "experimental"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_artist",
+      "source_url": "https://clairerousay.bandcamp.com/album/something-good",
+      "title": "something good"
+    },
+    "85be645a-4e5f-52f8-9856-4a272bc2c286": {
+      "artist": "Jiri Jiri",
+      "confidence": "confirmed",
+      "date": "2027-02-12",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Exact artist/title and February 12 release date on artist Bandcamp linked to Batov Records; public album tag.",
+      "labels": [
+        "electronic"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://jirijiri.bandcamp.com/album/uno-due-brrr?label=2617297783&tab=music",
+      "title": "Uno Due Brrr"
+    },
+    "875822ef-10bb-50d8-9b90-06aa3dc84dcc": {
+      "artist": "Dancing Plague",
+      "confidence": "confirmed",
+      "date": "2027-02-05",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release metadata and short genre labels only, artist/label supplied; no audio or expressive prose reused.",
+      "identity_evidence": "Public artist or record-label Bandcamp album metadata shows exact artist and title: Endlessness | Dancing Plague, release date February 5, 2027; exact source tags listed.",
+      "labels": [
+        "electronic"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://dancingplague.bandcamp.com/album/endlessness",
+      "title": "Endlessness"
+    },
+    "89179459-3bfc-58c7-8688-fb14b0d9460a": {
+      "artist": "Tophouse",
+      "confidence": "strongly_supported",
+      "date": "2027-02-17",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Official publicity agency press release identifies exact band and title, explicit indie-folk artist descriptor; official band homepage corroborates February 12 date, different from calendar February 17. Artist fallback only.",
+      "labels": [
+        "indie folk"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_agency",
+      "source_url": "https://alleyesmedia.com/acclaimed-indie-folk-group-tophouse-expand-their-sound-on-forthcoming-album-the-bigger-picture-out-february-12th/",
+      "title": "The Bigger Picture"
+    },
+    "89f2b736-7a1c-5040-9f88-9cf06a14f2cc": {
+      "artist": "Olivia Wolf",
+      "confidence": "confirmed",
+      "date": "2027-01-22",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release/genre metadata supplied by artist, label, authorized distributor/publicist; no audio or expressive text reused.",
+      "identity_evidence": "Official artist biography explicitly identifies Snake of Diamonds and producer Sean McConnell, describes album as roots music and sparse folk music; existing catalogue link binds artist/album.",
+      "labels": [
+        "roots music",
+        "folk music"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_artist",
+      "source_url": "https://oliviawolf.com/bio/",
+      "title": "Snake of Diamonds"
+    },
+    "95ab9e30-282f-56d1-83bf-ee51e6ee0425": {
+      "artist": "Dischordia",
+      "confidence": "confirmed",
+      "date": "2027-02-12",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release metadata and short genre labels only, artist/label supplied; no audio or expressive prose reused.",
+      "identity_evidence": "Public artist or record-label Bandcamp album metadata shows exact artist and title: Nocturne | DISCHORDIA | Dischordia, release date February 12, 2027; exact source tags listed.",
+      "labels": [
+        "metal",
+        "death metal",
+        "progressive metal"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://dischordiaband.bandcamp.com/album/nocturne",
+      "title": "Nocturne"
+    },
+    "966e8aeb-bc72-5cb2-ac3a-98e3ea57d1cc": {
+      "artist": "Alpha du Centaure",
+      "confidence": "confirmed",
+      "date": "2027-01-22",
+      "genre_evidence": "Explicit source factual genre labels; Manually verified short factual genre labels from publicly accessible artist/label/catalogue metadata; no copying of protected text, artwork or audio.",
+      "identity_evidence": "Original label confirms exact artist, title and January 22 2027; album tags.",
+      "labels": [
+        "alternative",
+        "black metal",
+        "doom metal",
+        "post-metal",
+        "shoegaze"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://stellarfrequencies.bandcamp.com/album/laughfall",
+      "title": "Laughfall"
+    },
+    "96ab7416-ba23-51bc-8525-3dcd529b8784": {
+      "artist": "Henning Zinoviev & Floating Candles",
+      "confidence": "confirmed",
+      "date": "2027-02-04",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release metadata and short genre labels only, artist/label supplied; no audio or expressive prose reused.",
+      "identity_evidence": "Public artist or record-label Bandcamp album metadata shows exact artist and title: A Bloodstained Butterfly With Iron Fingers | Henning Zinoviev & Floating Candles | Library Of The Occult, release date February 4, 2027; exact source tags listed.",
+      "labels": [
+        "electronic",
+        "experimental"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://libraryoftheoccult.bandcamp.com/album/a-bloodstained-butterfly-with-iron-fingers",
+      "title": "A Bloodstained Butterfly With Iron Fingers"
+    },
+    "9f3fdb78-d2f7-5e10-af3e-ce77b14c095b": {
+      "artist": "Winona Fighter",
+      "confidence": "strongly_supported",
+      "date": "2027-01-22",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release/genre metadata supplied directly by musician, label, authorized festival or agent; no expressive prose or audio reused.",
+      "identity_evidence": "Official booking agency identifies Winona Fighter as Nashville punk band; Rise Records exact album and date confirmed https://riserecords.com/products/wf00baeu00-cd. No explicit album-level genre in label store.",
+      "labels": [
+        "punk"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_agency",
+      "source_url": "https://music.wmeagency.com/Music/winonafighter",
+      "title": "BRUTAL & EXTREMELY UNDERRATED"
+    },
+    "9fdbc7f5-c92f-5ad6-805d-5a2cc3541a3f": {
+      "artist": "Righteous Rooster",
+      "confidence": "strongly_supported",
+      "date": "2027-01-15",
+      "genre_evidence": "Explicit source factual genre labels; Manually verified short factual genre labels from publicly accessible artist/label/catalogue metadata; no copying of protected text, artwork or audio.",
+      "identity_evidence": "Official Artist Channel names exact album January 15 2027, explicitly describes soul-jazz, funk and blues traditions, lists exact band members and links album.",
+      "labels": [
+        "funk",
+        "blues"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_artist",
+      "source_url": "https://www.youtube.com/channel/UCCQHhRy05toAztxC9jNPosQ",
+      "title": "Here Come The Millions"
+    },
+    "a0314d31-a159-53f6-a196-5eb0c496f0e0": {
+      "artist": "To The Lighthouse",
+      "confidence": "strongly_supported",
+      "date": "2027-04-16",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Artist storefront exact self-titled CD, April 16 release, Fierce Panda; artist genre stated by official storefront and official label announcement.",
+      "labels": [
+        "shoegaze",
+        "post-punk",
+        "alternative rock",
+        "power pop"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_label",
+      "source_url": "https://townsendmusic.store/product/to-the-lighthouse-cd",
+      "title": "To the Lighthouse"
+    },
+    "a38008e2-b7c8-57a1-8a84-bb06b4c2a618": {
+      "artist": "Izzy Outerspace",
+      "confidence": "strongly_supported",
+      "date": "2027-03-19",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Exact title, artist and second LP edition on DUM DUM artist label album page; catalogue lists January 19 release date, database March 19 calendar date. Explicit label artist description dream pop; no album-level date reconciliation attempted.",
+      "labels": [
+        "dream pop"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_label",
+      "source_url": "https://dumdumrecs.bandcamp.com/album/drown-with-me-lp",
+      "title": "Drown With Me"
+    },
+    "a38e80e2-1e63-54cf-ae1f-587c0af776c2": {
+      "artist": "Side Liner, Aviron",
+      "confidence": "confirmed",
+      "date": "2027-01-15",
+      "genre_evidence": "Explicit source factual genre labels; Manually verified short factual genre labels from publicly accessible artist/label/catalogue metadata; no copying of protected text, artwork or audio.",
+      "identity_evidence": "Original label release page confirms exact two credited artists, title, January 15 2027 and explicitly labels electronica.",
+      "labels": [
+        "electronica"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://cosmicleaf.bandcamp.com/album/out-of-town-vol-4",
+      "title": "Out of Town, Vol. 4"
+    },
+    "a482616c-a05c-5a0d-a36b-32e1440896c4": {
+      "artist": "Sasha Cay",
+      "confidence": "strongly_supported",
+      "date": "2027-01-17",
+      "genre_evidence": "Official artist profile describes artist sound as art-rock and shoegaze.",
+      "identity_evidence": "Official label profile identifies artist and exact title Will Tell Trick; calendar January 17, label February. Artist fallback only.",
+      "labels": [
+        "art rock",
+        "shoegaze"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_label",
+      "source_url": "https://mintrecs.com/artist/sasha-cay",
+      "title": "Will Tell Trick"
+    },
+    "a50c252a-0626-5358-90ab-b015e2f71756": {
+      "artist": "Velvet",
+      "confidence": "confirmed",
+      "date": "2027-02-05",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release metadata and short genre labels only, artist/label supplied; no audio or expressive prose reused.",
+      "identity_evidence": "Public artist or record-label Bandcamp album metadata shows exact artist and title: Life Living | Velvet, release date February 5, 2027; exact source tags listed.",
+      "labels": [
+        "alternative",
+        "grunge",
+        "rock",
+        "shoegaze"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://velvetnewyork.bandcamp.com/album/life-living",
+      "title": "Life Living"
+    },
+    "a61ab2e4-f79a-5a0d-97ec-9718e1fecef1": {
+      "artist": "Hex Girlfriend",
+      "confidence": "strongly_supported",
+      "date": "2027-04-02",
+      "genre_evidence": "Artist self-identifies project as rave-rock.",
+      "identity_evidence": "Official artist channel https://www.youtube.com/channel/UC2MR2vTjuZ7n7wO3bZ6LO9w announces exact album; physical catalogue https://www.roughtrade.com/en-us/product/hex-girlfriend/pattern-recognition-1 matches named duo and 2 April.",
+      "labels": [
+        "rave-rock"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_artist",
+      "source_url": "https://hex-girlfriend.bandcamp.com/",
+      "title": "Pattern Recognition"
+    },
+    "a73d1188-a09f-55ea-a969-c566227133af": {
+      "artist": "SYAYOS",
+      "confidence": "strongly_supported",
+      "date": "2027-01-20",
+      "genre_evidence": "Explicit source factual genre labels; Manually verified short factual genre labels from publicly accessible artist/label/catalogue metadata; no copying of protected text, artwork or audio.",
+      "identity_evidence": "Official artist bio gives exact major-label album music January 20 2027, and explicitly names オルタナティブ (alternative), ポストロック (post-rock), エレクトロニカ (electronica), J-POP.",
+      "labels": [
+        "alternative",
+        "post-rock",
+        "electronica",
+        "J-POP"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_artist",
+      "source_url": "https://syayos.com/biography/",
+      "title": "music"
+    },
+    "ad4914e8-71b0-5d22-b02f-216ab9be4518": {
+      "artist": "Wailing Banshee",
+      "confidence": "strongly_supported",
+      "date": "2027-02-26",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Official artist biography identifies UK metal scene and band; original official album announcement matched self-title and Feb 26, later changed release date to March 26 (do not change calendar date).",
+      "labels": [
+        "metal"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_artist",
+      "source_url": "https://www.wailingbanshee.com/band",
+      "title": "Wailing Banshee"
+    },
+    "af1df499-f652-5534-9abf-9b4fd0136261": {
+      "artist": "BALACLAVA",
+      "confidence": "strongly_supported",
+      "date": "2027-01-22",
+      "genre_evidence": "Explicit source factual genre labels; Manually verified short factual genre labels from publicly accessible artist/label/catalogue metadata; no copying of protected text, artwork or audio.",
+      "identity_evidence": "Label artist profile identifies exact album MONEY GLITCH January 22 2027, garage rock heading and punk and new wave in artist bio.",
+      "labels": [
+        "punk",
+        "new wave",
+        "garage rock"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_label",
+      "source_url": "https://www.mothland.com/balaclava",
+      "title": "MONEY GLITCH"
+    },
+    "b14e45b7-018a-5811-84f6-c93721b534e0": {
+      "artist": "Total Hip Replacement & Anyankofo",
+      "confidence": "strongly_supported",
+      "date": "2027-02-05",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release/genre metadata supplied by artist, label, authorized distributor/publicist; no audio or expressive text reused.",
+      "identity_evidence": "Official band bio explicitly identifies Danish/Ghanaian collab THR & Anyankofo and their new 2027 album EHUM; artist biography labels include soul, indie. Artist-level rather than album-level classification.",
+      "labels": [
+        "soul",
+        "indie"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_label",
+      "source_url": "https://www.totalhipreplacement.dk/about",
+      "title": "Ehum"
+    },
+    "b3c9d889-b491-5e8c-8056-909a3b8a43e0": {
+      "artist": "Scott Kyle",
+      "confidence": "confirmed",
+      "date": "2027-01-08",
+      "genre_evidence": "Explicit source factual genre labels; Manually verified short factual genre labels from publicly accessible artist/label/catalogue metadata; no copying of protected text, artwork or audio.",
+      "identity_evidence": "Explicitly artist-uploaded album entry identifies original instrumental funk, blues and melodic jazz tracks, exact artist/title, 2027 and 11 tracks. Exact January 8 2027, title, artist and genres also confirmed by International Trombone Association official press release including artist media contact at https://trombone.net/newsitem/scott-kyle-crankin-home-album/.",
+      "labels": [
+        "funk",
+        "blues",
+        "jazz"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "artist_press_release",
+      "source_url": "https://trombone.net/newsitem/scott-kyle-crankin-home-album/",
+      "title": "Crankin' Home"
+    },
+    "b4c4f067-c82e-5439-8d69-5aa94a6ef0ed": {
+      "artist": "Ingi Bjarni",
+      "confidence": "strongly_supported",
+      "date": "2027-01-29",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release/genre metadata supplied directly by musician, label, authorized festival or agent; no expressive prose or audio reused.",
+      "identity_evidence": "Artist booking bio explicitly describes own style as folk music and names FLUG duo; official release page https://ingibjarni.com/duo/ confirms exact FLUG title, names Ingi Bjarni and release date Jan 29 2027. Album-specific chamber jazz label unsupported, artist fallback only.",
+      "labels": [
+        "folk music"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_label",
+      "source_url": "https://ingibjarni.com/for-promoters/",
+      "title": "FLUG"
+    },
+    "b553b926-9ae5-53f5-b98f-4ae87cc322a7": {
+      "artist": "Lowave",
+      "confidence": "confirmed",
+      "date": "2027-01-09",
+      "genre_evidence": "Explicit source factual genre labels; Manually verified short factual genre labels from publicly accessible artist/label/catalogue metadata; no copying of protected text, artwork or audio.",
+      "identity_evidence": "Artist-authored page for self-titled album confirms January 9 2027; album tags.",
+      "labels": [
+        "alternative",
+        "electronic",
+        "new wave",
+        "post-rock",
+        "rock"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_artist",
+      "source_url": "https://lowave.bandcamp.com/album/lowave",
+      "title": "Lowave"
+    },
+    "b84e24f0-2d5e-5710-89bf-9061e725db63": {
+      "artist": "Ceitidh Mac",
+      "confidence": "confirmed",
+      "date": "2027-01-08",
+      "genre_evidence": "Explicit source factual genre labels; Manually verified short factual genre labels from publicly accessible artist/label/catalogue metadata; no copying of protected text, artwork or audio.",
+      "identity_evidence": "Official distributor release announcement confirms exact artist/title January 8 2027 and explicitly describes folk and jazz.",
+      "labels": [
+        "folk",
+        "jazz"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_distributor",
+      "source_url": "https://www.republicofmusic.net/news/announcing-ceitidh-mac---sing-sung-singing",
+      "title": "Sing, Sung, Singing"
+    },
+    "baa1c251-731a-5ea0-ba8b-e2de5172b03e": {
+      "artist": "HALLAN",
+      "confidence": "confirmed",
+      "date": "2027-01-29",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release genre metadata supplied by artist, label or official publicist; no audio or expressive prose reused.",
+      "identity_evidence": "Official artist Bandcamp exact title, artists, date Jan 29 2027 and Mystery of Things label; album tags alternative, punk, indie rock, post-punk, punk rock; artist album statement additionally explicitly names new wave and art-pop.",
+      "labels": [
+        "alternative",
+        "punk",
+        "indie rock",
+        "post-punk",
+        "punk rock",
+        "new wave",
+        "art-pop"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_artist",
+      "source_url": "https://hallan.bandcamp.com/album/whats-a-heaven-for",
+      "title": "What's a Heaven For?"
+    },
+    "baf9fc43-4cf2-5d1b-9a52-83c4b8574934": {
+      "artist": "The Kairos",
+      "confidence": "strongly_supported",
+      "date": "2027-03-05",
+      "genre_evidence": "Official promoter explicitly describes artist sound as rock and roll.",
+      "identity_evidence": "Official promoter identifies Liverpool group and exact forthcoming album; official artist channel https://www.youtube.com/channel/UCoGQb-76uWDYDxZ6M3bGOjw confirms title/date.",
+      "labels": [
+        "rock ’n’ roll"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_promoter",
+      "source_url": "https://www.giveitsomewelly.com/event/the-kairos/",
+      "title": "Scuzzed Up, Fuzzed Up"
+    },
+    "bbb15bc0-6683-56b4-9921-a3287f0b3fb6": {
+      "artist": "Beyond the Dark",
+      "confidence": "confirmed",
+      "date": "2027-02-06",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release/genre metadata supplied by artist, label, authorized distributor/publicist; no audio or expressive text reused.",
+      "identity_evidence": "Official Fetzner Death Records Bandcamp page names exact Beyond the Dark Circe’s Last Will and Feb 6, 2027; tags directly listed.",
+      "labels": [
+        "black metal",
+        "death metal",
+        "metalcore",
+        "melodic death metal"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://fetznerdeathrecords.bandcamp.com/album/beyond-the-dark-circes-last-will-2",
+      "title": "Circe’s Last Will"
+    },
+    "bc94452e-e073-5e4e-acd5-9c47e1001872": {
+      "artist": "GIFT",
+      "confidence": "confirmed",
+      "date": "2027-01-15",
+      "genre_evidence": "Explicit source factual genre labels; Manually verified short factual genre labels from publicly accessible artist/label/catalogue metadata; no copying of protected text, artwork or audio.",
+      "identity_evidence": "Artist-authored album page confirms exact title, artist and January 15 2027; album tags.",
+      "labels": [
+        "alternative",
+        "rock",
+        "garage rock",
+        "indie"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_artist",
+      "source_url": "https://giftbandnyc.bandcamp.com/album/frenzy-for-the-thrill",
+      "title": "Frenzy For The Thrill"
+    },
+    "c01267a4-a375-5b4f-93e9-f7a9d1a5af64": {
+      "artist": "Stove God Cooks & Swizz Beatz",
+      "confidence": "strongly_supported",
+      "date": "2027-02-19",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Warner official exact title release credits rapper Stove God Cooks and hip-hop producer Swizz Beatz; artist scope as genre stated for credited performers, not formal release tag. Exact label/artist/title match Apple release 6842637038 confirms February 19.",
+      "labels": [
+        "hip hop"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_label",
+      "source_url": "https://shop.warnerrecords.com/products/all-this-for-me",
+      "title": "All This for Me?"
+    },
+    "c050120a-f52d-5b8f-9349-57d33fa4b442": {
+      "artist": "August, Yours Truly",
+      "confidence": "confirmed",
+      "date": "2027-01-18",
+      "genre_evidence": "Explicit source factual genre labels; Manually verified short factual genre labels from publicly accessible artist/label/catalogue metadata; no copying of protected text, artwork or audio.",
+      "identity_evidence": "Artist-authored exact album and January 18 2027; album tags.",
+      "labels": [
+        "experimental",
+        "indie"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_artist",
+      "source_url": "https://augustyourstruly.bandcamp.com/album/laughterhouse",
+      "title": "LAUGHTERHOUSE"
+    },
+    "c2cc3873-d5df-5619-b306-09fe84309cf9": {
+      "artist": "Cate Hortl",
+      "confidence": "strongly_supported",
+      "date": "2027-02-18",
+      "genre_evidence": "Artist self-description identifies techno. No individual-track genre promoted to album or artist scope.",
+      "identity_evidence": "Exact name/title on label album https://hearec.bandcamp.com/album/and-from-there-deviant-hear0076 ; exact primary artist profile, label date conflicts with calendar, so only artist scope.",
+      "labels": [
+        "techno"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_artist",
+      "source_url": "https://catehortl.bandcamp.com/",
+      "title": "And From There, Deviant"
+    },
+    "c7a3b825-ced5-5a10-a438-b5a8b128cd70": {
+      "artist": "Pledge Of Healing",
+      "confidence": "confirmed",
+      "date": "2027-01-29",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release metadata and short genre labels only, artist/label supplied; no audio or expressive prose reused.",
+      "identity_evidence": "Public artist or record-label Bandcamp album metadata shows exact artist and title: Versatile | Pledge Of Healing, release date January 29, 2027; exact source tags listed.",
+      "labels": [
+        "progressive rock",
+        "rock",
+        "post-rock"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://pledgeofhealing.bandcamp.com/album/versatile",
+      "title": "Versatile"
+    },
+    "ca4d7f92-0918-5c09-a134-ebb9a57250e0": {
+      "artist": "Oren Ambarchi, Johan Berthling & Andreas Werliin",
+      "confidence": "confirmed",
+      "date": "2027-01-29",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release metadata and short genre labels only, artist/label supplied; no audio or expressive prose reused.",
+      "identity_evidence": "Public artist or record-label Bandcamp album metadata shows exact artist and title: Ghosted IV | Oren Ambarchi, Johan Berthling and Andreas Werliin | Oren Ambarchi, release date January 29, 2027; exact source tags listed.",
+      "labels": [
+        "alternative",
+        "experimental",
+        "jazz"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://orenambarchi.bandcamp.com/album/ghosted-iv",
+      "title": "Ghosted IV"
+    },
+    "cd3ee363-afb7-5799-b237-f707c7b7e5eb": {
+      "artist": "Tanith",
+      "confidence": "strongly_supported",
+      "date": "2027-02-19",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Metal Blade official announcement metadata only, identifies TANITH and Worldview February 19, and describes hard rock band; no playback.",
+      "labels": [
+        "hard rock"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_label",
+      "source_url": "https://www.youtube.com/watch?v=kKeI3DXWGAg",
+      "title": "Worldview"
+    },
+    "ce2522e7-524c-54b9-8f4e-5fa1753890c6": {
+      "artist": "Laudare",
+      "confidence": "strongly_supported",
+      "date": "2027-01-30",
+      "genre_evidence": "Label profile describes the artist as combining post/progressive rock, metal and folk. No classical bucket inferred.",
+      "identity_evidence": "Artist page https://laudare.bandcamp.com/album/i-am-the-wood-i-burn-to-warm-my-bones-2 confirms artist/title; official label profile and upcoming release https://shop.momentofcollapse.com/collections/laudare corroborate. Calendar date differs, artist fallback only.",
+      "labels": [
+        "post rock",
+        "progressive rock",
+        "metal",
+        "folk"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_label",
+      "source_url": "https://shop.momentofcollapse.com/products/laudare-reqiuem-lp",
+      "title": "I Am the Wood I Burn to Warm My Bones"
+    },
+    "d1548404-c1d6-5696-8b38-e3ded80327b0": {
+      "artist": "Awning",
+      "confidence": "confirmed",
+      "date": "2027-01-29",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release metadata and short genre labels only, artist/label supplied; no audio or expressive prose reused.",
+      "identity_evidence": "Public artist or record-label Bandcamp album metadata shows exact artist and title: How many angels can dance on the head of a pin? | Awning, release date January 29, 2027; exact source tags listed.",
+      "labels": [
+        "alternative",
+        "rock",
+        "alternative rock",
+        "indie",
+        "indie rock",
+        "post-punk"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://awning-band.bandcamp.com/album/how-many-angels-can-dance-on-the-head-of-a-pin",
+      "title": "How many angels can dance on the head of a pin?"
+    },
+    "d17fb65d-5360-5538-9c88-c8f9d616c05a": {
+      "artist": "SMILE",
+      "confidence": "strongly_supported",
+      "date": "2027-01-22",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release/genre metadata supplied by artist, label, authorized distributor/publicist; no audio or expressive text reused.",
+      "identity_evidence": "Artist-operated Bandcamp exact Gun-Shy and Jan 22 2027; same album page artist biography explicitly identifies band sound as post-punk. Album description does not name a precise genre, so artist-level fallback.",
+      "labels": [
+        "post-punk"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_artist",
+      "source_url": "https://bandofsmiles.bandcamp.com/album/gun-shy",
+      "title": "Gun-Shy"
+    },
+    "d42dd309-1140-5cc1-98c3-908b69ccb093": {
+      "artist": "Cascade Effect",
+      "confidence": "confirmed",
+      "date": "2027-01-08",
+      "genre_evidence": "Explicit source factual genre labels; Manually verified short factual genre labels from publicly accessible artist/label/catalogue metadata; no copying of protected text, artwork or audio.",
+      "identity_evidence": "Original label release page confirms artist, title, January 8 2027 and listed styles.",
+      "labels": [
+        "deathcore",
+        "melodic death metal",
+        "nu metal"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://www.eclipserecords.com/release/weight-nothingness-cascade-effect/",
+      "title": "The Weight of Nothingness"
+    },
+    "da0ece6f-b45a-551d-8335-1cb0afa4d0ef": {
+      "artist": "Ravage Club",
+      "confidence": "confirmed",
+      "date": "2027-01-22",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release/genre metadata supplied directly by musician, label, authorized festival or agent; no expressive prose or audio reused.",
+      "identity_evidence": "Official festival artist announcement names exact debut Silymarine and label At(h)ome, studio Ian Burgess, describes nine tracks by these genres; existing Apple album ID 6821883617 independently matches exact title/artist/date. Prefer specific release description to Apple broad Pop categorization.",
+      "labels": [
+        "punk",
+        "grunge",
+        "indie-rock"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_promoter",
+      "source_url": "https://www.bichoiseries.com/ravage-club/",
+      "title": "Silymarine"
+    },
+    "da9e5c8f-2ebd-520b-a9ad-a97e89b314c0": {
+      "artist": "Voidspire",
+      "confidence": "confirmed",
+      "date": "2027-01-22",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release/genre metadata supplied by artist, label, authorized distributor/publicist; no audio or expressive text reused.",
+      "identity_evidence": "Official Everlasting Spew label Bandcamp exact Voidspire, The Endless Loss, January 22, 2027; describes this debut as death metal.",
+      "labels": [
+        "death metal"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://everlastingspew.bandcamp.com/album/the-endless-loss",
+      "title": "The Endless Loss"
+    },
+    "e2ba7367-c8f0-5984-b9cb-3070db8eac8b": {
+      "artist": "Cloudy June",
+      "confidence": "strongly_supported",
+      "date": "2027-04-02",
+      "genre_evidence": "Promoter explicitly identifies performer as alt-pop artist.",
+      "identity_evidence": "Promoter identifies artist, exact second album title, and matching tour https://www.cloudyjune.com/tour .",
+      "labels": [
+        "alt-pop"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_promoter",
+      "source_url": "https://arcadia-live.com/en/artists/detail/cloudy-june/",
+      "title": "Berlin Melancholia"
+    },
+    "e3130326-9bcd-507b-b216-2afc3edb3ed0": {
+      "artist": "True Summit",
+      "confidence": "confirmed",
+      "date": "2027-01-08",
+      "genre_evidence": "Explicit source factual genre labels; Manually verified short factual genre labels from publicly accessible artist/label/catalogue metadata; no copying of protected text, artwork or audio.",
+      "identity_evidence": "Artist-authored release confirms exact title, artist, release January 8 2027; album tags.",
+      "labels": [
+        "experimental",
+        "experimental rock",
+        "instrumental rock",
+        "noise rock",
+        "post-punk",
+        "post-rock",
+        "shoegaze"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_artist",
+      "source_url": "https://truesummit.bandcamp.com/album/the-leviathan-i-feed-myself-to",
+      "title": "The Leviathan I Feed Myself To"
+    },
+    "e91e6b08-afae-576e-b428-67aa05f935d6": {
+      "artist": "Film Noir",
+      "confidence": "confirmed",
+      "date": "2027-02-05",
+      "genre_evidence": "Explicit source factual genre labels; Public factual release/genre metadata supplied by artist, label, authorized distributor/publicist; no audio or expressive text reused.",
+      "identity_evidence": "Authorized publicist S67/Beggars France release announcement states exact Film Noir La Fugue Feb 5 2027; specifies indie-rock as sound of album, explicitly moving away from post-punk.",
+      "labels": [
+        "indie-rock"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "authorized_publicist",
+      "source_url": "https://prescriptionmusicpr.squarespace.com/press-releases/film-noir-announce-new-album-la-fugue-produced-by-fontaines-dcs-carlos-oconnell-and-share-first-single-la-cadence",
+      "title": "La Fugue"
+    },
+    "ef5993a5-3130-536b-afd8-9b4bf9e77650": {
+      "artist": "Shane Leonard",
+      "confidence": "confirmed",
+      "date": "2027-02-26",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Exact artist/title and credits release date February 26, 2027 on artist album page; label Sleepy Cat Records confirms release date and SCR-044. Album tags.",
+      "labels": [
+        "folk",
+        "folk rock",
+        "indie folk",
+        "rock"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://shaneleonardmusic.bandcamp.com/album/make-the-birds-fly",
+      "title": "Make the Birds Fly"
+    },
+    "f7271eec-0899-57b9-a477-aace60647e36": {
+      "artist": "Amelia Coburn",
+      "confidence": "confirmed",
+      "date": "2027-03-05",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Exact artist/title March 5 release, artist album tags.",
+      "labels": [
+        "folk",
+        "chamber pop",
+        "indie",
+        "indie folk"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "album",
+      "source_type": "official_label",
+      "source_url": "https://ameliacoburn.bandcamp.com/album/myself-and-other-monsters",
+      "title": "Myself and Other Monsters"
+    },
+    "fab09407-6f62-523a-a366-1abcb60712e6": {
+      "artist": "Entropic Rot",
+      "confidence": "strongly_supported",
+      "date": "2027-03-05",
+      "genre_evidence": "Explicit source factual genre labels; Public artist/label-authored factual genre metadata; short factual labels only, attributed; no audio, artwork, or expressive text copied.",
+      "identity_evidence": "Artist biography Bristol deathcore; official artist Linktree advertises exact title and March 5 date with pre-order link.",
+      "labels": [
+        "deathcore",
+        "extreme metal"
+      ],
+      "reviewed_at": "2027-01-01",
+      "rights_basis": "owner-reviewed public factual genre labels",
+      "scope": "artist",
+      "source_type": "official_artist",
+      "source_url": "https://entropicrot.bandcamp.com/music",
+      "title": "A Rapture of Dust and Viscera"
+    }
+  },
   "schema_version": 1
 }

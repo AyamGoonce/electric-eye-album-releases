@@ -1,0 +1,826 @@
+[
+  {
+    "release_id": "14cad1b6-cf47-57a3-940f-2afc11336da9",
+    "artist": "Kosta Jevtić",
+    "title": "A Play for a Time Traveller",
+    "date": "2026-12-31",
+    "reason": "Primary artist evidence found piano/crossover only; no supported style",
+    "primary_deferral_category": "taxonomy_not_supported"
+  },
+  {
+    "release_id": "8e62e4aa-c0b8-5bcb-9cd9-81e09f90fa6a",
+    "artist": "Lil Killer Boy",
+    "title": "Shattered memories",
+    "date": "2026-12-31",
+    "reason": "Artist site exact release, no supported explicit genre",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "3cbdeb69-dbd8-5384-b27e-0a22d1d94ddc",
+    "artist": "Midwest Dream",
+    "title": "CRT Visions",
+    "date": "2026-12-31",
+    "reason": "No primary verifiable genre",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "0a7ed16d-719d-585a-b9bb-5ea457e5fd1b",
+    "artist": "Raven Hale",
+    "title": "Grau",
+    "date": "2026-12-31",
+    "reason": "Artist link unidentified relative to cached Apple ID; ambiguous",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "84c0f6be-3a9b-5244-a810-064d72d96ed7",
+    "artist": "Acidgvrl & Snwbass",
+    "title": "YOU STUPID PINK GIRL 3! (Ok, Can You Leave Me Alone?)",
+    "date": "2027-01-01",
+    "reason": "Collaboration exact genre not evidenced; solo artist style insufficient",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "ac62d66b-4361-5136-bb48-0fafc045f443",
+    "artist": "Blarg",
+    "title": "Was der Bauer nicht kennt probiert er mal",
+    "date": "2027-01-01",
+    "reason": "Köln band name potentially matches but no release crosslink",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "d3f64f81-0c91-5229-9cc3-8468826ad804",
+    "artist": "Collin Snow",
+    "title": "Old Souvenir",
+    "date": "2027-01-01",
+    "reason": "Artist release date Sept 24, label release Nov 22, bundle ships Jan 1; edition uncertainty",
+    "primary_deferral_category": "edition_or_date_conflict"
+  },
+  {
+    "release_id": "d9ebf67c-a274-514b-8f8c-3205153ec10a",
+    "artist": "Ensamble XalArpa",
+    "title": "Entre Sueños y Cuerdas",
+    "date": "2027-01-01",
+    "reason": "Traditional jarocha harp not supported exact taxonomy label",
+    "primary_deferral_category": "taxonomy_not_supported"
+  },
+  {
+    "release_id": "fff20c63-8b06-5bfc-aa7c-6d6b52eb6f51",
+    "artist": "Hearthroot",
+    "title": "The Oldest Spell",
+    "date": "2027-01-01",
+    "reason": "Different release by artist, no explicit exact genre",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "e907889a-bc63-53ae-a1b8-9b3f22fbb145",
+    "artist": "John2tact",
+    "title": "Text me Back, I'm still Here.",
+    "date": "2027-01-01",
+    "reason": "Other release on Qobuz only; no artist explicit genre",
+    "primary_deferral_category": "only_uncleared_or_secondary_metadata"
+  },
+  {
+    "release_id": "5d2a2019-d68c-51bd-adda-ac099680a91f",
+    "artist": "Marc Falcone",
+    "title": "2 CD set La Boîte à Musique de Mozart",
+    "date": "2027-01-01",
+    "reason": "Music box/classical, no supported styles",
+    "primary_deferral_category": "taxonomy_not_supported"
+  },
+  {
+    "release_id": "4f616cb3-1531-546c-85d1-20bda6254f18",
+    "artist": "noisetripper",
+    "title": "Alien Core",
+    "date": "2027-01-01",
+    "reason": "Artist announcement Dec 3, exact release calendar date Jan 1 not independently confirmed",
+    "primary_deferral_category": "edition_or_date_conflict"
+  },
+  {
+    "release_id": "eec77286-69cf-505b-b4ab-bc1f934445fe",
+    "artist": "Phonebox",
+    "title": "Crossfaded",
+    "date": "2027-01-01",
+    "reason": "Crediting discrepancy Phonebox vs Kinoteki & Phonebox; primary metadata unavailable",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "084f0fd1-6bf3-58d8-8953-0371665316ac",
+    "artist": "Quetzal Tirado Unit",
+    "title": "Julius Eastman Project",
+    "date": "2027-01-01",
+    "reason": "Free jazz solo artist not securely tied to Unit release",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "4d0e19d2-4312-5320-85fd-66b63c495918",
+    "artist": "Squeeth",
+    "title": "Ancient Future",
+    "date": "2027-01-01",
+    "reason": "No exact evidence",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "03a4890f-98e9-528f-95bc-0792494469c0",
+    "artist": "Ancestral Maloence",
+    "title": "Ancestral Maloence",
+    "date": "2027-01-02",
+    "reason": "MB disambiguation Australian Deathcore only; primary unavailable",
+    "primary_deferral_category": "only_uncleared_or_secondary_metadata"
+  },
+  {
+    "release_id": "a912de43-8044-5a06-90e0-a6b83398a568",
+    "artist": "Fake Space Fog Machine",
+    "title": "Tuh'u",
+    "date": "2027-01-02",
+    "reason": "Other release by artist, no supported exact genre",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "af414e1c-7570-5623-8216-e9cbd4292292",
+    "artist": "Lagomorphe-X",
+    "title": "Le Terrier de Verre",
+    "date": "2027-01-02",
+    "reason": "No primary source exact genre",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "060af248-69b9-5832-9945-c33d4576ebf0",
+    "artist": "Los Cruzados",
+    "title": "La Estación de Mi Locura",
+    "date": "2027-01-02",
+    "reason": "No primary genre evidence",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "7007dd4c-ab25-5bac-ba51-60b1a794d2ee",
+    "artist": "Nik Martin",
+    "title": "Symbol/Body",
+    "date": "2027-01-02",
+    "reason": "Conflicting February 2 2027 edition vs January 2",
+    "primary_deferral_category": "edition_or_date_conflict"
+  },
+  {
+    "release_id": "9c4b4554-1be3-5721-a2cd-2e3b102dd266",
+    "artist": "OUGOLDENCHRIS",
+    "title": "Built to Last",
+    "date": "2027-01-02",
+    "reason": "No primary genre evidence",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "cc5ba6dc-d5f8-5d43-95f3-714c2a3e8fe6",
+    "artist": "ICE NINE KILLERS",
+    "title": "Dead Man Walking The Earth",
+    "date": "2027-01-05",
+    "reason": "ICE NINE KILLERS not Ice Nine Kills; homonym",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "50b9cebd-42e5-5a73-b69d-e97b8206cd0c",
+    "artist": "Magnetik Slaughter Enterprise",
+    "title": "Death On Nine 2",
+    "date": "2027-01-05",
+    "reason": "Qobuz Metal only, publication rights unclear",
+    "primary_deferral_category": "only_uncleared_or_secondary_metadata"
+  },
+  {
+    "release_id": "5f656f86-2213-5748-a300-f92be3afb9ac",
+    "artist": "Man The Van",
+    "title": "Power Popcorn",
+    "date": "2027-01-06",
+    "reason": "Bandcamp direct inaccessible; secondary MB annotation quotes powerpop, no primary",
+    "primary_deferral_category": "only_uncleared_or_secondary_metadata"
+  },
+  {
+    "release_id": "b3b3a5e5-b3b2-5628-9d44-4b9883413354",
+    "artist": "Banana Pitch Club",
+    "title": "When the Adults Misbehave",
+    "date": "2027-01-08",
+    "reason": "MB annotation only, edited metadata licence uncertain",
+    "primary_deferral_category": "only_uncleared_or_secondary_metadata"
+  },
+  {
+    "release_id": "cc683b4d-14b2-501e-af7c-7cc88023876b",
+    "artist": "Mike Mol",
+    "title": "8",
+    "date": "2027-01-08",
+    "reason": "Secondary press only, no explicit primary album genre",
+    "primary_deferral_category": "only_uncleared_or_secondary_metadata"
+  },
+  {
+    "release_id": "8d6e8c59-6a0f-59b2-97f6-450a63416122",
+    "artist": "Niclas Lundqvist",
+    "title": "Secluded Moments",
+    "date": "2027-01-08",
+    "reason": "Other release by artist only; no exact supported genre",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "94f02b1f-2eec-5676-9e2f-673b960f8751",
+    "artist": "Wave K",
+    "title": "Beauty in a Muse",
+    "date": "2027-01-08",
+    "reason": "MB quotes Bandcamp but direct inaccessible",
+    "primary_deferral_category": "only_uncleared_or_secondary_metadata"
+  },
+  {
+    "release_id": "6d677494-787e-5ec5-9eb1-c9cfca4d3d8c",
+    "artist": "Kid$tar",
+    "title": "The Lead",
+    "date": "2027-01-10",
+    "reason": "No explicit primary genre",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "940ed3ad-72d2-5d16-b7b8-48d11d466340",
+    "artist": "Pesadilla Eterna",
+    "title": "La Prisión Encantada",
+    "date": "2027-01-12",
+    "reason": "No exact primary genre",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "8cd053a6-dc3f-58cb-bf24-aa541a4c9ba5",
+    "artist": "Stone",
+    "title": "HAPPY BiRTHDAY",
+    "date": "2027-01-14",
+    "reason": "MB genre tags only; primary unclear, homonyms",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "d8108aff-1844-5c28-8406-e83f2a034f2e",
+    "artist": "Sylo",
+    "title": "silverBlue",
+    "date": "2027-01-14",
+    "reason": "No primary exact genre",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "404769fa-5dbb-5477-9968-16532eb9fab5",
+    "artist": "Atoll",
+    "title": "Deathroll Party 9000",
+    "date": "2027-01-15",
+    "reason": "Label release exact but no explicit supported tags visible; retail secondary genre only",
+    "primary_deferral_category": "only_uncleared_or_secondary_metadata"
+  },
+  {
+    "release_id": "3c82fed5-015b-5753-ae80-fa79588129f9",
+    "artist": "O.N.I",
+    "title": "Obey No Illusion",
+    "date": "2027-01-15",
+    "reason": "Official album page exact, no genre",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "fbec5606-dcd9-5f5b-8f57-a816f287340c",
+    "artist": "PAJAMALAND",
+    "title": "ENGLAND TIL I CRY",
+    "date": "2027-01-15",
+    "reason": "Exact presave no genre",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "8ac04054-6170-597a-b715-4625a6f2f7e3",
+    "artist": "Porchlight Parade",
+    "title": "Go",
+    "date": "2027-01-16",
+    "reason": "Exact gig announcement but no primary genre",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "3cc013af-98c5-5fd8-b12c-d0161a19c240",
+    "artist": "micoto",
+    "title": "Petrichor",
+    "date": "2027-01-20",
+    "reason": "Distributor lists exact release, no explicit genre",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "30f2f69b-769f-5971-978d-5931f47238e3",
+    "artist": "Think About You",
+    "title": "Just Like Us",
+    "date": "2027-01-20",
+    "reason": "Homonym risk; no primary exact identity",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "6b6f5a4e-5408-5aff-b24f-12fa71a5c0e2",
+    "artist": "Andrea Accorsi",
+    "title": "In Silentio",
+    "date": "2027-01-22",
+    "reason": "Older artist releases only, no exact style evidence",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "3d6f55c7-6677-5b8e-a176-b9a178015a15",
+    "artist": "Blue Mena",
+    "title": "Pure Luck",
+    "date": "2027-01-22",
+    "reason": "Official label store release yes; genre only secondary press",
+    "primary_deferral_category": "only_uncleared_or_secondary_metadata"
+  },
+  {
+    "release_id": "15652557-3fa3-56b7-a2f5-976b6a99a646",
+    "artist": "Incómodo",
+    "title": "Incómodo VII: Insomnio",
+    "date": "2027-01-22",
+    "reason": "No primary exact identity",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "d1cf8ed7-8ed2-5f88-8d91-feff9a093467",
+    "artist": "Jack Hoban",
+    "title": "Sandwriting",
+    "date": "2027-01-22",
+    "reason": "Exact artist HearNow landing page found but no supported explicit genre; Apple search no exact result.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "3e1a1975-50cd-5e3b-9efe-b7aa036d9b8f",
+    "artist": "Little Grandad",
+    "title": "Speak Softly, Son",
+    "date": "2027-01-22",
+    "reason": "Exact release producer comparison language self-contradictory; do not infer precise genre.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "a5ff3826-d5c9-5f7a-b039-e4c463f670d7",
+    "artist": "Meiv",
+    "title": "Meiv",
+    "date": "2027-01-22",
+    "reason": "Apple-only exact Alternative found; no primary label/artist explicit genre located; homonymous Meiv duo excluded.",
+    "primary_deferral_category": "only_uncleared_or_secondary_metadata"
+  },
+  {
+    "release_id": "e9a24db6-ed2a-5f1c-8bed-0837b7787e91",
+    "artist": "mtkomtkomtko",
+    "title": "noise",
+    "date": "2027-01-22",
+    "reason": "Exact Apple Ambient unsupported and Apple-only; no primary genre source.",
+    "primary_deferral_category": "only_uncleared_or_secondary_metadata"
+  },
+  {
+    "release_id": "4331a57b-446a-5db7-bd63-928848f3dc97",
+    "artist": "Orchestre national d’Auvergne",
+    "title": "Éclats",
+    "date": "2027-01-22",
+    "reason": "No exact release primary genre found; classical orchestra name insufficient.",
+    "primary_deferral_category": "taxonomy_not_supported"
+  },
+  {
+    "release_id": "cc11a4dd-63f5-564c-9dd4-a6a4f65fb098",
+    "artist": "TALK",
+    "title": "The Ballad of Ozzy Moon",
+    "date": "2027-01-22",
+    "reason": "No primary exact supported genre evidence for TALK release.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "d2cb0cbd-fc0e-5e97-94f2-0b441361e785",
+    "artist": "Caiden Ward",
+    "title": "Wanna Dance?",
+    "date": "2027-01-23",
+    "reason": "Exact Apple French electronic genre only; Apple-only disabled; no primary genre.",
+    "primary_deferral_category": "only_uncleared_or_secondary_metadata"
+  },
+  {
+    "release_id": "1b4b9640-66b3-5507-9440-5c6a20d45e78",
+    "artist": "Cigarette Stereo",
+    "title": "Valentina",
+    "date": "2027-01-23",
+    "reason": "No primary artist/label release genre source surfaced.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "ecd7a617-590a-506a-bb57-1d0b4d91be9f",
+    "artist": "Citizen Above Suspicion",
+    "title": "As Above So Below",
+    "date": "2027-01-26",
+    "reason": "Fuzz Club label date Feb 26 2027 differs calendar Jan 26; held exact edition/date verification.",
+    "primary_deferral_category": "edition_or_date_conflict"
+  },
+  {
+    "release_id": "0842eac0-c1e5-59ac-bb18-dcb6008a89ae",
+    "artist": "あいみょん",
+    "title": "スマイル週間",
+    "date": "2027-01-27",
+    "reason": "Official Warner and Aimyon release confirms exact album/date but no explicit supported genre in primary biographies; Apple-only not used.",
+    "primary_deferral_category": "only_uncleared_or_secondary_metadata"
+  },
+  {
+    "release_id": "651d6d90-7fe3-5a59-8412-c768ef19557e",
+    "artist": "Arp Frique & The Perpetual Singers",
+    "title": "Like Every Day",
+    "date": "2027-01-29",
+    "reason": "Exact retailer listing, older artist-site gospel/funk comparisons are not explicit current-release classification; no primary genre label for exact release.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "f63fec03-c612-5d91-9ef4-bfe621e12972",
+    "artist": "Mass Text",
+    "title": "Perfect New Knife",
+    "date": "2027-01-29",
+    "reason": "Bandcamp exact album/date but no explicit genre tag surfaced; Apple-only Alternative excluded.",
+    "primary_deferral_category": "only_uncleared_or_secondary_metadata"
+  },
+  {
+    "release_id": "6a499462-3dbe-5f60-be3a-19162959236a",
+    "artist": "Mòlo Sâyat",
+    "title": "Ġhalas",
+    "date": "2027-01-29",
+    "reason": "No primary genre evidence exact title/artist.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "6ec1ebe8-6343-5fc7-a915-d73912f2e64f",
+    "artist": "Organic Rock Band",
+    "title": "Organic Rock Band",
+    "date": "2027-01-29",
+    "reason": "No primary release/artist genre source; generic name not evidence.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "0e308804-8e29-5610-9bd2-d84ba4e65079",
+    "artist": "Raven Hale",
+    "title": "Wurzeln",
+    "date": "2027-01-29",
+    "reason": "No exact primary release/artist genre source surfaced.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "36707267-0541-5d49-852a-a9096c8ec7c3",
+    "artist": "VOCATIVO",
+    "title": "Chemistry Omosessualità",
+    "date": "2027-01-30",
+    "reason": "No primary exact release genre source.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "289dc99c-f4f0-57ae-a6dd-10d68229e082",
+    "artist": "Chainsaw Resignation",
+    "title": "黒い太陽引きずり下ろせ",
+    "date": "2027-02-01",
+    "reason": "No primary exact release genre source.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "0d9d64a7-d671-5105-ba3a-dc243aadbb1f",
+    "artist": "BLOODSPAWN",
+    "title": "BLOODSPAWN",
+    "date": "2027-02-02",
+    "reason": "Bandcamp name/title matched to 2021 release; not 2027 edition; reject.",
+    "primary_deferral_category": "edition_or_date_conflict"
+  },
+  {
+    "release_id": "bddbdb67-d761-57da-9bee-ce816e8f6b7f",
+    "artist": "1tbsp",
+    "title": "Big Soaps",
+    "date": "2027-02-05",
+    "reason": "Artist Bandcamp exact album date but no tags surfaced; PR lists influences from other styles/individual singles not clear album label; do not infer.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "5088dd8c-4cc7-5285-be37-41cb620664d9",
+    "artist": "athousandangelsandseven",
+    "title": "Every Day Is A New Hell",
+    "date": "2027-02-05",
+    "reason": "Bandcamp digital Jan 1, physical orders Feb 5; date/edition mismatch deferred.",
+    "primary_deferral_category": "edition_or_date_conflict"
+  },
+  {
+    "release_id": "49a44fac-7e28-593d-9bed-9d5425060897",
+    "artist": "Domy Castellano",
+    "title": "Impressions fluviales, vol. 2",
+    "date": "2027-02-05",
+    "reason": "No primary exact release genre evidence.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "a208925f-4f20-5aa4-a528-4f3fbe7884fb",
+    "artist": "Isaiah Chase Cole",
+    "title": "Peace",
+    "date": "2027-02-05",
+    "reason": "No primary exact release genre evidence.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "e99197bc-1405-5d27-a102-901a4359ce14",
+    "artist": "Julia Rocka",
+    "title": "SAVOIR-VIVRE",
+    "date": "2027-02-05",
+    "reason": "Exact album news found but genre unconfirmed; single of same title is distinct edition.",
+    "primary_deferral_category": "edition_or_date_conflict"
+  },
+  {
+    "release_id": "4efd48fb-d4df-5827-9a1f-1b6020f05ad7",
+    "artist": "L.J.M.",
+    "title": "Fountainhead",
+    "date": "2027-02-05",
+    "reason": "No primary exact release genre evidence.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "31a3ef4c-09a3-56e9-9ba1-e9aaff203389",
+    "artist": "Luft",
+    "title": "Hellingly",
+    "date": "2027-02-05",
+    "reason": "Tough Love exact release but metadata date Jan 5 vs description Feb 5; genre comparisons not exact, deferred.",
+    "primary_deferral_category": "edition_or_date_conflict"
+  },
+  {
+    "release_id": "19085252-d78c-5d9f-89f5-cf8a6fec8da8",
+    "artist": "Nick Elstad",
+    "title": "Love Like a Fever",
+    "date": "2027-02-05",
+    "reason": "Venue artist biography describes trio folk/Americana/country, but exact solo album or individual identity not established; no trio substitution.",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "e3cbb4e0-581f-51c9-af29-eb78e20cb3bd",
+    "artist": "UV Ghost",
+    "title": "Versus",
+    "date": "2027-02-05",
+    "reason": "No primary exact release genre evidence; label directory and Amazon catalog identity only.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "8a0f684f-e951-5991-8feb-4e63d95c3375",
+    "artist": "Isaac Burdiss",
+    "title": "\\/|$|0NE SELECTIONE",
+    "date": "2027-02-12",
+    "reason": "Only unrelated or MusicBrainz indexed pages surfaced; no primary genre evidence.",
+    "primary_deferral_category": "only_uncleared_or_secondary_metadata"
+  },
+  {
+    "release_id": "084ed501-7b67-559b-80ad-a749a66870bd",
+    "artist": "Sex Week",
+    "title": "Ears as an Organ of Touch",
+    "date": "2027-02-12",
+    "reason": "Exact label announcement, no supported explicit album or artist-level genre.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "f4fabc7f-6e43-580f-bc9d-06289b0bdce2",
+    "artist": "theadelaidean / Steve Roach",
+    "title": "Luminance",
+    "date": "2027-02-12",
+    "reason": "Exact future album absent from primary label genre metadata; prior joint album not enough for artist-level classification.",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "95c8d869-2347-59b1-9b3e-08aa0fc76f2e",
+    "artist": "whait",
+    "title": "sympathy at home",
+    "date": "2027-02-12",
+    "reason": "Label artist collaboration description not explicit genre classification; distributor metadata not authorized.",
+    "primary_deferral_category": "only_uncleared_or_secondary_metadata"
+  },
+  {
+    "release_id": "84d7b183-207f-5df7-ad3e-fc03613babba",
+    "artist": "Horse Vision",
+    "title": "Mouse",
+    "date": "2027-02-17",
+    "reason": "Artist/title match but February 19 source vs February 17 calendar, album tags not independently tied to same dated edition; no explicit artist fallback.",
+    "primary_deferral_category": "edition_or_date_conflict"
+  },
+  {
+    "release_id": "c583c5b8-d612-5367-ade7-dab48be945f3",
+    "artist": "wanbed",
+    "title": "New Dance",
+    "date": "2027-02-17",
+    "reason": "Exact release announced Japanese press/distributor; primary supported genre not found.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "8bbc149e-d9f7-5da8-ab61-c5e1d9541c8a",
+    "artist": "Helado Negro & Sō Percussion",
+    "title": "Paper Sky",
+    "date": "2027-02-19",
+    "reason": "Exact label album and credit confirmed; no album genre; artist avant pop is unsupported and collaboration scope cannot infer from one participant.",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "d83c1ec7-a8da-5819-98a5-2168dad173a0",
+    "artist": "Waycode",
+    "title": "Signs Along The Path",
+    "date": "2027-02-19",
+    "reason": "No primary explicit genre tied to exact release or artist.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "1c84c2eb-44d1-57f1-a765-c80ac48837f1",
+    "artist": "Zsela",
+    "title": "The Party",
+    "date": "2027-02-19",
+    "reason": "Exact artist release confirmed; label describes production, not explicit genre.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "e2dea978-3a30-5d4e-a864-53172a260482",
+    "artist": "Acidgvrl & Snwbass",
+    "title": "THE MURDER ON TV'S PARTY ISLAND",
+    "date": "2027-02-20",
+    "reason": "Other work found but exact collaborative release unverified.",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "5a5f35ce-4875-5de3-a870-a04cf5d0943b",
+    "artist": "Burn Eternal",
+    "title": "Burn Eternal",
+    "date": "2027-02-26",
+    "reason": "Label signing and exact release announcement corroborated, genre of previous band cannot transfer.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "c57e5898-c5cf-59f1-9054-3d22c91bfd86",
+    "artist": "NIHLNØTHING",
+    "title": "arctic",
+    "date": "2027-02-26",
+    "reason": "Exact store title-date but only third-party catalogue genre.",
+    "primary_deferral_category": "only_uncleared_or_secondary_metadata"
+  },
+  {
+    "release_id": "5adceb0c-1690-5c7d-9ab4-01fba5427fd2",
+    "artist": "2Quro",
+    "title": "Dawnbound SMP OST : DIVINITY",
+    "date": "2027-02-27",
+    "reason": "OST identifier; no supported source label.",
+    "primary_deferral_category": "taxonomy_not_supported"
+  },
+  {
+    "release_id": "a1e3c1a6-4508-572d-894c-c07e01b085df",
+    "artist": "Eunuchs",
+    "title": "Contradiction's Garden",
+    "date": "2027-03-02",
+    "reason": "No primary verified source.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "c0d9e901-c8be-5504-98e5-a6239bb95b83",
+    "artist": "Eduard Topchjan",
+    "title": "Khachaturian: Symphony No. 2 & Excerpts from Spartacus Suites",
+    "date": "2027-03-05",
+    "reason": "Classical orchestral repertoire, no supported taxonomy genre.",
+    "primary_deferral_category": "taxonomy_not_supported"
+  },
+  {
+    "release_id": "8db92187-bccc-50dd-a377-09a9fb487e6f",
+    "artist": "ORBROSE",
+    "title": "ORBROSE",
+    "date": "2027-03-05",
+    "reason": "Apple credits different artist name; primary label release found but no explicit supported genre.",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "1188623f-97d8-59e0-a9de-7d413f60863a",
+    "artist": "Shida Shahabi",
+    "title": "First Light at Hand",
+    "date": "2027-03-05",
+    "reason": "Primary exact release found, no supported explicit genre.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "5f71c0f1-a855-5e8f-a2e7-6efa44ae1b25",
+    "artist": "Dubinski",
+    "title": "Downpour",
+    "date": "2027-03-12",
+    "reason": "Exact album source/date but blank tags.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "3785c3cc-0424-5da1-93c1-ed23b15b4544",
+    "artist": "Field Guide",
+    "title": "Sometimes A Day Can Last All Night",
+    "date": "2027-03-12",
+    "reason": "Exact artist and future title verified, explicit supported genre not established.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "c7c74bb0-726c-53b9-bde3-bf56b3d4cd5d",
+    "artist": "Hannah Cameron",
+    "title": "Bodies in Motion",
+    "date": "2027-03-12",
+    "reason": "Exact release announced but no primary genre label.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "ca3ea570-871a-5116-80d3-78bff4bdf798",
+    "artist": "Ida Gillner",
+    "title": "within/without",
+    "date": "2027-03-12",
+    "reason": "Only third-party Ambient genre, unsupported as exact taxonomy label.",
+    "primary_deferral_category": "only_uncleared_or_secondary_metadata"
+  },
+  {
+    "release_id": "997210bc-0282-565d-ad60-d15153affb9b",
+    "artist": "Sum 41 & Deryck Whibley",
+    "title": "Diamonds of the Night: Vol. 1",
+    "date": "2027-03-19",
+    "reason": "Acoustic reworking, primary genre not explicit; do not infer original band sound.",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "d496fc9e-f5aa-542b-93a9-422503f0c182",
+    "artist": "Jon Anderson & The Band Geeks",
+    "title": "Giving Is Living",
+    "date": "2027-03-26",
+    "reason": "No verified exact release primary source.",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "a2a24270-f722-53a5-9bee-90ca57dfa437",
+    "artist": "Paul Parking",
+    "title": "Lieux-dits",
+    "date": "2027-03-26",
+    "reason": "Exact catalogue release and artist confirmed; genre described as instrument/production rather than explicit supported label.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "cae18be0-1e25-5a96-8bbc-f5c3c04390ff",
+    "artist": "Raven Hale",
+    "title": "Widerhall",
+    "date": "2027-03-26",
+    "reason": "No exact source.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "369f58f0-2b1d-598d-bcc9-d4f244972624",
+    "artist": "OrbitOST",
+    "title": "OrbitOST Original",
+    "date": "2027-03-27",
+    "reason": "Other artist track found, not exact album identity.",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "93c1e609-0a8d-55db-b126-927abddfee0b",
+    "artist": "FEET",
+    "title": "Gung-Ho",
+    "date": "2027-04-02",
+    "reason": "Exact release corroborated, primary label genre not verified.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "4947849c-8a43-580b-8570-441a8d427ccf",
+    "artist": "TRASHTALKCUNT",
+    "title": "SELF TITLED",
+    "date": "2027-04-04",
+    "reason": "No primary exact source.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "d82d4f81-08de-527b-b479-c3c6e9ca0e3c",
+    "artist": "Cigarette Stereo",
+    "title": "FAME",
+    "date": "2027-04-11",
+    "reason": "No primary exact genre evidence.",
+    "primary_deferral_category": "no_explicit_verified_primary_genre"
+  },
+  {
+    "release_id": "f7bf030e-1ac1-5a26-99b5-37a8434d44ec",
+    "artist": "ring noord",
+    "title": "RN‐0xC0",
+    "date": "2027-04-22",
+    "reason": "Official prior release and agency genre; exact upcoming title not independently corroborated.",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "75d50205-f0c2-58d1-b269-e501034835a7",
+    "artist": "Amanda Vale",
+    "title": "Shades of Blue",
+    "date": "2027-04-30",
+    "reason": "Official artist site with genre, no exact title or ID corroboration to ensure identity.",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "67467ba2-13ce-5b4b-a726-a0b0e511e0aa",
+    "artist": "CUNT KRUSHER",
+    "title": "Self Titled",
+    "date": "2027-05-05",
+    "reason": "Third-party artist style but no primary exact ID or release corroboration.",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "e710b0cf-b15b-500a-8205-e4dffeac93a9",
+    "artist": "The Tabernacle Choir at Temple Square",
+    "title": "This New Day: Music of Reflection and Devotion",
+    "date": "2027-05-08",
+    "reason": "Choral/devotional unsupported taxonomy label; no exact primary release confirmed.",
+    "primary_deferral_category": "taxonomy_not_supported"
+  },
+  {
+    "release_id": "6d324308-ffbd-556a-acc2-20b07efd7716",
+    "artist": "OUGOLDENCHRIS",
+    "title": "Peace & Quiet",
+    "date": "2027-05-14",
+    "reason": "Wikidata Q142541166 candidate has genre but no exact release or pre-existing artist ID to corroborate.",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  },
+  {
+    "release_id": "24ac1192-7208-56dc-bec9-38e9a0f5fe52",
+    "artist": "Raven Hale",
+    "title": "Spuren",
+    "date": "2027-06-19",
+    "reason": "Known Apple artist ID has no exact Wikidata hit; no primary exact release/genre source.",
+    "primary_deferral_category": "identity_or_collaboration_not_verified"
+  }
+]

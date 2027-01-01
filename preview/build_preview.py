@@ -162,6 +162,9 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
             album_genres.update(acoustic)
             acoustic_source=[{'provider':'AcousticBrainz','licence':'CC0-1.0','source_url':'https://acousticbrainz.org/',
                               'scope':'album','method':'aggregated recording classifier'}]
+    from engine.reviewed_release_genres import evidence as reviewed_release_evidence
+    reviewed_genre = reviewed_release_evidence(release, owned_genres) if not manual_genre_lock else None
+    reviewed_source = []
     discogs_genres = []
     discogs_album = None
     if not manual_genre_lock and not album_genres:
@@ -173,10 +176,18 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
             discogs_genres = discogs_artist_evidence(release, wikidata_cache, apple_cache)
             genres.update(discogs_genres)
     discogs_core = None
+    discogs_core_album = None
     if not manual_genre_lock and not album_genres:
-        from engine.discogs_genre import core_evidence
-        discogs_core = core_evidence(release, wikidata_cache, apple_cache)
-        if discogs_core: genres.update(discogs_core['genres'])
+        from engine.discogs_genre import core_evidence, core_album_evidence
+        discogs_core_album = core_album_evidence(release, wikidata_cache, apple_cache)
+        if discogs_core_album:
+            album_genres.update(discogs_core_album['genres'])
+        else:
+            discogs_core = core_evidence(release, wikidata_cache, apple_cache)
+            if discogs_core: genres.update(discogs_core['genres'])
+    if reviewed_genre and reviewed_genre['scope']=='album' and not album_genres:
+        album_genres.update(reviewed_genre['genres'])
+        reviewed_source=[reviewed_genre['source']]
     discogs_release = None
     if not manual_genre_lock and not album_genres and not genres:
         from engine.discogs_release_refresh import evidence as release_evidence
@@ -211,6 +222,9 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
             every_noise_sources = [{**{key:evidence[0][key] for key in ('provider','scope','source_url','rights_basis')},
                                     'exclusive_genres': sorted(source_genres - genres)}]
             genres.update(source_genres)
+    if reviewed_genre and reviewed_genre['scope']=='artist' and not album_genres and not genres:
+        genres.update(reviewed_genre['genres'])
+        reviewed_source=[reviewed_genre['source']]
     artist_genres = set(genres)
     if album_genres:
         genres = set(album_genres)
@@ -227,8 +241,9 @@ def public_metadata(release, apple_cache=None, wikidata_cache=None, label_mappin
                                 **({"master_url": "https://www.discogs.com/master/" + str(discogs_album["master_id"])} if discogs_album else {})}]
                               if discogs_album or (discogs_genres and not album_genres) else []) +
                              ([discogs_core['source']] if discogs_core and not album_genres else []) +
+                             ([discogs_core_album['source']] if discogs_core_album else []) +
                              ([discogs_release['source']] if discogs_release and not album_genres else []) +
-                             (every_noise_sources if not album_genres else []) + (open_sources if not album_genres else []) + dbpedia_album_source + acoustic_source,
+                             (every_noise_sources if not album_genres else []) + (open_sources if not album_genres else []) + dbpedia_album_source + acoustic_source + reviewed_source,
             "genre_scope": ("album" if album_genres else "artist" if artist_genres else None),
             "genre_status": ("strongly_supported" if acoustic_source else "confirmed" if album_genres else "strongly_supported" if genres else None)}
 

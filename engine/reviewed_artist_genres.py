@@ -9,7 +9,7 @@ from engine.identity import normalize as normalize_identity
 
 
 def validate(value):
-    if not isinstance(value, dict) or set(value) != {'schema_version','artists'} or value['schema_version'] != 1 or not isinstance(value['artists'], dict):
+    if not isinstance(value, dict) or set(value) not in ({'schema_version','artists'}, {'schema_version','artists','releases'}) or value['schema_version'] != 1 or not isinstance(value['artists'], dict):
         raise ValueError('Invalid reviewed artist genres')
     for identifier, item in value['artists'].items():
         try:
@@ -23,6 +23,8 @@ def validate(value):
             if not isinstance(item['identity_evidence'],str) or not item['identity_evidence'].strip(): raise ValueError
         except (ValueError,TypeError,KeyError,AttributeError) as exc:
             raise ValueError('Invalid reviewed artist genre entry') from exc
+    from engine.reviewed_release_genres import validate as validate_releases
+    validate_releases(value.get('releases',{}))
     return value
 
 

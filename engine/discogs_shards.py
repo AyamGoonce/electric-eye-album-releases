@@ -199,11 +199,20 @@ def hydrate(index,pointer,releases,adapter,*,budget=3,now=None,blocked=(),genre_
 
 
 def eligible_releases(public, export, today):
+    """Prior still-upcoming blanks and every new forthcoming core candidate."""
     published={r['id'] for r in public['releases']}
-    unresolved={r['id'] for r in public['releases'] if not r.get('genres')}
+    unresolved={r['id'] for r in public['releases'] if not r.get('genres') and
+                (not r.get('date') or r['date']>=today)}
+    def upcoming(row):
+        # Verified/official/protected dates can be publishable even if a
+        # legacy candidate_dates list is empty. The preview itself remains
+        # responsible for rejecting conflicts and non-album observations.
+        dates=[row.get('verified_date'), *(row.get('candidate_dates') or [])]
+        dates += [e.get('date') for e in row.get('evidence', []) if e.get('date_precision')=='day']
+        return row.get('status') in {'candidate','confirmed'} and any(
+            isinstance(d,str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}',d) and d>=today for d in dates)
     return [r for r in export['releases'] if r['id'] in unresolved or
-            (r['id'] not in published and r.get('status') in {'candidate','confirmed'} and
-             any(isinstance(d,str) and d>=today for d in (r.get('candidate_dates') or [])))]
+            (r['id'] not in published and upcoming(r))]
 
 
 def main():

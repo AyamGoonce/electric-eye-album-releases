@@ -69,8 +69,10 @@ def main():
     if not re.fullmatch(r'releases-[0-9a-f]{64}\.json',name):raise ValueError('Invalid preview asset')
     raw=(root/name).read_bytes()
     if sha256(raw).hexdigest()!=pointer.get('sha256'):raise ValueError('Preview checksum mismatch')
-    ids={r['id'] for r in json.loads(raw)['releases'] if not r.get('genres')}
-    releases=[r for r in json.loads(Path(args.export).read_text())['releases'] if r['id'] in ids]
+    from engine.discogs_shards import eligible_releases
+    from zoneinfo import ZoneInfo
+    today=datetime.now(ZoneInfo('Europe/Paris')).date().isoformat()
+    releases=eligible_releases(json.loads(raw),json.loads(Path(args.export).read_text()),today)
     state_path=Path(args.state);now=datetime.now(timezone.utc)
     try:
         state=json.loads(state_path.read_text()) if state_path.exists() else {'schema_version':1,'retry_after':None}

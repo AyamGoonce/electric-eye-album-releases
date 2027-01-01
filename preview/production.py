@@ -45,11 +45,16 @@ def _approvals(root):
     return value
 
 
-def publish(bundle, output, policy, *, expected_current, wikidata_cache=None, electric_eye_cache=None, apple_cache=None, allow_apple_promotional=False, presentation_policy=None, owned_genres=None, label_mappings=None, every_noise_policy=None):
+def publish(bundle, output, policy, *, expected_current, wikidata_cache=None, electric_eye_cache=None, apple_cache=None, allow_apple_promotional=False, presentation_policy=None, owned_genres=None, label_mappings=None, every_noise_policy=None, validated_preview=None):
     """Validate, project, and atomically stage a production generation."""
     bundle, output = Path(bundle), Path(output)
     generation = (bundle / "CURRENT").read_text().strip()
     enforce(audit(bundle, generation), policy)
+    preview_candidate = None
+    if validated_preview is not None:
+        from engine.preview_validation import check
+        preview_candidate = check(bundle, validated_preview, {"wikidata": wikidata_cache,
+            "apple": apple_cache, "electric_eye": electric_eye_cache, "reviewed": owned_genres})
     presentation = validate_presentation_policy({"schema_version": 1, "separate": []} if presentation_policy is None else presentation_policy)
     with _lock(output):
         previous = _read_pointer(output)
@@ -66,6 +71,9 @@ def publish(bundle, output, policy, *, expected_current, wikidata_cache=None, el
             build(bundle, staging, apple_cache=apple_cache, wikidata_cache=wikidata_cache, label_mappings=label_mappings, electric_eye_cache=electric_eye_cache, separate=set(presentation["separate"]), reviewed_groups=presentation.get("groups", []), core_only=True, allow_apple_promotional=allow_apple_promotional, owned_genres=owned_genres, every_noise_policy=every_noise_policy)
             projected_pointer = json.loads((staging / "current.json").read_bytes())
             payload = json.loads((staging / projected_pointer["asset"]).read_bytes())
+            if preview_candidate is not None:
+                from engine.preview_validation import require_same_projection
+                require_same_projection(payload, preview_candidate)
             payload["mode"] = "public-production"
             # CC0 core facts require no displayed credit. Keep provenance below
             # and supply the renderer contract without exposing provider names.
@@ -132,12 +140,13 @@ def main(argv=None):
     parser.add_argument("--presentation-policy")
     parser.add_argument("--owned-genres", default="data/owned_artist_genres.json")
     parser.add_argument("--label-mappings", default="data/label_mappings.json")
+    parser.add_argument("--validated-preview", help="exact preview snapshot and genre validation stamp")
     parser.add_argument("--rollback-asset", help="previously approved production asset")
     args = parser.parse_args(argv)
     from engine.every_noise_schedule import policy_from_env
     every_noise_policy = policy_from_env()
     if args.rollback_asset:
-        if args.bundle or args.policy or args.policy_env or args.wikidata_cache or args.electric_eye_cache or args.apple_cache or args.allow_apple_promotional or args.presentation_policy:
+        if args.bundle or args.policy or args.policy_env or args.wikidata_cache or args.electric_eye_cache or args.apple_cache or args.allow_apple_promotional or args.presentation_policy or args.validated_preview:
             parser.error("rollback does not accept publication inputs")
         print(json.dumps(rollback(args.output, args.rollback_asset, expected_current=args.expected_current, every_noise_policy=every_noise_policy), sort_keys=True))
         return
@@ -153,7 +162,7 @@ def main(argv=None):
     from engine.release_metadata import validate_label_mappings
     mappings = validate_label_mappings(json.loads(Path(args.label_mappings).read_bytes()))
     policy = json.loads(Path(args.policy).read_bytes()) if args.policy else json.loads(os.environ[args.policy_env])
-    print(json.dumps(publish(args.bundle, args.output, policy, expected_current=args.expected_current, wikidata_cache=wiki, electric_eye_cache=eye, apple_cache=apple, allow_apple_promotional=args.allow_apple_promotional, presentation_policy=presentation, owned_genres=owned, label_mappings=mappings, every_noise_policy=every_noise_policy), sort_keys=True))
+    print(json.dumps(publish(args.bundle, args.output, policy, expected_current=args.expected_current, wikidata_cache=wiki, electric_eye_cache=eye, apple_cache=apple, allow_apple_promotional=args.allow_apple_promotional, presentation_policy=presentation, owned_genres=owned, label_mappings=mappings, every_noise_policy=every_noise_policy, validated_preview=args.validated_preview), sort_keys=True))
 
 
 if __name__ == "__main__": main()

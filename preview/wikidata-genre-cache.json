@@ -107,7 +107,7 @@
       "status": "not_found"
     }
   },
-  "acousticbrainz_backoff_until": "2027-01-01T13:54:05.414481+00:00",
+  "acousticbrainz_backoff_until": "2027-01-02T12:32:59.033751+00:00",
   "artists": {
     "005fa26f-2c57-468b-b53e-f4bcc8abab5e": {
       "checked_at": "2026-12-21T12:23:56.098748+00:00",
@@ -11467,9 +11467,15 @@
       "dataset_date": "20261201",
       "retry_after": "2026-12-26T17:33:32.433689+00:00",
       "status": "provider_error"
+    },
+    "f86c4b2d-a470-4b05-80be-6b40f236641d": {
+      "checked_at": "2027-01-02T11:33:31.916313+00:00",
+      "dataset_date": "20261201",
+      "retry_after": "2027-01-02T12:33:31.916313+00:00",
+      "status": "provider_error"
     }
   },
-  "discogs_core_backoff_until": "2027-01-01T13:54:21.136671+00:00",
+  "discogs_core_backoff_until": "2027-01-02T12:33:31.916313+00:00",
   "discogs_release_attempts": {
     "005fa26f-2c57-468b-b53e-f4bcc8abab5e": {
       "checked_at": "2026-12-26T17:21:59.029614+00:00",
@@ -25075,7 +25081,7 @@
       "status": "not_found"
     }
   },
-  "emk_genre_backoff_until": "2027-01-01T13:54:05.948180+00:00",
+  "emk_genre_backoff_until": "2027-01-02T12:33:16.731775+00:00",
   "historical": {
     "0399582e-6437-4f23-a684-5707d92b32d9": {
       "albums": [],
@@ -30603,6 +30609,50 @@
       "labels": [],
       "status": "not_found"
     },
+    "065ed149-ade2-437e-a3d7-c7c250cb2ba7": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "zsela",
+        "artist_id": "47766183-f038-4876-8a0c-6c8c9b57e1ca",
+        "title": "the party"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "08404f62-e335-438c-8eb3-72ffeefb1e15": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "waycode",
+        "artist_id": "8d0d64bf-7542-4b06-b1d3-23e28cae039b",
+        "title": "signs along the path"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "0da79437-389a-4558-b296-9912ebdf409a": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "nihlnøthing",
+        "artist_id": "f1d9fd6c-b5fc-497f-ac0f-37ad0e39f90c",
+        "title": "arctic"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "14ac54da-a8d8-44b8-b3f2-98ff6917f785": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "paul parking",
+        "artist_id": "7712cbd8-fe80-48b3-89d2-831114d78b17",
+        "title": "lieux-dits"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
     "14df8865-1723-4fe1-8a3c-5f3f716843b8": {
       "checked_at": "2027-01-01T11:06:42.881364+00:00",
       "entity": null,
@@ -30665,6 +30715,28 @@
         "artist": "ougoldenchris",
         "artist_id": "79c031a9-fe9a-4e39-9a53-be42bc8e0049",
         "title": "built to last"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "208e37b9-f2a5-4677-8837-7cdf7dc1b756": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "cigarette stereo",
+        "artist_id": "f3ea24f5-4c32-4b9f-90d2-2711cabb901a",
+        "title": "fame"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "232febfa-3f58-4c9d-b578-109f92484b1e": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "shida shahabi",
+        "artist_id": "8a524041-b8b2-413c-a575-653b29d6dff0",
+        "title": "first light at hand"
       },
       "labels": [],
       "status": "not_found"
@@ -30768,6 +30840,28 @@
       "labels": [],
       "status": "not_found"
     },
+    "36d95ff9-39a5-4b31-8863-3b2f9e35be25": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "wanbed",
+        "artist_id": "dedaafa0-806e-4706-a0e5-552ba8a58038",
+        "title": "new dance"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "37f400a6-cb73-4c28-88ac-09dc3eba5573": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "the tabernacle choir at temple square",
+        "artist_id": "82799747-1c25-4df6-92e1-6803e330b7f7",
+        "title": "this new day: music of reflection and devotion"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
     "3873d284-8ae8-4fb7-a57e-c02d6fa1e8eb": {
       "checked_at": "2027-01-01T11:06:42.881364+00:00",
       "entity": null,
@@ -30812,6 +30906,17 @@
       "labels": [],
       "status": "not_found"
     },
+    "47f88f41-429c-44c5-976b-2cea2b80879b": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "isaac burdiss",
+        "artist_id": "38373ad6-67fe-4426-82c1-8c8cf532215a",
+        "title": "\\/|$|0ne selectione"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
     "49e7fd3f-8633-431d-b3d4-d4051e1a8863": {
       "checked_at": "2027-01-01T11:06:42.881364+00:00",
       "entity": null,
@@ -30830,6 +30935,39 @@
         "artist": "o.n.i",
         "artist_id": "556a0a0e-2a30-4e12-8b45-b118fc881769",
         "title": "obey no illusion"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "5036a337-dae5-4c16-9ed3-e8ea88a2694d": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "whait",
+        "artist_id": "5ace00de-ebe1-4d3f-b366-758cb367ce54",
+        "title": "sympathy at home"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "527e0f9f-5d2d-4977-8a35-79c53a00ff90": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "feet",
+        "artist_id": "e9e02b3f-67d1-42de-9fd4-ef351da13aca",
+        "title": "gung-ho"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "53ad1a76-c62f-4b86-922f-85bb98a1eb22": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "hannah cameron",
+        "artist_id": "7282032b-59cd-4020-9cfd-caeeb341888a",
+        "title": "bodies in motion"
       },
       "labels": [],
       "status": "not_found"
@@ -30867,6 +31005,17 @@
       "labels": [],
       "status": "not_found"
     },
+    "623d248d-ff86-4192-8970-bd6a429f2306": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "amanda vale",
+        "artist_id": "b6817ffd-47dc-443c-b176-22210fe6f753",
+        "title": "shades of blue"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
     "63677175-591d-438a-89c2-03b092c9bd87": {
       "checked_at": "2027-01-01T11:06:42.881364+00:00",
       "entity": null,
@@ -30900,6 +31049,17 @@
       "labels": [],
       "status": "not_found"
     },
+    "6d21d90f-0444-41c2-8bc9-dae156b93112": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "eduard topchjan",
+        "artist_id": "7a67aa9d-f4a4-47ef-843b-f1005a0939ec",
+        "title": "khachaturian: symphony no. 2 & excerpts from spartacus suites"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
     "6dca90b2-8095-4f1c-9cce-6f5b9234849f": {
       "checked_at": "2027-01-01T12:53:49.541659+00:00",
       "entity": null,
@@ -30907,6 +31067,17 @@
         "artist": "talk",
         "artist_id": "b8b3d675-a685-4709-8219-4052435f770b",
         "title": "the ballad of ozzy moon"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "70f5db47-4716-4082-b149-38cb82089957": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "burn eternal",
+        "artist_id": "512e1173-0a0b-4936-9357-b2cc8649b677",
+        "title": "burn eternal"
       },
       "labels": [],
       "status": "not_found"
@@ -30933,6 +31104,28 @@
       "labels": [],
       "status": "not_found"
     },
+    "7523dc82-a623-42d6-878d-ff8c9da7d701": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "field guide",
+        "artist_id": "0713b8bd-6592-4f74-a546-ba15ca3596e4",
+        "title": "sometimes a day can last all night"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "76134a9d-9470-4d1c-8624-d0e4e54e6a19": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "orbitost",
+        "artist_id": "f4520c7c-e11f-418a-bb60-06f56288e9ed",
+        "title": "orbitost original"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
     "7ce90bd7-6697-4e3f-94a0-3a9915da28ff": {
       "checked_at": "2027-01-01T11:06:42.881364+00:00",
       "entity": null,
@@ -30940,6 +31133,28 @@
         "artist": "man the van",
         "artist_id": "07c97ff1-12ea-4801-95c0-c5dc5f91c7b9",
         "title": "power popcorn"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "7dd362c5-42e3-4469-805e-5747bcb5446a": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "ida gillner",
+        "artist_id": "005fa26f-2c57-468b-b53e-f4bcc8abab5e",
+        "title": "within/without"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "83737032-94f5-4516-aa7f-8698bc60114c": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "dubinski",
+        "artist_id": "a476fdeb-f651-42cd-808e-25c52ce4dd27",
+        "title": "downpour"
       },
       "labels": [],
       "status": "not_found"
@@ -30977,6 +31192,17 @@
       "labels": [],
       "status": "not_found"
     },
+    "90b2e694-6436-45df-a512-86996e12f770": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "horse vision",
+        "artist_id": "d5c376f9-f657-4323-879e-7c859521af93",
+        "title": "mouse"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
     "9101eb77-a605-4338-9ec9-bc372d657d4c": {
       "checked_at": "2027-01-01T12:53:49.541659+00:00",
       "entity": null,
@@ -30995,6 +31221,50 @@
         "artist": "pesadilla eterna",
         "artist_id": "4c07b732-f782-4824-9e98-8dfc24e8e3c4",
         "title": "la prisión encantada"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "9d29c4be-72f0-41ca-ad26-4ab624e4d445": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "uv ghost",
+        "artist_id": "fef41a34-4be2-40c4-bb24-5871167ec767",
+        "title": "versus"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "9e0cb25a-3de1-49fe-a05e-9989ad7f0a6e": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "eunuchs",
+        "artist_id": "50fe3aa2-be5a-4323-a3bb-ad322f4deb14",
+        "title": "contradiction's garden"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "a30264ed-734c-4cc7-99b2-ee184c1490d5": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "trashtalkcunt",
+        "artist_id": "78be0e15-c134-47d2-a368-fb98605da186",
+        "title": "self titled"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "a6637af0-d939-46a8-bbbe-a3fd6d77f2bd": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "2quro",
+        "artist_id": "85e16c13-e7c8-4896-95eb-d713364af98f",
+        "title": "dawnbound smp ost : divinity"
       },
       "labels": [],
       "status": "not_found"
@@ -31153,6 +31423,28 @@
       "labels": [],
       "status": "not_found"
     },
+    "e5ef3dbe-cd2c-4d56-9874-c55c0507d7fe": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "ring noord",
+        "artist_id": "aecef1d3-0f26-48b8-abc3-c1efa5011733",
+        "title": "rn‐0xc0"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "e677c2f3-0e39-4dcc-b285-5c5974449e54": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "1tbsp",
+        "artist_id": "a0d6bf65-d17d-45d6-952a-0c18b103b1fb",
+        "title": "big soaps"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
     "ea041607-d96b-4061-8912-f4552ac0bbbb": {
       "checked_at": "2027-01-01T11:06:42.881364+00:00",
       "entity": null,
@@ -31182,6 +31474,39 @@
         "artist": "chainsaw resignation",
         "artist_id": "7bad7f0c-9fb9-4d4a-9d44-bdb52705b5a9",
         "title": "黒い太陽引きずり下ろせ"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "ec4b3da6-fc3f-4aba-995b-690ddc94f20f": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "sex week",
+        "artist_id": "48390dfc-0b93-4b8c-99a1-839181300ca0",
+        "title": "ears as an organ of touch"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "ecf23c44-01b0-4fa3-8642-71ed3a5de276": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "cunt krusher",
+        "artist_id": "0cf52333-c430-4485-8577-058c2468a5e8",
+        "title": "self titled"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "ed6ea375-582a-4384-bef7-100981e498ec": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "athousandangelsandseven",
+        "artist_id": "b21d0d5c-2e8e-4d5a-9c26-4873c6ddaa27",
+        "title": "every day is a new hell"
       },
       "labels": [],
       "status": "not_found"
@@ -31237,6 +31562,17 @@
         "artist": "mòlo sâyat",
         "artist_id": "d6129781-ca23-4a65-ac98-31840aff469f",
         "title": "ġhalas"
+      },
+      "labels": [],
+      "status": "not_found"
+    },
+    "fee066c0-5ec0-48ce-88bf-41f9f851b2bd": {
+      "checked_at": "2027-01-02T11:32:58.627890+00:00",
+      "entity": null,
+      "identity": {
+        "artist": "raven hale",
+        "artist_id": "fc64e6bb-e63a-44a3-9bf4-adbee03d2967",
+        "title": "widerhall"
       },
       "labels": [],
       "status": "not_found"
@@ -34293,6 +34629,11 @@
     "30e46d35-274b-41e3-8559-75b21e69c042": {
       "checked_at": "2026-12-23T18:04:23.786128+00:00",
       "retry_after": "2027-01-22T18:04:23.786128+00:00",
+      "status": "not_found"
+    },
+    "41a66092-c4f0-473b-adae-229aa267eb2e": {
+      "checked_at": "2027-01-02T11:32:58.874287+00:00",
+      "retry_after": "2027-02-01T11:32:58.874287+00:00",
       "status": "not_found"
     },
     "459b9fee-845d-44df-becc-127a1a793576": {

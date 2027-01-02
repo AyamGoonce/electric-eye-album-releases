@@ -1,18 +1,18 @@
 {
-  "asset_sha256": "f0141be307b8fd0971d8ec3c07f7d9f80f70cfd4f525a04eddf3d0049e26eb9b",
-  "export_sha256": "8d17497084380dccfdd85d4b7017dc7d0bbd2340f82df27565fdba6ce63eb356",
-  "generation_sha256": "461e610d7a7e3497eaab1b3a09c8913f8773091ba7020eba4331e733813a7689",
+  "asset_sha256": "c734af378b3ba707f3b6e2402d6b3e8d86f193a25544faa55205545f52b7b3fb",
+  "export_sha256": "e0ff74380ad5283cafcaacae9e24c2c6e26a27da3f38674dabf0ebb50e7ad37c",
+  "generation_sha256": "1ab53c7bbd7d889fbb409bfdafd4095dd0cd18ce55ab2f4534a48934582b007e",
   "input_digests": {
-    "apple": "a8f4ad279db80178a56943ea6e6931e64d2ecdeb8363b359fa4fba2dd356ba8d",
-    "electric_eye": "a11f88a10158a381674c055e447d5b90aae40a55e2018dacd5adddf87f0cef34",
+    "apple": "07e9615531b9af91e8b3ddf35c611bfa845231e1e4b56dcaf4f2b0b6227427b8",
+    "electric_eye": "867493cd9c9578869568ce56f633fd9210a15c0ba4a043694520ccae930ef440",
     "reviewed": "5a93bfbb45c29b7deb0ee2adfcad26b976f50236e05ef063e586d383534051ae",
-    "wikidata": "683ebc82bc21b281a1369beb1605ec3559906507f3085d2acfe3378bc0735d79"
+    "wikidata": "3d9fba57eabd2223593272e7b7688f3827da64d7dbbc93f4210388a1f17b1d68"
   },
   "maintenance": {
-    "evaluated_candidates": 99,
+    "evaluated_candidates": 88,
     "fresh_candidates_still_unclassified": 0,
-    "unclassified_candidates": 99,
-    "without_exact_core_identity": 7
+    "unclassified_candidates": 88,
+    "without_exact_core_identity": 6
   },
   "schema_version": 1
 }
